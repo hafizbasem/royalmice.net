@@ -265,7 +265,7 @@
           <h4>${S.esc(v.name)}</h4><p>${S.esc(v.capacity)}</p>
         </div>
         <div class="action-row">
-          <button class="btn btn-primary btn-sm" onclick='launchVenueDork(${JSON.stringify(v.name)})'>Search OSINT</button>
+          <button class="btn btn-primary btn-sm" onclick='launchVenueDork(${JSON.stringify(v.name)})'>Find Host Events</button>
           <a class="btn btn-glass btn-sm" href="${S.esc(v.url)}" target="_blank" rel="noopener">Official Site</a>
         </div>
       </div>
@@ -276,10 +276,13 @@
     $('#dorkTargetInput').value = venueName.split(',')[0].replace(/\s*\(.*?\)\s*/g, '').trim();
     renderOsintTab();
     switchTab('osint');
-    showToast(`OSINT Lab "${$('#dorkTargetInput').value}" için güncellendi`);
+    showToast(`Lead Finder updated for "${$('#dorkTargetInput').value}"`);
   };
 
   function renderGithubTab() {
+    if ($('#apiIntegrationsGrid') && window.ROYAL_REF.API_STACK) {
+      $('#apiIntegrationsGrid').innerHTML = window.ROYAL_REF.API_STACK.map((s) => `<div class="intel-card"><div><span class="badge badge-blue">${S.esc(s.tag)}</span><h4>${S.esc(s.title)}</h4><p>${S.esc(s.desc)}</p></div></div>`).join('');
+    }
     $('#agentsPipeline').innerHTML = window.ROYAL_REF.AGENTS.map((a) => `<div class="agent-box"><strong>${S.esc(a.name)}</strong><span>${S.esc(a.desc)}</span></div>`).join('');
     $('#antigravityGrid').innerHTML = window.ROYAL_REF.ANTIGRAVITY_FEATURES.map((f) => `<div class="intel-card"><div><span class="badge badge-brass">${S.esc(f.tag)}</span><h4>${S.esc(f.name)}</h4><p>${S.esc(f.desc)}</p></div></div>`).join('');
     $('#githubToolsGrid').innerHTML = window.ROYAL_REF.GITHUB_TOOLS.map((g) => `
@@ -293,9 +296,9 @@
   function renderCmdResults(q) {
     const term = (q || '').trim().toLowerCase();
     const quickActions = [
-      { title: 'Venue & Hub Map', sub: 'Switch view', action: () => switchTab('map') },
+      { title: 'Venue Map', sub: 'Switch view', action: () => switchTab('map') },
       { title: 'Sales Pipeline (Kanban)', sub: 'Switch view', action: () => switchTab('kanban') },
-      { title: 'System & Readiness Matrix', sub: 'Switch view', action: () => switchTab('github') }
+      { title: 'Stack, APIs & Infrastructure', sub: 'Switch view', action: () => switchTab('github') }
     ].filter((a) => !term || a.title.toLowerCase().includes(term));
 
     const matches = leads.filter((l) => !term || `${l.company} ${l.micePillar} ${l.miceCategory} ${l.country} ${l.hqAddress} ${l.instagram} ${l.targetVenue} ${l.pastVenue} ${l.corpEmail}`.toLowerCase().includes(term)).slice(0, 14);

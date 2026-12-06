@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Royal MICE — İstanbul B2B Etkinlik İstihbarat, Harita &amp; CRM Merkezi</title>
-  <meta name="description" content="Royal MICE İstanbul konferans, fuar, gala ve kurumsal etkinlik karar verici istihbarat, interaktif harita, sosyal medya erişim ve CRM platformu." />
+  <title>Royal MICE — Istanbul MICE CRM, Venue Sourcing &amp; Event Operations</title>
+  <meta name="description" content="Royal MICE Istanbul event planner workspace: Meetings, Incentives, Conferences, Exhibitions (MICE) CRM, venue mapping, RFP scope & client outreach." />
   <link rel="icon" type="image/png" href="assets/logo-raw.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="styles.css?v=v9_0" />
+  <link rel="stylesheet" href="styles.css?v=v10_0" />
 </head>
 <body>
   <div class="ambient-light" aria-hidden="true"></div>
@@ -124,7 +124,7 @@
         <div class="brand-text">
           <div class="brand-title-row">
             <h1>Royal MICE</h1>
-            <span class="brand-edition">royalmice.net · v9</span>
+            <span class="brand-edition">royalmice.net · v10</span>
           </div>
           <p class="subtitle">MICE Pipeline, Venue Sourcing &amp; Client Outreach · Istanbul</p>
         </div>
@@ -134,9 +134,9 @@
         <button class="nav-tab active" data-tab="crm" role="tab" aria-selected="true">Lead Grid (MICE)</button>
         <button class="nav-tab" data-tab="map" role="tab" aria-selected="false">Venue Map</button>
         <button class="nav-tab" data-tab="kanban" role="tab" aria-selected="false">Pipeline</button>
-        <button class="nav-tab" data-tab="osint" role="tab" aria-selected="false">OSINT Lab</button>
+        <button class="nav-tab" data-tab="osint" role="tab" aria-selected="false">Lead Finder</button>
         <button class="nav-tab" data-tab="venues" role="tab" aria-selected="false">Venues</button>
-        <button class="nav-tab" data-tab="github" role="tab" aria-selected="false">System</button>
+        <button class="nav-tab" data-tab="github" role="tab" aria-selected="false">Stack &amp; APIs</button>
       </nav>
 
       <div class="top-actions">
@@ -408,13 +408,13 @@
       <div class="kanban-board" id="kanbanBoard"></div>
     </main>
 
-    <!-- TAB 4: SOCIAL MEDIA + 22 OSINT METHODS -->
+    <!-- TAB 4: LEAD FINDER & SOCIAL SOURCING -->
     <main class="tab-panel" id="tab-osint">
       <div class="panel-hero">
         <div>
-          <span class="info-eyebrow">SOCMINT &amp; OSINT LAB</span>
-          <h2>Instagram, TikTok, LinkedIn &amp; 22 Discovery Queries</h2>
-          <p>Hedef marka, domain veya otel adını girin; sosyal medya biyografilerini, Meta reklamlarını, PDF broşürleri ve subdomain kayıtlarını tek tıkla tarayın.</p>
+          <span class="info-eyebrow">LEAD SOURCING &amp; SEARCH QUERIES</span>
+          <h2>Instagram, TikTok, LinkedIn &amp; 22 Event Finder Queries</h2>
+          <p>Hedef marka, domain veya otel adını girin; sosyal medya biyografilerini, Meta reklamlarını, PDF broşürleri ve etkinlik kayıt sayfalarını tek tıkla tarayın.</p>
         </div>
         <div class="dork-inputs">
           <input type="text" id="dorkTargetInput" placeholder="e.g. Hilton Bomonti, company.com, Brand Name" value="Hilton Bomonti" />
@@ -430,7 +430,7 @@
         <div>
           <span class="info-eyebrow">ISTANBUL VENUES DIRECTORY</span>
           <h2>Key Congress Centers, Expo Halls &amp; 5★ Event Hotels</h2>
-          <p>Herhangi bir mekânın altındaki <strong>Search OSINT</strong> butonuyla o salonda yapılmış veya planlanan organizasyonları doğrudan sorgulayabilirsiniz.</p>
+          <p>Herhangi bir mekânın altındaki <strong>Find Host Events</strong> butonuyla o salonda yapılmış veya planlanan organizasyonları doğrudan sorgulayabilirsiniz.</p>
         </div>
         <div class="dork-inputs">
           <input type="text" id="venueSearchInput" placeholder="Search venue, cluster or PAX capacity..." />
@@ -439,27 +439,27 @@
       <div class="cards-grid" id="venuesGrid"></div>
     </main>
 
-    <!-- TAB 6: INFRASTRUCTURE, TELEMETRY & DATA HEALTH -->
+    <!-- TAB 6: ARCHITECTURE, APIs, SKILLS & ENGINEERING STACK -->
     <main class="tab-panel" id="tab-github">
       <div class="panel-hero">
         <div>
-          <span class="info-eyebrow">SYSTEM &amp; DATA HEALTH</span>
-          <h2>Platform Architecture &amp; Live Readiness Metrics</h2>
-          <p>Otomatik domain MX kontrolü, MICE taksonomi doğrulaması, İstanbul mekan kümelemesi ve GitHub Pages statik altyapısı.</p>
+          <span class="info-eyebrow">INFRASTRUCTURE, APIs &amp; ENGINEERING STACK</span>
+          <h2>Production Data Pipeline, APIs &amp; Automation Architecture</h2>
+          <p>DNS MX doğrulama servisleri, Leaflet + OSM/Esri harita motoru, MICE taksonomi sınıflandırıcı, paralel DOM doğrulama ve GitHub Actions CI/CD altyapısı.</p>
         </div>
       </div>
 
       <!-- Architecture Pipeline Flow -->
       <div class="infra-pipeline-flow">
-        <div class="infra-step"><span>01 · Sourcing</span><strong>Meta Ads · IG · TikTok · Exhibitor PDFs · Zawya</strong></div>
+        <div class="infra-step"><span>01 · Sourcing &amp; Feeds</span><strong>Meta Ad Library · IG · TikTok · Expo PDF · Zawya</strong></div>
         <div class="infra-arrow">→</div>
-        <div class="infra-step"><span>02 · Parallel Agents</span><strong>4 OSINT Discovery Agents (Verified Only)</strong></div>
+        <div class="infra-step"><span>02 · Browser Workers</span><strong>4 Concurrent Headless Chromium Runners</strong></div>
         <div class="infra-arrow">→</div>
-        <div class="infra-step"><span>03 · Data Hygiene</span><strong>DNS MX Check + URL &amp; E.164 Sanitization</strong></div>
+        <div class="infra-step"><span>03 · MX &amp; E.164 API</span><strong>DNS MX Lookup + Phone &amp; URL Sanitizer</strong></div>
         <div class="infra-arrow">→</div>
-        <div class="infra-step"><span>04 · MICE &amp; Geo</span><strong>4 Pillars × 8 Categories + Istanbul Clusters</strong></div>
+        <div class="infra-step"><span>04 · MICE &amp; Geo Engine</span><strong>4 Pillars × 8 Categories + Istanbul Clusters</strong></div>
         <div class="infra-arrow">→</div>
-        <div class="infra-step"><span>05 · Live Sync</span><strong>GitHub Actions CI + Browser LocalStorage</strong></div>
+        <div class="infra-step"><span>05 · CI / Edge CDN</span><strong>GitHub Actions Schema CI + Static CDN</strong></div>
       </div>
 
       <h3 class="subhead">Data Readiness Metrics</h3>
@@ -471,16 +471,19 @@
       <h3 class="subhead">M · I · C · E Breakdown</h3>
       <div class="infra-telemetry-grid" id="micePillarMatrixGrid"></div>
 
+      <h3 class="subhead">APIs, Protocols &amp; Core Architecture Stack</h3>
+      <div class="cards-grid" id="apiIntegrationsGrid"></div>
+
+      <h3 class="subhead">Platform Automation &amp; Event-Planner Skills</h3>
+      <div class="cards-grid" id="antigravityGrid"></div>
+
       <h3 class="subhead">Priority Missing Fields</h3>
       <div class="gap-radar-list" id="dataGapRadarList"></div>
 
-      <h3 class="subhead">OSINT &amp; Discovery Agents</h3>
+      <h3 class="subhead">Parallel Discovery Workers</h3>
       <div class="agents-pipeline" id="agentsPipeline"></div>
 
-      <h3 class="subhead">Platform Capabilities</h3>
-      <div class="cards-grid" id="antigravityGrid"></div>
-
-      <h3 class="subhead">Open-Source OSINT Stack</h3>
+      <h3 class="subhead">Open-Source CLI &amp; Enrichment Tooling</h3>
       <div class="cards-grid" id="githubToolsGrid"></div>
     </main>
   </div>
@@ -608,14 +611,14 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="data/reference.js?v=v9_0"></script>
-  <script src="js/store.js?v=v9_0"></script>
-  <script src="js/charts.js?v=v9_0"></script>
-  <script src="js/grid.js?v=v9_0"></script>
-  <script src="js/drawer.js?v=v9_0"></script>
-  <script src="js/map.js?v=v9_0"></script>
-  <script src="js/pipeline.js?v=v9_0"></script>
-  <script src="js/mobile.js?v=v9_0"></script>
-  <script src="app.js?v=v9_0"></script>
+  <script src="data/reference.js?v=v10_0"></script>
+  <script src="js/store.js?v=v10_0"></script>
+  <script src="js/charts.js?v=v10_0"></script>
+  <script src="js/grid.js?v=v10_0"></script>
+  <script src="js/drawer.js?v=v10_0"></script>
+  <script src="js/map.js?v=v10_0"></script>
+  <script src="js/pipeline.js?v=v10_0"></script>
+  <script src="js/mobile.js?v=v10_0"></script>
+  <script src="app.js?v=v10_0"></script>
 </body>
 </html>
