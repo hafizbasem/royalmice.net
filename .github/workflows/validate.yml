@@ -1,0 +1,31 @@
+name: Validate Royal MICE CRM Data
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate leads.json schema & integrity
+        run: |
+          python -c "
+          import json
+          data = json.load(open('data/leads.json', encoding='utf-8'))
+          assert isinstance(data, list) and len(data) >= 200, 'Insufficient leads count'
+          ids = set()
+          for row in data:
+            assert row.get('id') and row['id'] not in ids, f'Duplicate/missing id: {row.get(\"id\")}'
+            ids.add(row['id'])
+            assert row.get('company'), 'Missing company'
+            assert row.get('eventStage') in ('YAPACAK', 'YAPABİLİR', 'YAPTI'), f'Invalid stage: {row.get(\"eventStage\")}'
+            assert isinstance(row.get('mapLat'), (int, float)) and isinstance(row.get('mapLng'), (int, float)), 'Missing coordinates'
+          print(f'Verified {len(data)} unique geocoded Royal MICE leads successfully.')
+          "

@@ -1,0 +1,217 @@
+/* ==========================================================================
+   Royal MICE v6 — Interactive Istanbul & Global Origin Map (Light Cartography)
+   ========================================================================== */
+window.ROYAL_MAP = (() => {
+  let map = null;
+  let layerGroup = null;
+  let mode = 'istanbul'; // 'istanbul' | 'global'
+  let stageFilter = 'ALL';
+  let activeClusterKey = null;
+
+  const stageColor = (stg) => {
+    if (stg === 'YAPACAK') return '#047857';
+    if (stg === 'YAPABİLİR') return '#1D4ED8';
+    return '#475569';
+  };
+
+  function ensureMap() {
+    const container = document.getElementById('leafletMapCanvas');
+    if (!container) return false;
+    if (typeof window.L === 'undefined') {
+      renderFallbackMap(container);
+      return false;
+    }
+    if (!map) {
+      map = window.L.map(container, { zoomControl: true, preferCanvas: true }).setView([41.038, 28.94], 11);
+      window.L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+        maxZoom: 18,
+        attribution: '&copy; OpenStreetMap &copy; CARTO'
+      }).addTo(map);
+      layerGroup = window.L.layerGroup().addTo(map);
+    }
+    setTimeout(() => map && map.invalidateSize(), 60);
+    return true;
+  }
+
+  function renderFallbackMap(container) {
+    container.innerHTML = `<div style="padding:28px;text-align:center;color:var(--ink-secondary);background:#F8FAFC;height:100%;display:grid;place-items:center;">
+      <div>
+        <strong style="display:block;font-size:14px;color:var(--ink);margin-bottom:6px;">Çevrimdışı Küme Görünümü</strong>
+        <span>Harita katmanı yüklenemedi; sol listeden İstanbul mekan kümelerini ve kaynak ülkeleri inceleyebilirsiniz.</span>
+      </div>
+    </div>`;
+  }
+
+  function getFilteredMapLeads(allLeads) {
+    return allLeads.filter((l) => {
+      const stg = window.normalizeStage ? window.normalizeStage(l) : (l.eventStage || 'YAPTI');
+      if (stageFilter === 'P0-ARAP' && l.segment !== 'P0-ARAP') return false;
+      if (['YAPACAK', 'YAPABİLİR', 'YAPTI'].includes(stageFilter) && stg !== stageFilter) return false;
+      if (activeClusterKey) {
+        const key = mode === 'istanbul' ? (l.mapCluster || 'İstanbul') : (l.originHub || l.country);
+        if (key !== activeClusterKey) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderSidebar(allLeads, filtered) {
+    const el = document.getElementById('mapClusterSidebar');
+    if (!el) return;
+    const base = allLeads.filter((l) => {
+      const stg = window.normalizeStage ? window.normalizeStage(l) : (l.eventStage || 'YAPTI');
+      if (stageFilter === 'P0-ARAP') return l.segment === 'P0-ARAP';
+      if (['YAPACAK', 'YAPABİLİR', 'YAPTI'].includes(stageFilter)) return stg === stageFilter;
+      return true;
+    });
+
+    const groups = new Map();
+    for (const l of base) {
+      const k = mode === 'istanbul' ? (l.mapCluster || 'İstanbul Merkez / Kongre Vadisi') : (l.originHub || l.country || 'Diğer');
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(l);
+    }
+    const sorted = Array.from(groups.entries()).sort((a, b) => b[1].length - a[1].length);
+
+    el.innerHTML = `
+      <div class="map-side-head">
+        <strong>${mode === 'istanbul' ? 'İstanbul Mekan Kümeleri' : 'Küresel Kaynak Merkezleri'}</strong>
+        <span>${filtered.length} kurum haritada</span>
+      </div>
+      ${activeClusterKey ? `<button class="btn btn-glass btn-sm" id="btnResetMapCluster" style="width:100%;justify-content:center;margin-bottom:8px;">Tüm Bölgeleri Göster</button>` : ''}
+      <div class="map-side-list">
+        ${sorted.map(([k, arr]) => {
+          const isAct = activeClusterKey === k;
+          const willCnt = arr.filter((x) => (window.normalizeStage ? window.normalizeStage(x) : x.eventStage) === 'YAPACAK').length;
+          return `<button class="map-cluster-btn ${isAct ? 'active' : ''}" data-key="${window.esc ? window.esc(k) : k}">
+            <div>
+              <strong>${window.esc ? window.esc(k) : k}</strong>
+              <span>${willCnt} yaklaşan · ${arr.filter((x) => x.segment === 'P0-ARAP').length} Arap P0</span>
+            </div>
+            <span class="pill-count">${arr.length}</span>
+          </button>`;
+        }).join('')}
+      </div>
+    `;
+
+    el.querySelectorAll('.map-cluster-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const k = btn.getAttribute('data-key');
+        activeClusterKey = activeClusterKey === k ? null : k;
+        render(allLeads);
+      });
+    });
+    const rst = document.getElementById('btnResetMapCluster');
+    if (rst) rst.addEventListener('click', () => { activeClusterKey = null; render(allLeads); });
+  }
+
+  function render(allLeads) {
+    const filtered = getFilteredMapLeads(allLeads);
+    renderSidebar(allLeads, filtered);
+    if (!ensureMap()) return;
+    layerGroup.clearLayers();
+
+    if (mode === 'istanbul') {
+      if (!activeClusterKey) map.setView([41.036, 28.94], 11);
+      else if (filtered.length > 0 && filtered[0].mapLat) map.setView([filtered[0].mapLat, filtered[0].mapLng], 13);
+
+      for (const l of filtered) {
+        const lat = Number(l.mapLat) || 41.045;
+        const lng = Number(l.mapLng) || 28.985;
+        const stg = window.normalizeStage ? window.normalizeStage(l) : (l.eventStage || 'YAPTI');
+        const fill = stageColor(stg);
+        const isArab = l.segment === 'P0-ARAP';
+        const marker = window.L.circleMarker([lat, lng], {
+          radius: isArab ? 7.5 : 6,
+          fillColor: fill,
+          color: isArab ? '#9A7414' : '#FFFFFF',
+          weight: isArab ? 2.2 : 1.5,
+          opacity: 1,
+          fillOpacity: 0.88
+        });
+
+        const esc = window.esc || ((s) => s);
+        const waClean = String(l.whatsapp || '').replace(/[^\d]/g, '');
+        marker.bindPopup(`
+          <div style="min-width:225px;font-family:-apple-system,Inter,sans-serif;font-size:12px;line-height:1.45;">
+            <div style="display:flex;gap:5px;margin-bottom:4px;align-items:center;">
+              <span style="font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px;background:${fill}18;color:${fill};border:1px solid ${fill}44;">${esc(stg)}</span>
+              <span style="font-size:10px;font-weight:700;color:#64748B;">SKOR ${l.score || 0}</span>
+            </div>
+            <strong style="display:block;font-size:13px;color:#0F172A;margin-bottom:3px;">${esc(l.company)}</strong>
+            <div style="color:#475569;font-size:11px;margin-bottom:4px;">${esc(l.targetVenue || l.pastVenue || l.mapCluster || 'İstanbul')}</div>
+            ${l.hqAddress ? `<div style="color:#64748B;font-size:10.5px;margin-bottom:6px;">${esc(l.hqAddress.slice(0, 90))}${l.hqAddress.length > 90 ? '…' : ''}</div>` : ''}
+            <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;">
+              <button onclick="openDrawer('${esc(l.id)}')" style="border:none;background:#0F172A;color:#fff;padding:4px 9px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;">360° Aç</button>
+              ${waClean ? `<a href="https://wa.me/${waClean}" target="_blank" rel="noopener" style="background:#ECFDF5;color:#047857;border:1px solid #A7F3D0;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:600;text-decoration:none;">WhatsApp</a>` : ''}
+              ${l.instagram ? `<a href="${esc(l.instagram)}" target="_blank" rel="noopener" style="background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:600;text-decoration:none;">IG</a>` : ''}
+            </div>
+          </div>
+        `);
+        marker.addTo(layerGroup);
+      }
+    } else {
+      map.setView([32.0, 34.0], 3);
+      const istPoint = [41.0082, 28.9784];
+      const byHub = new Map();
+      for (const l of filtered) {
+        const k = l.originHub || 'Diğer';
+        if (!byHub.has(k)) byHub.set(k, { lat: Number(l.originLat) || 41.0, lng: Number(l.originLng) || 28.97, items: [] });
+        byHub.get(k).items.push(l);
+      }
+      // Istanbul Hub Marker
+      window.L.circleMarker(istPoint, {
+        radius: 10, fillColor: '#9A7414', color: '#0F172A', weight: 2.5, fillOpacity: 0.95
+      }).bindPopup('<strong>İstanbul Royal MICE Üssü</strong><br/>Tüm uluslararası ve bölgesel akışların hedef noktası.').addTo(layerGroup);
+
+      for (const [hub, info] of byHub.entries()) {
+        if (hub.includes('Türkiye')) continue;
+        // Flow line into Istanbul
+        window.L.polyline([[info.lat, info.lng], istPoint], {
+          color: info.items.some((x) => x.segment === 'P0-ARAP') ? '#9A7414' : '#1D4ED8',
+          weight: Math.min(4.5, 1.2 + info.items.length * 0.14),
+          opacity: 0.45,
+          dashArray: '5, 5'
+        }).addTo(layerGroup);
+
+        const bubble = window.L.circleMarker([info.lat, info.lng], {
+          radius: Math.min(20, 7 + Math.sqrt(info.items.length) * 2.4),
+          fillColor: info.items.some((x) => x.segment === 'P0-ARAP') ? '#9A7414' : '#1D4ED8',
+          color: '#FFFFFF',
+          weight: 2,
+          fillOpacity: 0.88
+        });
+        bubble.bindPopup(`
+          <div style="font-family:-apple-system,Inter,sans-serif;font-size:12px;">
+            <strong style="font-size:13px;">${hub}</strong>
+            <div style="margin:4px 0;">Toplam <b>${info.items.length}</b> kurum (${info.items.filter((x) => (window.normalizeStage ? window.normalizeStage(x) : x.eventStage) === 'YAPACAK').length} yaklaşan)</div>
+            <div style="font-size:11px;color:#475569;">${info.items.slice(0, 4).map((x) => `• ${x.company}`).join('<br/>')}</div>
+          </div>
+        `);
+        bubble.addTo(layerGroup);
+      }
+    }
+  }
+
+  function bindControls(getLeadsFn) {
+    document.querySelectorAll('.map-mode-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.map-mode-btn').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        mode = b.getAttribute('data-map-mode');
+        activeClusterKey = null;
+        render(getLeadsFn());
+      });
+    });
+    document.querySelectorAll('.map-stage-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.map-stage-btn').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        stageFilter = b.getAttribute('data-map-stage');
+        render(getLeadsFn());
+      });
+    });
+  }
+
+  return { render, bindControls };
+})();

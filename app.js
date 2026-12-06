@@ -1,10 +1,10 @@
 /* ==========================================================================
-   Royal MICE v5 — Application Engine (26+ Columns, Infographics, Column Studio)
+   Royal MICE v6 — Application Engine (27 Columns, Map, Kanban, Outreach Studio)
    ========================================================================== */
 
-const STORAGE_KEY = 'royal_mice_v5_leads_cache';
-const COLS_STORAGE_KEY = 'royal_mice_v5_visible_cols';
-const DENSITY_STORAGE_KEY = 'royal_mice_v5_density';
+const STORAGE_KEY = 'royal_mice_v6_leads_cache';
+const COLS_STORAGE_KEY = 'royal_mice_v6_visible_cols';
+const DENSITY_STORAGE_KEY = 'royal_mice_v6_density';
 
 const STATUSES = [
   'Yeni Keşif',
@@ -25,12 +25,12 @@ const esc = (v) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+window.esc = esc;
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => Array.from(document.querySelectorAll(s));
 const cleanPhone = (p) => String(p || '').replace(/[^\d]/g, '');
 
-// Minimal 1.5px stroke monochrome SVG icons (Zero Emoji Slop)
 const SVG_ICONS = {
   ig: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
   tt: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>',
@@ -51,10 +51,11 @@ function normalizeStage(l) {
     if (s.includes('YAPTI')) return 'YAPTI';
   }
   const d = String(l.eventDate || '');
-  if (/2027|2026-12|2026-13|aralık 2026|dec 2026|ocak 2027|şubat 2027|mart 2027|nisan 2027/i.test(d)) return 'YAPACAK';
+  if (/2027|2026-12|aralık 2026|dec 2026/i.test(d)) return 'YAPACAK';
   if (/potansiyel|aday|roadshow|planlan|yakında/i.test(d)) return 'YAPABİLİR';
   return 'YAPTI';
 }
+window.normalizeStage = normalizeStage;
 
 function getTimeBucket(l) {
   const stage = normalizeStage(l);
@@ -132,13 +133,17 @@ function inferWhyTurkey(l) {
   return 'İstanbul merkezli bayi, hekim ve fuar ekosistemi; yıllık kurumsal buluşma geleneği.';
 }
 
-// ==========================================================================
-// 26+ Column Definitions & Studio Presets
-// ==========================================================================
+let selectedIds = new Set();
+
 const COLUMNS = [
-  { id: 'num', label: '#', sticky: 'sticky-col-1', locked: true, group: 'Temel', render: (_, i) => `<span class="col-num">${i + 1}</span>` },
   {
-    id: 'eventStage', label: 'Evre (Yaptı/Yapacak)', sortKey: 'eventStage', sticky: 'sticky-col-2', locked: true, group: 'Etkinlik',
+    id: 'select', label: '✓', sticky: 'sticky-col-1', locked: true, noRowClick: true, group: 'Temel',
+    headerRender: () => `<input type="checkbox" id="chkSelectAll" title="Görünür satırları seç" />`,
+    render: (l) => `<input type="checkbox" class="row-select-chk" data-sel-id="${esc(l.id)}" ${selectedIds.has(l.id) ? 'checked' : ''} />`
+  },
+  { id: 'num', label: '#', sticky: 'sticky-col-2', locked: true, group: 'Temel', render: (_, i) => `<span class="col-num">${i + 1}</span>` },
+  {
+    id: 'eventStage', label: 'Evre (Yaptı/Yapacak)', sortKey: 'eventStage', sticky: 'sticky-col-3', locked: true, group: 'Etkinlik',
     render: (l) => {
       const st = normalizeStage(l);
       if (st === 'YAPACAK') return '<span class="badge badge-will">YAPACAK</span>';
@@ -147,7 +152,7 @@ const COLUMNS = [
     }
   },
   {
-    id: 'company', label: 'Firma / Kurum & Ölçek', sortKey: 'company', sticky: 'sticky-col-3', locked: true, group: 'Temel',
+    id: 'company', label: 'Firma / Kurum & Ölçek', sortKey: 'company', sticky: 'sticky-col-4', locked: true, group: 'Temel',
     render: (l) => `<span class="cell-title">${esc(l.company)}</span><span class="cell-sub">${esc(l.companySize || 'Orta Ölçek')} · ${esc(l.vertical || '-')}</span>`
   },
   {
@@ -169,30 +174,12 @@ const COLUMNS = [
       ? `<span class="cell-sub" style="color:var(--ink); display:flex; gap:5px; align-items:flex-start;">${SVG_ICONS.pin}<span>${esc(l.hqAddress)}</span></span>`
       : '<span class="cell-sub" style="color:#94A3B8;">Merkez adresi taranıyor</span>'
   },
-  {
-    id: 'pastVenue', label: 'Nerede Yaptı? (Geçmiş)', sortKey: 'pastVenue', group: 'Etkinlik',
-    render: (l) => `<span class="cell-title">${esc(l.pastVenue || l.venue || '-')}</span>`
-  },
-  {
-    id: 'targetVenue', label: 'Nerede Yapacak / Yapabilir?', sortKey: 'targetVenue', group: 'Etkinlik',
-    render: (l) => `<span class="cell-sub" style="color:var(--ink); font-weight:500;">${esc(l.targetVenue || l.venue || 'İstanbul Kongre Kümesi')}</span>`
-  },
-  {
-    id: 'eventDate', label: 'Etkinlik & Tarih', sortKey: 'eventDate', group: 'Etkinlik',
-    render: (l) => `<span class="cell-title">${esc(l.eventTitle || '-')}</span><span class="cell-sub mono">${esc(l.eventDate || '-')}</span>`
-  },
-  {
-    id: 'frequency', label: 'Tekrar Sıklığı', sortKey: 'frequency', group: 'Etkinlik',
-    render: (l) => `<span class="badge badge-slate">${esc(l.frequency || 'Yılda 1x')}</span>`
-  },
-  {
-    id: 'whyTurkey', label: 'Nasıl & Neden Türkiye?', group: 'Etkinlik',
-    render: (l) => `<span class="cell-sub" style="color:var(--ink-secondary);">${esc(l.whyTurkey || inferWhyTurkey(l))}</span>`
-  },
-  {
-    id: 'contactName', label: 'Karar Verici & Rol', sortKey: 'contactName', group: 'İletişim & Adres',
-    render: (l) => `<span class="cell-title">${esc(l.contactName || '-')}</span><span class="cell-sub">${esc(l.contactTitle || '-')}</span>`
-  },
+  { id: 'pastVenue', label: 'Nerede Yaptı?', sortKey: 'pastVenue', group: 'Etkinlik', render: (l) => `<span class="cell-title">${esc(l.pastVenue || l.venue || '-')}</span>` },
+  { id: 'targetVenue', label: 'Nerede Yapacak / Yapabilir?', sortKey: 'targetVenue', group: 'Etkinlik', render: (l) => `<span class="cell-sub" style="color:var(--ink); font-weight:500;">${esc(l.targetVenue || l.venue || 'İstanbul Kongre Kümesi')}</span>` },
+  { id: 'eventDate', label: 'Etkinlik & Tarih', sortKey: 'eventDate', group: 'Etkinlik', render: (l) => `<span class="cell-title">${esc(l.eventTitle || '-')}</span><span class="cell-sub mono">${esc(l.eventDate || '-')}</span>` },
+  { id: 'frequency', label: 'Tekrar Sıklığı', sortKey: 'frequency', group: 'Etkinlik', render: (l) => `<span class="badge badge-slate">${esc(l.frequency || 'Yılda 1x')}</span>` },
+  { id: 'whyTurkey', label: 'Nasıl & Neden Türkiye?', group: 'Etkinlik', render: (l) => `<span class="cell-sub" style="color:var(--ink-secondary);">${esc(l.whyTurkey || inferWhyTurkey(l))}</span>` },
+  { id: 'contactName', label: 'Karar Verici & Rol', sortKey: 'contactName', group: 'İletişim & Adres', render: (l) => `<span class="cell-title">${esc(l.contactName || '-')}</span><span class="cell-sub">${esc(l.contactTitle || '-')}</span>` },
   {
     id: 'corpEmail', label: 'Kurumsal E-posta', sortKey: 'corpEmail', group: 'İletişim & Adres',
     render: (l) => {
@@ -218,26 +205,11 @@ const COLUMNS = [
       return `<span class="mono">${esc(l.whatsapp)}</span><div class="action-row">${l.waBusiness ? '<span class="badge badge-will">WA Biz</span>' : ''}${num ? `<a class="mini-btn wa" href="${waHref}" target="_blank" rel="noopener" onclick="event.stopPropagation()">WA Aç</a>` : ''}<button class="mini-btn" onclick="event.stopPropagation(); copyText('${esc(l.whatsapp)}','WhatsApp kopyalandı')">Kopyala</button></div>`;
     }
   },
-  {
-    id: 'altPhone', label: 'Sabit / 2. Telefon', group: 'İletişim & Adres',
-    render: (l) => l.altPhone ? `<span class="mono">${esc(l.altPhone)}</span>` : '<span class="cell-sub">—</span>'
-  },
-  {
-    id: 'instagram', label: 'Instagram', group: 'Sosyal Medya',
-    render: (l) => renderSocialChip(l.instagram, 'ig', SVG_ICONS.ig)
-  },
-  {
-    id: 'tiktok', label: 'TikTok', group: 'Sosyal Medya',
-    render: (l) => renderSocialChip(l.tiktok, 'tt', SVG_ICONS.tt)
-  },
-  {
-    id: 'facebook', label: 'Facebook', group: 'Sosyal Medya',
-    render: (l) => renderSocialChip(l.facebook, 'fb', SVG_ICONS.fb)
-  },
-  {
-    id: 'linkedin', label: 'LinkedIn', group: 'Sosyal Medya',
-    render: (l) => renderSocialChip(l.linkedin, 'li', SVG_ICONS.li)
-  },
+  { id: 'altPhone', label: 'Sabit / 2. Telefon', group: 'İletişim & Adres', render: (l) => l.altPhone ? `<span class="mono">${esc(l.altPhone)}</span>` : '<span class="cell-sub">—</span>' },
+  { id: 'instagram', label: 'Instagram', group: 'Sosyal Medya', render: (l) => renderSocialChip(l.instagram, 'ig', SVG_ICONS.ig) },
+  { id: 'tiktok', label: 'TikTok', group: 'Sosyal Medya', render: (l) => renderSocialChip(l.tiktok, 'tt', SVG_ICONS.tt) },
+  { id: 'facebook', label: 'Facebook', group: 'Sosyal Medya', render: (l) => renderSocialChip(l.facebook, 'fb', SVG_ICONS.fb) },
+  { id: 'linkedin', label: 'LinkedIn', group: 'Sosyal Medya', render: (l) => renderSocialChip(l.linkedin, 'li', SVG_ICONS.li) },
   {
     id: 'youtubeX', label: 'YouTube & X', group: 'Sosyal Medya',
     render: (l) => {
@@ -247,14 +219,8 @@ const COLUMNS = [
       return parts.length ? `<div style="display:flex;flex-direction:column;gap:4px;">${parts.join('')}</div>` : '<span class="cell-sub">—</span>';
     }
   },
-  {
-    id: 'socialSignals', label: 'Sosyal Sinyal & Meta Reklamı', group: 'Sosyal Medya',
-    render: (l) => l.socialSignals ? `<span class="cell-sub" style="color:var(--ink);">${esc(l.socialSignals)}</span>` : '<span class="cell-sub">—</span>'
-  },
-  {
-    id: 'productionNeed', label: 'Teknik İhtiyaç & Ölçek', group: 'Satış & Prodüksiyon',
-    render: (l) => `<span class="cell-sub" style="color:var(--ink);">${esc(l.productionNeed || '-')}</span>${l.estimatedScale ? `<span class="cell-sub"><strong>Ölçek:</strong> ${esc(l.estimatedScale)}</span>` : ''}`
-  },
+  { id: 'socialSignals', label: 'Sosyal Sinyal & Meta Reklamı', group: 'Sosyal Medya', render: (l) => l.socialSignals ? `<span class="cell-sub" style="color:var(--ink);">${esc(l.socialSignals)}</span>` : '<span class="cell-sub">—</span>' },
+  { id: 'productionNeed', label: 'Teknik İhtiyaç & Ölçek', group: 'Satış & Prodüksiyon', render: (l) => `<span class="cell-sub" style="color:var(--ink);">${esc(l.productionNeed || '-')}</span>${l.estimatedScale ? `<span class="cell-sub"><strong>Ölçek:</strong> ${esc(l.estimatedScale)}</span>` : ''}` },
   {
     id: 'sources', label: 'Kanıt Kaynakları (2+)', group: 'Satış & Prodüksiyon',
     render: (l) => {
@@ -264,25 +230,21 @@ const COLUMNS = [
   },
   {
     id: 'status', label: 'CRM Durumu', sortKey: 'status', group: 'Satış & Prodüksiyon', noRowClick: true,
-    render: (l) => {
-      const opts = STATUSES.map((st) => `<option value="${esc(st)}" ${l.status === st ? 'selected' : ''}>${esc(st)}</option>`).join('');
-      return `<select class="inline-status" data-status-id="${esc(l.id)}">${opts}</select>`;
-    }
+    render: (l) => `<select class="inline-status" data-status-id="${esc(l.id)}">${STATUSES.map((st) => `<option value="${esc(st)}" ${l.status === st ? 'selected' : ''}>${esc(st)}</option>`).join('')}</select>`
   },
   {
     id: 'hook', label: 'Satış Kancası & İşlem', group: 'Satış & Prodüksiyon', noRowClick: true,
-    render: (l) => `<span class="cell-sub">${esc((l.hookTr || '').slice(0, 72))}${(l.hookTr || '').length > 72 ? '…' : ''}</span><div class="action-row"><button class="mini-btn" onclick="openDrawer('${esc(l.id)}')">360° Aç</button><button class="mini-btn danger" onclick="deleteLead('${esc(l.id)}')">Sil</button></div>`
+    render: (l) => `<span class="cell-sub">${esc((l.hookTr || '').slice(0, 72))}${(l.hookTr || '').length > 72 ? '…' : ''}</span><div class="action-row"><button class="mini-btn" onclick="openDrawer('${esc(l.id)}')">360° + Teklif</button><button class="mini-btn danger" onclick="deleteLead('${esc(l.id)}')">Sil</button></div>`
   }
 ];
 
 const COLUMN_PRESETS = {
   all: COLUMNS.map((c) => c.id),
-  outreach: ['num', 'eventStage', 'company', 'score', 'country', 'hqAddress', 'targetVenue', 'eventDate', 'contactName', 'corpEmail', 'personalEmail', 'whatsapp', 'altPhone', 'instagram', 'facebook', 'status', 'hook'],
-  social: ['num', 'eventStage', 'company', 'country', 'contactName', 'instagram', 'tiktok', 'facebook', 'linkedin', 'youtubeX', 'socialSignals', 'whatsapp', 'personalEmail', 'status', 'hook'],
-  venue: ['num', 'eventStage', 'company', 'country', 'pastVenue', 'targetVenue', 'eventDate', 'frequency', 'whyTurkey', 'productionNeed', 'sources', 'status']
+  outreach: ['select', 'num', 'eventStage', 'company', 'score', 'country', 'hqAddress', 'targetVenue', 'eventDate', 'contactName', 'corpEmail', 'personalEmail', 'whatsapp', 'altPhone', 'instagram', 'facebook', 'status', 'hook'],
+  social: ['select', 'num', 'eventStage', 'company', 'country', 'contactName', 'instagram', 'tiktok', 'facebook', 'linkedin', 'youtubeX', 'socialSignals', 'whatsapp', 'personalEmail', 'status', 'hook'],
+  venue: ['select', 'num', 'eventStage', 'company', 'country', 'pastVenue', 'targetVenue', 'eventDate', 'frequency', 'whyTurkey', 'productionNeed', 'sources', 'status']
 };
 
-// State
 let leads = [];
 let visibleCols = new Set(COLUMN_PRESETS.all);
 let activeView = 'ALL';
@@ -326,12 +288,10 @@ async function initLeads() {
     try {
       const saved = JSON.parse(savedRaw);
       const savedMap = new Map(saved.map((x) => [x.id, x]));
-      // Keep user edits to status/notes while pulling newly enriched fields from fileLeads
       const merged = fileLeads.map((fl) => {
         const prev = savedMap.get(fl.id);
         return prev ? { ...fl, status: prev.status || fl.status, notes: prev.notes || fl.notes } : fl;
       });
-      // Also preserve manually added local leads
       const fileIds = new Set(fileLeads.map((x) => x.id));
       for (const s of saved) {
         if (!fileIds.has(s.id) && String(s.id).startsWith('lead-')) merged.unshift(s);
@@ -346,9 +306,6 @@ async function initLeads() {
   saveLeads();
 }
 
-// ==========================================================================
-// Filtering & Sorting
-// ==========================================================================
 function hasSocial(l) {
   return Boolean(l.instagram || l.tiktok || l.facebook || l.linkedin || l.youtube || l.xAccount);
 }
@@ -367,17 +324,15 @@ function getFilteredLeads() {
     if (st !== 'ALL' && l.status !== st) return false;
     if ((Number(l.score) || 0) < minScore) return false;
 
-    // Smart Views
     if (activeView === 'YAPACAK' && stage !== 'YAPACAK') return false;
     if (activeView === 'YAPABILIR' && stage !== 'YAPABİLİR') return false;
     if (activeView === 'YAPTI' && stage !== 'YAPTI') return false;
     if (activeView === 'ARAB_P0' && l.segment !== 'P0-ARAP') return false;
     if (activeView === 'FOREIGN' && l.segment === 'P2-TR' && !l.isForeign5Y) return false;
-    if (activeView === 'PERSONAL_WA' && !(l.personalEmail || cleanPhone(l.whatsapp).length >= 8)) return false;
+    if (activeView === 'PERSONAL_WA' && !(l.personalEmail || cleanPhone(l.whatsapp).length >= 7)) return false;
     if (activeView === 'SOCIAL_IG_TT' && !(l.instagram || l.tiktok)) return false;
     if (activeView === 'SOCIAL_FB' && !l.facebook) return false;
 
-    // Infographic Filters
     if (activeTimeBucket && getTimeBucket(l) !== activeTimeBucket) return false;
     if (activeCluster && getVenueCluster(l) !== activeCluster) return false;
     if (activeChannel) {
@@ -386,7 +341,7 @@ function getFilteredLeads() {
       if (activeChannel === 'facebook' && !l.facebook) return false;
       if (activeChannel === 'linkedin' && !l.linkedin) return false;
       if (activeChannel === 'personalEmail' && !l.personalEmail) return false;
-      if (activeChannel === 'whatsapp' && cleanPhone(l.whatsapp).length < 8) return false;
+      if (activeChannel === 'whatsapp' && cleanPhone(l.whatsapp).length < 7) return false;
     }
 
     if (q) {
@@ -415,25 +370,19 @@ function getFilteredLeads() {
 }
 
 // ==========================================================================
-// KPIs & Modular SVG Infographics
+// KPIs & SVG Infographics
 // ==========================================================================
 function renderKPIs() {
   const total = leads.length;
-  const willDo = leads.filter((l) => normalizeStage(l) === 'YAPACAK').length;
-  const canDo = leads.filter((l) => normalizeStage(l) === 'YAPABİLİR').length;
-  const didDo = leads.filter((l) => normalizeStage(l) === 'YAPTI').length;
-  const arab = leads.filter((l) => l.segment === 'P0-ARAP').length;
-  const pMails = leads.filter((l) => Boolean(l.personalEmail)).length;
-  const wa = leads.filter((l) => cleanPhone(l.whatsapp).length >= 8).length;
-  const social = leads.filter(hasSocial).length;
-
   $('#kpiTotal').textContent = total;
-  $('#kpiWillDo').textContent = willDo;
-  $('#kpiCanDo').textContent = canDo;
-  $('#kpiDidDo').textContent = didDo;
-  $('#kpiArab').textContent = arab;
+  $('#kpiWillDo').textContent = leads.filter((l) => normalizeStage(l) === 'YAPACAK').length;
+  $('#kpiCanDo').textContent = leads.filter((l) => normalizeStage(l) === 'YAPABİLİR').length;
+  $('#kpiDidDo').textContent = leads.filter((l) => normalizeStage(l) === 'YAPTI').length;
+  $('#kpiArab').textContent = leads.filter((l) => l.segment === 'P0-ARAP').length;
+  const pMails = leads.filter((l) => Boolean(l.personalEmail)).length;
+  const wa = leads.filter((l) => cleanPhone(l.whatsapp).length >= 7).length;
   $('#kpiDirectReach').textContent = `${pMails} / ${wa}`;
-  $('#kpiSocial').textContent = social;
+  $('#kpiSocial').textContent = leads.filter(hasSocial).length;
 }
 
 function renderTimelineChart() {
@@ -472,7 +421,6 @@ function renderTimelineChart() {
     const hDid = (c.did / maxVal) * maxBarH;
     const hCan = (c.can / maxVal) * maxBarH;
     const hWill = (c.will / maxVal) * maxBarH;
-
     let curY = chartBottom;
     const yDid = curY - hDid; curY = yDid;
     const yCan = curY - hCan; curY = yCan;
@@ -489,7 +437,7 @@ function renderTimelineChart() {
     </g>`;
   }).join('');
 
-  $('#timelineChart').innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="2021-2027 Etkinlik Zaman Çizelgesi">
+  $('#timelineChart').innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="2021-2027 Zaman Çizelgesi">
     <line x1="8" y1="${chartBottom}" x2="${w - 8}" y2="${chartBottom}" stroke="rgba(15,23,42,0.12)" stroke-width="1" />
     ${barsSvg}
   </svg>
@@ -510,19 +458,9 @@ function renderTimelineChart() {
 }
 
 function renderClusterChart() {
-  const clusters = [
-    'Kongre Vadisi / Şişli / Levent',
-    'İFM / Fuar / Ataköy',
-    'Boğaz & VIP Oteller',
-    'Haliç & Tersane',
-    'Anadolu Yakası & Diğer'
-  ];
-  const counts = clusters.map((c) => ({
-    name: c,
-    count: leads.filter((l) => getVenueCluster(l) === c).length
-  }));
+  const clusters = ['Kongre Vadisi / Şişli / Levent', 'İFM / Fuar / Ataköy', 'Boğaz & VIP Oteller', 'Haliç & Tersane', 'Anadolu Yakası & Diğer'];
+  const counts = clusters.map((c) => ({ name: c, count: leads.filter((l) => getVenueCluster(l) === c).length }));
   const maxC = Math.max(1, ...counts.map((x) => x.count));
-
   $('#clusterChart').innerHTML = counts.map((c) => `
     <div class="cluster-row ${activeCluster === c.name ? 'active' : ''}" data-cluster="${esc(c.name)}">
       <span class="cluster-label" title="${esc(c.name)}">${esc(c.name)}</span>
@@ -548,16 +486,14 @@ function renderChannelChart() {
     { id: 'facebook', label: 'Facebook', icon: SVG_ICONS.fb, count: leads.filter((l) => l.facebook).length },
     { id: 'linkedin', label: 'LinkedIn', icon: SVG_ICONS.li, count: leads.filter((l) => l.linkedin).length },
     { id: 'personalEmail', label: 'Bireysel Mail', icon: SVG_ICONS.mail, count: leads.filter((l) => l.personalEmail).length },
-    { id: 'whatsapp', label: 'WhatsApp', icon: SVG_ICONS.wa, count: leads.filter((l) => cleanPhone(l.whatsapp).length >= 8).length }
+    { id: 'whatsapp', label: 'WhatsApp', icon: SVG_ICONS.wa, count: leads.filter((l) => cleanPhone(l.whatsapp).length >= 7).length }
   ];
-
   $('#socialChannelChart').innerHTML = channels.map((ch) => `
     <button class="channel-chip-btn ${activeChannel === ch.id ? 'active' : ''}" data-channel="${ch.id}">
       <span class="channel-left">${ch.icon}<span>${ch.label}</span></span>
       <span class="channel-right">${ch.count}</span>
     </button>
   `).join('');
-
   $('#btnResetChannelFilter').hidden = !activeChannel;
   $$('.channel-chip-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -569,28 +505,37 @@ function renderChannelChart() {
 }
 
 // ==========================================================================
-// Table Rendering (Data-Driven 26+ Columns & Sticky Left Freeze)
+// Table & Bulk Selection
 // ==========================================================================
-function renderTableHeader(activeCols) {
+function updateBulkBar() {
+  const bar = $('#bulkActionBar');
+  const cnt = selectedIds.size;
+  bar.hidden = cnt === 0;
+  $('#bulkCountNum').textContent = cnt;
+}
+
+function renderTableHeader(activeCols, visibleList) {
   $('#crmHead').innerHTML = `<tr>${activeCols.map((col) => {
-    const cls = [
-      col.sticky || '',
-      col.sortKey ? 'sortable' : ''
-    ].filter(Boolean).join(' ');
-    const arrow = col.sortKey
-      ? (sortState.key === col.sortKey ? (sortState.dir === 'asc' ? ' ↑' : ' ↓') : ' ⇅')
-      : '';
+    const cls = [col.sticky || '', col.sortKey ? 'sortable' : ''].filter(Boolean).join(' ');
+    if (col.headerRender) return `<th class="${cls}">${col.headerRender()}</th>`;
+    const arrow = col.sortKey ? (sortState.key === col.sortKey ? (sortState.dir === 'asc' ? ' ↑' : ' ↓') : ' ⇅') : '';
     return `<th class="${cls}" ${col.sortKey ? `data-sort="${col.sortKey}"` : ''}>${esc(col.label)}${arrow}</th>`;
   }).join('')}</tr>`;
+
+  const chkAll = $('#chkSelectAll');
+  if (chkAll) {
+    chkAll.checked = visibleList.length > 0 && visibleList.every((x) => selectedIds.has(x.id));
+    chkAll.addEventListener('change', (e) => {
+      visibleList.forEach((x) => (e.target.checked ? selectedIds.add(x.id) : selectedIds.delete(x.id)));
+      updateBulkBar();
+      renderTable();
+    });
+  }
 
   $$('#crmHead th.sortable').forEach((th) => {
     th.addEventListener('click', () => {
       const key = th.dataset.sort;
-      if (sortState.key === key) {
-        sortState.dir = sortState.dir === 'asc' ? 'desc' : 'asc';
-      } else {
-        sortState = { key, dir: key === 'score' ? 'desc' : 'asc' };
-      }
+      sortState = sortState.key === key ? { key, dir: sortState.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: key === 'score' ? 'desc' : 'asc' };
       renderTable();
     });
   });
@@ -598,15 +543,15 @@ function renderTableHeader(activeCols) {
 
 function renderTable() {
   const activeCols = COLUMNS.filter((c) => visibleCols.has(c.id));
-  renderTableHeader(activeCols);
-  $('#visibleColBadge').textContent = activeCols.length;
-
   const list = getFilteredLeads();
+  renderTableHeader(activeCols, list);
+  $('#visibleColBadge').textContent = activeCols.length;
   $('#visibleCountInfo').textContent = `${list.length} / ${leads.length} kurum gösteriliyor (${activeCols.length} aktif sütun)`;
 
   const tbody = $('#crmBody');
   if (list.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="${activeCols.length}" style="text-align:center; padding:36px; color:var(--ink-muted);">Eşleşen kayıt bulunamadı. Filtreleri sıfırlayabilir veya yeni kurum ekleyebilirsiniz.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="${activeCols.length}" style="text-align:center; padding:36px; color:var(--ink-muted);">Eşleşen kayıt yok. Filtreleri sıfırlayın.</td></tr>`;
+    updateBulkBar();
     return;
   }
 
@@ -615,6 +560,15 @@ function renderTable() {
     const clickStop = col.noRowClick ? 'onclick="event.stopPropagation()"' : '';
     return `<td class="${cls}" ${clickStop}>${col.render(l, idx)}</td>`;
   }).join('')}</tr>`).join('');
+
+  $$('.row-select-chk').forEach((chk) => {
+    chk.addEventListener('change', (e) => {
+      const id = e.target.getAttribute('data-sel-id');
+      if (e.target.checked) selectedIds.add(id);
+      else selectedIds.delete(id);
+      updateBulkBar();
+    });
+  });
 
   $$('.inline-status').forEach((sel) => {
     sel.addEventListener('change', (e) => {
@@ -631,6 +585,8 @@ function renderTable() {
   $$('#crmBody tr[data-id]').forEach((row) => {
     row.addEventListener('click', () => openDrawer(row.getAttribute('data-id')));
   });
+
+  updateBulkBar();
 }
 
 // ==========================================================================
@@ -658,11 +614,9 @@ function renderColumnStudio() {
 function initSettings() {
   try {
     const savedCols = JSON.parse(localStorage.getItem(COLS_STORAGE_KEY) || 'null');
-    if (Array.isArray(savedCols) && savedCols.length >= 3) visibleCols = new Set(savedCols);
+    if (Array.isArray(savedCols) && savedCols.length >= 4) visibleCols = new Set(savedCols);
   } catch (_) { /* ignore */ }
-
-  const savedDensity = localStorage.getItem(DENSITY_STORAGE_KEY) || 'standard';
-  applyDensity(savedDensity);
+  applyDensity(localStorage.getItem(DENSITY_STORAGE_KEY) || 'standard');
   renderColumnStudio();
 }
 
@@ -675,8 +629,29 @@ function applyDensity(mode) {
 }
 
 // ==========================================================================
-// 360° Right Liquid Glass Drawer
+// 360° Right Liquid Glass Drawer + Outreach & Package Studio
 // ==========================================================================
+function composeStudioMessage(l, lang, channel, modules) {
+  const venue = l.targetVenue || l.pastVenue || 'İstanbul';
+  const name = l.contactName && !l.contactName.includes('Desk') ? l.contactName : l.company;
+  const scopeStr = modules.length ? modules.join(' + ') : 'LED Sahne, Simultane Tercüme & Otel Lojistiği';
+
+  if (lang === 'AR') {
+    if (channel === 'dm') return `مرحباً فريق ${l.company}، شاهدنا نشاطكم على المنصات ويسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة في (${venue}) بحلول (${scopeStr}) بشكل متكامل.`;
+    if (channel === 'email') return `السادة ${l.company} المحترمون،\n\nتحية طيبة من Royal MICE إسطنبول.\nنود تقديم عرض متكامل لفعاليتكم في (${venue}) يشمل: ${scopeStr}.\nيسعدنا التنسيق معكم عبر الواتساب أو تحديد اتصال سريع.\n\nمع التقدير، Royal MICE Istanbul`;
+    return `السلام عليكم ${name}، نهنئكم بنجاح ${l.eventTitle || 'فعاليتكم'}! فريقنا العربي في Royal MICE إسطنبول جاهز لتنفيذ (${scopeStr}) في ${venue}.`;
+  }
+  if (lang === 'EN') {
+    if (channel === 'dm') return `Hi ${l.company} team, we are Royal MICE Istanbul. Ahead of your upcoming ${l.eventTitle || 'Istanbul'} program (${venue}), we would love to support you turnkey with ${scopeStr}.`;
+    if (channel === 'email') return `Dear ${name},\n\nGreetings from Royal MICE Istanbul.\nWe specialize in turnkey MICE production in Istanbul (${venue}), including ${scopeStr}.\nPlease let us know if we can share a tailored technical & venue proposal for your upcoming edition.\n\nBest regards,\nRoyal MICE Istanbul`;
+    return `Hello ${name}, congrats on ${l.eventTitle || 'your Istanbul program'}! We are Royal MICE Istanbul and can support ${venue} with turnkey ${scopeStr}.`;
+  }
+  // TR
+  if (channel === 'dm') return `Merhaba ${l.company} ekibi, İstanbuldaki (${venue}) etkinliğiniz için Royal MICE olarak ${scopeStr} paketini tek elden sunabiliriz.`;
+  if (channel === 'email') return `Sayın ${name},\n\nRoyal MICE İstanbul olarak ${venue} organizasyonunuz için ${scopeStr} kapsayan anahtar teslim prodüksiyon ve otel/simultane teklifi sunmaktan memnuniyet duyarız.\n\nSaygılarımızla,\nRoyal MICE İstanbul`;
+  return `Merhaba ${name}, ${l.eventTitle || 'İstanbul etkinliğiniz'} için ${venue} lokasyonunda ${scopeStr} desteği verebiliriz.`;
+}
+
 window.openDrawer = (id) => {
   const l = leads.find((x) => x.id === id);
   if (!l) return;
@@ -688,17 +663,13 @@ window.openDrawer = (id) => {
   $('#drawerBadges').innerHTML = `
     <span class="badge ${stgCls}">${stg}</span>
     <span class="badge ${segCls}">${esc(l.segment)} · SKOR ${Number(l.score) || 0}/100</span>
+    ${l.mapCluster ? `<span class="badge badge-slate">${esc(l.mapCluster)}</span>` : ''}
   `;
   $('#drawerCompany').textContent = l.company;
 
   const corpMail = l.corpEmail || l.email || '';
   const persMail = l.personalEmail || '';
   const waNum = cleanPhone(l.whatsapp);
-  const waHref = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(l.hookAr || l.hookTr || '')}` : '#';
-  const mailHref = (persMail || corpMail)
-    ? `mailto:${encodeURIComponent(persMail || corpMail)}?subject=${encodeURIComponent('Royal MICE Istanbul — ' + (l.eventTitle || l.company))}&body=${encodeURIComponent(l.hookAr || l.hookTr || '')}`
-    : '#';
-
   const socialItems = [
     { label: 'Instagram', icon: SVG_ICONS.ig, val: l.instagram, pf: 'ig' },
     { label: 'TikTok', icon: SVG_ICONS.tt, val: l.tiktok, pf: 'tt' },
@@ -708,13 +679,15 @@ window.openDrawer = (id) => {
     { label: 'X / Twitter', icon: SVG_ICONS.x, val: l.xAccount, pf: 'x' }
   ];
 
+  let curLang = l.segment === 'P0-ARAP' ? 'AR' : l.segment === 'P2-TR' ? 'TR' : 'EN';
+  let curChan = 'wa';
+
   $('#drawerBody').innerHTML = `
     <div class="drawer-section">
       <h4>Kurum, Adres &amp; Etkinlik Konumu</h4>
       <div class="kv">
-        <span>Ülke / Dil</span><strong>${esc(l.country)} (${esc(l.language)})</strong>
+        <span>Ülke / Köken</span><strong>${esc(l.country)} (${esc(l.originHub || '-')}) · ${esc(l.language)}</strong>
         <span>Açık Adres</span><strong>${esc(l.hqAddress || 'Resmi site adres taraması devam ediyor')}</strong>
-        <span>Sektör / Ölçek</span><strong>${esc(l.vertical || '-')} · ${esc(l.companySize || '-')}</strong>
         <span>Etkinlik &amp; Tarih</span><strong>${esc(l.eventTitle || '-')} (${esc(l.eventDate || '-')})</strong>
         <span>Nerede Yaptı?</span><strong>${esc(l.pastVenue || l.venue || '-')}</strong>
         <span>Nerede Yapabilir?</span><strong>${esc(l.targetVenue || l.venue || 'İstanbul Kongre Kümesi')}</strong>
@@ -725,17 +698,11 @@ window.openDrawer = (id) => {
     <div class="drawer-section">
       <h4>Karar Verici &amp; Doğrudan İletişim Kanalları</h4>
       <div class="kv">
-        <span>İlgili Kişi</span><strong>${esc(l.contactName || '-')}</strong>
-        <span>Görev Unvanı</span><strong>${esc(l.contactTitle || '-')}</strong>
+        <span>İlgili Kişi</span><strong>${esc(l.contactName || '-')} (${esc(l.contactTitle || '-')})</strong>
         <span>Kurumsal Mail</span><strong class="mono">${esc(corpMail || '-')} ${l.emailVerified && corpMail ? '✓ MX' : ''}</strong>
         <span>Bireysel Mail</span><strong class="mono" style="color:var(--sapphire);">${esc(persMail || 'Doğrulanmış şahsi mail yok')}</strong>
         <span>WhatsApp</span><strong class="mono">${esc(l.whatsapp || '-')} ${l.waBusiness ? '(WA Business)' : ''}</strong>
         <span>2. / Sabit Tel</span><strong class="mono">${esc(l.altPhone || '-')}</strong>
-      </div>
-      <div class="action-row" style="margin-top:10px;">
-        ${waNum ? `<a class="btn btn-emerald btn-sm" href="${waHref}" target="_blank" rel="noopener">WhatsApp Aç</a>` : ''}
-        ${(persMail || corpMail) ? `<a class="btn btn-primary btn-sm" href="${mailHref}">E-posta Hazırla</a>` : ''}
-        ${persMail ? `<button class="btn btn-glass btn-sm" onclick="copyText('${esc(persMail)}','Bireysel mail kopyalandı')">Bireysel Mail Kopyala</button>` : ''}
       </div>
     </div>
 
@@ -751,34 +718,71 @@ window.openDrawer = (id) => {
           </a>`;
         }).join('')}
       </div>
-      ${l.socialSignals ? `<p style="margin:10px 0 0; font-size:12px; color:var(--ink-secondary);"><strong>Sosyal Sinyal:</strong> ${esc(l.socialSignals)}</p>` : ''}
+      ${l.socialSignals ? `<p style="margin:10px 0 0; font-size:11.5px; color:var(--ink-secondary);"><strong>Sosyal Sinyal:</strong> ${esc(l.socialSignals)}</p>` : ''}
     </div>
 
     <div class="drawer-section">
-      <h4>Teknik İhtiyaç &amp; Kişiselleştirilmiş Açılış Kancası</h4>
-      <p style="margin:0 0 8px;"><strong>Prodüksiyon:</strong> ${esc(l.productionNeed || '-')}</p>
-      <p style="margin:0 0 8px;"><strong>Türkçe Strateji:</strong> ${esc(l.hookTr || '-')}</p>
-      <div class="rtl-box">${esc(l.hookAr || 'Mesaj taslağı henüz girilmedi')}</div>
+      <h4>Royal MICE Teklif &amp; Mesaj Stüdyosu</h4>
+      <div class="studio-pills">
+        ${['AR', 'TR', 'EN'].map((lg) => `<button class="smart-pill studio-lang ${curLang === lg ? 'active' : ''}" data-lang="${lg}">${lg === 'AR' ? 'Arapça (AR)' : lg === 'TR' ? 'Türkçe (TR)' : 'İngilizce (EN)'}</button>`).join('')}
+        <button class="smart-pill studio-chan active" data-chan="wa">WhatsApp</button>
+        <button class="smart-pill studio-chan" data-chan="dm">IG/TikTok DM</button>
+        <button class="smart-pill studio-chan" data-chan="email">E-posta</button>
+      </div>
+      <div class="studio-checks">
+        <label><input type="checkbox" class="studio-mod" value="P2.6 LED Sahne & Ses" checked /> LED Sahne/AV</label>
+        <label><input type="checkbox" class="studio-mod" value="AR-TR-EN Simultane Tercüme" checked /> Simultane</label>
+        <label><input type="checkbox" class="studio-mod" value="5★ Otel & VIP Transfer" /> Otel &amp; VIP Transfer</label>
+        <label><input type="checkbox" class="studio-mod" value="Özel Fuar Standı" /> Fuar Standı</label>
+      </div>
+      <textarea id="studioMsgOutput" rows="4" style="width:100%; border:1px solid var(--brass-border); background:#FFFCF4; border-radius:10px; padding:10px; font-size:12.5px; color:var(--ink);"></textarea>
       <div class="action-row" style="margin-top:8px;">
-        <button class="btn btn-glass btn-sm" onclick='copyText(${JSON.stringify(l.hookAr || l.hookTr || "")}, "Mesaj kopyalandı")'>Mesajı Kopyala</button>
+        <button class="btn btn-glass btn-sm" id="btnCopyStudioMsg">Metni Kopyala</button>
+        ${waNum ? `<a class="btn btn-emerald btn-sm" id="btnSendStudioWa" href="#" target="_blank" rel="noopener">WhatsApp'ta Gönder</a>` : ''}
+        ${(persMail || corpMail) ? `<a class="btn btn-primary btn-sm" id="btnSendStudioMail" href="#">E-posta İle Aç</a>` : ''}
       </div>
     </div>
 
     <div class="drawer-section">
-      <h4>Doğrulanabilir Kanıt Kaynakları</h4>
-      <div class="source-chips">
+      <h4>Kanıt Kaynakları &amp; Ekip Notları</h4>
+      <div class="source-chips" style="margin-bottom:10px;">
         ${(l.sources || []).map((s) => `<a class="source-chip" href="${esc(s.url || '#')}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join('')}
       </div>
-    </div>
-
-    <div class="drawer-section">
-      <h4>Ekip Takip Notları</h4>
-      <textarea id="drawerNoteInput" rows="3" style="width:100%; border:1px solid var(--hairline-strong); border-radius:8px; padding:8px; font-family:var(--font-sans); font-size:12px;">${esc(l.notes || '')}</textarea>
+      <textarea id="drawerNoteInput" rows="2" style="width:100%; border:1px solid var(--hairline-strong); border-radius:8px; padding:8px; font-family:var(--font-sans); font-size:12px;">${esc(l.notes || '')}</textarea>
       <div class="action-row" style="margin-top:8px;">
         <button class="btn btn-primary btn-sm" id="btnSaveDrawerNote">Notu Kaydet</button>
       </div>
     </div>
   `;
+
+  const refreshStudio = () => {
+    const mods = $$('.studio-mod:checked').map((x) => x.value);
+    const msg = composeStudioMessage(l, curLang, curChan, mods);
+    const box = $('#studioMsgOutput');
+    box.value = msg;
+    box.style.direction = curLang === 'AR' ? 'rtl' : 'ltr';
+    box.style.textAlign = curLang === 'AR' ? 'right' : 'left';
+    const waBtn = $('#btnSendStudioWa');
+    if (waBtn && waNum) waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
+    const mailBtn = $('#btnSendStudioMail');
+    if (mailBtn && (persMail || corpMail)) mailBtn.href = `mailto:${encodeURIComponent(persMail || corpMail)}?subject=${encodeURIComponent('Royal MICE Istanbul — ' + (l.eventTitle || l.company))}&body=${encodeURIComponent(msg)}`;
+  };
+
+  $$('.studio-lang').forEach((b) => b.addEventListener('click', () => {
+    $$('.studio-lang').forEach((x) => x.classList.remove('active'));
+    b.classList.add('active');
+    curLang = b.dataset.lang;
+    refreshStudio();
+  }));
+  $$('.studio-chan').forEach((b) => b.addEventListener('click', () => {
+    $$('.studio-chan').forEach((x) => x.classList.remove('active'));
+    b.classList.add('active');
+    curChan = b.dataset.chan;
+    refreshStudio();
+  }));
+  $$('.studio-mod').forEach((c) => c.addEventListener('change', refreshStudio));
+  $('#btnCopyStudioMsg').addEventListener('click', () => copyText($('#studioMsgOutput').value, 'Teklif metni kopyalandı'));
+  refreshStudio();
 
   $('#btnSaveDrawerNote').addEventListener('click', () => {
     l.notes = $('#drawerNoteInput').value;
@@ -801,13 +805,14 @@ function closeDrawer() {
 window.deleteLead = (id) => {
   if (!confirm('Bu kurum kaydını silmek istediğinize emin misiniz?')) return;
   leads = leads.filter((l) => l.id !== id);
+  selectedIds.delete(id);
   if (activeLeadId === id) closeDrawer();
   saveLeads();
   showToast('Kayıt silindi');
 };
 
 // ==========================================================================
-// Other Tabs Rendering
+// Other Tabs + Spotlight Command Palette
 // ==========================================================================
 function renderOsintTab() {
   const target = $('#dorkTargetInput').value.trim() || 'Hilton Bomonti';
@@ -816,16 +821,9 @@ function renderOsintTab() {
     const query = m.template.replaceAll('{target}', target).replaceAll('{city}', city);
     const url = m.engine === 'direct' ? query : `https://www.google.com/search?q=${encodeURIComponent(query)}`;
     return `<div class="intel-card">
-      <div>
-        <span class="badge badge-brass">${esc(m.layer)}</span>
-        <h4>${esc(m.title)}</h4>
-        <p>${esc(m.desc)}</p>
-      </div>
+      <div><span class="badge badge-brass">${esc(m.layer)}</span><h4>${esc(m.title)}</h4><p>${esc(m.desc)}</p></div>
       <div class="dork-code">${esc(query)}</div>
-      <div class="action-row">
-        <a class="btn btn-primary btn-sm" href="${esc(url)}" target="_blank" rel="noopener">Canlı Ara</a>
-        <button class="btn btn-glass btn-sm" onclick='copyText(${JSON.stringify(query)}, "Sorgu kopyalandı")'>Kopyala</button>
-      </div>
+      <div class="action-row"><a class="btn btn-primary btn-sm" href="${esc(url)}" target="_blank" rel="noopener">Canlı Ara</a><button class="btn btn-glass btn-sm" onclick='copyText(${JSON.stringify(query)}, "Sorgu kopyalandı")'>Kopyala</button></div>
     </div>`;
   }).join('');
 }
@@ -837,11 +835,9 @@ function renderVenuesTab() {
     <div class="intel-card">
       <div>
         <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
-          <span class="badge badge-brass">${esc(v.cluster)}</span>
-          <span class="badge badge-will">${esc(v.verify)}</span>
+          <span class="badge badge-brass">${esc(v.cluster)}</span><span class="badge badge-will">${esc(v.verify)}</span>
         </div>
-        <h4>${esc(v.name)}</h4>
-        <p>${esc(v.capacity)}</p>
+        <h4>${esc(v.name)}</h4><p>${esc(v.capacity)}</p>
       </div>
       <div class="action-row">
         <button class="btn btn-primary btn-sm" onclick='launchVenueDork(${JSON.stringify(v.name)})'>Dork Motorunda Ara</button>
@@ -854,40 +850,83 @@ function renderVenuesTab() {
 window.launchVenueDork = (venueName) => {
   $('#dorkTargetInput').value = venueName.split(',')[0].replace(/\s*\(.*?\)\s*/g, '').trim();
   renderOsintTab();
-  $$('.nav-tab').forEach((b) => b.classList.remove('active'));
-  $$('.tab-panel').forEach((p) => p.classList.remove('active'));
-  document.querySelector('.nav-tab[data-tab="osint"]').classList.add('active');
-  $('#tab-osint').classList.add('active');
+  switchTab('osint');
   showToast(`Dork motoru "${$('#dorkTargetInput').value}" için güncellendi`);
 };
 
 function renderGithubTab() {
-  $('#agentsPipeline').innerHTML = window.ROYAL_REF.AGENTS.map((a) => `
-    <div class="agent-box"><strong>${esc(a.name)}</strong><span>${esc(a.desc)}</span></div>
-  `).join('');
-  $('#antigravityGrid').innerHTML = window.ROYAL_REF.ANTIGRAVITY_FEATURES.map((f) => `
-    <div class="intel-card"><div><span class="badge badge-brass">${esc(f.tag)}</span><h4>${esc(f.name)}</h4><p>${esc(f.desc)}</p></div></div>
-  `).join('');
+  $('#agentsPipeline').innerHTML = window.ROYAL_REF.AGENTS.map((a) => `<div class="agent-box"><strong>${esc(a.name)}</strong><span>${esc(a.desc)}</span></div>`).join('');
+  $('#antigravityGrid').innerHTML = window.ROYAL_REF.ANTIGRAVITY_FEATURES.map((f) => `<div class="intel-card"><div><span class="badge badge-brass">${esc(f.tag)}</span><h4>${esc(f.name)}</h4><p>${esc(f.desc)}</p></div></div>`).join('');
   $('#githubToolsGrid').innerHTML = window.ROYAL_REF.GITHUB_TOOLS.map((g) => `
     <div class="intel-card">
-      <div>
-        <div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:4px;">
-          <span class="badge badge-blue">${esc(g.role)}</span><span class="badge badge-slate">${esc(g.lang)}</span>
-        </div>
-        <h4>${esc(g.repo)}</h4><p>${esc(g.desc)}</p>
-      </div>
-      <div class="action-row">
-        <a class="btn btn-emerald btn-sm" href="${esc(g.url)}" target="_blank" rel="noopener">GitHub Repo</a>
-        <button class="btn btn-glass btn-sm" onclick="copyText('git clone ${esc(g.url)}.git', 'git clone komutu kopyalandı')">git clone</button>
-      </div>
+      <div><div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:4px;"><span class="badge badge-blue">${esc(g.role)}</span><span class="badge badge-slate">${esc(g.lang)}</span></div><h4>${esc(g.repo)}</h4><p>${esc(g.desc)}</p></div>
+      <div class="action-row"><a class="btn btn-emerald btn-sm" href="${esc(g.url)}" target="_blank" rel="noopener">GitHub Repo</a><button class="btn btn-glass btn-sm" onclick="copyText('git clone ${esc(g.url)}.git', 'git clone komutu kopyalandı')">git clone</button></div>
     </div>
   `).join('');
 }
 
+function switchTab(tabId) {
+  $$('.nav-tab').forEach((b) => {
+    const on = b.dataset.tab === tabId;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  $$('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${tabId}`));
+  if (tabId === 'map' && window.ROYAL_MAP) window.ROYAL_MAP.render(leads);
+  if (tabId === 'kanban' && window.ROYAL_PIPELINE) window.ROYAL_PIPELINE.renderKanban(leads, moveLeadStatus);
+  if (tabId === 'github' && window.ROYAL_PIPELINE) window.ROYAL_PIPELINE.renderInfraTelemetry(leads);
+}
+
+function moveLeadStatus(id, newStatus) {
+  const item = leads.find((x) => x.id === id);
+  if (item) {
+    item.status = newStatus;
+    saveLeads();
+    showToast(`${item.company} -> ${newStatus}`);
+  }
+}
+
+function renderCmdResults(q) {
+  const term = (q || '').trim().toLowerCase();
+  const quickActions = [
+    { type: 'tab', title: 'Harita & İstanbul Küme Radarı', sub: 'Görünüme geç', action: () => switchTab('map') },
+    { type: 'tab', title: 'Satış Hattı (Kanban Panosu)', sub: 'Görünüme geç', action: () => switchTab('kanban') },
+    { type: 'tab', title: 'Altyapı & Canlı Veri Telemetrisi', sub: 'Görünüme geç', action: () => switchTab('github') }
+  ].filter((a) => !term || a.title.toLowerCase().includes(term));
+
+  const matches = leads.filter((l) => !term || `${l.company} ${l.country} ${l.instagram} ${l.targetVenue} ${l.corpEmail}`.toLowerCase().includes(term)).slice(0, 14);
+  const el = $('#cmdPaletteResults');
+  el.innerHTML = [
+    ...quickActions.map((a, i) => `<button class="cmd-item" data-cmd-action="${i}"><div><strong>${esc(a.title)}</strong><span>${a.sub}</span></div><span class="badge badge-slate">Sekme</span></button>`),
+    ...matches.map((l) => `<button class="cmd-item" data-cmd-lead="${esc(l.id)}"><div><strong>${esc(l.company)}</strong><span>${esc(l.country)} · ${esc(l.targetVenue || l.pastVenue || '')}</span></div><span class="badge badge-will">${normalizeStage(l)}</span></button>`)
+  ].join('');
+
+  el.querySelectorAll('[data-cmd-action]').forEach((b) => b.addEventListener('click', () => {
+    quickActions[Number(b.getAttribute('data-cmd-action'))].action();
+    closeCmdPalette();
+  }));
+  el.querySelectorAll('[data-cmd-lead]').forEach((b) => b.addEventListener('click', () => {
+    const id = b.getAttribute('data-cmd-lead');
+    closeCmdPalette();
+    openDrawer(id);
+  }));
+}
+
+function openCmdPalette() {
+  $('#cmdPaletteModal').classList.add('open');
+  $('#cmdPaletteModal').setAttribute('aria-hidden', 'false');
+  renderCmdResults('');
+  setTimeout(() => $('#cmdPaletteInput').focus(), 40);
+}
+function closeCmdPalette() {
+  $('#cmdPaletteModal').classList.remove('open');
+  $('#cmdPaletteModal').setAttribute('aria-hidden', 'true');
+}
+
 // ==========================================================================
-// CSV / JSON Import & Export
+// CSV / JSON Export
 // ==========================================================================
-function exportCsv() {
+function buildCsvRows(list) {
   const headers = [
     'Evre', 'Skor', 'Segment', 'Firma Adı', 'Ülke', 'Dil', 'Sektör', 'Ölçek',
     'Açık Adres', 'Nerede Yaptı', 'Nerede Yapabilir', 'Etkinlik Adı', 'Tarih', 'Tekrar',
@@ -896,7 +935,7 @@ function exportCsv() {
     'YouTube', 'X', 'Sosyal Sinyal', 'Prodüksiyon İhtiyacı', 'Kaynaklar', 'Durum', 'Kanca TR', 'Mesaj AR', 'Notlar'
   ];
   const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const rows = getFilteredLeads().map((l) => [
+  const rows = list.map((l) => [
     normalizeStage(l), l.score, l.segment, l.company, l.country, l.language, l.vertical, l.companySize,
     l.hqAddress || '', l.pastVenue || l.venue || '', l.targetVenue || '', l.eventTitle, l.eventDate, l.frequency,
     l.whyTurkey || inferWhyTurkey(l), l.contactName, l.contactTitle, l.corpEmail || l.email || '', l.personalEmail || '',
@@ -905,13 +944,15 @@ function exportCsv() {
     (l.sources || []).map((s) => `${s.label} (${s.url})`).join(' | '),
     l.status, l.hookTr || '', l.hookAr || '', l.notes || ''
   ].map(csvEsc).join(','));
+  return '\uFEFF' + headers.map(csvEsc).join(',') + '\r\n' + rows.join('\r\n');
+}
 
-  const blob = new Blob(['\uFEFF' + headers.map(csvEsc).join(',') + '\r\n' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+function downloadCsv(list, fname) {
+  const blob = new Blob([buildCsvRows(list)], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `Royal_MICE_v5_CRM_${new Date().toISOString().slice(0, 10)}.csv`;
+  a.download = fname;
   a.click();
-  showToast('26+ sütunlu Excel CSV indirildi');
 }
 
 function exportJson() {
@@ -946,20 +987,16 @@ function renderAll() {
   renderClusterChart();
   renderChannelChart();
   renderTable();
+  const activeTab = document.querySelector('.nav-tab.active')?.dataset.tab;
+  if (activeTab === 'map' && window.ROYAL_MAP) window.ROYAL_MAP.render(leads);
+  if (activeTab === 'kanban' && window.ROYAL_PIPELINE) window.ROYAL_PIPELINE.renderKanban(leads, moveLeadStatus);
+  if (activeTab === 'github' && window.ROYAL_PIPELINE) window.ROYAL_PIPELINE.renderInfraTelemetry(leads);
 }
 
 // ==========================================================================
-// Event Bindings
+// Bindings
 // ==========================================================================
-$$('.nav-tab').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    $$('.nav-tab').forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
-    $$('.tab-panel').forEach((p) => p.classList.remove('active'));
-    btn.classList.add('active');
-    btn.setAttribute('aria-selected', 'true');
-    $(`#tab-${btn.dataset.tab}`).classList.add('active');
-  });
-});
+$$('.nav-tab').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 
 $$('.smart-pill').forEach((pill) => {
   pill.addEventListener('click', () => {
@@ -974,11 +1011,7 @@ $$('.smart-pill').forEach((pill) => {
   $(id).addEventListener('input', renderTable);
   $(id).addEventListener('change', renderTable);
 });
-
-$('#filterMinScore').addEventListener('input', (e) => {
-  $('#minScoreVal').textContent = e.target.value;
-  renderTable();
-});
+$('#filterMinScore').addEventListener('input', (e) => { $('#minScoreVal').textContent = e.target.value; renderTable(); });
 
 $('#btnResetFilters').addEventListener('click', () => {
   $('#searchInput').value = '';
@@ -1006,37 +1039,55 @@ $('#btnToggleInfographics').addEventListener('click', () => {
   $('#btnToggleInfographics').textContent = isHidden ? 'Paneli Daralt' : 'İnfografikleri Aç';
 });
 
-$('#btnColumnStudio').addEventListener('click', () => {
-  const studio = $('#columnStudio');
-  studio.hidden = !studio.hidden;
-});
+$('#btnColumnStudio').addEventListener('click', () => { $('#columnStudio').hidden = !$('#columnStudio').hidden; });
 $('#btnCloseColumnStudio').addEventListener('click', () => { $('#columnStudio').hidden = true; });
+$$('.preset-btn').forEach((btn) => btn.addEventListener('click', () => {
+  $$('.preset-btn').forEach((b) => b.classList.remove('active'));
+  btn.classList.add('active');
+  visibleCols = new Set(COLUMN_PRESETS[btn.dataset.preset] || COLUMN_PRESETS.all);
+  localStorage.setItem(COLS_STORAGE_KEY, JSON.stringify(Array.from(visibleCols)));
+  renderColumnStudio();
+  renderTable();
+}));
 
-$$('.preset-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    $$('.preset-btn').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    visibleCols = new Set(COLUMN_PRESETS[btn.dataset.preset] || COLUMN_PRESETS.all);
-    localStorage.setItem(COLS_STORAGE_KEY, JSON.stringify(Array.from(visibleCols)));
-    renderColumnStudio();
-    renderTable();
-  });
+$$('.density-btn').forEach((btn) => btn.addEventListener('click', () => applyDensity(btn.dataset.density)));
+
+// Bulk bar handlers
+$('#bulkStatusSelect').addEventListener('change', (e) => {
+  const val = e.target.value;
+  if (!val) return;
+  leads.forEach((l) => { if (selectedIds.has(l.id)) l.status = val; });
+  e.target.value = '';
+  saveLeads();
+  showToast(`${selectedIds.size} kurum durumu -> ${val}`);
 });
+$('#btnBulkCopyEmails').addEventListener('click', () => {
+  const mails = leads.filter((l) => selectedIds.has(l.id)).map((l) => l.personalEmail || l.corpEmail || l.email).filter(Boolean);
+  if (!mails.length) { showToast('Seçili satırlarda e-posta bulunamadı'); return; }
+  copyText(mails.join(', '), `${mails.length} e-posta kopyalandı`);
+});
+$('#btnBulkExportCsv').addEventListener('click', () => {
+  const sel = leads.filter((l) => selectedIds.has(l.id));
+  downloadCsv(sel, `Royal_MICE_Selected_${sel.length}.csv`);
+  showToast(`${sel.length} seçili kurum CSV indirildi`);
+});
+$('#btnClearSelection').addEventListener('click', () => { selectedIds.clear(); renderTable(); });
 
-$$('.density-btn').forEach((btn) => {
-  btn.addEventListener('click', () => applyDensity(btn.dataset.density));
+// Command Palette
+$('#btnCmdPalette').addEventListener('click', openCmdPalette);
+$('#btnCloseCmdPalette').addEventListener('click', closeCmdPalette);
+$('#cmdPaletteInput').addEventListener('input', (e) => renderCmdResults(e.target.value));
+window.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmdPalette(); }
+  if (e.key === 'Escape') { closeCmdPalette(); closeDrawer(); }
 });
 
 $('#btnCloseDrawer').addEventListener('click', closeDrawer);
 $('#drawerBackdrop').addEventListener('click', closeDrawer);
-$('#btnExportCsv').addEventListener('click', exportCsv);
+$('#btnExportCsv').addEventListener('click', () => { downloadCsv(getFilteredLeads(), `Royal_MICE_v6_CRM_${new Date().toISOString().slice(0, 10)}.csv`); showToast('Excel CSV indirildi'); });
 $('#btnExportJson').addEventListener('click', exportJson);
-$('#fileImport').addEventListener('change', (e) => {
-  if (e.target.files[0]) handleImportFile(e.target.files[0]);
-  e.target.value = '';
-});
+$('#fileImport').addEventListener('change', (e) => { if (e.target.files[0]) handleImportFile(e.target.files[0]); e.target.value = ''; });
 
-// Modal
 const openModal = () => { $('#leadModal').classList.add('open'); $('#leadModal').setAttribute('aria-hidden', 'false'); };
 const closeModal = () => { $('#leadModal').classList.remove('open'); $('#leadModal').setAttribute('aria-hidden', 'true'); };
 $('#btnAddLead').addEventListener('click', openModal);
@@ -1082,6 +1133,12 @@ $('#leadForm').addEventListener('submit', (e) => {
     productionNeed: fd.get('productionNeed'),
     hookTr: fd.get('hookTr'),
     hookAr: fd.get('hookTr'),
+    mapLat: 41.0468,
+    mapLng: 28.9885,
+    mapCluster: 'İstanbul Merkez / Kongre Vadisi',
+    originLat: 25.2048,
+    originLng: 55.2708,
+    originHub: fd.get('country'),
     sources: fd.get('sourceLabel') ? [{ label: fd.get('sourceLabel'), url: fd.get('sourceUrl') || '#' }] : [],
     status: 'Yeni Keşif',
     notes: ''
@@ -1090,17 +1147,15 @@ $('#leadForm').addEventListener('submit', (e) => {
   saveLeads();
   e.target.reset();
   closeModal();
-  showToast('Yeni kurum ve sosyal kart CRM tablosuna eklendi');
+  showToast('Yeni kurum harita & CRM tablosuna eklendi');
 });
 
 $('#dorkTargetInput').addEventListener('input', renderOsintTab);
 $('#dorkCityInput').addEventListener('input', renderOsintTab);
 $('#venueSearchInput').addEventListener('input', renderVenuesTab);
+window.addEventListener('scroll', () => $('#topBar').classList.toggle('scrolled', window.scrollY > 18), { passive: true });
 
-window.addEventListener('scroll', () => {
-  $('#topBar').classList.toggle('scrolled', window.scrollY > 18);
-}, { passive: true });
-
+if (window.ROYAL_MAP) window.ROYAL_MAP.bindControls(() => leads);
 initSettings();
 renderOsintTab();
 renderVenuesTab();
