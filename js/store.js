@@ -203,7 +203,7 @@ window.ROYAL_STORE = (() => {
       },
       { id: 'num', label: '#', sticky: 'sticky-col-2', locked: true, group: 'Temel', render: (_, i) => `<span class="col-num">${i + 1}</span>` },
       {
-        id: 'eventStage', label: 'Evre (Yaptı/Yapacak)', sortKey: 'eventStage', sticky: 'sticky-col-3', locked: true, group: 'Konum & Mekan',
+        id: 'eventStage', label: 'Evre', sortKey: 'eventStage', sticky: 'sticky-col-3', locked: true, group: 'Konum & Mekan',
         render: (l) => {
           const st = normalizeStage(l);
           if (st === 'YAPACAK') return '<span class="badge badge-will">YAPACAK</span>';

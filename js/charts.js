@@ -20,10 +20,11 @@ window.ROYAL_CHARTS = (() => {
     $$('.kpi-card[data-kpi-view]').forEach((card) => {
       const targetView = card.getAttribute('data-kpi-view');
       card.classList.toggle('active-kpi', activeView === targetView && targetView !== 'ALL');
+      card.dataset.curView = activeView;
       if (!card._bound) {
         card._bound = true;
         card.addEventListener('click', () => {
-          onSelectView(activeView === targetView ? 'ALL' : targetView);
+          onSelectView(card.dataset.curView === targetView ? 'ALL' : targetView);
         });
       }
     });

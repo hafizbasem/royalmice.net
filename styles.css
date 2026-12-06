@@ -803,11 +803,11 @@ html, body {
   background: #F1F5F9;
 }
 
-/* Sticky Left Frozen Columns (#, Evre, Firma Adı) */
-.crm-grid .sticky-col-1 { position: sticky; left: 0; z-index: 12; width: 38px; min-width: 38px; text-align: center; }
-.crm-grid .sticky-col-2 { position: sticky; left: 38px; z-index: 12; width: 46px; min-width: 46px; }
-.crm-grid .sticky-col-3 { position: sticky; left: 84px; z-index: 12; width: 104px; min-width: 104px; }
-.crm-grid .sticky-col-4 { position: sticky; left: 188px; z-index: 12; min-width: 240px; max-width: 260px; box-shadow: 4px 0 10px rgba(15, 23, 42, 0.04); }
+/* Sticky Left Frozen Columns (#, Evre, Firma Adı) — exact pixel-locked widths */
+.crm-grid .sticky-col-1 { position: sticky; left: 0; z-index: 12; width: 40px; min-width: 40px; max-width: 40px; text-align: center; }
+.crm-grid .sticky-col-2 { position: sticky; left: 40px; z-index: 12; width: 48px; min-width: 48px; max-width: 48px; text-align: center; }
+.crm-grid .sticky-col-3 { position: sticky; left: 88px; z-index: 12; width: 108px; min-width: 108px; max-width: 108px; overflow: hidden; text-overflow: ellipsis; }
+.crm-grid .sticky-col-4 { position: sticky; left: 196px; z-index: 12; width: 255px; min-width: 255px; max-width: 255px; overflow: hidden; box-shadow: 4px 0 10px rgba(15, 23, 42, 0.05); }
 
 .crm-grid thead th.sticky-col-1,
 .crm-grid thead th.sticky-col-2,
