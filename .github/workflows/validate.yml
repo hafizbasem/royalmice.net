@@ -19,7 +19,7 @@ jobs:
           python -c "
           import json
           data = json.load(open('data/leads.json', encoding='utf-8'))
-          assert isinstance(data, list) and len(data) >= 200, 'Insufficient leads count'
+          assert isinstance(data, list) and len(data) >= 340, 'Insufficient leads count'
           ids = set()
           for row in data:
             assert row.get('id') and row['id'] not in ids, f'Duplicate/missing id: {row.get(\"id\")}'
@@ -27,5 +27,8 @@ jobs:
             assert row.get('company'), 'Missing company'
             assert row.get('eventStage') in ('YAPACAK', 'YAPABİLİR', 'YAPTI'), f'Invalid stage: {row.get(\"eventStage\")}'
             assert isinstance(row.get('mapLat'), (int, float)) and isinstance(row.get('mapLng'), (int, float)), 'Missing coordinates'
+            assert all(isinstance(s, dict) and str(s.get('url', '')).startswith('http') for s in (row.get('sources') or [])), 'Malformed source object'
+            wa = str(row.get('whatsapp') or '')
+            assert 'http' not in wa and 'channel' not in wa, f'Bad WA: {wa}'
           print(f'Verified {len(data)} unique geocoded Royal MICE leads successfully.')
           "

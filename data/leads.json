@@ -60,7 +60,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 24.7136,
     "originLng": 46.6753,
-    "originHub": "Suudi Arabistan"
+    "originHub": "Suudi Arabistan",
+    "completeness": 100
   },
   {
     "id": "real-104",
@@ -127,7 +128,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 100
   },
   {
     "id": "real-129",
@@ -186,7 +188,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 100
   },
   {
     "id": "real-142",
@@ -253,7 +256,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 31.9454,
     "originLng": 35.9284,
-    "originHub": "Ürdün (Amman)"
+    "originHub": "Ürdün (Amman)",
+    "completeness": 100
   },
   {
     "id": "real-143",
@@ -320,7 +324,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 31.9454,
     "originLng": 35.9284,
-    "originHub": "Ürdün (Amman)"
+    "originHub": "Ürdün (Amman)",
+    "completeness": 100
   },
   {
     "id": "real-147",
@@ -379,7 +384,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 30.0444,
     "originLng": 31.2357,
-    "originHub": "Mısır (Kahire)"
+    "originHub": "Mısır (Kahire)",
+    "completeness": 100
   },
   {
     "id": "real-150",
@@ -438,7 +444,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 30.0444,
     "originLng": 31.2357,
-    "originHub": "Mısır (Kahire)"
+    "originHub": "Mısır (Kahire)",
+    "completeness": 100
   },
   {
     "id": "real-186",
@@ -497,7 +504,8 @@
     "mapCluster": "TÜYAP / Beylikdüzü",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 100
   },
   {
     "id": "real-188",
@@ -556,7 +564,8 @@
     "mapCluster": "TÜYAP / Beylikdüzü",
     "originLat": 24.7136,
     "originLng": 46.6753,
-    "originHub": "Suudi Arabistan"
+    "originHub": "Suudi Arabistan",
+    "completeness": 85
   },
   {
     "id": "real-190",
@@ -615,7 +624,8 @@
     "mapCluster": "TÜYAP / Beylikdüzü",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 85
   },
   {
     "id": "real-218",
@@ -674,7 +684,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 33.3152,
     "originLng": 44.3661,
-    "originHub": "Irak"
+    "originHub": "Irak",
+    "completeness": 100
   },
   {
     "id": "real-246",
@@ -733,7 +744,8 @@
     "originLng": 46.6753,
     "originHub": "Suudi Arabistan",
     "hookTr": "Hilton Riyadh Hotel, Ghirnatah, Riyadh, Saudi Arabia organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق SC-2030 (Supply Chain & Logistics Conference)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق SC-2030 (Supply Chain & Logistics Conference)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 88
   },
   {
     "id": "real-247",
@@ -792,7 +804,8 @@
     "originLng": 58.3829,
     "originHub": "Umman",
     "hookTr": "Oman Convention & Exhibition Centre, Muscat, Oman organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق OITE Global (LOGISTEX)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق OITE Global (LOGISTEX)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 100
   },
   {
     "id": "real-326",
@@ -851,7 +864,8 @@
     "originLng": 46.6753,
     "originHub": "Suudi Arabistan",
     "hookTr": "Istanbul 5-star conference hotels & university halls organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Rimar Academy (أكاديمية ريمار)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Rimar Academy (أكاديمية ريمار)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 100
   },
   {
     "id": "real-328",
@@ -910,7 +924,8 @@
     "originLng": 55.2708,
     "originHub": "BAE (Dubai)",
     "hookTr": "Istanbul 5-star hotel conference halls organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Mercury Training Center (مركز ميركوري للتدريب والاستشارات)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Mercury Training Center (مركز ميركوري للتدريب والاستشارات)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 100
   },
   {
     "id": "real-332",
@@ -969,7 +984,8 @@
     "originLng": -0.1276,
     "originHub": "İngiltere",
     "hookTr": "Şişli / Taksim 5-star hotel meeting rooms organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Global Horizon Plus Training Center (GH4T Plus)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Global Horizon Plus Training Center (GH4T Plus)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 88
   },
   {
     "id": "real-118",
@@ -1028,7 +1044,8 @@
     "mapCluster": "İFM / Basın Ekspres",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 100
   },
   {
     "id": "real-168",
@@ -1087,7 +1104,8 @@
     "mapCluster": "Şişli / Mecidiyeköy",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 88
   },
   {
     "id": "real-217",
@@ -1146,7 +1164,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 33.5138,
     "originLng": 36.2765,
-    "originHub": "Suriye"
+    "originHub": "Suriye",
+    "completeness": 100
   },
   {
     "id": "real-239",
@@ -1205,7 +1224,8 @@
     "mapCluster": "Kongre Vadisi / Harbiye",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 100
   },
   {
     "id": "real-026",
@@ -1271,7 +1291,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 88
   },
   {
     "id": "real-113",
@@ -1330,7 +1351,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 100
   },
   {
     "id": "real-179",
@@ -1389,7 +1411,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 75
   },
   {
     "id": "real-180",
@@ -1448,7 +1471,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 76
   },
   {
     "id": "real-242",
@@ -1511,7 +1535,8 @@
     "originLng": 46.6753,
     "originHub": "Suudi Arabistan",
     "hookTr": "The Ritz-Carlton Jeddah / Hilton Jeddah Corniche, Jeddah, Saudi Arabia organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Al Awsat Expo (Jeddah Fintech Week 2027)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Al Awsat Expo (Jeddah Fintech Week 2027)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 88
   },
   {
     "id": "real-001",
@@ -1577,7 +1602,8 @@
     "mapCluster": "Şişli / Mecidiyeköy",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 88
   },
   {
     "id": "real-067",
@@ -1643,7 +1669,8 @@
     "mapCluster": "Kongre Vadisi / Bomonti",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 76
   },
   {
     "id": "real-121",
@@ -1702,7 +1729,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 24.7136,
     "originLng": 46.6753,
-    "originHub": "Suudi Arabistan"
+    "originHub": "Suudi Arabistan",
+    "completeness": 100
   },
   {
     "id": "real-132",
@@ -1761,7 +1789,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 24.7136,
     "originLng": 46.6753,
-    "originHub": "Suudi Arabistan"
+    "originHub": "Suudi Arabistan",
+    "completeness": 100
   },
   {
     "id": "real-165",
@@ -1820,7 +1849,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 52.52,
     "originLng": 13.405,
-    "originHub": "Almanya"
+    "originHub": "Almanya",
+    "completeness": 75
   },
   {
     "id": "real-224",
@@ -1879,7 +1909,8 @@
     "mapCluster": "Levent / Maslak İş Hattı",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 100
   },
   {
     "id": "real-225",
@@ -1942,7 +1973,8 @@
     "mapCluster": "Anadolu Doğu / Teknokent",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 100
   },
   {
     "id": "real-226",
@@ -1997,7 +2029,8 @@
     "mapCluster": "Anadolu Yakası / Ataşehir",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 94
   },
   {
     "id": "real-227",
@@ -2052,7 +2085,8 @@
     "mapCluster": "Boğaz / Beşiktaş",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 94
   },
   {
     "id": "real-229",
@@ -2111,7 +2145,8 @@
     "mapCluster": "Boğaz / Beşiktaş",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 100
   },
   {
     "id": "real-230",
@@ -2166,7 +2201,8 @@
     "mapCluster": "Boğaz & Taksim Hattı",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 94
   },
   {
     "id": "real-231",
@@ -2221,7 +2257,8 @@
     "mapCluster": "Şişli / Mecidiyeköy",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 94
   },
   {
     "id": "real-232",
@@ -2276,7 +2313,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 94
   },
   {
     "id": "real-233",
@@ -2331,7 +2369,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 94
   },
   {
     "id": "real-234",
@@ -2386,7 +2425,8 @@
     "mapCluster": "Anadolu Yakası / Ataşehir",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 94
   },
   {
     "id": "real-235",
@@ -2445,7 +2485,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 24.7136,
     "originLng": 46.6753,
-    "originHub": "Suudi Arabistan"
+    "originHub": "Suudi Arabistan",
+    "completeness": 100
   },
   {
     "id": "real-237",
@@ -2504,7 +2545,8 @@
     "mapCluster": "Boğaz / Beşiktaş",
     "originLat": 37.5665,
     "originLng": 126.978,
-    "originHub": "Güney Kore"
+    "originHub": "Güney Kore",
+    "completeness": 100
   },
   {
     "id": "real-238",
@@ -2563,7 +2605,8 @@
     "mapCluster": "Anadolu Yakası / Ataşehir",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 100
   },
   {
     "id": "real-261",
@@ -2622,7 +2665,8 @@
     "originLng": 46.6753,
     "originHub": "Suudi Arabistan",
     "hookTr": "Riyadh / Dubai / Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Foodics (فودكس)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Foodics (فودكس)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 87
   },
   {
     "id": "real-283",
@@ -2681,7 +2725,8 @@
     "originLng": 55.2708,
     "originHub": "BAE (Dubai)",
     "hookTr": "Mandarin Oriental Bosphorus / Çırağan Palace Kempinski / Raffles Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق DAMAC Properties، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق DAMAC Properties، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 100
   },
   {
     "id": "real-327",
@@ -2740,7 +2785,8 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "hookTr": "Istanbul hotel seminar & graduation venues organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Top Center Academy (اكاديمية توب سنتر للتدريب والتأهيل المهني)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Top Center Academy (اكاديمية توب سنتر للتدريب والتأهيل المهني)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 100
   },
   {
     "id": "real-333",
@@ -2799,7 +2845,8 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "hookTr": "Istanbul medical training hotels & conference rooms organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق DK Estetiq، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق DK Estetiq، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 100
   },
   {
     "id": "real-108",
@@ -2858,7 +2905,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 52.52,
     "originLng": 13.405,
-    "originHub": "Almanya"
+    "originHub": "Almanya",
+    "completeness": 88
   },
   {
     "id": "real-146",
@@ -2929,7 +2977,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 30.0444,
     "originLng": 31.2357,
-    "originHub": "Mısır (Kahire)"
+    "originHub": "Mısır (Kahire)",
+    "completeness": 100
   },
   {
     "id": "real-157",
@@ -2977,7 +3026,10 @@
         "label": "Medicomm Instagram Promo",
         "url": "https://www.instagram.com/p/Dfw5kogEUry/"
       },
-      "https://www.medicomm.com.tr/contact-us/"
+      {
+        "label": "medicomm.com.tr",
+        "url": "https://www.medicomm.com.tr/contact-us/"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 4-5 Çoklu Ajan Keşfi (agent5a_arab_social.json)",
@@ -2989,7 +3041,8 @@
     "mapCluster": "Şişli / Mecidiyeköy",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 100
   },
   {
     "id": "real-158",
@@ -3048,7 +3101,8 @@
     "mapCluster": "Boğaz & Taksim Hattı",
     "originLat": 51.5072,
     "originLng": -0.1276,
-    "originHub": "İngiltere"
+    "originHub": "İngiltere",
+    "completeness": 100
   },
   {
     "id": "real-160",
@@ -3107,7 +3161,8 @@
     "mapCluster": "Boğaz / Beşiktaş",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 100
   },
   {
     "id": "real-161",
@@ -3155,7 +3210,10 @@
         "label": "Alsir Medical Aesthetics Page",
         "url": "https://www.welcomeinturkey.com/medical-aesthetics"
       },
-      "https://www.welcomeinturkey.com/contact-us"
+      {
+        "label": "welcomeinturkey.com",
+        "url": "https://www.welcomeinturkey.com/contact-us"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 4-5 Çoklu Ajan Keşfi (agent5a_arab_social.json)",
@@ -3167,7 +3225,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 88
   },
   {
     "id": "real-163",
@@ -3234,7 +3293,8 @@
     "mapCluster": "Tarihi Yarımada / Fatih",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 100
   },
   {
     "id": "real-178",
@@ -3293,7 +3353,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 24.7136,
     "originLng": 46.6753,
-    "originHub": "Suudi Arabistan"
+    "originHub": "Suudi Arabistan",
+    "completeness": 88
   },
   {
     "id": "real-335",
@@ -3352,7 +3413,8 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "hookTr": "Istanbul 5-star medical congress hotels & cadaver labs organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello iFACE Academy team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello iFACE Academy team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 88
   },
   {
     "id": "real-338",
@@ -3411,7 +3473,8 @@
     "originLng": 4.3517,
     "originHub": "Belçika",
     "hookTr": "Istanbul Expo Center (BeautyIstanbul) & distributor summits organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Bandido Cosmetics team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Bandido Cosmetics team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 100
   },
   {
     "id": "real-041",
@@ -3477,7 +3540,8 @@
     "mapCluster": "Şişli / Mecidiyeköy",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 88
   },
   {
     "id": "real-068",
@@ -3535,7 +3599,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 76
   },
   {
     "id": "real-069",
@@ -3597,7 +3662,8 @@
     "mapCluster": "Boğaz / Beşiktaş",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 76
   },
   {
     "id": "real-330",
@@ -3656,7 +3722,8 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "hookTr": "Istanbul automotive training & exhibition halls organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق PDR Academy (أكاديمية PDR Academy)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق PDR Academy (أكاديمية PDR Academy)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 100
   },
   {
     "id": "real-042",
@@ -3714,7 +3781,8 @@
     "mapCluster": "Boğaz / Beşiktaş",
     "originLat": 42.6977,
     "originLng": 23.3219,
-    "originHub": "Bulgaristan"
+    "originHub": "Bulgaristan",
+    "completeness": 88
   },
   {
     "id": "real-106",
@@ -3773,7 +3841,8 @@
     "mapCluster": "İFM / Basın Ekspres",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 63
   },
   {
     "id": "real-189",
@@ -3836,7 +3905,8 @@
     "mapCluster": "TÜYAP / Beylikdüzü",
     "originLat": 24.7136,
     "originLng": 46.6753,
-    "originHub": "Suudi Arabistan"
+    "originHub": "Suudi Arabistan",
+    "completeness": 88
   },
   {
     "id": "real-240",
@@ -3895,7 +3965,8 @@
     "originLng": 35.5018,
     "originHub": "Lübnan",
     "hookTr": "Cairo, Egypt (Co-organized with TOBB & FEDCOC) organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Union of Arab Chambers (اتحاد الغرف العربية)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Union of Arab Chambers (اتحاد الغرف العربية)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 88
   },
   {
     "id": "real-354",
@@ -3954,7 +4025,8 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "hookTr": "AKM Istanbul & international AI media festival venues organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello T-AIFF (Türkiye Uluslararası Yapay Zekâ Film Festivali) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello T-AIFF (Türkiye Uluslararası Yapay Zekâ Film Festivali) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 100
   },
   {
     "id": "real-027",
@@ -3981,7 +4053,10 @@
         "label": "Al Sharq Conference Portal",
         "url": "https://conference.sharqforum.org/en/"
       },
-      "https://www.sharqforum.org/en/contact-us/"
+      {
+        "label": "sharqforum.org",
+        "url": "https://www.sharqforum.org/en/contact-us/"
+      }
     ],
     "productionNeed": "Çok salonlu AR-EN-TR simultane tercüme, P2.6 LED sahne, canlı yayın ve uluslararası konuşmacı otel/transfer lojistiği",
     "hookAr": "السلام عليكم فريق منتدى الشرق، نهنئكم بنجاح مؤتمركم السنوي (أوان الشرق) في إسطنبول. بصفتنا شركة عربية متخصصة في تنظيم وتجهيز المؤتمرات في إسطنبول (شاشات LED، الترجمة الفورية، الصوت والإضاءة، وحجوزات الفنادق)، يسعدنا أن نكون شريككم التنفيذي في مؤتمراتكم القادمة.",
@@ -4004,12 +4079,13 @@
     "altPhone": "",
     "facebook": "https://www.facebook.com/SharqForum",
     "linkedin": "https://www.linkedin.com/company/sharq-forum/",
-    "mapLat": 41.04461,
-    "mapLng": 28.98682,
-    "mapCluster": "İstanbul Merkez / Kongre Vadisi",
+    "mapLat": 41.01161,
+    "mapLng": 28.82032,
+    "mapCluster": "İFM / Basın Ekspres",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 76
   },
   {
     "id": "real-070",
@@ -4071,7 +4147,8 @@
     "mapCluster": "Kongre Vadisi / Bomonti",
     "originLat": 40.7128,
     "originLng": -74.006,
-    "originHub": "ABD"
+    "originHub": "ABD",
+    "completeness": 88
   },
   {
     "id": "real-043",
@@ -4137,7 +4214,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 30.0444,
     "originLng": 31.2357,
-    "originHub": "Mısır (Kahire)"
+    "originHub": "Mısır (Kahire)",
+    "completeness": 73
   },
   {
     "id": "real-071",
@@ -4195,7 +4273,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 40.4093,
     "originLng": 49.8671,
-    "originHub": "Azerbaycan"
+    "originHub": "Azerbaycan",
+    "completeness": 88
   },
   {
     "id": "real-105",
@@ -4254,7 +4333,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 73
   },
   {
     "id": "real-107",
@@ -4313,7 +4393,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 3.139,
     "originLng": 101.6869,
-    "originHub": "Malezya"
+    "originHub": "Malezya",
+    "completeness": 72
   },
   {
     "id": "real-028",
@@ -4367,7 +4448,8 @@
     "mapCluster": "Anadolu Doğu / Teknokent",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 67
   },
   {
     "id": "real-123",
@@ -4426,7 +4508,8 @@
     "mapCluster": "İFM / Basın Ekspres",
     "originLat": 30.0444,
     "originLng": 31.2357,
-    "originHub": "Mısır (Kahire)"
+    "originHub": "Mısır (Kahire)",
+    "completeness": 100
   },
   {
     "id": "real-170",
@@ -4485,7 +4568,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 63
   },
   {
     "id": "real-260",
@@ -4544,7 +4628,8 @@
     "originLng": 55.2708,
     "originHub": "BAE (Dubai)",
     "hookTr": "Istanbul / Riyadh / Dubai organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق PayTabs (بي تابس)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق PayTabs (بي تابس)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 76
   },
   {
     "id": "real-264",
@@ -4603,7 +4688,8 @@
     "originLng": 46.6753,
     "originHub": "Suudi Arabistan",
     "hookTr": "Istanbul / Riyadh organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق OTO (أوتو — OTO Global)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق OTO (أوتو — OTO Global)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 88
   },
   {
     "id": "real-329",
@@ -4662,7 +4748,8 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "hookTr": "Istanbul technical training & dealer demo halls organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق TEC Istanbul (أكاديمية TEC إسطنبول)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق TEC Istanbul (أكاديمية TEC إسطنبول)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 88
   },
   {
     "id": "real-002",
@@ -4728,7 +4815,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 73
   },
   {
     "id": "real-162",
@@ -4776,7 +4864,10 @@
         "label": "Arsem Akademi LinkedIn Update",
         "url": "https://www.linkedin.com/feed/update/urn:li:activity:7496291191995465729/"
       },
-      "https://arsemakademi.com/iletisim/"
+      {
+        "label": "arsemakademi.com",
+        "url": "https://arsemakademi.com/iletisim/"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 4-5 Çoklu Ajan Keşfi (agent5a_arab_social.json)",
@@ -4788,7 +4879,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 75
   },
   {
     "id": "real-245",
@@ -4847,7 +4939,8 @@
     "originLng": 50.586,
     "originHub": "Bahreyn",
     "hookTr": "Kingdom of Bahrain organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق FinMark Communications (Sustainability Forum Middle East)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق FinMark Communications (Sustainability Forum Middle East)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 88
   },
   {
     "id": "real-029",
@@ -4901,7 +4994,8 @@
     "mapCluster": "İFM / Basın Ekspres",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 67
   },
   {
     "id": "real-284",
@@ -4960,7 +5054,8 @@
     "originLng": 55.2708,
     "originHub": "BAE (Dubai)",
     "hookTr": "InterContinental Istanbul / Mandarin Oriental Bosphorus / Fairmont Quasar organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Azizi Developments، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Azizi Developments، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 100
   },
   {
     "id": "real-287",
@@ -5019,7 +5114,8 @@
     "originLng": 55.2708,
     "originHub": "BAE (Dubai)",
     "hookTr": "Mandarin Oriental Bosphorus / Conrad Istanbul Bosphorus / Hilton Bomonti organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Danube Properties، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Danube Properties، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 100
   },
   {
     "id": "real-003",
@@ -5085,7 +5181,8 @@
     "mapCluster": "Boğaz / Beşiktaş",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 88
   },
   {
     "id": "real-045",
@@ -5143,7 +5240,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 24.7136,
     "originLng": 46.6753,
-    "originHub": "Suudi Arabistan"
+    "originHub": "Suudi Arabistan",
+    "completeness": 88
   },
   {
     "id": "real-072",
@@ -5197,7 +5295,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 67
   },
   {
     "id": "real-120",
@@ -5256,7 +5355,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 24.7136,
     "originLng": 46.6753,
-    "originHub": "Suudi Arabistan"
+    "originHub": "Suudi Arabistan",
+    "completeness": 88
   },
   {
     "id": "real-124",
@@ -5315,7 +5415,8 @@
     "mapCluster": "Kongre Vadisi / Bomonti",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 100
   },
   {
     "id": "real-138",
@@ -5374,7 +5475,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 40.7128,
     "originLng": -74.006,
-    "originHub": "ABD"
+    "originHub": "ABD",
+    "completeness": 100
   },
   {
     "id": "real-164",
@@ -5433,7 +5535,8 @@
     "mapCluster": "Boğaz / Beşiktaş",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 100
   },
   {
     "id": "real-169",
@@ -5492,7 +5595,8 @@
     "mapCluster": "Şişli / Mecidiyeköy",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 76
   },
   {
     "id": "real-174",
@@ -5551,7 +5655,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 75
   },
   {
     "id": "real-175",
@@ -5610,7 +5715,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 63
   },
   {
     "id": "real-176",
@@ -5669,7 +5775,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 28.6139,
     "originLng": 77.209,
-    "originHub": "Hindistan"
+    "originHub": "Hindistan",
+    "completeness": 75
   },
   {
     "id": "real-181",
@@ -5728,7 +5835,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 63
   },
   {
     "id": "real-220",
@@ -5783,7 +5891,8 @@
     "mapCluster": "Kongre Vadisi / Harbiye",
     "originLat": 33.3152,
     "originLng": 44.3661,
-    "originHub": "Irak"
+    "originHub": "Irak",
+    "completeness": 94
   },
   {
     "id": "real-221",
@@ -5838,7 +5947,8 @@
     "mapCluster": "Boğaz / Beşiktaş",
     "originLat": 24.7136,
     "originLng": 46.6753,
-    "originHub": "Suudi Arabistan"
+    "originHub": "Suudi Arabistan",
+    "completeness": 94
   },
   {
     "id": "real-222",
@@ -5893,7 +6003,8 @@
     "mapCluster": "Boğaz & Taksim Hattı",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 94
   },
   {
     "id": "real-223",
@@ -5948,7 +6059,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 30.0444,
     "originLng": 31.2357,
-    "originHub": "Mısır (Kahire)"
+    "originHub": "Mısır (Kahire)",
+    "completeness": 94
   },
   {
     "id": "real-228",
@@ -6007,7 +6119,8 @@
     "mapCluster": "Boğaz / Beşiktaş",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 88
   },
   {
     "id": "real-251",
@@ -6066,7 +6179,8 @@
     "originLng": 50.586,
     "originHub": "Bahreyn",
     "hookTr": "Manama / Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Bahrain Chamber of Commerce & Industry (غرفة البحرين)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Bahrain Chamber of Commerce & Industry (غرفة البحرين)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 75
   },
   {
     "id": "real-030",
@@ -6120,7 +6234,8 @@
     "mapCluster": "Boğaz & Taksim Hattı",
     "originLat": 51.1605,
     "originLng": 71.4704,
-    "originHub": "Kazakistan"
+    "originHub": "Kazakistan",
+    "completeness": 82
   },
   {
     "id": "real-117",
@@ -6179,7 +6294,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 48.2082,
     "originLng": 16.3738,
-    "originHub": "Avusturya"
+    "originHub": "Avusturya",
+    "completeness": 75
   },
   {
     "id": "real-139",
@@ -6238,7 +6354,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 24.7136,
     "originLng": 46.6753,
-    "originHub": "Suudi Arabistan"
+    "originHub": "Suudi Arabistan",
+    "completeness": 76
   },
   {
     "id": "real-145",
@@ -6305,7 +6422,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 30.0444,
     "originLng": 31.2357,
-    "originHub": "Mısır (Kahire)"
+    "originHub": "Mısır (Kahire)",
+    "completeness": 88
   },
   {
     "id": "real-148",
@@ -6333,7 +6451,7 @@
     "emailVerified": true,
     "whatsapp": "+201276666803",
     "altPhone": "",
-    "waBusiness": false,
+    "waBusiness": true,
     "instagram": "https://www.instagram.com/lambada.egypt",
     "tiktok": "https://www.tiktok.com/@lambadaeg",
     "facebook": "https://www.facebook.com/profile.php?id=61579274151504",
@@ -6353,7 +6471,10 @@
         "label": "Ocean Foods Official Website",
         "url": "https://ocean-foods.net/"
       },
-      "https://www.ocean-foods.com/"
+      {
+        "label": "ocean-foods.com",
+        "url": "https://www.ocean-foods.com/"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 4-5 Çoklu Ajan Keşfi (agent4_roadshow_new.json)",
@@ -6365,7 +6486,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 30.0444,
     "originLng": 31.2357,
-    "originHub": "Mısır (Kahire)"
+    "originHub": "Mısır (Kahire)",
+    "completeness": 85
   },
   {
     "id": "real-159",
@@ -6424,7 +6546,8 @@
     "mapCluster": "Kongre Vadisi / Harbiye",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 75
   },
   {
     "id": "real-184",
@@ -6472,7 +6595,10 @@
         "label": "IFN Events Diary",
         "url": "https://www.islamicfinancenews.com/events-diary"
       },
-      "https://redmoneyevents.com/contact-us/"
+      {
+        "label": "redmoneyevents.com",
+        "url": "https://redmoneyevents.com/contact-us/"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 4-5 Çoklu Ajan Keşfi (agent5a_arab_social.json)",
@@ -6484,7 +6610,8 @@
     "mapCluster": "Anadolu Yakası / Ataşehir",
     "originLat": 3.139,
     "originLng": 101.6869,
-    "originHub": "Malezya"
+    "originHub": "Malezya",
+    "completeness": 100
   },
   {
     "id": "real-187",
@@ -6532,7 +6659,10 @@
         "label": "My Perfumes Official Website",
         "url": "https://myperfumes.ae/"
       },
-      "https://myperfumes.ae/pages/contact"
+      {
+        "label": "myperfumes.ae",
+        "url": "https://myperfumes.ae/pages/contact"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 4-5 Çoklu Ajan Keşfi (agent5b_exhibitors.json)",
@@ -6544,7 +6674,8 @@
     "mapCluster": "TÜYAP / Beylikdüzü",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 88
   },
   {
     "id": "real-191",
@@ -6603,7 +6734,8 @@
     "mapCluster": "TÜYAP / Beylikdüzü",
     "originLat": 30.0444,
     "originLng": 31.2357,
-    "originHub": "Mısır (Kahire)"
+    "originHub": "Mısır (Kahire)",
+    "completeness": 76
   },
   {
     "id": "real-241",
@@ -6651,7 +6783,10 @@
         "label": "Cairo Chamber Official Facebook",
         "url": "https://www.facebook.com/CairoChamberOrg"
       },
-      "https://www.cairochamber.org.eg/Contact.aspx"
+      {
+        "label": "cairochamber.org.eg",
+        "url": "https://www.cairochamber.org.eg/Contact.aspx"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 6 Genişleme (agent6a_arab_fintech.json)",
@@ -6663,7 +6798,8 @@
     "originLng": 31.2357,
     "originHub": "Mısır (Kahire)",
     "hookTr": "Hilton Istanbul Bomonti Hotel & Conference Center, Istanbul, Türkiye organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Cairo Chamber of Commerce (الغرفة التجارية للقاهرة)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Cairo Chamber of Commerce (الغرفة التجارية للقاهرة)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 76
   },
   {
     "id": "real-304",
@@ -6722,7 +6858,8 @@
     "originLng": 4.3517,
     "originHub": "Belçika",
     "hookTr": "Istanbul, Türkiye organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello European SocieTy for Radiotherapy and Oncology (ESTRO) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello European SocieTy for Radiotherapy and Oncology (ESTRO) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 87
   },
   {
     "id": "real-073",
@@ -6784,7 +6921,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 50.8503,
     "originLng": 4.3517,
-    "originHub": "Belçika"
+    "originHub": "Belçika",
+    "completeness": 88
   },
   {
     "id": "real-074",
@@ -6850,7 +6988,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 50.8503,
     "originLng": 4.3517,
-    "originHub": "Belçika"
+    "originHub": "Belçika",
+    "completeness": 88
   },
   {
     "id": "real-031",
@@ -6904,7 +7043,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 82
   },
   {
     "id": "real-075",
@@ -6962,7 +7102,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 52.52,
     "originLng": 13.405,
-    "originHub": "Almanya"
+    "originHub": "Almanya",
+    "completeness": 76
   },
   {
     "id": "real-004",
@@ -7024,7 +7165,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 33.5138,
     "originLng": 36.2765,
-    "originHub": "Suriye"
+    "originHub": "Suriye",
+    "completeness": 76
   },
   {
     "id": "real-046",
@@ -7078,7 +7220,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 32.8872,
     "originLng": 13.1913,
-    "originHub": "Libya"
+    "originHub": "Libya",
+    "completeness": 82
   },
   {
     "id": "real-076",
@@ -7140,7 +7283,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 52.52,
     "originLng": 13.405,
-    "originHub": "Almanya"
+    "originHub": "Almanya",
+    "completeness": 76
   },
   {
     "id": "real-119",
@@ -7199,7 +7343,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 88
   },
   {
     "id": "real-122",
@@ -7258,7 +7403,8 @@
     "mapCluster": "Boğaz / Beşiktaş",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 88
   },
   {
     "id": "real-125",
@@ -7317,7 +7463,8 @@
     "mapCluster": "Şişli / Mecidiyeköy",
     "originLat": 30.0444,
     "originLng": 31.2357,
-    "originHub": "Mısır (Kahire)"
+    "originHub": "Mısır (Kahire)",
+    "completeness": 88
   },
   {
     "id": "real-131",
@@ -7376,7 +7523,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 24.7136,
     "originLng": 46.6753,
-    "originHub": "Suudi Arabistan"
+    "originHub": "Suudi Arabistan",
+    "completeness": 76
   },
   {
     "id": "real-219",
@@ -7435,7 +7583,8 @@
     "mapCluster": "Şişli / Mecidiyeköy",
     "originLat": 33.5138,
     "originLng": 36.2765,
-    "originHub": "Suriye"
+    "originHub": "Suriye",
+    "completeness": 88
   },
   {
     "id": "real-236",
@@ -7490,7 +7639,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 82
   },
   {
     "id": "real-254",
@@ -7553,7 +7703,8 @@
     "originLng": 35.9284,
     "originHub": "Ürdün (Amman)",
     "hookTr": "Istanbul / Amman organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Jordanian Businessmen Association (جمعية رجال الأعمال الأردنيين — JBA)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Jordanian Businessmen Association (جمعية رجال الأعمال الأردنيين — JBA)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 76
   },
   {
     "id": "real-258",
@@ -7612,7 +7763,8 @@
     "originLng": 31.2357,
     "originHub": "Mısır (Kahire)",
     "hookTr": "Cairo / Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Arab Medical Union (اتحاد الأطباء العرب)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Arab Medical Union (اتحاد الأطباء العرب)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 75
   },
   {
     "id": "real-259",
@@ -7671,7 +7823,8 @@
     "originLng": 35.9284,
     "originHub": "Ürdün (Amman)",
     "hookTr": "Amman / Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Jordan Medical Association (نقابة الأطباء الأردنية — JMA)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Jordan Medical Association (نقابة الأطباء الأردنية — JMA)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 63
   },
   {
     "id": "real-262",
@@ -7730,7 +7883,8 @@
     "originLng": 46.6753,
     "originHub": "Suudi Arabistan",
     "hookTr": "Riyadh / Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Geidea (جيديا)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Geidea (جيديا)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 75
   },
   {
     "id": "real-268",
@@ -7789,7 +7943,8 @@
     "originLng": 46.6753,
     "originHub": "Suudi Arabistan",
     "hookTr": "Riyadh / Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Salasa (سلاسة)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Salasa (سلاسة)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 63
   },
   {
     "id": "real-047",
@@ -7847,7 +8002,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 33.3152,
     "originLng": 44.3661,
-    "originHub": "Irak"
+    "originHub": "Irak",
+    "completeness": 88
   },
   {
     "id": "real-114",
@@ -7895,7 +8051,10 @@
         "label": "SolarEX Arabic Page",
         "url": "https://solarexistanbul.com/ar"
       },
-      "https://solarexistanbul.com/en/contact-us/"
+      {
+        "label": "solarexistanbul.com",
+        "url": "https://solarexistanbul.com/en/contact-us/"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 4-5 Çoklu Ajan Keşfi (agent2_arab_new.json)",
@@ -7907,7 +8066,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 51.5072,
     "originLng": -0.1276,
-    "originHub": "İngiltere"
+    "originHub": "İngiltere",
+    "completeness": 100
   },
   {
     "id": "real-116",
@@ -7974,7 +8134,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 88
   },
   {
     "id": "real-144",
@@ -8033,7 +8194,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 30.0444,
     "originLng": 31.2357,
-    "originHub": "Mısır (Kahire)"
+    "originHub": "Mısır (Kahire)",
+    "completeness": 88
   },
   {
     "id": "real-151",
@@ -8092,7 +8254,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 30.0444,
     "originLng": 31.2357,
-    "originHub": "Mısır (Kahire)"
+    "originHub": "Mısır (Kahire)",
+    "completeness": 88
   },
   {
     "id": "real-156",
@@ -8140,7 +8303,10 @@
         "label": "Face Bosphorus Instagram",
         "url": "https://www.instagram.com/facebosphorus/"
       },
-      "https://topkon.com/"
+      {
+        "label": "topkon.com",
+        "url": "https://topkon.com/"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 4-5 Çoklu Ajan Keşfi (agent5a_arab_social.json)",
@@ -8152,7 +8318,8 @@
     "mapCluster": "Boğaz & Taksim Hattı",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 76
   },
   {
     "id": "real-177",
@@ -8211,7 +8378,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 64
   },
   {
     "id": "real-183",
@@ -8270,7 +8438,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 51.5072,
     "originLng": -0.1276,
-    "originHub": "İngiltere"
+    "originHub": "İngiltere",
+    "completeness": 75
   },
   {
     "id": "real-195",
@@ -8329,7 +8498,8 @@
     "mapCluster": "TÜYAP / Beylikdüzü",
     "originLat": 41.3874,
     "originLng": 2.1686,
-    "originHub": "İspanya"
+    "originHub": "İspanya",
+    "completeness": 88
   },
   {
     "id": "real-196",
@@ -8388,7 +8558,8 @@
     "mapCluster": "TÜYAP / Beylikdüzü",
     "originLat": 52.2297,
     "originLng": 21.0122,
-    "originHub": "Polonya"
+    "originHub": "Polonya",
+    "completeness": 88
   },
   {
     "id": "real-207",
@@ -8451,7 +8622,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 3.139,
     "originLng": 101.6869,
-    "originHub": "Malezya"
+    "originHub": "Malezya",
+    "completeness": 100
   },
   {
     "id": "real-208",
@@ -8503,7 +8675,10 @@
         "label": "Bio Planet S.A. Corporate Profile",
         "url": "https://stockanalysis.com/quote/wse/BIP/company/"
       },
-      "https://bioplanet.pl/export-contact"
+      {
+        "label": "bioplanet.pl",
+        "url": "https://bioplanet.pl/export-contact"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 4-5 Çoklu Ajan Keşfi (agent5b_exhibitors.json)",
@@ -8515,7 +8690,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 52.2297,
     "originLng": 21.0122,
-    "originHub": "Polonya"
+    "originHub": "Polonya",
+    "completeness": 100
   },
   {
     "id": "real-244",
@@ -8574,7 +8750,8 @@
     "originLng": 55.2708,
     "originHub": "BAE (Dubai)",
     "hookTr": "Dubai Internet City, Dubai, UAE organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Step Events (Step Conference)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Step Events (Step Conference)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 88
   },
   {
     "id": "real-306",
@@ -8637,7 +8814,8 @@
     "originLng": 4.3517,
     "originHub": "Belçika",
     "hookTr": "Istanbul, Türkiye organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello SICOT (Société Internationale de Chirurgie Orthopédique et de Traumatologie) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello SICOT (Société Internationale de Chirurgie Orthopédique et de Traumatologie) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 75
   },
   {
     "id": "real-307",
@@ -8696,7 +8874,8 @@
     "originLng": 8.5417,
     "originHub": "İsviçre",
     "hookTr": "ICC Istanbul Congress Center, Darülbedai Cad. No:3, 34367 Şişli Maçka, Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Paediatric Rheumatology European Society (PReS) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Paediatric Rheumatology European Society (PReS) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 100
   },
   {
     "id": "real-336",
@@ -8755,7 +8934,8 @@
     "originLng": 58.3829,
     "originHub": "Umman",
     "hookTr": "Istanbul 5-star ballroom & conference hotels organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Alisa Dayaklı / Istanbul Beauty Elite team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Alisa Dayaklı / Istanbul Beauty Elite team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 88
   },
   {
     "id": "real-077",
@@ -8817,7 +8997,8 @@
     "mapCluster": "Boğaz / Beşiktaş",
     "originLat": 40.7128,
     "originLng": -74.006,
-    "originHub": "ABD"
+    "originHub": "ABD",
+    "completeness": 76
   },
   {
     "id": "real-078",
@@ -8875,7 +9056,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 40.7128,
     "originLng": -74.006,
-    "originHub": "ABD"
+    "originHub": "ABD",
+    "completeness": 76
   },
   {
     "id": "real-080",
@@ -8904,7 +9086,10 @@
         "label": "World LNG Summit İletişim",
         "url": "https://www.worldlngsummit.com/"
       },
-      "https://www.dmgevents.com/privacy-policy/"
+      {
+        "label": "dmgevents.com",
+        "url": "https://www.dmgevents.com/privacy-policy/"
+      }
     ],
     "productionNeed": "Üst düzey enerji bakan/CEO gala yemeği, çok dilli simultane, LED sahne ve VIP protokol transferi",
     "hookAr": "Hello World LNG Summit Team, congratulations on the 26th edition in Istanbul. Royal MICE can support your future Türkiye or MENA energy forums with local AV, staging, and delegate hospitality.",
@@ -8928,9 +9113,10 @@
     "mapLat": 41.03804,
     "mapLng": 28.99617,
     "mapCluster": "Boğaz & Taksim Hattı",
-    "originLat": 41.0082,
-    "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originLat": 51.5072,
+    "originLng": -0.1276,
+    "originHub": "İngiltere",
+    "completeness": 76
   },
   {
     "id": "real-301",
@@ -8989,7 +9175,8 @@
     "originLng": 8.5417,
     "originHub": "İsviçre",
     "hookTr": "Istanbul, Türkiye organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello European Paediatric Orthopaedic Society (EPOS) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello European Paediatric Orthopaedic Society (EPOS) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 87
   },
   {
     "id": "real-310",
@@ -9048,7 +9235,8 @@
     "originLng": 2.3522,
     "originHub": "Fransa",
     "hookTr": "Haliç Congress Center, Golden Horn, Istanbul, Türkiye organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello International Water Resources Association (IWRA) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello International Water Resources Association (IWRA) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 100
   },
   {
     "id": "real-006",
@@ -9106,7 +9294,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 51.5072,
     "originLng": -0.1276,
-    "originHub": "İngiltere"
+    "originHub": "İngiltere",
+    "completeness": 76
   },
   {
     "id": "real-032",
@@ -9164,7 +9353,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 73
   },
   {
     "id": "real-079",
@@ -9226,7 +9416,8 @@
     "mapCluster": "Anadolu Yakası / Ataşehir",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 76
   },
   {
     "id": "real-081",
@@ -9284,7 +9475,8 @@
     "mapCluster": "Kongre Vadisi / Bomonti",
     "originLat": 41.3874,
     "originLng": 2.1686,
-    "originHub": "İspanya"
+    "originHub": "İspanya",
+    "completeness": 76
   },
   {
     "id": "real-331",
@@ -9343,7 +9535,8 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "hookTr": "Istanbul conference & educational symposium halls organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Akdemistanbul Dil Eğitim Kurumları (أكاديمية إسطنبول مركز تعليم اللغات)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Akdemistanbul Dil Eğitim Kurumları (أكاديمية إسطنبول مركز تعليم اللغات)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 88
   },
   {
     "id": "real-050",
@@ -9405,7 +9598,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 31.9454,
     "originLng": 35.9284,
-    "originHub": "Ürdün (Amman)"
+    "originHub": "Ürdün (Amman)",
+    "completeness": 76
   },
   {
     "id": "real-140",
@@ -9464,7 +9658,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 24.7136,
     "originLng": 46.6753,
-    "originHub": "Suudi Arabistan"
+    "originHub": "Suudi Arabistan",
+    "completeness": 76
   },
   {
     "id": "real-243",
@@ -9512,7 +9707,10 @@
         "label": "Islamic Fintech Forum About",
         "url": "https://islamicfintechforum.com/about"
       },
-      "https://islamicfintechforum.com/contact"
+      {
+        "label": "islamicfintechforum.com",
+        "url": "https://islamicfintechforum.com/contact"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 6 Genişleme (agent6a_arab_fintech.json)",
@@ -9524,7 +9722,8 @@
     "originLng": 46.6753,
     "originHub": "Suudi Arabistan",
     "hookTr": "Madinah, Saudi Arabia organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق VOSTAD (Islamic Fintech Forum 2027)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق VOSTAD (Islamic Fintech Forum 2027)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 88
   },
   {
     "id": "real-312",
@@ -9576,7 +9775,10 @@
         "label": "ICVB Supported Congresses (UITP 2025 & 2027)",
         "url": "https://www.icvb.org.tr/supported-congresses/"
       },
-      "https://www.instagram.com/uitpofficial/"
+      {
+        "label": "instagram.com",
+        "url": "https://www.instagram.com/uitpofficial/"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 6 Genişleme (agent6c_global_congress.json)",
@@ -9588,7 +9790,8 @@
     "originLng": 4.3517,
     "originHub": "Belçika",
     "hookTr": "Istanbul, Türkiye (2027 supported congress & executive training) organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello International Association of Public Transport (UITP) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello International Association of Public Transport (UITP) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 88
   },
   {
     "id": "real-007",
@@ -9654,7 +9857,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 76
   },
   {
     "id": "real-049",
@@ -9712,7 +9916,8 @@
     "mapCluster": "Boğaz & Taksim Hattı",
     "originLat": 24.7136,
     "originLng": 46.6753,
-    "originHub": "Suudi Arabistan"
+    "originHub": "Suudi Arabistan",
+    "completeness": 61
   },
   {
     "id": "real-082",
@@ -9774,7 +9979,8 @@
     "mapCluster": "Boğaz / Beşiktaş",
     "originLat": 40.7128,
     "originLng": -74.006,
-    "originHub": "ABD"
+    "originHub": "ABD",
+    "completeness": 64
   },
   {
     "id": "real-083",
@@ -9828,7 +10034,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 51.5072,
     "originLng": -0.1276,
-    "originHub": "İngiltere"
+    "originHub": "İngiltere",
+    "completeness": 70
   },
   {
     "id": "real-084",
@@ -9886,7 +10093,8 @@
     "mapCluster": "Kongre Vadisi / Harbiye",
     "originLat": 47.3769,
     "originLng": 8.5417,
-    "originHub": "İsviçre"
+    "originHub": "İsviçre",
+    "completeness": 76
   },
   {
     "id": "real-282",
@@ -9945,7 +10153,8 @@
     "originLng": 55.2708,
     "originHub": "BAE (Dubai)",
     "hookTr": "Çırağan Palace Kempinski / Four Seasons Bosphorus / Mandarin Oriental Bosphorus organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Astons team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Astons team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 100
   },
   {
     "id": "real-008",
@@ -10003,7 +10212,8 @@
     "mapCluster": "Boğaz / Beşiktaş",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 88
   },
   {
     "id": "real-033",
@@ -10057,7 +10267,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": -6.2088,
     "originLng": 106.8456,
-    "originHub": "Endonezya"
+    "originHub": "Endonezya",
+    "completeness": 82
   },
   {
     "id": "real-054",
@@ -10115,7 +10326,8 @@
     "mapCluster": "Kongre Vadisi / Bomonti",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 88
   },
   {
     "id": "real-085",
@@ -10152,7 +10364,10 @@
         "label": "qs.com",
         "url": "https://www.qs.com/about-us/global-offices"
       },
-      "https://www.qs.com/privacy-notice"
+      {
+        "label": "qs.com",
+        "url": "https://www.qs.com/privacy-notice"
+      }
     ],
     "productionNeed": "5★ otel B2B üniversite standları, yönlendirme baskısı, LED ekran ve hostes ekibi",
     "hookAr": "Hello QS Events Team, since QS hosts multiple Istanbul Master's/MBA Fairs every year as well as the QS Arab Forum, Royal MICE can supply turnkey Istanbul hotel setups, booth branding, and bilingual event staff.",
@@ -10178,7 +10393,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 51.5072,
     "originLng": -0.1276,
-    "originHub": "İngiltere"
+    "originHub": "İngiltere",
+    "completeness": 76
   },
   {
     "id": "real-300",
@@ -10241,7 +10457,8 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "hookTr": "Lütfi Kırdar ICEC, Istanbul, Türkiye organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello World Society for Reconstructive Microsurgery (WSRM) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello World Society for Reconstructive Microsurgery (WSRM) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 88
   },
   {
     "id": "real-303",
@@ -10293,19 +10510,23 @@
         "label": "CME Supermarket Turkiye 2027 Listing",
         "url": "https://www.cmesupermarket.com/turkiye/2027"
       },
-      "https://global.dekongroup.com/en/USA.html"
+      {
+        "label": "global.dekongroup.com",
+        "url": "https://global.dekongroup.com/en/USA.html"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 6 Genişleme (agent6c_global_congress.json)",
     "isForeign5Y": true,
-    "mapLat": 41.04652,
-    "mapLng": 28.98083,
-    "mapCluster": "İstanbul Merkez / Kongre Vadisi",
+    "mapLat": 41.04512,
+    "mapLng": 29.00683,
+    "mapCluster": "Boğaz / Beşiktaş",
     "originLat": 41.0082,
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "hookTr": "Istanbul, Türkiye organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello World Live Neurovascular Conference (WLNC) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello World Live Neurovascular Conference (WLNC) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 75
   },
   {
     "id": "real-309",
@@ -10353,7 +10574,10 @@
         "label": "CME Supermarket Turkiye 2027 Listing",
         "url": "https://www.cmesupermarket.com/turkiye/2027"
       },
-      "https://europeanvenousforum.org/"
+      {
+        "label": "europeanvenousforum.org",
+        "url": "https://europeanvenousforum.org/"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 6 Genişleme (agent6c_global_congress.json)",
@@ -10365,7 +10589,8 @@
     "originLng": -0.1276,
     "originHub": "İngiltere",
     "hookTr": "Istanbul, Türkiye organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello European Venous Forum (EVF) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello European Venous Forum (EVF) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 75
   },
   {
     "id": "real-009",
@@ -10435,7 +10660,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 31.9454,
     "originLng": 35.9284,
-    "originHub": "Ürdün (Amman)"
+    "originHub": "Ürdün (Amman)",
+    "completeness": 76
   },
   {
     "id": "real-034",
@@ -10493,7 +10719,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 61
   },
   {
     "id": "real-052",
@@ -10559,7 +10786,8 @@
     "mapCluster": "Anadolu Yakası / Ataşehir",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 88
   },
   {
     "id": "real-053",
@@ -10617,7 +10845,8 @@
     "mapCluster": "Haliç & Tersane",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 88
   },
   {
     "id": "real-086",
@@ -10683,7 +10912,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 53.3498,
     "originLng": -6.2603,
-    "originHub": "İrlanda"
+    "originHub": "İrlanda",
+    "completeness": 88
   },
   {
     "id": "real-087",
@@ -10741,7 +10971,8 @@
     "mapCluster": "Kongre Vadisi / Harbiye",
     "originLat": 47.3769,
     "originLng": 8.5417,
-    "originHub": "İsviçre"
+    "originHub": "İsviçre",
+    "completeness": 76
   },
   {
     "id": "real-126",
@@ -10800,7 +11031,8 @@
     "mapCluster": "Levent / Maslak İş Hattı",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 100
   },
   {
     "id": "real-130",
@@ -10863,7 +11095,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 88
   },
   {
     "id": "real-167",
@@ -10922,7 +11155,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 63
   },
   {
     "id": "real-173",
@@ -10970,7 +11204,10 @@
         "label": "D&B Properties Instagram",
         "url": "https://www.instagram.com/dandbdubai/"
       },
-      "https://dandbdubai.com/"
+      {
+        "label": "dandbdubai.com",
+        "url": "https://dandbdubai.com/"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 4-5 Çoklu Ajan Keşfi (agent5a_arab_social.json)",
@@ -10982,7 +11219,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 63
   },
   {
     "id": "real-212",
@@ -11041,7 +11279,8 @@
     "mapCluster": "Kongre Vadisi / Bomonti",
     "originLat": 51.5072,
     "originLng": -0.1276,
-    "originHub": "İngiltere"
+    "originHub": "İngiltere",
+    "completeness": 100
   },
   {
     "id": "real-216",
@@ -11104,7 +11343,8 @@
     "mapCluster": "Kongre Vadisi / Harbiye",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 88
   },
   {
     "id": "real-249",
@@ -11167,7 +11407,8 @@
     "originLng": 51.531,
     "originHub": "Katar (Doha)",
     "hookTr": "Doha / Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Qatar Chamber (غرفة قطر)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Qatar Chamber (غرفة قطر)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 48
   },
   {
     "id": "real-250",
@@ -11215,7 +11456,10 @@
         "label": "Saudi-Turkish Business Forum Istanbul Report",
         "url": "https://maaal.com/news/details/%D9%85%D9%84%D8%AA%D9%82%D9%89-%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D8%A7%D9%84%D8%AA%D8%B1%D9%83%D9%8A-%D9%85%D8%B4%D8%A7%D8%B1%D9%83%D8%A9-450/"
       },
-      "https://fsc.org.sa/contact/contact-us"
+      {
+        "label": "fsc.org.sa",
+        "url": "https://fsc.org.sa/contact/contact-us"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 6 Genişleme (agent6a_arab_fintech.json)",
@@ -11227,7 +11471,8 @@
     "originLng": 46.6753,
     "originHub": "Suudi Arabistan",
     "hookTr": "Istanbul / Riyadh organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Federation of Saudi Chambers (اتحاد الغرف السعودية — FSC)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Federation of Saudi Chambers (اتحاد الغرف السعودية — FSC)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 76
   },
   {
     "id": "real-252",
@@ -11286,7 +11531,8 @@
     "originLng": 35.5018,
     "originHub": "Lübnan",
     "hookTr": "Beirut / Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Chamber of Commerce, Industry and Agriculture of Beirut & Mount Lebanon (CCIA-BML)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Chamber of Commerce, Industry and Agriculture of Beirut & Mount Lebanon (CCIA-BML)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 63
   },
   {
     "id": "real-253",
@@ -11345,7 +11591,8 @@
     "originLng": 35.9284,
     "originHub": "Ürdün (Amman)",
     "hookTr": "Amman / Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Amman Chamber of Industry (غرفة صناعة عمان — ACI)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Amman Chamber of Industry (غرفة صناعة عمان — ACI)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 51
   },
   {
     "id": "real-255",
@@ -11404,7 +11651,8 @@
     "originLng": 35.9284,
     "originHub": "Ürdün (Amman)",
     "hookTr": "Amman / Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Iraqi Business Council (مجلس الأعمال العراقي — IBC)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Iraqi Business Council (مجلس الأعمال العراقي — IBC)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 63
   },
   {
     "id": "real-263",
@@ -11463,7 +11711,8 @@
     "originLng": 46.6753,
     "originHub": "Suudi Arabistan",
     "hookTr": "Riyadh / Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Zid (زد — Al-Qudrah Al-Taqniyah)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Zid (زد — Al-Qudrah Al-Taqniyah)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 51
   },
   {
     "id": "real-265",
@@ -11511,7 +11760,10 @@
         "label": "Tap Payments LinkedIn",
         "url": "https://www.linkedin.com/company/tap-payments/"
       },
-      "https://support.tap.company/en/support/solutions/articles/153000140317-individual-and-corporate-accounts"
+      {
+        "label": "support.tap.company",
+        "url": "https://support.tap.company/en/support/solutions/articles/153000140317-individual-and-corporate-accounts"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 6 Genişleme (agent6a_arab_fintech.json)",
@@ -11523,7 +11775,8 @@
     "originLng": 47.9774,
     "originHub": "Kuveyt",
     "hookTr": "Riyadh / Kuwait / Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Tap Payments (تاب للمدفوعات)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Tap Payments (تاب للمدفوعات)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 75
   },
   {
     "id": "real-266",
@@ -11575,7 +11828,10 @@
         "label": "Zawya Bank Nizwa Report",
         "url": "https://www.zawya.com/en/capital-markets/equities/omans-bank-nizwa-proposes-alizz-merger-ominvest-to-take-20-stake-395554"
       },
-      "https://www.banknizwa.om/en/contact/contact-us"
+      {
+        "label": "banknizwa.om",
+        "url": "https://www.banknizwa.om/en/contact/contact-us"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 6 Genişleme (agent6a_arab_fintech.json)",
@@ -11587,7 +11843,8 @@
     "originLng": 58.3829,
     "originHub": "Umman",
     "hookTr": "Muscat / Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Bank Nizwa (بنك نزوى)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Bank Nizwa (بنك نزوى)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 75
   },
   {
     "id": "real-267",
@@ -11635,7 +11892,10 @@
         "label": "Chari LinkedIn",
         "url": "https://www.linkedin.com/company/gochari"
       },
-      "https://chari.co/fr/contact"
+      {
+        "label": "chari.co",
+        "url": "https://chari.co/fr/contact"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 6 Genişleme (agent6a_arab_fintech.json)",
@@ -11647,7 +11907,8 @@
     "originLng": -7.5898,
     "originHub": "Fas",
     "hookTr": "Casablanca / Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Chari (Groupe Chari / chari.ma)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Chari (Groupe Chari / chari.ma)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 60
   },
   {
     "id": "real-269",
@@ -11675,7 +11936,7 @@
     "emailVerified": true,
     "whatsapp": "+9651888805",
     "altPhone": "",
-    "waBusiness": false,
+    "waBusiness": true,
     "instagram": "https://www.instagram.com/myfatoorah/",
     "tiktok": "https://www.tiktok.com/@myfatoorah",
     "facebook": "https://www.facebook.com/myfatoorah",
@@ -11695,7 +11956,10 @@
         "label": "MyFatoorah LinkedIn",
         "url": "https://www.linkedin.com/company/myfatoorah/"
       },
-      "https://www.myfatoorah.com/en/contact-us/"
+      {
+        "label": "myfatoorah.com",
+        "url": "https://www.myfatoorah.com/en/contact-us/"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 6 Genişleme (agent6a_arab_fintech.json)",
@@ -11707,7 +11971,8 @@
     "originLng": 47.9774,
     "originHub": "Kuveyt",
     "hookTr": "Kuwait / Riyadh / Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق MyFatoorah (ماي فاتورة)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق MyFatoorah (ماي فاتورة)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 72
   },
   {
     "id": "real-270",
@@ -11755,7 +12020,10 @@
         "label": "Paymob LinkedIn",
         "url": "https://www.linkedin.com/company/18057791/"
       },
-      "https://developers.paymob.com/paymob-docs/need-help"
+      {
+        "label": "developers.paymob.com",
+        "url": "https://developers.paymob.com/paymob-docs/need-help"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 6 Genişleme (agent6a_arab_fintech.json)",
@@ -11767,7 +12035,8 @@
     "originLng": 55.2708,
     "originHub": "BAE (Dubai)",
     "hookTr": "Cairo / Riyadh / Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Paymob (باي موب)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Paymob (باي موب)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 75
   },
   {
     "id": "real-010",
@@ -11825,7 +12094,8 @@
     "mapCluster": "Boğaz & Taksim Hattı",
     "originLat": 28.6139,
     "originLng": 77.209,
-    "originHub": "Hindistan"
+    "originHub": "Hindistan",
+    "completeness": 88
   },
   {
     "id": "real-011",
@@ -11864,7 +12134,10 @@
         "label": "dekongroup.com",
         "url": "https://www.dekongroup.com/en/"
       },
-      "https://www.dekongroup.com/en/contact.asp"
+      {
+        "label": "dekongroup.com",
+        "url": "https://www.dekongroup.com/en/contact.asp"
+      }
     ],
     "productionNeed": "Büyük LED sahne, fuaye sponsor standları, simultane ve yabancı sağlık turizmi misafir lojistiği",
     "hookAr": "Merhaba, 20 Mart 2027'deki Longevity Reset Summit reklamınızı inceledik. Sahne LED ekranları, fuaye stant kurulumu ve uluslararası konuklar için çok dilli tercüme/konaklama desteğimizle yanınızda olmak isteriz.",
@@ -11887,12 +12160,13 @@
     "personalEmail": "",
     "tiktok": "",
     "youtube": "https://www.youtube.com/channel/UCXUKNzN-zS0o1N9SPKSPaKQ",
-    "mapLat": 41.04643,
-    "mapLng": 28.98579,
-    "mapCluster": "İstanbul Merkez / Kongre Vadisi",
+    "mapLat": 41.08543,
+    "mapLng": 29.01019,
+    "mapCluster": "Levent / Maslak İş Hattı",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 76
   },
   {
     "id": "real-112",
@@ -11951,7 +12225,8 @@
     "mapCluster": "Şişli / Mecidiyeköy",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 88
   },
   {
     "id": "real-141",
@@ -12010,7 +12285,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 24.7136,
     "originLng": 46.6753,
-    "originHub": "Suudi Arabistan"
+    "originHub": "Suudi Arabistan",
+    "completeness": 64
   },
   {
     "id": "real-149",
@@ -12058,7 +12334,10 @@
         "label": "WorldFood Istanbul Egypt Exhibitors",
         "url": "https://worldfood-istanbul.com/en/exhibitor-list"
       },
-      "https://konzept-egypt.com/contact-us/"
+      {
+        "label": "konzept-egypt.com",
+        "url": "https://konzept-egypt.com/contact-us/"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 4-5 Çoklu Ajan Keşfi (agent4_roadshow_new.json)",
@@ -12070,7 +12349,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 88
   },
   {
     "id": "real-153",
@@ -12129,7 +12409,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 50.8503,
     "originLng": 4.3517,
-    "originHub": "Belçika"
+    "originHub": "Belçika",
+    "completeness": 76
   },
   {
     "id": "real-166",
@@ -12157,7 +12438,7 @@
     "emailVerified": true,
     "whatsapp": "+905078953114",
     "altPhone": "+902126446604",
-    "waBusiness": false,
+    "waBusiness": true,
     "instagram": "https://www.instagram.com/dentsem/",
     "tiktok": "",
     "facebook": "https://www.facebook.com/DentsemDisHekimligiSurekliEgitimMerkezi",
@@ -12177,7 +12458,10 @@
         "label": "Dentsem Instagram",
         "url": "https://www.instagram.com/dentsem/"
       },
-      "https://www.dentsem.com.tr/iletisim.html"
+      {
+        "label": "dentsem.com.tr",
+        "url": "https://www.dentsem.com.tr/iletisim.html"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 4-5 Çoklu Ajan Keşfi (agent5a_arab_social.json)",
@@ -12189,7 +12473,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 88
   },
   {
     "id": "real-192",
@@ -12237,7 +12522,10 @@
         "label": "Pyunkang Yul Official Website",
         "url": "https://www.pyunkangyul.com/"
       },
-      "https://www.pyunkangyul.com/member/privacy.html"
+      {
+        "label": "pyunkangyul.com",
+        "url": "https://www.pyunkangyul.com/member/privacy.html"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 4-5 Çoklu Ajan Keşfi (agent5b_exhibitors.json)",
@@ -12249,7 +12537,8 @@
     "mapCluster": "TÜYAP / Beylikdüzü",
     "originLat": 37.5665,
     "originLng": 126.978,
-    "originHub": "Güney Kore"
+    "originHub": "Güney Kore",
+    "completeness": 100
   },
   {
     "id": "real-205",
@@ -12308,7 +12597,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 52.52,
     "originLng": 13.405,
-    "originHub": "Almanya"
+    "originHub": "Almanya",
+    "completeness": 88
   },
   {
     "id": "real-206",
@@ -12371,7 +12661,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 52.52,
     "originLng": 13.405,
-    "originHub": "Almanya"
+    "originHub": "Almanya",
+    "completeness": 100
   },
   {
     "id": "real-248",
@@ -12419,7 +12710,10 @@
         "label": "IECE Official Portal",
         "url": "https://iece.saudieng.sa/"
       },
-      "https://www.saudieng.sa/English/HelpandSupport/Contacts/Pages/default.aspx"
+      {
+        "label": "saudieng.sa",
+        "url": "https://www.saudieng.sa/English/HelpandSupport/Contacts/Pages/default.aspx"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 6 Genişleme (agent6a_arab_fintech.json)",
@@ -12431,7 +12725,8 @@
     "originLng": 46.6753,
     "originHub": "Suudi Arabistan",
     "hookTr": "Riyadh Front Exhibition & Conference Center, Riyadh, Saudi Arabia organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Saudi Council of Engineers (الهيئة السعودية للمهندسين)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Saudi Council of Engineers (الهيئة السعودية للمهندسين)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 64
   },
   {
     "id": "real-311",
@@ -12490,7 +12785,8 @@
     "originLng": -74.006,
     "originHub": "ABD",
     "hookTr": "Wyndham Grand İstanbul Levent Hotel & Conference Center, Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Aircraft Rescue & Fire Fighting Working Group (ARFFWG / International Aviation ARFF Conference) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Aircraft Rescue & Fire Fighting Working Group (ARFFWG / International Aviation ARFF Conference) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 100
   },
   {
     "id": "real-339",
@@ -12549,7 +12845,8 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "hookTr": "Istanbul Expo Center (İFM) & seasonal dealer launches organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Alfasa (Alfasa Tekstil) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Alfasa (Alfasa Tekstil) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 100
   },
   {
     "id": "real-343",
@@ -12608,7 +12905,8 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "hookTr": "TÜYAP Hall 8 Booth 820 organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Alkusa Home Koltuk Mobilya team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Alkusa Home Koltuk Mobilya team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 100
   },
   {
     "id": "real-035",
@@ -12662,7 +12960,8 @@
     "mapCluster": "Boğaz & Taksim Hattı",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 82
   },
   {
     "id": "real-055",
@@ -12720,7 +13019,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 40.7128,
     "originLng": -74.006,
-    "originHub": "ABD"
+    "originHub": "ABD",
+    "completeness": 88
   },
   {
     "id": "real-088",
@@ -12778,7 +13078,8 @@
     "mapCluster": "Kongre Vadisi / Bomonti",
     "originLat": 47.3769,
     "originLng": 8.5417,
-    "originHub": "İsviçre"
+    "originHub": "İsviçre",
+    "completeness": 76
   },
   {
     "id": "real-089",
@@ -12832,7 +13133,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 45.5017,
     "originLng": -73.5673,
-    "originHub": "Kanada"
+    "originHub": "Kanada",
+    "completeness": 82
   },
   {
     "id": "real-090",
@@ -12894,7 +13196,8 @@
     "mapCluster": "Levent / Maslak İş Hattı",
     "originLat": 52.52,
     "originLng": 13.405,
-    "originHub": "Almanya"
+    "originHub": "Almanya",
+    "completeness": 88
   },
   {
     "id": "real-091",
@@ -12952,7 +13255,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 47.3769,
     "originLng": 8.5417,
-    "originHub": "İsviçre"
+    "originHub": "İsviçre",
+    "completeness": 76
   },
   {
     "id": "real-288",
@@ -13011,7 +13315,8 @@
     "originLng": 55.2708,
     "originHub": "BAE (Dubai)",
     "hookTr": "Çırağan Palace Kempinski / Mandarin Oriental Bosphorus / Tersane Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Binghatti (Binghatti Developers)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Binghatti (Binghatti Developers)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 88
   },
   {
     "id": "real-012",
@@ -13069,7 +13374,8 @@
     "mapCluster": "Boğaz & Taksim Hattı",
     "originLat": 28.6139,
     "originLng": 77.209,
-    "originHub": "Hindistan"
+    "originHub": "Hindistan",
+    "completeness": 73
   },
   {
     "id": "real-093",
@@ -13102,7 +13408,10 @@
         "label": "Power Root İletişim",
         "url": "https://powerroot.com.my/contact/"
       },
-      "https://www.youtube.com/powerrootmsia"
+      {
+        "label": "youtube.com",
+        "url": "https://www.youtube.com/powerrootmsia"
+      }
     ],
     "productionNeed": "Fuar medya çekimi, Arapça/Türkçe tercüman ve otel toplantı salonu",
     "hookAr": "Hello Power Root / Alicafé Team, welcome to Istanbul for WorldFood (Hall 3, Stand 3513). Royal MICE supports international exhibitors with media coverage, translators, and VIP buyer dinners.",
@@ -13128,7 +13437,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 3.139,
     "originLng": 101.6869,
-    "originHub": "Malezya"
+    "originHub": "Malezya",
+    "completeness": 76
   },
   {
     "id": "real-013",
@@ -13190,7 +13500,8 @@
     "mapCluster": "Levent / Maslak İş Hattı",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 76
   },
   {
     "id": "real-014",
@@ -13252,7 +13563,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 32.8872,
     "originLng": 13.1913,
-    "originHub": "Libya"
+    "originHub": "Libya",
+    "completeness": 76
   },
   {
     "id": "real-056",
@@ -13318,7 +13630,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 47.3769,
     "originLng": 8.5417,
-    "originHub": "İsviçre"
+    "originHub": "İsviçre",
+    "completeness": 76
   },
   {
     "id": "real-094",
@@ -13380,7 +13693,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 51.5072,
     "originLng": -0.1276,
-    "originHub": "İngiltere"
+    "originHub": "İngiltere",
+    "completeness": 88
   },
   {
     "id": "real-095",
@@ -13417,7 +13731,10 @@
         "label": "escl.org",
         "url": "https://www.escl.org/"
       },
-      "https://www.escl.org/contact/contact_escl"
+      {
+        "label": "escl.org",
+        "url": "https://www.escl.org/contact/contact_escl"
+      }
     ],
     "productionNeed": "Otel konferans salonu AV/LED, simultane çeviri ve Avrupalı hukukçular için gala/Boğaz yemeği",
     "hookAr": "Hello Roberto & Yasemin, following the back-to-back success of ESCL in Istanbul (2023 & 2026), Royal MICE can handle full hotel production, AV, and VIP dinners for future workshops.",
@@ -13443,7 +13760,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 52.52,
     "originLng": 13.405,
-    "originHub": "Almanya"
+    "originHub": "Almanya",
+    "completeness": 76
   },
   {
     "id": "real-133",
@@ -13502,7 +13820,8 @@
     "mapCluster": "Boğaz & Taksim Hattı",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 88
   },
   {
     "id": "real-134",
@@ -13561,7 +13880,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 52.52,
     "originLng": 13.405,
-    "originHub": "Almanya"
+    "originHub": "Almanya",
+    "completeness": 88
   },
   {
     "id": "real-182",
@@ -13589,7 +13909,7 @@
     "emailVerified": true,
     "whatsapp": "+447999958569",
     "altPhone": "+447999958569",
-    "waBusiness": false,
+    "waBusiness": true,
     "instagram": "https://www.instagram.com/eptce",
     "tiktok": "",
     "facebook": "https://www.facebook.com/eptce",
@@ -13620,7 +13940,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 25.2048,
     "originLng": 55.2708,
-    "originHub": "BAE (Dubai)"
+    "originHub": "BAE (Dubai)",
+    "completeness": 75
   },
   {
     "id": "real-200",
@@ -13679,7 +14000,8 @@
     "mapCluster": "TÜYAP / Beylikdüzü",
     "originLat": 52.52,
     "originLng": 13.405,
-    "originHub": "Almanya"
+    "originHub": "Almanya",
+    "completeness": 88
   },
   {
     "id": "real-201",
@@ -13738,7 +14060,8 @@
     "mapCluster": "TÜYAP / Beylikdüzü",
     "originLat": 52.52,
     "originLng": 13.405,
-    "originHub": "Almanya"
+    "originHub": "Almanya",
+    "completeness": 88
   },
   {
     "id": "real-202",
@@ -13797,7 +14120,8 @@
     "mapCluster": "TÜYAP / Beylikdüzü",
     "originLat": 52.52,
     "originLng": 13.405,
-    "originHub": "Almanya"
+    "originHub": "Almanya",
+    "completeness": 88
   },
   {
     "id": "real-211",
@@ -13856,7 +14180,8 @@
     "mapCluster": "Kongre Vadisi / Bomonti",
     "originLat": 47.3769,
     "originLng": 8.5417,
-    "originHub": "İsviçre"
+    "originHub": "İsviçre",
+    "completeness": 88
   },
   {
     "id": "real-256",
@@ -13904,7 +14229,10 @@
         "label": "Basrah Chamber Instagram",
         "url": "https://www.instagram.com/basrahchamber/"
       },
-      "https://basrachamber.iq/%d8%aa%d9%88%d8%a7%d8%b5%d9%84-%d9%85%d8%b9%d9%86%d8%a7/"
+      {
+        "label": "basrachamber.iq",
+        "url": "https://basrachamber.iq/%d8%aa%d9%88%d8%a7%d8%b5%d9%84-%d9%85%d8%b9%d9%86%d8%a7/"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 6 Genişleme (agent6a_arab_fintech.json)",
@@ -13916,7 +14244,8 @@
     "originLng": 44.3661,
     "originHub": "Irak",
     "hookTr": "Basrah / Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Basrah Chamber of Commerce (غرفة تجارة البصرة)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Basrah Chamber of Commerce (غرفة تجارة البصرة)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 75
   },
   {
     "id": "real-257",
@@ -13975,7 +14304,8 @@
     "originLng": 31.2357,
     "originHub": "Mısır (Kahire)",
     "hookTr": "Cairo / Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Arab Federation of Engineers (اتحاد المهندسين العرب)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Arab Federation of Engineers (اتحاد المهندسين العرب)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 75
   },
   {
     "id": "real-271",
@@ -14030,7 +14360,8 @@
     "originLng": 35.9284,
     "originHub": "Ürdün (Amman)",
     "hookTr": "Regional / Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Zarqa Chamber of Commerce (غرفة تجارة الزرقاء)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Zarqa Chamber of Commerce (غرفة تجارة الزرقاء)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 69
   },
   {
     "id": "real-324",
@@ -14089,7 +14420,8 @@
     "originLng": 13.405,
     "originHub": "Almanya",
     "hookTr": "ICC / Hilton Bomonti / Wyndham Grand Levent Istanbul (candidate host) organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello European Federation for Pharmaceutical Sciences (EUFEPS) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello European Federation for Pharmaceutical Sciences (EUFEPS) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 88
   },
   {
     "id": "real-325",
@@ -14148,7 +14480,8 @@
     "originLng": 4.3517,
     "originHub": "Belçika",
     "hookTr": "ICC / Lütfi Kırdar ICEC Istanbul (candidate host) organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello European Association of Hospital Pharmacists (EAHP) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello European Association of Hospital Pharmacists (EAHP) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 88
   },
   {
     "id": "real-347",
@@ -14207,7 +14540,8 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "hookTr": "Istanbul tech & fintech expos organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Figensoft team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Figensoft team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 100
   },
   {
     "id": "real-015",
@@ -14269,7 +14603,8 @@
     "mapCluster": "TÜYAP / Beylikdüzü",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 88
   },
   {
     "id": "real-115",
@@ -14328,7 +14663,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 88
   },
   {
     "id": "real-185",
@@ -14387,7 +14723,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 40.7128,
     "originLng": -74.006,
-    "originHub": "ABD"
+    "originHub": "ABD",
+    "completeness": 51
   },
   {
     "id": "real-193",
@@ -14435,7 +14772,10 @@
         "label": "Astra Make-Up Official Website",
         "url": "https://en.astramakeup.com/en-row"
       },
-      "https://www.instagram.com/astramakeupofficial/"
+      {
+        "label": "instagram.com",
+        "url": "https://www.instagram.com/astramakeupofficial/"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 4-5 Çoklu Ajan Keşfi (agent5b_exhibitors.json)",
@@ -14447,7 +14787,8 @@
     "mapCluster": "TÜYAP / Beylikdüzü",
     "originLat": 45.4642,
     "originLng": 9.19,
-    "originHub": "İtalya"
+    "originHub": "İtalya",
+    "completeness": 88
   },
   {
     "id": "real-194",
@@ -14495,7 +14836,10 @@
         "label": "Diego Dalla Palma Professional Official Website",
         "url": "https://diegodallapalmapro.com/"
       },
-      "https://diegodallapalmapro.com/privacy-it.pdf"
+      {
+        "label": "diegodallapalmapro.com",
+        "url": "https://diegodallapalmapro.com/privacy-it.pdf"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 4-5 Çoklu Ajan Keşfi (agent5b_exhibitors.json)",
@@ -14507,7 +14851,8 @@
     "mapCluster": "TÜYAP / Beylikdüzü",
     "originLat": 45.4642,
     "originLng": 9.19,
-    "originHub": "İtalya"
+    "originHub": "İtalya",
+    "completeness": 88
   },
   {
     "id": "real-209",
@@ -14566,7 +14911,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 41.3874,
     "originLng": 2.1686,
-    "originHub": "İspanya"
+    "originHub": "İspanya",
+    "completeness": 76
   },
   {
     "id": "real-057",
@@ -14624,7 +14970,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 28.6139,
     "originLng": 77.209,
-    "originHub": "Hindistan"
+    "originHub": "Hindistan",
+    "completeness": 76
   },
   {
     "id": "real-059",
@@ -14682,7 +15029,8 @@
     "mapCluster": "Şişli / Mecidiyeköy",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 88
   },
   {
     "id": "real-096",
@@ -14744,7 +15092,8 @@
     "mapCluster": "Boğaz / Beşiktaş",
     "originLat": 45.4642,
     "originLng": 9.19,
-    "originHub": "İtalya"
+    "originHub": "İtalya",
+    "completeness": 76
   },
   {
     "id": "real-097",
@@ -14798,7 +15147,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 40.7128,
     "originLng": -74.006,
-    "originHub": "ABD"
+    "originHub": "ABD",
+    "completeness": 70
   },
   {
     "id": "real-285",
@@ -14857,7 +15207,8 @@
     "originLng": 55.2708,
     "originHub": "BAE (Dubai)",
     "hookTr": "Mandarin Oriental Bosphorus / Raffles Istanbul / Four Seasons Bosphorus organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Aldar Properties، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Aldar Properties، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 88
   },
   {
     "id": "real-291",
@@ -14916,7 +15267,8 @@
     "originLng": -0.1276,
     "originHub": "İngiltere",
     "hookTr": "Nişantaşı Luxury Venues / St. Regis Istanbul / Mandarin Oriental Bosphorus organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Golden Investments team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Golden Investments team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 100
   },
   {
     "id": "real-293",
@@ -14975,7 +15327,8 @@
     "originLng": 55.2708,
     "originHub": "BAE (Dubai)",
     "hookTr": "Yenikapı Avrasya Show & Art Center / Lütfi Kırdar ICEC / Bosphorus Hotels organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Emirates Franchise Association (EFA)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Emirates Franchise Association (EFA)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 88
   },
   {
     "id": "real-016",
@@ -15014,7 +15367,10 @@
         "label": "ifco.com.tr",
         "url": "https://www.ifco.com.tr/fair/contact"
       },
-      "https://www.itkib.org.tr/tr/iletisim-iletisim-bilgileri.html"
+      {
+        "label": "itkib.org.tr",
+        "url": "https://www.itkib.org.tr/tr/iletisim-iletisim-bilgileri.html"
+      }
     ],
     "productionNeed": "Defile/podyum LED ekran, sahne ses-ışık, trend alanı dekorasyonu ve katılımcı stantları",
     "hookAr": "Merhaba, 3–6 Şubat 2027 IFCO fuarı için podyum LED ekran, sahne/ışık ve yabancı alım heyetleri konaklama desteği konusunda Royal MICE çözümlerimizi paylaşmak isteriz.",
@@ -15037,12 +15393,13 @@
     "personalEmail": "",
     "tiktok": "",
     "xAccount": "",
-    "mapLat": 41.0429,
-    "mapLng": 28.98189,
-    "mapCluster": "İstanbul Merkez / Kongre Vadisi",
+    "mapLat": 41.0099,
+    "mapLng": 28.81539,
+    "mapCluster": "İFM / Basın Ekspres",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 88
   },
   {
     "id": "real-101",
@@ -15100,7 +15457,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 40.4093,
     "originLng": 49.8671,
-    "originHub": "Azerbaycan"
+    "originHub": "Azerbaycan",
+    "completeness": 76
   },
   {
     "id": "real-102",
@@ -15162,7 +15520,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": -6.2088,
     "originLng": 106.8456,
-    "originHub": "Endonezya"
+    "originHub": "Endonezya",
+    "completeness": 76
   },
   {
     "id": "real-197",
@@ -15214,7 +15573,10 @@
         "label": "Nuon Medical Contact",
         "url": "https://www.nuonmedical.com/contact-us"
       },
-      "https://www.cosmetorium.es/en/exhibitor/nuon-llc-2/"
+      {
+        "label": "cosmetorium.es",
+        "url": "https://www.cosmetorium.es/en/exhibitor/nuon-llc-2/"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 4-5 Çoklu Ajan Keşfi (agent5b_exhibitors.json)",
@@ -15226,7 +15588,8 @@
     "mapCluster": "TÜYAP / Beylikdüzü",
     "originLat": 40.7128,
     "originLng": -74.006,
-    "originHub": "ABD"
+    "originHub": "ABD",
+    "completeness": 88
   },
   {
     "id": "real-036",
@@ -15284,7 +15647,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 76
   },
   {
     "id": "real-061",
@@ -15342,7 +15706,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 88
   },
   {
     "id": "real-099",
@@ -15396,7 +15761,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 50.8503,
     "originLng": 4.3517,
-    "originHub": "Belçika"
+    "originHub": "Belçika",
+    "completeness": 58
   },
   {
     "id": "real-100",
@@ -15458,7 +15824,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 45.5017,
     "originLng": -73.5673,
-    "originHub": "Kanada"
+    "originHub": "Kanada",
+    "completeness": 76
   },
   {
     "id": "real-298",
@@ -15517,7 +15884,8 @@
     "originLng": 55.2708,
     "originHub": "BAE (Dubai)",
     "hookTr": "Yenikapı Avrasya Show & Art Center (Bayim Olur Musun Oct 14–17, 2027) organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Ice Station، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Ice Station، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 76
   },
   {
     "id": "real-017",
@@ -15575,7 +15943,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 47.4979,
     "originLng": 19.0402,
-    "originHub": "Macaristan"
+    "originHub": "Macaristan",
+    "completeness": 88
   },
   {
     "id": "real-018",
@@ -15641,7 +16010,8 @@
     "mapCluster": "Levent / Maslak İş Hattı",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 76
   },
   {
     "id": "real-109",
@@ -15700,7 +16070,8 @@
     "mapCluster": "Kongre Vadisi / Harbiye",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 75
   },
   {
     "id": "real-110",
@@ -15771,7 +16142,8 @@
     "mapCluster": "Boğaz / Beşiktaş",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 88
   },
   {
     "id": "real-340",
@@ -15799,7 +16171,7 @@
     "emailVerified": true,
     "whatsapp": "+905336020119",
     "altPhone": "+90 212 220 80 80",
-    "waBusiness": false,
+    "waBusiness": true,
     "instagram": "https://www.instagram.com/balizzatr/",
     "tiktok": "https://www.tiktok.com/@balizzalaleli",
     "facebook": "https://www.facebook.com/p/BALIZZA-100046628755702/",
@@ -15819,7 +16191,10 @@
         "label": "Balizza Official Instagram",
         "url": "https://www.instagram.com/balizzatr/"
       },
-      "https://balizza.it/en/contact"
+      {
+        "label": "balizza.it",
+        "url": "https://balizza.it/en/contact"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 6 Genişleme (agent6d_social_tech.json)",
@@ -15831,7 +16206,8 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "hookTr": "Istanbul Expo Center (İFM) & Laleli/Şişli private fashion shows organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Balizza (Balizza Textile Ltd.) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Balizza (Balizza Textile Ltd.) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 100
   },
   {
     "id": "real-342",
@@ -15879,7 +16255,10 @@
         "label": "IIFF 2027 Exhibitor Directory",
         "url": "https://www.istanbulfurniturefair.com/en/brands"
       },
-      "https://www.adoremobilya.com/"
+      {
+        "label": "adoremobilya.com",
+        "url": "https://www.adoremobilya.com/"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 6 Genişleme (agent6d_social_tech.json)",
@@ -15891,7 +16270,8 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "hookTr": "Istanbul Expo Center (İFM) Hall 8 Booth 832 organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Adore Mobilya San. ve Dış Tic. A.Ş. team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Adore Mobilya San. ve Dış Tic. A.Ş. team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 88
   },
   {
     "id": "real-353",
@@ -15950,7 +16330,8 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "hookTr": "Teknopark İstanbul Turgut Özal Etkinlik Merkezi & Istanbul defense/deep-tech summits organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Teknopark İstanbul team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Teknopark İstanbul team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 88
   },
   {
     "id": "real-037",
@@ -16012,7 +16393,8 @@
     "mapCluster": "Kongre Vadisi / Harbiye",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 88
   },
   {
     "id": "real-062",
@@ -16070,7 +16452,8 @@
     "mapCluster": "Levent / Maslak İş Hattı",
     "originLat": 47.4979,
     "originLng": 19.0402,
-    "originHub": "Macaristan"
+    "originHub": "Macaristan",
+    "completeness": 88
   },
   {
     "id": "real-063",
@@ -16132,7 +16515,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 51.5072,
     "originLng": -0.1276,
-    "originHub": "İngiltere"
+    "originHub": "İngiltere",
+    "completeness": 61
   },
   {
     "id": "real-103",
@@ -16190,7 +16574,8 @@
     "mapCluster": "Tarihi Yarımada / Fatih",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 76
   },
   {
     "id": "real-127",
@@ -16249,7 +16634,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 25.2854,
     "originLng": 51.531,
-    "originHub": "Katar (Doha)"
+    "originHub": "Katar (Doha)",
+    "completeness": 61
   },
   {
     "id": "real-204",
@@ -16308,7 +16694,8 @@
     "mapCluster": "TÜYAP / Beylikdüzü",
     "originLat": 54.6872,
     "originLng": 25.2797,
-    "originHub": "Litvanya"
+    "originHub": "Litvanya",
+    "completeness": 85
   },
   {
     "id": "real-215",
@@ -16367,7 +16754,8 @@
     "mapCluster": "Kongre Vadisi / Bomonti",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 73
   },
   {
     "id": "real-286",
@@ -16430,7 +16818,8 @@
     "originLng": 55.2708,
     "originHub": "BAE (Dubai)",
     "hookTr": "Mandarin Oriental Bosphorus / Çırağan Palace Kempinski / Tersane Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق ADPIC (Abu Dhabi Projects and Infrastructure Centre)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق ADPIC (Abu Dhabi Projects and Infrastructure Centre)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 88
   },
   {
     "id": "real-292",
@@ -16489,7 +16878,8 @@
     "originLng": 55.2708,
     "originHub": "BAE (Dubai)",
     "hookTr": "Mandarin Oriental Bosphorus / Four Seasons Bosphorus / Conrad Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق NAS Luxury Real Estate LLC، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق NAS Luxury Real Estate LLC، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 76
   },
   {
     "id": "real-334",
@@ -16517,7 +16907,7 @@
     "emailVerified": false,
     "whatsapp": "+213676712546",
     "altPhone": "",
-    "waBusiness": false,
+    "waBusiness": true,
     "instagram": "https://www.instagram.com/blanbleu_cosmetic/",
     "tiktok": "https://www.tiktok.com/@blanbleu_cosmatic",
     "facebook": "https://www.facebook.com/people/BlanBleu-Cosmatic/100063830144482/",
@@ -16548,7 +16938,8 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "hookTr": "Istanbul boutique hotel masterclass & brand launch events organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق BlanBleu Cosmetic، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق BlanBleu Cosmetic، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 73
   },
   {
     "id": "real-019",
@@ -16610,7 +17001,8 @@
     "mapCluster": "Boğaz & Taksim Hattı",
     "originLat": 48.8566,
     "originLng": 2.3522,
-    "originHub": "Fransa"
+    "originHub": "Fransa",
+    "completeness": 64
   },
   {
     "id": "real-020",
@@ -16672,7 +17064,8 @@
     "mapCluster": "Anadolu Yakası / Kadıköy",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 88
   },
   {
     "id": "real-065",
@@ -16742,7 +17135,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 30.0444,
     "originLng": 31.2357,
-    "originHub": "Mısır (Kahire)"
+    "originHub": "Mısır (Kahire)",
+    "completeness": 88
   },
   {
     "id": "real-302",
@@ -16790,7 +17184,10 @@
         "label": "CME Supermarket Turkiye 2027 Listing",
         "url": "https://www.cmesupermarket.com/turkiye/2027"
       },
-      "https://picsymposium.com/"
+      {
+        "label": "picsymposium.com",
+        "url": "https://picsymposium.com/"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 6 Genişleme (agent6c_global_congress.json)",
@@ -16802,7 +17199,8 @@
     "originLng": -74.006,
     "originHub": "ABD",
     "hookTr": "Wyndham Grand İstanbul Levent Hotel & Conference Center organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Pediatric and Congenital Interventional Cardiovascular Society (PICS Society) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Pediatric and Congenital Interventional Cardiovascular Society (PICS Society) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 100
   },
   {
     "id": "real-305",
@@ -16850,7 +17248,10 @@
         "label": "CME Supermarket Turkiye 2027 Listing",
         "url": "https://www.cmesupermarket.com/turkiye/2027"
       },
-      "https://apps.aaem.org/aaem18/contact-us"
+      {
+        "label": "apps.aaem.org",
+        "url": "https://apps.aaem.org/aaem18/contact-us"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 6 Genişleme (agent6c_global_congress.json)",
@@ -16858,11 +17259,12 @@
     "mapLat": 41.04188,
     "mapLng": 28.98608,
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
-    "originLat": 40.7128,
-    "originLng": -74.006,
-    "originHub": "ABD",
+    "originLat": 51.5072,
+    "originLng": -0.1276,
+    "originHub": "İngiltere",
     "hookTr": "Istanbul, Türkiye (Hosted with Bezmialem Vakıf University & Turkish College of Emergency Medicine) organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello American Academy of Emergency Medicine / Mediterranean Academy of Emergency Medicine (AAEM / MAEM — MEMC 2027) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello American Academy of Emergency Medicine / Mediterranean Academy of Emergency Medicine (AAEM / MAEM — MEMC 2027) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 100
   },
   {
     "id": "real-038",
@@ -16920,7 +17322,8 @@
     "mapCluster": "Anadolu Yakası / Kadıköy",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 76
   },
   {
     "id": "real-064",
@@ -16978,7 +17381,8 @@
     "mapCluster": "Levent / Maslak İş Hattı",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 88
   },
   {
     "id": "real-171",
@@ -17037,7 +17441,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 51
   },
   {
     "id": "real-172",
@@ -17085,7 +17490,10 @@
         "label": "InJasmine Arabic Clinic",
         "url": "https://injasmine.com/ar"
       },
-      "https://injasmine.com/ar/about"
+      {
+        "label": "injasmine.com",
+        "url": "https://injasmine.com/ar/about"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 4-5 Çoklu Ajan Keşfi (agent5a_arab_social.json)",
@@ -17097,7 +17505,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 75
   },
   {
     "id": "real-199",
@@ -17156,7 +17565,8 @@
     "mapCluster": "TÜYAP / Beylikdüzü",
     "originLat": 52.52,
     "originLng": 13.405,
-    "originHub": "Almanya"
+    "originHub": "Almanya",
+    "completeness": 88
   },
   {
     "id": "real-280",
@@ -17215,7 +17625,8 @@
     "originLng": -0.1276,
     "originHub": "İngiltere",
     "hookTr": "Çırağan Palace Kempinski / Four Seasons Bosphorus / Mandarin Oriental Bosphorus organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Henley & Partners team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Henley & Partners team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 76
   },
   {
     "id": "real-299",
@@ -17274,7 +17685,8 @@
     "originLng": 4.9041,
     "originHub": "Hollanda",
     "hookTr": "Yenikapı Avrasya Show & Art Center (Bayim Olur Musun Oct 14–17, 2027) / Istanbul Malls organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello YoYo! Fresh Tea Bar team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello YoYo! Fresh Tea Bar team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 76
   },
   {
     "id": "real-337",
@@ -17333,7 +17745,8 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "hookTr": "Istanbul luxury hotel ballrooms organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Müberya Sağlam Professional Make Up Studio team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Müberya Sağlam Professional Make Up Studio team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 88
   },
   {
     "id": "real-021",
@@ -17399,7 +17812,8 @@
     "mapCluster": "Levent / Maslak İş Hattı",
     "originLat": 40.4093,
     "originLng": 49.8671,
-    "originHub": "Azerbaycan"
+    "originHub": "Azerbaycan",
+    "completeness": 76
   },
   {
     "id": "real-039",
@@ -17457,7 +17871,8 @@
     "mapCluster": "Levent / Maslak İş Hattı",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 76
   },
   {
     "id": "real-152",
@@ -17516,7 +17931,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 21.0278,
     "originLng": 105.8342,
-    "originHub": "Vietnam"
+    "originHub": "Vietnam",
+    "completeness": 49
   },
   {
     "id": "real-154",
@@ -17575,7 +17991,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 50.8503,
     "originLng": 4.3517,
-    "originHub": "Belçika"
+    "originHub": "Belçika",
+    "completeness": 64
   },
   {
     "id": "real-155",
@@ -17623,7 +18040,10 @@
         "label": "Balta Group Official Website",
         "url": "https://www.baltagroup.com/"
       },
-      "https://www.linkedin.com/company/baltagroup"
+      {
+        "label": "linkedin.com",
+        "url": "https://www.linkedin.com/company/baltagroup"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 4-5 Çoklu Ajan Keşfi (agent4_roadshow_new.json)",
@@ -17635,7 +18055,8 @@
     "mapCluster": "İFM / Ataköy / Havalimanı",
     "originLat": 50.8503,
     "originLng": 4.3517,
-    "originHub": "Belçika"
+    "originHub": "Belçika",
+    "completeness": 76
   },
   {
     "id": "real-066",
@@ -17693,7 +18114,8 @@
     "mapCluster": "Anadolu Doğu / Teknokent",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 76
   },
   {
     "id": "real-290",
@@ -17752,7 +18174,8 @@
     "originLng": -0.1276,
     "originHub": "İngiltere",
     "hookTr": "St. Regis Istanbul (Nişantaşı) / Mandarin Oriental Bosphorus / Fairmont Quasar organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello London Square team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello London Square team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 100
   },
   {
     "id": "real-111",
@@ -17800,7 +18223,10 @@
         "label": "About AGS",
         "url": "https://appgrowthsummit.com/about-app-growth-summit/"
       },
-      "https://www.facebook.com/AppGrowthSummit/"
+      {
+        "label": "facebook.com",
+        "url": "https://www.facebook.com/AppGrowthSummit/"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 4-5 Çoklu Ajan Keşfi (agent2_arab_new.json)",
@@ -17812,7 +18238,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 40.7128,
     "originLng": -74.006,
-    "originHub": "ABD"
+    "originHub": "ABD",
+    "completeness": 36
   },
   {
     "id": "real-308",
@@ -17860,7 +18287,10 @@
         "label": "CME Supermarket Turkiye 2027 Listing",
         "url": "https://www.cmesupermarket.com/turkiye/2027"
       },
-      "https://www.asdp.ai/contact"
+      {
+        "label": "asdp.ai",
+        "url": "https://www.asdp.ai/contact"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 6 Genişleme (agent6c_global_congress.json)",
@@ -17872,7 +18302,8 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "hookTr": "Istanbul, Türkiye organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Asian Society of Digital Pathology (ASDP) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Asian Society of Digital Pathology (ASDP) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 75
   },
   {
     "id": "real-135",
@@ -17931,7 +18362,8 @@
     "mapCluster": "Boğaz & Taksim Hattı",
     "originLat": 40.7128,
     "originLng": -74.006,
-    "originHub": "ABD"
+    "originHub": "ABD",
+    "completeness": 76
   },
   {
     "id": "real-136",
@@ -17994,7 +18426,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 40.7128,
     "originLng": -74.006,
-    "originHub": "ABD"
+    "originHub": "ABD",
+    "completeness": 76
   },
   {
     "id": "real-198",
@@ -18053,7 +18486,8 @@
     "mapCluster": "TÜYAP / Beylikdüzü",
     "originLat": 52.52,
     "originLng": 13.405,
-    "originHub": "Almanya"
+    "originHub": "Almanya",
+    "completeness": 76
   },
   {
     "id": "real-203",
@@ -18112,7 +18546,8 @@
     "mapCluster": "TÜYAP / Beylikdüzü",
     "originLat": 22.3193,
     "originLng": 114.1694,
-    "originHub": "Hong Kong / Çin"
+    "originHub": "Hong Kong / Çin",
+    "completeness": 76
   },
   {
     "id": "real-214",
@@ -18160,7 +18595,10 @@
         "label": "Collinson Group Contact Page",
         "url": "https://www.collinsongroup.com/en-GB/contact"
       },
-      "https://www.collinsongroup.com/en-GB/privacy-notice"
+      {
+        "label": "collinsongroup.com",
+        "url": "https://www.collinsongroup.com/en-GB/privacy-notice"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 4-5 Çoklu Ajan Keşfi (agent5b_exhibitors.json)",
@@ -18172,7 +18610,8 @@
     "mapCluster": "Levent / Maslak İş Hattı",
     "originLat": 51.5072,
     "originLng": -0.1276,
-    "originHub": "İngiltere"
+    "originHub": "İngiltere",
+    "completeness": 88
   },
   {
     "id": "real-024",
@@ -18234,7 +18673,8 @@
     "mapCluster": "Boğaz / Beşiktaş",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 76
   },
   {
     "id": "real-274",
@@ -18293,7 +18733,8 @@
     "originLng": 8.5417,
     "originHub": "İsviçre",
     "hookTr": "The Peninsula Istanbul / Mandarin Oriental Bosphorus / Tersane Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Hublot (Hublot SA) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Hublot (Hublot SA) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 88
   },
   {
     "id": "real-275",
@@ -18321,7 +18762,7 @@
     "emailVerified": true,
     "whatsapp": "+33148019696",
     "altPhone": "+33 1 78 42 12 32",
-    "waBusiness": false,
+    "waBusiness": true,
     "instagram": "https://www.instagram.com/messika/",
     "tiktok": "https://www.tiktok.com/@messika",
     "facebook": "https://www.facebook.com/MessikaJewelry/",
@@ -18341,7 +18782,10 @@
         "label": "Horeca Trend Fairmont Quasar × Messika Lighting Ceremony",
         "url": "https://www.horecatrend.com/2026/11/30/fairmont-quasar-istanbul-messika-ile-lighting-ceremony-duzenledi/"
       },
-      "https://www.messika.com/en/contact"
+      {
+        "label": "messika.com",
+        "url": "https://www.messika.com/en/contact"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 6 Genişleme (agent6b_luxury_gala.json)",
@@ -18353,7 +18797,8 @@
     "originLng": 2.3522,
     "originHub": "Fransa",
     "hookTr": "Fairmont Quasar Istanbul / Mandarin Oriental Bosphorus / Çırağan Palace Kempinski organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Messika (Messika Paris) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Messika (Messika Paris) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 100
   },
   {
     "id": "real-276",
@@ -18412,7 +18857,8 @@
     "originLng": 4.3517,
     "originHub": "Belçika",
     "hookTr": "Istanbul Expo Center (İFM) / Hilton Istanbul Bakırköy / Hyatt Regency Ataköy organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello HRD Antwerp team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello HRD Antwerp team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 88
   },
   {
     "id": "real-277",
@@ -18471,7 +18917,8 @@
     "originLng": 9.19,
     "originHub": "İtalya",
     "hookTr": "Istanbul Expo Center (İFM) / 5-Star Airport & Bosphorus Hotels organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello SISMA S.p.A. team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello SISMA S.p.A. team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 88
   },
   {
     "id": "real-279",
@@ -18530,7 +18977,8 @@
     "originLng": 9.19,
     "originHub": "İtalya",
     "hookTr": "Istanbul Expo Center (İFM) / Nuruosmaniye / Bosphorus VIP Showrooms organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Fiore d'Oro Italy (Fiore D'oro İtaly Ltd.Şti.) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Fiore d'Oro Italy (Fiore D'oro İtaly Ltd.Şti.) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 88
   },
   {
     "id": "real-295",
@@ -18589,7 +19037,8 @@
     "originLng": 55.2708,
     "originHub": "BAE (Dubai)",
     "hookTr": "Yenikapı Avrasya Show & Art Center / Istanbul Coffee & Franchise Expos organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق The Q Lab (The QLab Café / INDEX Holding)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق The Q Lab (The QLab Café / INDEX Holding)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 88
   },
   {
     "id": "real-318",
@@ -18652,7 +19101,8 @@
     "originLng": 8.5417,
     "originHub": "İsviçre",
     "hookTr": "Swissôtel The Bosphorus / ICC Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello International Team for Implantology (ITI) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello International Team for Implantology (ITI) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 88
   },
   {
     "id": "real-320",
@@ -18711,7 +19161,8 @@
     "originLng": 2.3522,
     "originHub": "Fransa",
     "hookTr": "ICC / Lütfi Kırdar ICEC Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello European Society for Vascular Surgery (ESVS) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello European Society for Vascular Surgery (ESVS) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 76
   },
   {
     "id": "real-321",
@@ -18770,7 +19221,8 @@
     "originLng": 13.405,
     "originHub": "Almanya",
     "hookTr": "ICC / Lütfi Kırdar ICEC Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello European Society for CardioVascular and Endovascular Surgery (ESCVS) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello European Society for CardioVascular and Endovascular Surgery (ESCVS) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 76
   },
   {
     "id": "real-323",
@@ -18829,7 +19281,8 @@
     "originLng": 8.5417,
     "originHub": "İsviçre",
     "hookTr": "ICC / Lütfi Kırdar ICEC / Yıldız Technical University Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello International Federation for Structural Concrete (fib) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello International Federation for Structural Concrete (fib) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 76
   },
   {
     "id": "real-350",
@@ -18888,7 +19341,8 @@
     "originLng": 13.405,
     "originHub": "Almanya",
     "hookTr": "Istanbul & EU digital health conferences organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Breathment team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Breathment team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 88
   },
   {
     "id": "real-351",
@@ -18947,7 +19401,8 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "hookTr": "Istanbul tech & e-commerce brand protection summits organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Counterfake team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Counterfake team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 88
   },
   {
     "id": "real-025",
@@ -19005,7 +19460,8 @@
     "mapCluster": "Şişli / Mecidiyeköy",
     "originLat": 41.0082,
     "originLng": 28.9784,
-    "originHub": "Türkiye (İstanbul)"
+    "originHub": "Türkiye (İstanbul)",
+    "completeness": 76
   },
   {
     "id": "real-137",
@@ -19064,7 +19520,8 @@
     "mapCluster": "İstanbul Merkez / Kongre Vadisi",
     "originLat": 40.7128,
     "originLng": -74.006,
-    "originHub": "ABD"
+    "originHub": "ABD",
+    "completeness": 76
   },
   {
     "id": "real-341",
@@ -19123,7 +19580,8 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "hookTr": "Istanbul Expo Center (İFM) — HOMETEX 2027 organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Sesli Tekstil San. ve Tic. A.Ş. team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Sesli Tekstil San. ve Tic. A.Ş. team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 88
   },
   {
     "id": "real-344",
@@ -19182,7 +19640,8 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "hookTr": "Istanbul Expo Center (İFM) & dealer summits organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Adell Armatür ve Vana Fabrikaları A.Ş. team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Adell Armatür ve Vana Fabrikaları A.Ş. team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 88
   },
   {
     "id": "real-345",
@@ -19241,7 +19700,8 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "hookTr": "Istanbul Expo Center (İFM) & annual dealer conventions organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Sanica Isı Sanayi A.Ş. / Sanica Banyo (Fatinoğlu Holding) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Sanica Isı Sanayi A.Ş. / Sanica Banyo (Fatinoğlu Holding) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 88
   },
   {
     "id": "real-348",
@@ -19300,7 +19760,8 @@
     "originLng": 49.8671,
     "originHub": "Azerbaycan",
     "hookTr": "Istanbul B2B tech summits & investor/partner days organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Odine (Odine Solutions Teknoloji A.Ş.) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Odine (Odine Solutions Teknoloji A.Ş.) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 100
   },
   {
     "id": "real-352",
@@ -19359,7 +19820,8 @@
     "originLng": 51.531,
     "originHub": "Katar (Doha)",
     "hookTr": "Istanbul mega-stages & international startup demo halls organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello İTÜ ARI Teknokent team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello İTÜ ARI Teknokent team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 88
   },
   {
     "id": "real-273",
@@ -19422,7 +19884,8 @@
     "originLng": 9.19,
     "originHub": "İtalya",
     "hookTr": "Esma Sultan Yalısı / The Peninsula Istanbul / Çırağan Palace Kempinski organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Bvlgari (Bulgari S.p.A.) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Bvlgari (Bulgari S.p.A.) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 88
   },
   {
     "id": "real-294",
@@ -19450,7 +19913,7 @@
     "emailVerified": false,
     "whatsapp": "+971501961808",
     "altPhone": "",
-    "waBusiness": false,
+    "waBusiness": true,
     "instagram": "https://www.instagram.com/thedatesfarm/",
     "tiktok": "",
     "facebook": "",
@@ -19481,7 +19944,8 @@
     "originLng": 55.2708,
     "originHub": "BAE (Dubai)",
     "hookTr": "Yenikapı Avrasya Show & Art Center / Luxury Shopping Malls & Hotel Pop-ups organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق The Dates Farm (INDEX Holding)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق The Dates Farm (INDEX Holding)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 88
   },
   {
     "id": "real-296",
@@ -19529,7 +19993,10 @@
         "label": "Bayim Olur Musun UAE-Türkiye Franchise Bridge Article",
         "url": "https://www.bayimolurmusun.com.tr/tr/haberler/franchise/bae-ile-turkiye-arasinda-franchise-ve-yatirim-koprusu"
       },
-      "https://www.snuw.com/contact"
+      {
+        "label": "snuw.com",
+        "url": "https://www.snuw.com/contact"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 6 Genişleme (agent6b_luxury_gala.json)",
@@ -19541,7 +20008,8 @@
     "originLng": 55.2708,
     "originHub": "BAE (Dubai)",
     "hookTr": "Yenikapı Avrasya Show & Art Center / Coastal & Mall Pop-up Events organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق SNUW (SNUW Pink Beach Café)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق SNUW (SNUW Pink Beach Café)، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 88
   },
   {
     "id": "real-297",
@@ -19569,7 +20037,7 @@
     "emailVerified": false,
     "whatsapp": "+97125666667",
     "altPhone": "",
-    "waBusiness": false,
+    "waBusiness": true,
     "instagram": "https://www.instagram.com/lowcaloriesae/",
     "tiktok": "https://www.tiktok.com/@lowcaloriesae",
     "facebook": "https://www.facebook.com/lowcaloriesuae",
@@ -19589,7 +20057,10 @@
         "label": "Low Calories UAE Instagram",
         "url": "https://www.instagram.com/lowcaloriesae/"
       },
-      "https://linktr.ee/Lowcalories.ae"
+      {
+        "label": "linktr.ee",
+        "url": "https://linktr.ee/Lowcalories.ae"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 6 Genişleme (agent6b_luxury_gala.json)",
@@ -19601,7 +20072,8 @@
     "originLng": 55.2708,
     "originHub": "BAE (Dubai)",
     "hookTr": "Yenikapı Avrasya Show & Art Center / Istanbul Franchise Expos organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "مرحباً فريق Low Calories، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+    "hookAr": "مرحباً فريق Low Calories، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل.",
+    "completeness": 88
   },
   {
     "id": "real-319",
@@ -19660,7 +20132,8 @@
     "originLng": 4.3517,
     "originHub": "Belçika",
     "hookTr": "Istanbul (5-star conference hotels) organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello ECG — The Association of European Vehicle Logistics team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello ECG — The Association of European Vehicle Logistics team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 76
   },
   {
     "id": "real-210",
@@ -19708,7 +20181,10 @@
         "label": "Provenir Contact & Global Offices",
         "url": "https://www.provenir.com/contact/"
       },
-      "https://www.provenir.com/privacy-policy/"
+      {
+        "label": "provenir.com",
+        "url": "https://www.provenir.com/privacy-policy/"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 4-5 Çoklu Ajan Keşfi (agent5b_exhibitors.json)",
@@ -19720,7 +20196,8 @@
     "mapCluster": "Levent / Maslak İş Hattı",
     "originLat": 51.5072,
     "originLng": -0.1276,
-    "originHub": "İngiltere"
+    "originHub": "İngiltere",
+    "completeness": 88
   },
   {
     "id": "real-213",
@@ -19768,7 +20245,10 @@
         "label": "Rudiq Contact Page",
         "url": "https://rudiq.com/contact"
       },
-      "https://rudiq.com/privacy"
+      {
+        "label": "rudiq.com",
+        "url": "https://rudiq.com/privacy"
+      }
     ],
     "status": "Yeni Keşif",
     "notes": "Wave 4-5 Çoklu Ajan Keşfi (agent5b_exhibitors.json)",
@@ -19780,7 +20260,8 @@
     "mapCluster": "Levent / Maslak İş Hattı",
     "originLat": 40.7128,
     "originLng": -74.006,
-    "originHub": "ABD"
+    "originHub": "ABD",
+    "completeness": 88
   },
   {
     "id": "real-315",
@@ -19843,7 +20324,8 @@
     "originLng": -0.1276,
     "originHub": "İngiltere",
     "hookTr": "Hilton Istanbul Bomonti / ICC Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello World Foundry Organization (WFO) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello World Foundry Organization (WFO) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 73
   },
   {
     "id": "real-316",
@@ -19902,7 +20384,8 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "hookTr": "Swissôtel The Bosphorus / Wyndham Grand Levent Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello World Veterinary Poultry Association (WVPA) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello World Veterinary Poultry Association (WVPA) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 85
   },
   {
     "id": "real-322",
@@ -19961,7 +20444,8 @@
     "originLng": -0.1276,
     "originHub": "İngiltere",
     "hookTr": "Hilton Bomonti / Wyndham Grand Levent Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello European Society of Aesthetic Gynecology (ESAG) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello European Society of Aesthetic Gynecology (ESAG) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 73
   },
   {
     "id": "real-272",
@@ -20020,7 +20504,8 @@
     "originLng": 2.3522,
     "originHub": "Fransa",
     "hookTr": "Esma Sultan Yalısı / Çırağan Palace Kempinski / Tersane Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Cartier (Société Cartier) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Cartier (Société Cartier) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 76
   },
   {
     "id": "real-278",
@@ -20079,7 +20564,8 @@
     "originLng": 9.19,
     "originHub": "İtalya",
     "hookTr": "Istanbul Expo Center (İFM) / Grand Hyatt / Conrad Istanbul Bosphorus organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Legor Group S.p.A. team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Legor Group S.p.A. team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 76
   },
   {
     "id": "real-289",
@@ -20142,7 +20628,8 @@
     "originLng": -0.1276,
     "originHub": "İngiltere",
     "hookTr": "Mandarin Oriental Bosphorus (Jasmine Ballroom) organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Berkeley Group (Berkeley Group Holdings plc) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Berkeley Group (Berkeley Group Holdings plc) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 76
   },
   {
     "id": "real-313",
@@ -20201,7 +20688,8 @@
     "originLng": -73.5673,
     "originHub": "Kanada",
     "hookTr": "ICC / Hilton Bomonti / Swissôtel Istanbul (future aviation summits) organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Airports Council International (ACI World) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Airports Council International (ACI World) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 88
   },
   {
     "id": "real-314",
@@ -20260,7 +20748,8 @@
     "originLng": -74.006,
     "originHub": "ABD",
     "hookTr": "Hilton Istanbul Bosphorus / Hilton Bomonti (future regional rotations) organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Aerospace Medical Association / International Academy of Aviation and Space Medicine (AsMA / IAASM — ICAM) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Aerospace Medical Association / International Academy of Aviation and Space Medicine (AsMA / IAASM — ICAM) team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 76
   },
   {
     "id": "real-346",
@@ -20319,7 +20808,8 @@
     "originLng": -0.1276,
     "originHub": "İngiltere",
     "hookTr": "Istanbul tech expos & 5-star executive briefings organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Etiya team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Etiya team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 88
   },
   {
     "id": "real-281",
@@ -20378,7 +20868,8 @@
     "originLng": 55.2708,
     "originHub": "BAE (Dubai)",
     "hookTr": "Çırağan Palace Kempinski / Mandarin Oriental Bosphorus / Tersane Istanbul organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Arton Capital team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Arton Capital team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 76
   },
   {
     "id": "real-317",
@@ -20437,7 +20928,8 @@
     "originLng": -0.1276,
     "originHub": "İngiltere",
     "hookTr": "Swissôtel The Bosphorus Istanbul (repeat EMEA/MENA hub) organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello INTERCEM team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello INTERCEM team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 73
   },
   {
     "id": "real-349",
@@ -20496,6 +20988,7 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "hookTr": "Istanbul health-tech & startup summits organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun.",
-    "hookAr": "Hello Bulut Klinik Teknoloji A.Ş. team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+    "hookAr": "Hello Bulut Klinik Teknoloji A.Ş. team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics).",
+    "completeness": 88
   }
 ]

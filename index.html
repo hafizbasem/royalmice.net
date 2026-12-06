@@ -10,13 +10,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="styles.css?v=v6_2" />
+  <link rel="stylesheet" href="styles.css?v=v7_0" />
 </head>
 <body>
   <div class="ambient-light" aria-hidden="true"></div>
 
   <div class="app-shell">
-    <!-- Floating Liquid Glass Header -->
+    <!-- Floating Liquid Glass Header (Clean Single-Tier Command Bar) -->
     <header class="glass-topbar" id="topBar">
       <div class="brand">
         <div class="brand-squircle" title="Royal MICE İstanbul">
@@ -25,9 +25,9 @@
         <div class="brand-text">
           <div class="brand-title-row">
             <h1>Royal MICE</h1>
-            <span class="brand-edition">royalmice.net · v6</span>
+            <span class="brand-edition">royalmice.net · v7</span>
           </div>
-          <p class="subtitle">İstanbul Odaklı B2B Karar Verici, Harita, Sosyal Medya &amp; Satış Altyapısı</p>
+          <p class="subtitle">İstanbul Odaklı B2B Karar Verici, Harita, Sosyal Medya &amp; Veri İstihbaratı</p>
         </div>
       </div>
 
@@ -49,51 +49,42 @@
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 5v14M5 12h14"/></svg>
           Yeni Kurum
         </button>
-        <button id="btnColumnStudio" class="btn btn-glass" title="Sütun görünürlüğünü ve paketlerini yönet">
-          Sütunlar <span class="pill-count" id="visibleColBadge">27</span>
-        </button>
-        <label class="btn btn-glass file-btn" title="CSV veya JSON içe aktar">
-          İçe Aktar
-          <input type="file" id="fileImport" accept=".json,.csv" hidden />
-        </label>
-        <button id="btnExportCsv" class="btn btn-emerald">Excel CSV</button>
-        <button id="btnExportJson" class="btn btn-glass">JSON</button>
       </div>
     </header>
 
-    <!-- KPI Strip -->
+    <!-- Interactive KPI Strip -->
     <section class="kpi-strip" id="kpiStrip">
-      <div class="kpi-card">
+      <div class="kpi-card clickable" data-kpi-view="ALL" title="Tümünü göster">
         <span class="kpi-label">Toplam Kurum</span>
         <strong class="kpi-val" id="kpiTotal">0</strong>
         <span class="kpi-sub">Doğrulanmış B2B havuzu</span>
       </div>
-      <div class="kpi-card kpi-emerald">
+      <div class="kpi-card clickable kpi-emerald" data-kpi-view="YAPACAK" title="YAPACAK filtresi uygula">
         <span class="kpi-label">YAPACAK (Kesin Yaklaşan)</span>
         <strong class="kpi-val" id="kpiWillDo">0</strong>
         <span class="kpi-sub">2026 Ara – 2027 takvimli</span>
       </div>
-      <div class="kpi-card kpi-sapphire">
+      <div class="kpi-card clickable kpi-sapphire" data-kpi-view="YAPABILIR" title="YAPABİLİR filtresi uygula">
         <span class="kpi-label">YAPABİLİR (Sıcak Aday)</span>
         <strong class="kpi-val" id="kpiCanDo">0</strong>
         <span class="kpi-sub">Fuar, roadshow, yeni ofis</span>
       </div>
-      <div class="kpi-card">
+      <div class="kpi-card clickable" data-kpi-view="YAPTI" title="YAPTI filtresi uygula">
         <span class="kpi-label">YAPTI (5Y Referans)</span>
         <strong class="kpi-val" id="kpiDidDo">0</strong>
         <span class="kpi-sub">2021–2026 kanıtlı mekan</span>
       </div>
-      <div class="kpi-card kpi-brass">
+      <div class="kpi-card clickable kpi-brass" data-kpi-view="ARAB_P0" title="Arap & Körfez P0 filtresi uygula">
         <span class="kpi-label">Arap &amp; Körfez (P0)</span>
         <strong class="kpi-val" id="kpiArab">0</strong>
         <span class="kpi-sub">Öncelikli rekabet avantajı</span>
       </div>
-      <div class="kpi-card">
+      <div class="kpi-card clickable" data-kpi-view="PERSONAL_WA" title="Bireysel Mail veya WhatsApp hazır olanlar">
         <span class="kpi-label">Bireysel Mail + WA</span>
         <strong class="kpi-val" id="kpiDirectReach">0 / 0</strong>
         <span class="kpi-sub">Doğrudan yönetici &amp; WhatsApp</span>
       </div>
-      <div class="kpi-card">
+      <div class="kpi-card clickable" data-kpi-view="SOCIAL_IG_TT" title="Instagram / TikTok aktif olanlar">
         <span class="kpi-label">Sosyal Medya Profili</span>
         <strong class="kpi-val" id="kpiSocial">0</strong>
         <span class="kpi-sub">IG / TikTok / FB / LinkedIn</span>
@@ -147,17 +138,32 @@
         </div>
       </section>
 
-      <section class="smart-views-bar" id="smartViewsBar" aria-label="Akıllı Görünümler">
-        <button class="smart-pill active" data-view="ALL">Tümü</button>
-        <button class="smart-pill" data-view="YAPACAK">Yaklaşan (YAPACAK)</button>
-        <button class="smart-pill" data-view="YAPABILIR">Yüksek Potansiyel (YAPABİLİR)</button>
-        <button class="smart-pill" data-view="YAPTI">Son 5 Yıl Referans (YAPTI)</button>
-        <button class="smart-pill" data-view="ARAB_P0">Arap &amp; Körfez (P0)</button>
-        <button class="smart-pill" data-view="FOREIGN">Yurt Dışı Kurumlar</button>
-        <button class="smart-pill" data-view="PERSONAL_WA">Bireysel Mail / WhatsApp Hazır</button>
-        <button class="smart-pill" data-view="SOCIAL_IG_TT">Instagram / TikTok Aktif</button>
-        <button class="smart-pill" data-view="SOCIAL_FB">Facebook &amp; Meta Sinyalli</button>
-      </section>
+      <div class="smart-views-row">
+        <section class="smart-views-bar" id="smartViewsBar" aria-label="Akıllı Görünümler">
+          <button class="smart-pill active" data-view="ALL">Tümü</button>
+          <button class="smart-pill" data-view="YAPACAK">Yaklaşan (YAPACAK)</button>
+          <button class="smart-pill" data-view="YAPABILIR">Yüksek Potansiyel (YAPABİLİR)</button>
+          <button class="smart-pill" data-view="YAPTI">Son 5 Yıl (YAPTI)</button>
+          <button class="smart-pill" data-view="ARAB_P0">Arap &amp; Körfez (P0)</button>
+          <button class="smart-pill" data-view="FOREIGN">Yurt Dışı Kurumlar</button>
+          <button class="smart-pill" data-view="PERSONAL_WA">Direkt Mail / WA</button>
+          <button class="smart-pill" data-view="SOCIAL_IG_TT">IG / TikTok Aktif</button>
+          <button class="smart-pill warn-pill" data-view="GAP_ADDR_VENUE">Eksik Adres / Mekan</button>
+          <button class="smart-pill warn-pill" data-view="GAP_SCALE_SRC">Eksik Ölçek / Tek Kaynak</button>
+        </section>
+
+        <div class="crm-data-actions">
+          <button id="btnColumnStudio" class="btn btn-glass btn-sm" title="Sütun görünürlüğünü ve paketlerini yönet">
+            Sütunlar <span class="pill-count" id="visibleColBadge">28</span>
+          </button>
+          <label class="btn btn-glass btn-sm file-btn" title="CSV veya JSON içe aktar">
+            İçe Aktar
+            <input type="file" id="fileImport" accept=".json,.csv" hidden />
+          </label>
+          <button id="btnExportCsv" class="btn btn-emerald btn-sm">Excel CSV</button>
+          <button id="btnExportJson" class="btn btn-glass btn-sm">JSON</button>
+        </div>
+      </div>
 
       <div class="toolbar-glass">
         <div class="search-wrap">
@@ -210,18 +216,19 @@
       <div class="column-studio" id="columnStudio" hidden>
         <div class="column-studio-head">
           <div>
-            <strong>Sütun Yöneticisi (27 Alan)</strong>
-            <span>Görünmesini istediğiniz sütunları veya hazır paketleri seçin.</span>
+            <strong>Sütun Yöneticisi (28 Alan · Gruplanmış)</strong>
+            <span>Hazır paketleri veya özel sütun gruplarını seçin.</span>
           </div>
           <button class="btn btn-glass btn-sm" id="btnCloseColumnStudio">Kapat</button>
         </div>
         <div class="preset-row">
-          <button class="preset-btn active" data-preset="all">Tümü (27)</button>
-          <button class="preset-btn" data-preset="outreach">Satış, Adres &amp; Doğrudan İletişim</button>
+          <button class="preset-btn active" data-preset="all">Tümü (28)</button>
+          <button class="preset-btn" data-preset="venues_focus">Adres, Mekanlar &amp; Kanıtlar</button>
+          <button class="preset-btn" data-preset="outreach">Satış &amp; Doğrudan İletişim</button>
           <button class="preset-btn" data-preset="social">Sosyal Medya Tam Paket</button>
-          <button class="preset-btn" data-preset="venue">Etkinlik, Tarih &amp; Mekan Odağı</button>
+          <button class="preset-btn" data-preset="venue">Etkinlik, Tarih &amp; Mekan</button>
         </div>
-        <div class="column-checkboxes" id="columnCheckboxes"></div>
+        <div class="column-groups-wrap" id="columnCheckboxes"></div>
       </div>
 
       <!-- Data Grid -->
@@ -234,7 +241,7 @@
 
       <div class="grid-footer">
         <span id="visibleCountInfo">0 kayıt gösteriliyor</span>
-        <span>İpucu: Seçim kutularıyla toplu işlem yapabilir, herhangi bir satıra tıklayarak <strong>360° Çekmece + Teklif Stüdyosu</strong>nu açabilirsiniz.</span>
+        <div class="grid-pagination" id="gridPagination"></div>
       </div>
     </main>
 
@@ -336,6 +343,12 @@
 
       <h3 class="subhead">Canlı Veri Altyapısı Kalite Telemetrisi</h3>
       <div class="infra-telemetry-grid" id="infraTelemetryGrid"></div>
+
+      <h3 class="subhead">Evre Bazlı Tamamlık Matrisi (YAPACAK · YAPABİLİR · YAPTI)</h3>
+      <div class="stage-matrix-grid" id="stageMatrixGrid"></div>
+
+      <h3 class="subhead">Canlı Eksik Veri Radarı (Tamamlanacak Öncelikli Kurumlar)</h3>
+      <div class="gap-radar-list" id="dataGapRadarList"></div>
 
       <h3 class="subhead">Eş Zamanlı Paralel Ajan Mimarisi</h3>
       <div class="agents-pipeline" id="agentsPipeline"></div>
@@ -456,9 +469,13 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="data/reference.js?v=v6_2"></script>
-  <script src="js/map.js?v=v6_2"></script>
-  <script src="js/pipeline.js?v=v6_2"></script>
-  <script src="app.js?v=v6_2"></script>
+  <script src="data/reference.js?v=v7_0"></script>
+  <script src="js/store.js?v=v7_0"></script>
+  <script src="js/charts.js?v=v7_0"></script>
+  <script src="js/grid.js?v=v7_0"></script>
+  <script src="js/drawer.js?v=v7_0"></script>
+  <script src="js/map.js?v=v7_0"></script>
+  <script src="js/pipeline.js?v=v7_0"></script>
+  <script src="app.js?v=v7_0"></script>
 </body>
 </html>

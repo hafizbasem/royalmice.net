@@ -87,16 +87,17 @@ window.ROYAL_PIPELINE = (() => {
   function renderInfraTelemetry(allLeads) {
     const el = document.getElementById('infraTelemetryGrid');
     if (!el) return;
+    const S = window.ROYAL_STORE;
     const total = Math.max(1, allLeads.length);
     const metrics = [
-      { label: 'Tam Açık Adres', count: allLeads.filter((l) => l.hqAddress).length, desc: 'Merkez / İstanbul şube sokağı doğrulandı' },
+      { label: 'Tam Açık Adres', count: allLeads.filter((l) => !S.isBlank(l.hqAddress) && String(l.hqAddress).trim().length >= 12).length, desc: 'Merkez / İstanbul şube sokağı doğrulandı' },
+      { label: 'Özgün Geçmiş Mekan (Yaptı)', count: allLeads.filter((l) => !S.isVagueVenue(l.pastVenue)).length, desc: 'Otel / fuar alanı bazlı doğrulanmış' },
+      { label: 'Özgün Hedef Mekan (Yapacak)', count: allLeads.filter((l) => !S.isVagueVenue(l.targetVenue)).length, desc: 'Hedef kongre / gala mekanı net' },
       { label: 'DNS MX E-posta', count: allLeads.filter((l) => l.emailVerified).length, desc: 'nslookup -type=mx sunucu doğrulaması' },
       { label: 'Bireysel / Direkt Mail', count: allLeads.filter((l) => l.personalEmail).length, desc: 'Yetkili kişi veya direkt ekip hattı' },
-      { label: 'Instagram Profili', count: allLeads.filter((l) => l.instagram).length, desc: 'Bio/WA ve etkinlik reel takibi hazır' },
-      { label: 'Facebook & Meta Sinyali', count: allLeads.filter((l) => l.facebook).length, desc: 'Sayfa şeffaflığı ve reklam kütüphanesi' },
-      { label: 'TikTok & LinkedIn & YT', count: allLeads.filter((l) => l.tiktok || l.linkedin || l.youtube).length, desc: 'Karar verici ve video medya izleri' },
-      { label: 'Coğrafi Koordinat (Harita)', count: allLeads.filter((l) => l.mapLat && l.originLat).length, desc: 'İstanbul + Global kaynak hub koordinatı' },
-      { label: 'Çift+ Kanıt Kaynağı', count: allLeads.filter((l) => (l.sources || []).length >= 2).length, desc: 'En az 2 bağımsız doğrulama linki' }
+      { label: 'Instagram + Sosyal Medya', count: allLeads.filter((l) => l.instagram || l.tiktok || l.facebook || l.linkedin).length, desc: 'Sosyal medya profili doğrulandı' },
+      { label: 'Ölçek & Prodüksiyon Detayı', count: allLeads.filter((l) => !S.isBlank(l.estimatedScale)).length, desc: 'Katılımcı / salon / m² ölçeği işlendi' },
+      { label: 'Çift+ Kanıt Kaynağı', count: allLeads.filter((l) => S.getSources(l).length >= 2).length, desc: 'En az 2 tıklanabilir HTTP kanıt linki' }
     ];
 
     el.innerHTML = metrics.map((m) => {
@@ -110,6 +111,56 @@ window.ROYAL_PIPELINE = (() => {
         <span class="cell-sub">${m.desc}</span>
       </div>`;
     }).join('');
+
+    const matrixEl = document.getElementById('stageMatrixGrid');
+    if (matrixEl) {
+      matrixEl.innerHTML = ['YAPACAK', 'YAPABİLİR', 'YAPTI'].map((stg) => {
+        const sub = allLeads.filter((l) => S.normalizeStage(l) === stg);
+        const n = Math.max(1, sub.length);
+        const hq = sub.filter((l) => !S.isBlank(l.hqAddress) && String(l.hqAddress).trim().length >= 12).length;
+        const pv = sub.filter((l) => !S.isVagueVenue(l.pastVenue)).length;
+        const tv = sub.filter((l) => !S.isVagueVenue(l.targetVenue)).length;
+        const sc = sub.filter((l) => !S.isBlank(l.estimatedScale)).length;
+        const sr = sub.filter((l) => S.getSources(l).length >= 2).length;
+        const cls = stg === 'YAPACAK' ? 'badge-will' : stg === 'YAPABİLİR' ? 'badge-can' : 'badge-did';
+        return `<div class="infra-card">
+          <div class="infra-top" style="margin-bottom:8px;">
+            <span class="badge ${cls}">${stg}</span>
+            <strong class="mono">${sub.length} kurum</strong>
+          </div>
+          <div class="stage-stat-list">
+            <div><span>Açık Adres</span><b>${hq}/${sub.length} (%${Math.round(hq * 100 / n)})</b></div>
+            <div><span>Nerede Yaptı</span><b>${pv}/${sub.length} (%${Math.round(pv * 100 / n)})</b></div>
+            <div><span>Nerede Yapacak</span><b>${tv}/${sub.length} (%${Math.round(tv * 100 / n)})</b></div>
+            <div><span>Ölçek &amp; Detay</span><b>${sc}/${sub.length} (%${Math.round(sc * 100 / n)})</b></div>
+            <div><span>2+ HTTP Kaynak</span><b>${sr}/${sub.length} (%${Math.round(sr * 100 / n)})</b></div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    const gapEl = document.getElementById('dataGapRadarList');
+    if (gapEl) {
+      const esc = S.esc;
+      const incomplete = allLeads
+        .map((l) => ({ lead: l, comp: S.getCompleteness(l) }))
+        .filter((x) => x.comp.missing.length > 0)
+        .sort((a, b) => a.comp.pct - b.comp.pct)
+        .slice(0, 12);
+      gapEl.innerHTML = incomplete.length
+        ? incomplete.map(({ lead, comp }) => `
+            <div class="gap-radar-item" onclick="openDrawer('${esc(lead.id)}')">
+              <div>
+                <strong>${esc(lead.company)}</strong>
+                <span class="cell-sub">${esc(S.normalizeStage(lead))} · ${esc(lead.country)}</span>
+              </div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+                ${comp.missing.map((m) => `<span class="badge badge-warn">${esc(m)}</span>`).join('')}
+                <span class="badge badge-slate">%${comp.pct}</span>
+              </div>
+            </div>`).join('')
+        : '<div class="infra-card"><strong>Tüm kayıtlar %100 eksiksiz!</strong></div>';
+    }
   }
 
   return { renderKanban, renderInfraTelemetry };

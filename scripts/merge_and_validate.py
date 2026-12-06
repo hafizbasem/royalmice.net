@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """
-Royal MICE v6 Infrastructure Pipeline:
-- Merges base leads + agent enrichment/discovery JSONs
-- Normalizes social handles & WhatsApp E.164 numbers
-- Deduplicates canonical companies and fuses richer fields
+Royal MICE v7 Unified Data Infrastructure Pipeline:
+- Supports --audit (normalize/verify current dataset), --patch <files...>, --wave <files...>, --skip-mx
+- Normalizes social handles, WhatsApp E.164 numbers, and clickable {label, url} source proofs
+- Replaces vague city-only venues (pastVenue / targetVenue) with verified venue details from patches
 - Verifies corporate & personal email domains via DNS MX
-- Geocodes Istanbul venues & Global origin hubs (zero external API keys)
-- Validates strict JSON schema integrity before publish
+- Geocodes Istanbul venue clusters & Global origin hubs
+- Computes per-lead completeness score & per-stage readiness telemetry
 """
 
+import argparse
 import hashlib
 import json
 import math
@@ -22,12 +23,57 @@ BASE_LEADS = os.path.join(ROOT_DIR, "data", "leads.json")
 OUT_LEADS = os.path.join(ROOT_DIR, "data", "leads.json")
 SCRATCH_DIR = r"C:\Users\progr\.gemini\antigravity\brain\e8f1d064-b7de-4e54-b65f-35c7d2db02f1\scratch"
 
-WAVE6_FILES = [
-    os.path.join(SCRATCH_DIR, "agent6a_arab_fintech.json"),
-    os.path.join(SCRATCH_DIR, "agent6b_luxury_gala.json"),
-    os.path.join(SCRATCH_DIR, "agent6c_global_congress.json"),
-    os.path.join(SCRATCH_DIR, "agent6d_social_tech.json"),
-]
+VAGUE_VENUES = {
+    "istanbul", "istanbul, türkiye", "istanbul, turkey", "istanbul (hedef)",
+    "belirlenecek", "turkey", "türkiye", "riyadh, saudi arabia", "dubai, uae",
+    "amman, jordan", "cairo, egypt", "doha, qatar", "beirut, lebanon", "london, uk",
+    "şişli, istanbul", "kadıköy, istanbul", "taksim, istanbul", "beşiktaş, istanbul"
+}
+SPECIFIC_VENUE_KEYWORDS = (
+    "ifm", "tüyap", "tuyap", "hilton", "wyndham", "swiss", "cvk", "lütfi", "lutfi",
+    "haliç", "halic", "fairmont", "raffles", "shangri", "çırağan", "ciragan", "marriott",
+    "sheraton", "polat", "crowne", "wow ", "kempinski", "conrad", "pullman", "radisson",
+    "titanic", "divan", "intercontinental", "four seasons", "mandarin", "peninsula",
+    "jw ", "zorlu", "tersane", "bomonti", "icec", "cnr", "yenikapı", "yenikapi",
+    "tekno", "üniversite", "university", "palace", "kongre", "expo center", "fuar merkezi"
+)
+
+def is_blank(val) -> bool:
+    s = str(val or "").strip()
+    return not s or s in ("—", "-", "N/A", "Yok")
+
+def is_vague_venue(val) -> bool:
+    s = str(val or "").strip().lower()
+    if not s or len(s) < 6 or s in ("—", "-"):
+        return True
+    if s in VAGUE_VENUES:
+        return True
+    if any(k in s for k in ("belirlenecek", "/ istanbul", "hedef", "çeşitli", "various")):
+        return not any(h in s for h in SPECIFIC_VENUE_KEYWORDS)
+    return False
+
+def compute_completeness(r: dict) -> int:
+    pts = 0
+    if not is_blank(r.get("hqAddress")) and len(str(r.get("hqAddress", "")).strip()) >= 12:
+        pts += 15
+    if not is_vague_venue(r.get("pastVenue")):
+        pts += 12
+    if not is_vague_venue(r.get("targetVenue")):
+        pts += 13
+    if not is_blank(r.get("corpEmail")) or not is_blank(r.get("email")):
+        pts += 12
+    if not is_blank(r.get("personalEmail")) or len(re.sub(r"[^\d]", "", str(r.get("whatsapp") or ""))) >= 7:
+        pts += 12
+    if any(not is_blank(r.get(k)) for k in ("instagram", "tiktok", "facebook", "linkedin", "youtube")):
+        pts += 12
+    if not is_blank(r.get("estimatedScale")) and not is_blank(r.get("productionNeed")):
+        pts += 12
+    http_srcs = [s for s in (r.get("sources") or []) if isinstance(s, dict) and str(s.get("url", "")).startswith("http")]
+    if len(http_srcs) >= 2:
+        pts += 12
+    elif len(http_srcs) == 1:
+        pts += 6
+    return min(100, pts)
 
 # Verified Istanbul venue/district coordinates
 ISTANBUL_COORDS = [
@@ -224,6 +270,13 @@ def geocode_row(row):
     row["originHub"] = olabel
 
 def main():
+    parser = argparse.ArgumentParser(description="Royal MICE v7 Unified Pipeline")
+    parser.add_argument("--audit", action="store_true", help="Normalize, validate, and report current leads.json without adding waves")
+    parser.add_argument("--patch", nargs="*", default=[], help="Enrichment JSON files matching by lead id")
+    parser.add_argument("--wave", nargs="*", default=[], help="New discovery lead JSON files to deduplicate & append")
+    parser.add_argument("--skip-mx", action="store_true", help="Preserve cached MX checks to skip slow nslookup calls during fast offline audits")
+    args = parser.parse_args()
+
     base = json.load(open(BASE_LEADS, encoding="utf-8"))
     by_id = {d["id"]: dict(d) for d in base}
     merged = list(by_id.values())
@@ -233,17 +286,82 @@ def main():
         for x in merged if (x.get("corpEmail") or "").strip() and "@" in str(x.get("corpEmail"))
     }
 
-    # Find highest real-XXX numeric ID
     max_num = 103
     for r in merged:
         m = re.match(r"real-(\d+)", str(r.get("id", "")))
         if m:
             max_num = max(max_num, int(m.group(1)))
 
+    patched_leads = 0
+    patched_fields = 0
+    for pf in args.patch:
+        if not os.path.exists(pf):
+            print("Patch file missing:", pf)
+            continue
+        patches = json.load(open(pf, encoding="utf-8"))
+        for p in patches:
+            row = by_id.get(p.get("id"))
+            if not row:
+                continue
+            changed = False
+            # Standard text/contact/social enrichment (fill if blank or weak)
+            for k in ("hqAddress", "estimatedScale", "whyTurkey", "productionNeed", "notes", "eventDate", "eventTitle", "contactName", "contactTitle", "corpEmail", "personalEmail", "altPhone"):
+                val = str(p.get(k) or "").strip()
+                if not val or val in ("—", "-"):
+                    continue
+                cur = str(row.get(k) or "").strip()
+                replace_weak_hq = (k == "hqAddress" and len(cur) < 12 and len(val) > len(cur))
+                replace_placeholder_contact = (k == "contactName" and ("Desk" in cur or "Lead" in cur or cur == "-") and len(val) >= 4)
+                if is_blank(cur) or replace_weak_hq or replace_placeholder_contact:
+                    row[k] = val
+                    changed = True
+                    patched_fields += 1
+                    if k in ("corpEmail", "personalEmail") and is_blank(row.get("email")):
+                        row["email"] = val
+
+            # Specific venue upgrades: replace empty OR vague city-only venue strings
+            for vk in ("pastVenue", "targetVenue"):
+                v_val = str(p.get(vk) or "").strip()
+                if v_val and not is_vague_venue(v_val) and is_vague_venue(row.get(vk)):
+                    row[vk] = v_val
+                    changed = True
+                    patched_fields += 1
+            if not is_vague_venue(row.get("targetVenue")):
+                row["venue"] = row["targetVenue"]
+
+            wa = sanitize_whatsapp(p.get("whatsapp"))
+            if wa and is_blank(row.get("whatsapp")):
+                row["whatsapp"] = wa
+                changed = True
+                patched_fields += 1
+
+            for sk in ("instagram", "tiktok", "facebook", "linkedin", "youtube", "xAccount"):
+                sv = sanitize_social_url(p.get(sk))
+                if sv and is_blank(row.get(sk)):
+                    row[sk] = sv
+                    changed = True
+                    patched_fields += 1
+
+            # Merge proof sources (strings or dicts -> uniform {label, url})
+            raw_new_srcs = []
+            if isinstance(p.get("sources"), list):
+                raw_new_srcs.extend(p["sources"])
+            if p.get("evidence") and "bing.com/search" not in str(p["evidence"]):
+                raw_new_srcs.append(p["evidence"])
+            if raw_new_srcs:
+                combined = clean_sources((row.get("sources") or []) + raw_new_srcs)
+                if len(combined) > len(row.get("sources") or []):
+                    row["sources"] = combined
+                    changed = True
+                    patched_fields += 1
+
+            if changed:
+                patched_leads += 1
+
     added_count = 0
-    for fpath in WAVE6_FILES:
+    for fpath in args.wave:
         if not os.path.exists(fpath):
-            print("Wave 6 missing:", fpath)
+            print("Wave file missing:", fpath)
             continue
         items = json.load(open(fpath, encoding="utf-8"))
         for it in items:
@@ -300,10 +418,11 @@ def main():
                 "productionNeed": it.get("productionNeed") or "LED sahne, simultane tercüme ve kongre lojistiği",
                 "sources": clean_sources(it.get("sources"), it.get("evidenceUrls")),
                 "status": "Yeni Keşif",
-                "notes": f"Wave 6 Genişleme ({os.path.basename(fpath)})",
+                "notes": it.get("notes") or f"Keşif Dalgası ({os.path.basename(fpath)})",
                 "isForeign5Y": True
             }
             merged.append(row)
+            by_id[row["id"]] = row
             added_count += 1
 
     # Normalize, Verify MX, Geocode, Build Hooks & Score ALL rows
@@ -314,8 +433,10 @@ def main():
         for sk in ["instagram", "tiktok", "facebook", "linkedin", "youtube", "xAccount"]:
             r[sk] = sanitize_social_url(r.get(sk))
         r["sources"] = clean_sources(r.get("sources"))
-        r["emailVerified"] = bool(check_mx(r.get("corpEmail", "")) or check_mx(r.get("personalEmail", "")))
+        if not args.skip_mx:
+            r["emailVerified"] = bool(check_mx(r.get("corpEmail", "")) or check_mx(r.get("personalEmail", "")))
         geocode_row(r)
+        r["completeness"] = compute_completeness(r)
 
         if not r.get("hookTr"):
             v = r.get("targetVenue") or r.get("pastVenue") or "İstanbul"
@@ -345,12 +466,17 @@ def main():
     with open(OUT_LEADS, "w", encoding="utf-8") as f:
         json.dump(merged, f, ensure_ascii=False, indent=2)
 
-    print(f"V6_PIPELINE_OK total={len(merged)} wave6_added={added_count}")
-    print("stages:", Counter(r["eventStage"] for r in merged))
-    print("segments:", Counter(r["segment"] for r in merged))
-    print("clusters:", Counter(r["mapCluster"] for r in merged))
-    print("origins:", len(Counter(r["originHub"] for r in merged)), "hubs")
-    print("integrity: all_geocoded=", all("mapLat" in r and "originLat" in r for r in merged))
+    avg_comp = round(sum(r["completeness"] for r in merged) / max(1, len(merged)), 1)
+    print(f"V7_PIPELINE_OK total={len(merged)} added={added_count} patched_leads={patched_leads} patched_fields={patched_fields} avg_completeness={avg_comp}%")
+    for stg in ("YAPACAK", "YAPABİLİR", "YAPTI"):
+        sub = [r for r in merged if r["eventStage"] == stg]
+        hq_ok = sum(1 for r in sub if not is_blank(r.get("hqAddress")) and len(str(r.get("hqAddress", ""))) >= 12)
+        pv_ok = sum(1 for r in sub if not is_vague_venue(r.get("pastVenue")))
+        tv_ok = sum(1 for r in sub if not is_vague_venue(r.get("targetVenue")))
+        sc_ok = sum(1 for r in sub if not is_blank(r.get("estimatedScale")))
+        src_ok = sum(1 for r in sub if len(r.get("sources") or []) >= 2)
+        print(f"  {stg:10s} (n={len(sub):3d}): hq={hq_ok}/{len(sub)} pastVenue={pv_ok}/{len(sub)} targetVenue={tv_ok}/{len(sub)} scale={sc_ok}/{len(sub)} src2+={src_ok}/{len(sub)}")
+    print("integrity: all_geocoded=", all("mapLat" in r and "originLat" in r for r in merged), "all_dict_sources=", all(isinstance(s, dict) and s.get("url") for r in merged for s in (r.get("sources") or [])))
 
 if __name__ == "__main__":
     main()

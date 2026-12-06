@@ -7,6 +7,7 @@ window.ROYAL_MAP = (() => {
   let mode = 'istanbul'; // 'istanbul' | 'global'
   let stageFilter = 'ALL';
   let activeClusterKey = null;
+  let markerIndex = new Map();
 
   const stageColor = (stg) => {
     if (stg === 'YAPACAK') return '#047857';
@@ -116,6 +117,7 @@ window.ROYAL_MAP = (() => {
     renderSidebar(allLeads, filtered);
     if (!ensureMap()) return;
     layerGroup.clearLayers();
+    markerIndex.clear();
 
     if (mode === 'istanbul') {
       if (!activeClusterKey) {
@@ -159,6 +161,7 @@ window.ROYAL_MAP = (() => {
           </div>
         `);
         marker.addTo(layerGroup);
+        markerIndex.set(l.id, marker);
       }
     } else {
       map.setView([32.0, 34.0], 3, { animate: false });
@@ -223,5 +226,20 @@ window.ROYAL_MAP = (() => {
     });
   }
 
-  return { render, bindControls };
+  function focusLead(allLeads, lead) {
+    if (!lead) return;
+    mode = 'istanbul';
+    stageFilter = 'ALL';
+    activeClusterKey = null;
+    document.querySelectorAll('.map-mode-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-map-mode') === 'istanbul'));
+    document.querySelectorAll('.map-stage-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-map-stage') === 'ALL'));
+    render(allLeads);
+    if (map && lead.mapLat && lead.mapLng) {
+      map.setView([Number(lead.mapLat), Number(lead.mapLng)], 14, { animate: false });
+      const m = markerIndex.get(lead.id);
+      if (m) setTimeout(() => m.openPopup(), 90);
+    }
+  }
+
+  return { render, bindControls, focusLead };
 })();
