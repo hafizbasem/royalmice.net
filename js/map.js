@@ -52,7 +52,8 @@ window.ROYAL_MAP = (() => {
   function getFilteredMapLeads(allLeads) {
     return allLeads.filter((l) => {
       const stg = window.normalizeStage ? window.normalizeStage(l) : (l.eventStage || 'YAPTI');
-      if (stageFilter === 'P0-ARAP' && l.segment !== 'P0-ARAP') return false;
+      const isMena = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.isMenaOrGcc(l) : (l.geoRegion === 'GCC & Gulf' || l.geoRegion === 'MENA & Levant');
+      if (stageFilter === 'GCC_MENA' && !isMena) return false;
       if (['YAPACAK', 'YAPABİLİR', 'YAPTI'].includes(stageFilter) && stg !== stageFilter) return false;
       if (activeClusterKey) {
         const key = mode === 'istanbul' ? (l.mapCluster || 'İstanbul') : (l.originHub || l.country);
@@ -67,7 +68,8 @@ window.ROYAL_MAP = (() => {
     if (!el) return;
     const base = allLeads.filter((l) => {
       const stg = window.normalizeStage ? window.normalizeStage(l) : (l.eventStage || 'YAPTI');
-      if (stageFilter === 'P0-ARAP') return l.segment === 'P0-ARAP';
+      const isMena = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.isMenaOrGcc(l) : (l.geoRegion === 'GCC & Gulf' || l.geoRegion === 'MENA & Levant');
+      if (stageFilter === 'GCC_MENA') return isMena;
       if (['YAPACAK', 'YAPABİLİR', 'YAPTI'].includes(stageFilter)) return stg === stageFilter;
       return true;
     });
@@ -93,7 +95,7 @@ window.ROYAL_MAP = (() => {
           return `<button class="map-cluster-btn ${isAct ? 'active' : ''}" data-key="${window.esc ? window.esc(k) : k}">
             <div>
               <strong>${window.esc ? window.esc(k) : k}</strong>
-              <span>${willCnt} confirmed · ${arr.filter((x) => x.segment === 'P0-ARAP').length} MENA P0</span>
+              <span>${willCnt} confirmed · ${arr.filter((x) => (window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.isMenaOrGcc(x) : (x.geoRegion === 'GCC & Gulf' || x.geoRegion === 'MENA & Levant'))).length} GCC &amp; MENA</span>
             </div>
             <span class="pill-count">${arr.length}</span>
           </button>`;
@@ -132,7 +134,7 @@ window.ROYAL_MAP = (() => {
         const lng = Number(l.mapLng) || 28.985;
         const stg = window.normalizeStage ? window.normalizeStage(l) : (l.eventStage || 'YAPTI');
         const fill = stageColor(stg);
-        const isArab = l.segment === 'P0-ARAP';
+        const isArab = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.isMenaOrGcc(l) : (l.geoRegion === 'GCC & Gulf' || l.geoRegion === 'MENA & Levant');
         const marker = window.L.circleMarker([lat, lng], {
           radius: isArab ? 7.5 : 6,
           fillColor: fill,
@@ -180,8 +182,9 @@ window.ROYAL_MAP = (() => {
       for (const [hub, info] of byHub.entries()) {
         if (hub.includes('Türkiye')) continue;
         // Flow line into Istanbul
+        const hasMena = info.items.some((x) => (window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.isMenaOrGcc(x) : (x.geoRegion === 'GCC & Gulf' || x.geoRegion === 'MENA & Levant')));
         window.L.polyline([[info.lat, info.lng], istPoint], {
-          color: info.items.some((x) => x.segment === 'P0-ARAP') ? '#9A7414' : '#1D4ED8',
+          color: hasMena ? '#9A7414' : '#1D4ED8',
           weight: Math.min(4.5, 1.2 + info.items.length * 0.14),
           opacity: 0.45,
           dashArray: '5, 5'
@@ -189,7 +192,7 @@ window.ROYAL_MAP = (() => {
 
         const bubble = window.L.circleMarker([info.lat, info.lng], {
           radius: Math.min(20, 7 + Math.sqrt(info.items.length) * 2.4),
-          fillColor: info.items.some((x) => x.segment === 'P0-ARAP') ? '#9A7414' : '#1D4ED8',
+          fillColor: hasMena ? '#9A7414' : '#1D4ED8',
           color: '#FFFFFF',
           weight: 2,
           fillOpacity: 0.88

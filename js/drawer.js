@@ -33,14 +33,15 @@ window.ROYAL_DRAWER = (() => {
 
     const stg = S.normalizeStage(lead);
     const stgCls = stg === 'YAPACAK' ? 'badge-will' : stg === 'YAPABİLİR' ? 'badge-can' : 'badge-did';
-    const segCls = lead.segment === 'P0-ARAP' ? 'badge-brass' : lead.segment === 'P1-YABANCI' ? 'badge-blue' : 'badge-slate';
+    const segCls = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.getSegmentBadgeClass(lead.segment) : 'badge-slate';
     const comp = S.getCompleteness(lead);
 
     $('#drawerBadges').innerHTML = `
       <span class="badge ${stgCls}">${stg}</span>
       <span class="badge ${S.miceBadgeClass(lead.micePillar)}">${S.esc(lead.micePillar || 'MICE')}</span>
       ${lead.workedVenueMatch ? `<span class="badge badge-brass">★ ${S.esc(lead.workedVenueMatch)}</span>` : ''}
-      <span class="badge ${segCls}">${S.esc(lead.segment)} · Score ${Number(lead.score) || 0}</span>
+      <span class="badge ${segCls}">${S.esc(lead.segment || 'Global')} · Score ${Number(lead.score) || 0}</span>
+      <span class="badge badge-slate">${S.esc(lead.geoRegion || '')}</span>
       <span class="badge ${comp.pct >= 88 ? 'badge-will' : 'badge-brass'}">Readiness %${comp.pct}</span>
     `;
     $('#drawerCompany').textContent = lead.company;
@@ -58,7 +59,9 @@ window.ROYAL_DRAWER = (() => {
       { label: 'X / Twitter', icon: S.SVG_ICONS.x, val: lead.xAccount, pf: 'x' }
     ];
 
-    let curLang = lead.segment === 'P0-ARAP' ? 'AR' : lead.segment === 'P2-TR' ? 'TR' : 'EN';
+    const isMena = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.isMenaOrGcc(lead) : (lead.geoRegion === 'GCC & Gulf' || lead.geoRegion === 'MENA & Levant');
+    const prefLang = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.getConfig().defaultPitchLang : 'AUTO';
+    let curLang = (prefLang && prefLang !== 'AUTO') ? prefLang : (isMena ? 'AR' : lead.geoRegion === 'Türkiye' ? 'TR' : 'EN');
     let curChan = 'wa';
 
     $('#drawerBody').innerHTML = `
@@ -66,9 +69,9 @@ window.ROYAL_DRAWER = (() => {
         <h4>MICE Classification &amp; Event Planner Specs</h4>
         <div class="planner-spec-grid">
           <div class="spec-pill-box"><span>MICE CATEGORY</span><strong>${S.esc(lead.miceCategory || '-')}</strong></div>
-          <div class="spec-pill-box"><span>PAX TIER</span><strong>${S.esc(lead.paxTier || 'Mid · 150–400 PAX')}</strong></div>
-          <div class="spec-pill-box"><span>ROOM SETUP</span><strong>${S.esc(lead.roomSetup || 'Plenary + Breakouts')}</strong></div>
-          <div class="spec-pill-box"><span>BUDGET &amp; LEAD TIME</span><strong>${S.esc(lead.budgetTier || 'Tier 2')} · ${S.esc(lead.leadTime || '3–6 Mo')}</strong></div>
+          <div class="spec-pill-box"><span>BUYER PERSONA &amp; SERVICE</span><strong>${S.esc(lead.buyerPersona || '-')} · ${S.esc(lead.serviceDemand || '-')}</strong></div>
+          <div class="spec-pill-box"><span>PAX TIER &amp; SETUP</span><strong>${S.esc(lead.paxTier || '-')} · ${S.esc(lead.roomSetup || '-')}</strong></div>
+          <div class="spec-pill-box"><span>BOOKING WINDOW</span><strong>${S.esc(lead.bookingWindow || '-')} · ${S.esc(lead.budgetTier || '-')}</strong></div>
         </div>
         <div class="scope-tags" style="margin-top:8px;">
           ${(lead.rfpScope || []).map((t) => `<span class="scope-tag">${S.esc(t)}</span>`).join('')}

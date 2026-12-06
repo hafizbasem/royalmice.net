@@ -1,32 +1,61 @@
 /* ==========================================================================
-   Royal MICE v12 — Workspace Settings, Dynamic Scoring, Multi-Facet & Saved Views
+   Royal MICE v13 — Executive Segmentation, Multi-Facet Engine & Config Studio
    ========================================================================== */
 window.ROYAL_SETTINGS = (() => {
-  const CFG_KEY = 'royal_mice_v12_config';
-  const VIEWS_KEY = 'royal_mice_v12_saved_views';
+  const CFG_KEY = 'royal_mice_v13_config';
+  const VIEWS_KEY = 'royal_mice_v13_saved_views';
   const CURRENCY_RATES = { USD: { sym: '$', rate: 1 }, EUR: { sym: '€', rate: 0.92 }, TRY: { sym: '₺', rate: 35.0 } };
+
+  const MARKET_SEGMENTS = [
+    'GCC & Gulf Markets',
+    'MENA & Levant',
+    'Europe & UK',
+    'Global & APAC',
+    'Türkiye Enterprise',
+    'Medical & Life Sciences',
+    'Luxury & Real Estate VIP',
+    'Diplomatic & Humanitarian'
+  ];
+
+  const GEO_REGIONS = ['GCC & Gulf', 'MENA & Levant', 'Europe & UK', 'Americas & APAC', 'Türkiye'];
+  const BUYER_PERSONAS = ['C-Suite & Founders', 'Congress Secretariat (PCO)', 'Marketing & Export Head', 'Chambers & Boards', 'Corporate Events Desk'];
+  const SERVICE_DEMANDS = ['LED Stage & Full AV', 'Simultaneous Interpretation', 'Custom Expo Booth', '5★ Room Block & DMC', 'Turnkey Gala & Lighting'];
+  const BOOKING_WINDOWS = ['Immediate · Q4 2026–Q1 2027', 'Pipeline 2027 · Q2–Q4', 'Strategic Prospect', 'Alumni · Past Proof'];
+  const VENUE_CORRIDORS = [
+    'Basın Ekspres & Airport Corridor',
+    'Beylikdüzü · TÜYAP Fair Complex',
+    'Congress Valley · Bomonti & ICC',
+    'Levent & Maslak Business Hub',
+    'Bosphorus, Taksim & Anatolia',
+    'Golden Horn & Waterfront'
+  ];
 
   const DEFAULT_CONFIG = {
     segmentMeta: {
-      'P0-ARAP': { label: 'P0 — MENA & Gulf', badge: 'badge-brass', enabled: true },
-      'P1-YABANCI': { label: 'P1 — Global Int\'l', badge: 'badge-blue', enabled: true },
-      'P2-TR': { label: 'P2 — Türkiye Corp', badge: 'badge-slate', enabled: true }
+      'GCC & Gulf Markets': { label: 'GCC & Gulf Markets', badge: 'badge-brass', enabled: true },
+      'MENA & Levant': { label: 'MENA & Levant', badge: 'badge-brass', enabled: true },
+      'Luxury & Real Estate VIP': { label: 'Luxury & Real Estate VIP', badge: 'badge-brass', enabled: true },
+      'Diplomatic & Humanitarian': { label: 'Diplomatic & Humanitarian', badge: 'badge-blue', enabled: true },
+      'Medical & Life Sciences': { label: 'Medical & Life Sciences', badge: 'badge-blue', enabled: true },
+      'Europe & UK': { label: 'Europe & UK', badge: 'badge-blue', enabled: true },
+      'Global & APAC': { label: 'Global & APAC', badge: 'badge-slate', enabled: true },
+      'Türkiye Enterprise': { label: 'Türkiye Enterprise', badge: 'badge-slate', enabled: true }
     },
     stageMeta: {
-      'YAPACAK': { label: 'YAPACAK · Confirmed', shortLabel: 'YAPACAK', cls: 'badge-will' },
-      'YAPABİLİR': { label: 'YAPABİLİR · Prospect', shortLabel: 'YAPABİLİR', cls: 'badge-can' },
-      'YAPTI': { label: 'YAPTI · 5Y Proof', shortLabel: 'YAPTI', cls: 'badge-did' }
+      'YAPACAK': { label: 'YAPACAK · Confirmed Schedule', shortLabel: 'YAPACAK', cls: 'badge-will' },
+      'YAPABİLİR': { label: 'YAPABİLİR · High-Fit Prospect', shortLabel: 'YAPABİLİR', cls: 'badge-can' },
+      'YAPTI': { label: 'YAPTI · Past Venue Proof', shortLabel: 'YAPTI', cls: 'badge-did' }
     },
     weights: {
-      p0Bonus: 14,
-      p1Bonus: 8,
+      gccMenaBonus: 14,
+      intGeoBonus: 8,
       yapacakBonus: 12,
       yapabilirBonus: 7,
       workedHallBonus: 8,
       waBonus: 8,
       directMailBonus: 7,
       mxVerifiedBonus: 5,
-      tier1BudgetBonus: 6,
+      enterpriseBudgetBonus: 6,
       socialBonusMax: 6
     },
     useDynamicScoring: true,
@@ -42,37 +71,37 @@ window.ROYAL_SETTINGS = (() => {
   const DEFAULT_SAVED_VIEWS = [
     {
       id: 'sv-worked-ready',
-      name: '★ Worked Halls · WA Ready',
+      name: '★ Worked Venues · Direct WA Ready',
       builtin: true,
       facets: { readiness: { workedOnly: true, waOnly: true } },
       preset: 'planner_rfp'
     },
     {
-      id: 'sv-p0-confirmed',
-      name: 'MENA P0 · Confirmed YAPACAK',
+      id: 'sv-gcc-confirmed',
+      name: 'GCC & Gulf · Confirmed Schedule',
       builtin: true,
-      facets: { segments: ['P0-ARAP'], stages: ['YAPACAK'] },
+      facets: { segments: ['GCC & Gulf Markets', 'Luxury & Real Estate VIP'], stages: ['YAPACAK'] },
       preset: 'outreach'
     },
     {
-      id: 'sv-tier1-medical',
-      name: 'Tier 1 Congresses & Summits',
+      id: 'sv-medical-enterprise',
+      name: 'Enterprise Medical Congresses ($100K+)',
       builtin: true,
-      facets: { budgetBands: ['tier1'], pillars: ['Conferences'] },
+      facets: { segments: ['Medical & Life Sciences'], budgetBands: ['enterprise'] },
       preset: 'planner_rfp'
     },
     {
       id: 'sv-tuyap-booths',
-      name: 'TÜYAP & İFM Booth Buyers',
+      name: 'TÜYAP & İFM Custom Booth Buyers',
       builtin: true,
-      facets: { categories: ['Expo Exhibitors & Brand Stands'], workedMatches: ['TÜYAP Beylikdüzü & Palas', 'Pullman / WOW / İFM Corridor', 'Royal Portfolio Client / Worked Hall'] },
+      facets: { serviceDemands: ['Custom Expo Booth'], venueCorridors: ['Beylikdüzü · TÜYAP Fair Complex', 'Basın Ekspres & Airport Corridor'] },
       preset: 'venues_focus'
     },
     {
-      id: 'sv-exec-direct',
-      name: 'Direct Decision Makers (Mail + WA)',
+      id: 'sv-diplomatic-ngo',
+      name: 'Diplomatic, UN & Chamber Forums',
       builtin: true,
-      facets: { readiness: { personalOnly: true, waOnly: true } },
+      facets: { segments: ['Diplomatic & Humanitarian'] },
       preset: 'outreach'
     }
   ];
@@ -112,6 +141,10 @@ window.ROYAL_SETTINGS = (() => {
   }
 
   function getSegmentLabel(seg) { return (config.segmentMeta[seg] && config.segmentMeta[seg].label) || seg; }
+  function getSegmentBadgeClass(seg) { return (config.segmentMeta[seg] && config.segmentMeta[seg].badge) || 'badge-slate'; }
+  function isMenaOrGcc(lead) {
+    return lead.geoRegion === 'GCC & Gulf' || lead.geoRegion === 'MENA & Levant' || lead.segment === 'GCC & Gulf Markets' || lead.segment === 'MENA & Levant';
+  }
   function getStageLabel(stg, full = false) {
     const m = config.stageMeta[stg];
     if (!m) return stg;
@@ -122,14 +155,14 @@ window.ROYAL_SETTINGS = (() => {
     const S = window.ROYAL_STORE;
     const w = config.weights;
     const base = 42;
-    const segPts = lead.segment === 'P0-ARAP' ? w.p0Bonus : (lead.segment === 'P1-YABANCI' ? w.p1Bonus : 2);
+    const segPts = isMenaOrGcc(lead) ? w.gccMenaBonus : (lead.geoRegion === 'Türkiye' ? 3 : w.intGeoBonus);
     const stg = S ? S.normalizeStage(lead) : (lead.eventStage || 'YAPTI');
     const stgPts = stg === 'YAPACAK' ? w.yapacakBonus : (stg === 'YAPABİLİR' ? w.yapabilirBonus : 2);
     const hallPts = lead.isWorkedVenue ? w.workedHallBonus : 0;
     const waLen = S ? S.cleanPhone(lead.whatsapp).length : String(lead.whatsapp || '').replace(/[^\d]/g, '').length;
     const contactPts = (waLen >= 7 ? w.waBonus : 0) + (lead.personalEmail ? w.directMailBonus : (lead.corpEmail ? Math.floor(w.directMailBonus / 2) : 0));
     const trustPts = (lead.emailVerified ? w.mxVerifiedBonus : 0) + (lead.hqAddress && String(lead.hqAddress).length >= 12 ? 3 : 0);
-    const budgetPts = lead.budgetBand === 'tier1' ? w.tier1BudgetBonus : (lead.budgetBand === 'tier2' ? Math.round(w.tier1BudgetBonus / 2) : 1);
+    const budgetPts = lead.budgetBand === 'enterprise' ? w.enterpriseBudgetBonus : (lead.budgetBand === 'turnkey' ? Math.round(w.enterpriseBudgetBonus / 2) : 1);
     const socCount = ['instagram', 'tiktok', 'facebook', 'linkedin', 'youtube', 'xAccount'].filter((k) => Boolean(lead[k])).length;
     const socPts = Math.min(w.socialBonusMax, socCount * 2);
 
@@ -151,17 +184,20 @@ window.ROYAL_SETTINGS = (() => {
     return `${meta.sym}${conv.toLocaleString('en-US')}`;
   }
 
-  // Multi-Facet Filter State
   function createEmptyFacets() {
     return {
       segments: new Set(),
+      geoRegions: new Set(),
       stages: new Set(),
       statuses: new Set(),
       pillars: new Set(),
       categories: new Set(),
       budgetBands: new Set(),
       paxBands: new Set(),
-      leadTimeBands: new Set(),
+      buyerPersonas: new Set(),
+      serviceDemands: new Set(),
+      venueCorridors: new Set(),
+      bookingWindows: new Set(),
       workedMatches: new Set(),
       subSegment: 'ALL',
       readiness: {
@@ -177,11 +213,16 @@ window.ROYAL_SETTINGS = (() => {
   }
 
   let facets = createEmptyFacets();
+  const SET_KEYS = [
+    'segments', 'geoRegions', 'stages', 'statuses', 'pillars', 'categories',
+    'budgetBands', 'paxBands', 'buyerPersonas', 'serviceDemands',
+    'venueCorridors', 'bookingWindows', 'workedMatches'
+  ];
+
   function getFacets() { return facets; }
   function resetFacets() { facets = createEmptyFacets(); return facets; }
 
   function toggleFacetValue(group, val) {
-    if (!facets[group]) return;
     if (facets[group] instanceof Set) {
       if (facets[group].has(val)) facets[group].delete(val);
       else facets[group].add(val);
@@ -195,7 +236,7 @@ window.ROYAL_SETTINGS = (() => {
   function applyFacetPreset(presetObj) {
     facets = createEmptyFacets();
     if (!presetObj) return;
-    ['segments', 'stages', 'statuses', 'pillars', 'categories', 'budgetBands', 'paxBands', 'leadTimeBands', 'workedMatches'].forEach((k) => {
+    SET_KEYS.forEach((k) => {
       if (Array.isArray(presetObj[k])) presetObj[k].forEach((v) => facets[k].add(v));
     });
     if (presetObj.subSegment) facets.subSegment = presetObj.subSegment;
@@ -204,9 +245,7 @@ window.ROYAL_SETTINGS = (() => {
 
   function serializeFacets() {
     const out = { readiness: { ...facets.readiness } };
-    ['segments', 'stages', 'statuses', 'pillars', 'categories', 'budgetBands', 'paxBands', 'leadTimeBands', 'workedMatches'].forEach((k) => {
-      if (facets[k].size) out[k] = Array.from(facets[k]);
-    });
+    SET_KEYS.forEach((k) => { if (facets[k].size) out[k] = Array.from(facets[k]); });
     if (facets.subSegment !== 'ALL') out.subSegment = facets.subSegment;
     return out;
   }
@@ -219,13 +258,17 @@ window.ROYAL_SETTINGS = (() => {
     const stg = S.normalizeStage(l);
     const st = S.normalizeStatus(l.status);
     if (facets.segments.size && !facets.segments.has(l.segment)) return false;
+    if (facets.geoRegions.size && !facets.geoRegions.has(l.geoRegion)) return false;
     if (facets.stages.size && !facets.stages.has(stg)) return false;
     if (facets.statuses.size && !facets.statuses.has(st)) return false;
     if (facets.pillars.size && !facets.pillars.has(l.micePillar)) return false;
     if (facets.categories.size && !facets.categories.has(l.miceCategory)) return false;
     if (facets.budgetBands.size && !facets.budgetBands.has(l.budgetBand)) return false;
     if (facets.paxBands.size && !facets.paxBands.has(l.paxBand)) return false;
-    if (facets.leadTimeBands.size && !facets.leadTimeBands.has(l.leadTimeBand)) return false;
+    if (facets.buyerPersonas.size && !facets.buyerPersonas.has(l.buyerPersona)) return false;
+    if (facets.serviceDemands.size && !facets.serviceDemands.has(l.serviceDemand)) return false;
+    if (facets.venueCorridors.size && !facets.venueCorridors.has(l.venueCorridor)) return false;
+    if (facets.bookingWindows.size && !facets.bookingWindows.has(l.bookingWindow)) return false;
     if (facets.workedMatches.size && !facets.workedMatches.has(l.workedVenueMatch)) return false;
     if (facets.subSegment !== 'ALL' && l.subSegment !== facets.subSegment) return false;
 
@@ -243,9 +286,7 @@ window.ROYAL_SETTINGS = (() => {
 
   function getActiveFacetCount() {
     let n = 0;
-    ['segments', 'stages', 'statuses', 'pillars', 'categories', 'budgetBands', 'paxBands', 'leadTimeBands', 'workedMatches'].forEach((k) => {
-      n += facets[k].size;
-    });
+    SET_KEYS.forEach((k) => { n += facets[k].size; });
     if (facets.subSegment !== 'ALL') n += 1;
     Object.values(facets.readiness).forEach((v) => { if (v) n += 1; });
     return n;
@@ -253,11 +294,15 @@ window.ROYAL_SETTINGS = (() => {
 
   function getActiveFacetChips() {
     const chips = [];
-    ['segments', 'stages', 'statuses', 'pillars', 'categories', 'budgetBands', 'paxBands', 'leadTimeBands', 'workedMatches'].forEach((k) => {
-      facets[k].forEach((val) => chips.push({ group: k, value: val, label: k === 'budgetBands' ? val.toUpperCase() : val }));
+    const budgetNames = { enterprise: 'Enterprise ($100K+)', turnkey: 'Full Turnkey ($35K–$100K)', midscale: 'Mid-Scale ($15K–$55K)', boutique: 'Boutique ($8K–$25K)' };
+    SET_KEYS.forEach((k) => {
+      facets[k].forEach((val) => {
+        const lbl = k === 'budgetBands' ? (budgetNames[val] || val) : val;
+        chips.push({ group: k, value: val, label: lbl });
+      });
     });
     if (facets.subSegment !== 'ALL') chips.push({ group: 'subSegment', value: facets.subSegment, label: facets.subSegment });
-    const rdLabels = { workedOnly: '★ Worked Hall', waOnly: 'WhatsApp Ready', mxOnly: 'MX ✓', personalOnly: 'Direct Mail', hqOnly: 'Full HQ Address', src2Only: '2+ Sources', socialOnly: 'Social Active' };
+    const rdLabels = { workedOnly: '★ Worked Hall', waOnly: 'WhatsApp Active', mxOnly: 'DNS MX ✓', personalOnly: 'Direct Decision Maker', hqOnly: 'Full HQ Address', src2Only: '2+ Sources', socialOnly: 'Social Active' };
     Object.entries(facets.readiness).forEach(([k, v]) => { if (v) chips.push({ group: 'readiness', value: k, label: rdLabels[k] || k }); });
     return chips;
   }
@@ -291,11 +336,19 @@ window.ROYAL_SETTINGS = (() => {
   }
 
   return {
+    MARKET_SEGMENTS,
+    GEO_REGIONS,
+    BUYER_PERSONAS,
+    SERVICE_DEMANDS,
+    BOOKING_WINDOWS,
+    VENUE_CORRIDORS,
     CURRENCY_RATES,
     getConfig,
     saveConfig,
     resetConfig,
     getSegmentLabel,
+    getSegmentBadgeClass,
+    isMenaOrGcc,
     getStageLabel,
     computeLeadScore,
     formatCurrency,

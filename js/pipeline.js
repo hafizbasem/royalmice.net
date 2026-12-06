@@ -135,10 +135,12 @@ window.ROYAL_PIPELINE = (() => {
 
     const miceEl = document.getElementById('micePillarMatrixGrid');
     if (miceEl) {
+      const ST = window.ROYAL_SETTINGS;
       miceEl.innerHTML = S.MICE_PILLARS.map((p) => {
         const sub = allLeads.filter((l) => l.micePillar === p);
         const will = sub.filter((l) => S.normalizeStage(l) === 'YAPACAK').length;
-        const t12 = sub.filter((l) => /Tier 1|Tier 2/.test(String(l.budgetTier || ''))).length;
+        const entUsd = sub.reduce((s, x) => s + (Number(x.budgetEstimateUsd) || 35000), 0);
+        const entCount = sub.filter((l) => xHasMajorBudget(l)).length;
         const pct = Math.round((sub.length / total) * 100);
         return `<div class="infra-card">
           <div class="infra-top">
@@ -146,7 +148,26 @@ window.ROYAL_PIPELINE = (() => {
             <span class="mono" style="font-weight:700;color:var(--ink);">${sub.length} (${pct}%)</span>
           </div>
           <div class="cluster-track" style="margin:6px 0;"><div class="cluster-fill" style="width:${pct}%;background:#1D4ED8;"></div></div>
-          <span class="cell-sub">${will} YAPACAK · ${t12} Tier 1/2 Budget</span>
+          <span class="cell-sub">${will} YAPACAK · ${entCount} High-Value · ${ST ? ST.formatCurrency(entUsd) : ''}</span>
+        </div>`;
+      }).join('');
+    }
+    function xHasMajorBudget(x) { return x.budgetBand === 'enterprise' || x.budgetBand === 'turnkey'; }
+
+    const segMatrixEl = document.getElementById('marketSegmentMatrixGrid');
+    if (segMatrixEl && window.ROYAL_SETTINGS) {
+      const ST = window.ROYAL_SETTINGS;
+      segMatrixEl.innerHTML = ST.MARKET_SEGMENTS.map((segName) => {
+        const sub = allLeads.filter((l) => l.segment === segName);
+        const val = sub.reduce((s, x) => s + (Number(x.budgetEstimateUsd) || 35000), 0);
+        const pct = Math.round((sub.length / total) * 100);
+        return `<div class="infra-card">
+          <div class="infra-top">
+            <span class="badge ${ST.getSegmentBadgeClass(segName)}">${S.esc(segName)}</span>
+            <span class="mono" style="font-weight:700;">${sub.length} (${pct}%)</span>
+          </div>
+          <div class="cluster-track" style="margin:6px 0;"><div class="cluster-fill" style="width:${pct}%;background:#047857;"></div></div>
+          <span class="cell-sub">${sub.filter((l) => S.normalizeStage(l) === 'YAPACAK').length} Confirmed · Est. ${ST.formatCurrency(val)}</span>
         </div>`;
       }).join('');
     }

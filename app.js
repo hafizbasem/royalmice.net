@@ -100,8 +100,8 @@
       if (activeView === 'YAPABILIR' && stage !== 'YAPABİLİR') return false;
       if (activeView === 'YAPTI' && stage !== 'YAPTI') return false;
       if (activeView === 'WORKED_VENUES' && !l.isWorkedVenue) return false;
-      if (activeView === 'ARAB_P0' && l.segment !== 'P0-ARAP') return false;
-      if (activeView === 'FOREIGN' && l.segment === 'P2-TR' && !l.isForeign5Y) return false;
+      if (activeView === 'GCC_MENA' && (!window.ROYAL_SETTINGS || !window.ROYAL_SETTINGS.isMenaOrGcc(l))) return false;
+      if (activeView === 'FOREIGN' && l.geoRegion === 'Türkiye' && !l.isForeign5Y) return false;
       if (activeView === 'PERSONAL_WA' && !(l.personalEmail || S.cleanPhone(l.whatsapp).length >= 7)) return false;
       if (activeView === 'SOCIAL_IG_TT' && !(l.instagram || l.tiktok)) return false;
       if (activeView === 'GAP_ADDR_VENUE' && !((S.isBlank(l.hqAddress) || String(l.hqAddress).trim().length < 12) || S.isVagueVenue(l.targetVenue) || S.isVagueVenue(l.pastVenue))) return false;
@@ -116,7 +116,8 @@
 
       if (q) {
         const hay = [
-          l.company, l.country, l.language, l.vertical, l.micePillar, l.miceCategory, l.paxTier, l.roomSetup, l.budgetTier, l.workedVenueMatch,
+          l.company, l.country, l.language, l.segment, l.geoRegion, l.buyerPersona, l.serviceDemand,
+          l.venueCorridor, l.bookingWindow, l.vertical, l.micePillar, l.miceCategory, l.paxTier, l.roomSetup, l.budgetTier, l.workedVenueMatch,
           l.hqAddress, l.pastVenue, l.targetVenue, l.venue, l.eventTitle, l.eventDate, l.whyTurkey,
           l.contactName, l.contactTitle, l.corpEmail, l.email, l.personalEmail, l.whatsapp, l.altPhone,
           l.instagram, l.tiktok, l.facebook, l.linkedin, l.youtube, l.xAccount, l.socialSignals,
@@ -259,22 +260,23 @@
 
     panel.innerHTML = `
       <div class="facet-grid">
-        ${pillGroup('Segments (Multi-Select)', 'segments', [
-          { val: 'P0-ARAP', lbl: ST.getSegmentLabel('P0-ARAP') },
-          { val: 'P1-YABANCI', lbl: ST.getSegmentLabel('P1-YABANCI') },
-          { val: 'P2-TR', lbl: ST.getSegmentLabel('P2-TR') }
-        ])}
-        ${pillGroup('Event Stages (Multi-Select)', 'stages', [
+        ${pillGroup('Market Segments (8)', 'segments', (ST.MARKET_SEGMENTS || []).map((s) => ({ val: s, lbl: ST.getSegmentLabel(s) })))}
+        ${pillGroup('Geographic Origin (5)', 'geoRegions', ST.GEO_REGIONS || [])}
+        ${pillGroup('Event Stages (3)', 'stages', [
           { val: 'YAPACAK', lbl: ST.getStageLabel('YAPACAK', true) },
           { val: 'YAPABİLİR', lbl: ST.getStageLabel('YAPABİLİR', true) },
           { val: 'YAPTI', lbl: ST.getStageLabel('YAPTI', true) }
         ])}
-        ${pillGroup('Budget Tier', 'budgetBands', [
-          { val: 'tier1', lbl: 'Tier 1 · $100K+' },
-          { val: 'tier2', lbl: 'Tier 2 · $35K–$100K' },
-          { val: 'tier3', lbl: 'Tier 3 · $15K–$55K' },
-          { val: 'tier4', lbl: 'Tier 4 · $8K–$25K' }
+        ${pillGroup('Executive Budget Bracket', 'budgetBands', [
+          { val: 'enterprise', lbl: 'Enterprise ($100K+)' },
+          { val: 'turnkey', lbl: 'Full Turnkey ($35K–$100K)' },
+          { val: 'midscale', lbl: 'Mid-Scale ($15K–$55K)' },
+          { val: 'boutique', lbl: 'Boutique ($8K–$25K)' }
         ])}
+        ${pillGroup('Buyer Persona (5)', 'buyerPersonas', ST.BUYER_PERSONAS || [])}
+        ${pillGroup('Core Service Demand (5)', 'serviceDemands', ST.SERVICE_DEMANDS || [])}
+        ${pillGroup('Istanbul Venue Corridors (6)', 'venueCorridors', ST.VENUE_CORRIDORS || [])}
+        ${pillGroup('Booking Horizon (4)', 'bookingWindows', ST.BOOKING_WINDOWS || [])}
         ${pillGroup('PAX Scale', 'paxBands', [
           { val: 'mega', lbl: 'Mega (2,000+)' },
           { val: 'large', lbl: 'Large (500–2,000)' },
@@ -370,15 +372,15 @@
     if (activeSettingsTab === 'weights') {
       const w = cfg.weights;
       const sliders = [
-        { k: 'p0Bonus', label: 'MENA P0 Segment Weight', min: 0, max: 30 },
-        { k: 'p1Bonus', label: 'Global Int\'l Segment Weight', min: 0, max: 25 },
+        { k: 'gccMenaBonus', label: 'GCC & MENA Markets Weight', min: 0, max: 30 },
+        { k: 'intGeoBonus', label: 'International Origin Weight', min: 0, max: 25 },
         { k: 'yapacakBonus', label: 'Confirmed (YAPACAK) Weight', min: 0, max: 25 },
         { k: 'yapabilirBonus', label: 'Prospect (YAPABİLİR) Weight', min: 0, max: 20 },
         { k: 'workedHallBonus', label: '★ Worked Royal Hall Bonus', min: 0, max: 25 },
         { k: 'waBonus', label: 'Active WhatsApp Bonus', min: 0, max: 20 },
         { k: 'directMailBonus', label: 'Direct Executive Mail Bonus', min: 0, max: 20 },
         { k: 'mxVerifiedBonus', label: 'DNS MX Verified Bonus', min: 0, max: 15 },
-        { k: 'tier1BudgetBonus', label: 'Tier 1 / Mega PAX Weight', min: 0, max: 20 }
+        { k: 'enterpriseBudgetBonus', label: 'Enterprise Budget / Mega PAX', min: 0, max: 20 }
       ];
       body.innerHTML = `
         <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;">
@@ -819,13 +821,25 @@
     const fd = new FormData(e.target);
     const corpEmail = fd.get('corpEmail') || '', personalEmail = fd.get('personalEmail') || '';
     const pillar = fd.get('micePillar') || 'Conferences';
+    const seg = fd.get('segment') || 'GCC & Gulf Markets';
+    const stageVal = fd.get('eventStage') || 'YAPACAK';
+    const budgetTierStr = fd.get('budgetTier') || 'Full Turnkey ($45K–$100K)';
+    const geoMap = {
+      'GCC & Gulf Markets': 'GCC & Gulf', 'MENA & Levant': 'MENA & Levant', 'Europe & UK': 'Europe & UK',
+      'Global & APAC': 'Americas & APAC', 'Türkiye Enterprise': 'Türkiye'
+    };
+    const geoRegion = geoMap[seg] || (/türkiye|turkey|istanbul/i.test(fd.get('country') || '') ? 'Türkiye' : 'GCC & Gulf');
+    const budgetBand = /100k|120k|enterprise/i.test(budgetTierStr) ? 'enterprise' : /mid/i.test(budgetTierStr) ? 'midscale' : /boutique/i.test(budgetTierStr) ? 'boutique' : 'turnkey';
+    const bookingWindow = stageVal === 'YAPACAK' ? 'Immediate · Q4 2026–Q1 2027' : stageVal === 'YAPTI' ? 'Alumni · Past Proof' : 'Strategic Prospect';
     leads.unshift({
-      id: `lead-${Date.now()}`, score: Number(fd.get('score')) || 82, eventStage: fd.get('eventStage') || 'YAPACAK',
+      id: `lead-${Date.now()}`, score: Number(fd.get('score')) || 82, eventStage: stageVal,
       micePillar: pillar, miceCategory: fd.get('miceCategory') || 'Executive Summits & Business Forums',
       paxTier: fd.get('paxTier') || 'Mid · 150–400 PAX', roomSetup: fd.get('roomSetup') || 'Plenary + Breakouts',
-      budgetTier: fd.get('budgetTier') || 'Tier 2 · $45K–$100K', leadTime: fd.get('leadTime') || '3–6 Months Out',
-      rfpScope: ['Venue Sourcing', 'AV & LED Stage', 'Simultaneous'],
-      company: fd.get('company'), country: fd.get('country'), language: fd.get('language'), segment: fd.get('segment'),
+      budgetTier: budgetTierStr, budgetBand, paxBand: 'mid', budgetEstimateUsd: budgetBand === 'enterprise' ? 120000 : 65000,
+      leadTime: fd.get('leadTime') || '3–6 Months Out', rfpScope: ['Venue Sourcing', 'AV & LED Stage', 'Simultaneous'],
+      company: fd.get('company'), country: fd.get('country'), language: fd.get('language'), segment: seg, geoRegion,
+      subSegment: fd.get('vertical') || seg, buyerPersona: 'Corporate Events Desk', serviceDemand: 'LED Stage & Full AV',
+      venueCorridor: 'Congress Valley · Bomonti & ICC', bookingWindow,
       vertical: fd.get('vertical'), hqAddress: fd.get('hqAddress'), pastVenue: fd.get('pastVenue'), targetVenue: fd.get('targetVenue'),
       venue: fd.get('targetVenue') || fd.get('pastVenue') || '', eventTitle: fd.get('eventTitle'), eventDate: fd.get('eventDate') || '2027',
       frequency: fd.get('frequency'), contactName: fd.get('contactName'), contactTitle: fd.get('contactTitle'),

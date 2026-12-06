@@ -45,10 +45,10 @@ window.ROYAL_REF = {
   ],
 
   AGENTS: [
-    { name: 'Worker 01 · MENA & Gulf Desk (P0)', desc: 'Körfez ve Arap organizasyonlarının Instagram, TikTok, LinkedIn, açık adres, WhatsApp ve yönetici e-postalarını doğrular.' },
-    { name: 'Worker 02 · Meta Ads & Social Feeds', desc: 'Meta Ad Library ve sosyal konum etiketlerinden yakın tarihli İstanbul etkinliği planlayan kurumları çıkarır.' },
-    { name: 'Worker 03 · Global Congress & Medical', desc: 'Avrupa ve küresel tıp/mühendislik derneklerinin PCO iletişimlerini, kongre ölçeklerini ve salonlarını işler.' },
-    { name: 'Worker 04 · Expo Exhibitors & Roadshows', desc: 'İFM/TÜYAP fuar katılımcı listeleri ve Dubai/Riyad roadshow ağlarından yüksek potansiyelli hesapları eşler.' }
+    { name: 'Worker 01 · GCC & MENA Markets Desk', desc: 'Körfez ve MENA organizasyonlarının Instagram, TikTok, LinkedIn, açık adres, WhatsApp ve yönetici e-postalarını doğrular.' },
+    { name: 'Worker 02 · Paid Campaigns & Social Feeds', desc: 'Sosyal konum etiketleri ve reklam duyurularından yakın tarihli İstanbul etkinliği planlayan kurumları çıkarır.' },
+    { name: 'Worker 03 · Global Medical & Scientific Congress', desc: 'Avrupa ve küresel tıp/mühendislik derneklerinin PCO iletişimlerini, kongre ölçeklerini ve salonlarını işler.' },
+    { name: 'Worker 04 · TÜYAP / İFM Booths & Roadshows', desc: 'TÜYAP/İFM fuar katılımcı listeleri ve uluslararası roadshow ağlarından yüksek potansiyelli hesapları eşler.' }
   ],
 
   API_STACK: [

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="styles.css?v=v12_0" />
+  <link rel="stylesheet" href="styles.css?v=v13_0" />
 </head>
 <body>
   <div class="ambient-light" aria-hidden="true"></div>
@@ -48,7 +48,7 @@
             <button class="m-chip" data-mchip="Conferences">Conferences</button>
             <button class="m-chip" data-mchip="Exhibitions">Exhibitions</button>
             <button class="m-chip" data-mchip="YAPACAK">YAPACAK</button>
-            <button class="m-chip" data-mchip="P0-ARAP">P0 MENA</button>
+            <button class="m-chip" data-mchip="GCC_MENA">GCC &amp; MENA</button>
             <button class="m-chip" data-mchip="WA">WhatsApp</button>
           </div>
         </div>
@@ -140,7 +140,7 @@
         <div class="brand-text">
           <div class="brand-title-row">
             <h1>Royal MICE</h1>
-            <span class="brand-edition">royalmice.net · v12</span>
+            <span class="brand-edition">royalmice.net · v13</span>
           </div>
           <p class="subtitle">MICE Pipeline, Venue Sourcing &amp; Client Outreach · Istanbul</p>
         </div>
@@ -193,10 +193,10 @@
         <strong class="kpi-val" id="kpiDidDo">0</strong>
         <span class="kpi-sub">Son 5 yılda düzenleyenler</span>
       </div>
-      <div class="kpi-card clickable kpi-brass" data-kpi-view="ARAB_P0" title="MENA & Körfez Masası (P0)">
-        <span class="kpi-label">MENA &amp; Gulf (P0)</span>
+      <div class="kpi-card clickable kpi-brass" data-kpi-view="GCC_MENA" title="GCC &amp; MENA Executive Desk">
+        <span class="kpi-label">GCC &amp; MENA Markets</span>
         <strong class="kpi-val" id="kpiArab">0</strong>
-        <span class="kpi-sub">Arapça organizasyon masası</span>
+        <span class="kpi-sub">Körfez &amp; Arapça organizasyon masası</span>
       </div>
       <div class="kpi-card clickable" data-kpi-view="PERSONAL_WA" title="Direkt Mail veya WhatsApp hazır">
         <span class="kpi-label">Direct Mail + WA</span>
@@ -274,7 +274,7 @@
           <button class="smart-pill" data-view="YAPACAK">YAPACAK · Confirmed</button>
           <button class="smart-pill" data-view="YAPABILIR">YAPABİLİR · Prospect</button>
           <button class="smart-pill" data-view="YAPTI">YAPTI · 5Y Proof</button>
-          <button class="smart-pill" data-view="ARAB_P0">MENA Desk (P0)</button>
+          <button class="smart-pill" data-view="GCC_MENA">GCC &amp; MENA</button>
           <button class="smart-pill" data-view="FOREIGN">International</button>
           <button class="smart-pill" data-view="PERSONAL_WA">Direct Mail / WA</button>
           <button class="smart-pill" data-view="SOCIAL_IG_TT">IG / TikTok Active</button>
@@ -319,11 +319,16 @@
           <option value="Incentive Trips & Dealer Reward Programs">Incentive &amp; Dealer Trips</option>
         </select>
 
-        <select id="filterSegment" title="Segment">
-          <option value="ALL">All Segments</option>
-          <option value="P0-ARAP">P0 — MENA &amp; Gulf</option>
-          <option value="P1-YABANCI">P1 — Global International</option>
-          <option value="P2-TR">P2 — Türkiye Corporate</option>
+        <select id="filterSegment" title="Market Segment">
+          <option value="ALL">All Market Segments (8)</option>
+          <option value="GCC & Gulf Markets">GCC &amp; Gulf Markets</option>
+          <option value="MENA & Levant">MENA &amp; Levant</option>
+          <option value="Luxury & Real Estate VIP">Luxury &amp; Real Estate VIP</option>
+          <option value="Diplomatic & Humanitarian">Diplomatic &amp; Humanitarian</option>
+          <option value="Medical & Life Sciences">Medical &amp; Life Sciences</option>
+          <option value="Europe & UK">Europe &amp; UK</option>
+          <option value="Global & APAC">Global &amp; APAC</option>
+          <option value="Türkiye Enterprise">Türkiye Enterprise</option>
         </select>
 
         <select id="filterStage" title="Event Stage">
@@ -409,13 +414,13 @@
           <button class="smart-pill map-stage-btn" data-map-stage="YAPACAK">YAPACAK</button>
           <button class="smart-pill map-stage-btn" data-map-stage="YAPABİLİR">YAPABİLİR</button>
           <button class="smart-pill map-stage-btn" data-map-stage="YAPTI">YAPTI</button>
-          <button class="smart-pill map-stage-btn" data-map-stage="P0-ARAP">MENA Desk (P0)</button>
+          <button class="smart-pill map-stage-btn" data-map-stage="GCC_MENA">GCC &amp; MENA</button>
         </div>
         <div class="map-legend">
           <span><i style="background:#047857;"></i>YAPACAK</span>
           <span><i style="background:#1D4ED8;"></i>YAPABİLİR</span>
           <span><i style="background:#475569;"></i>YAPTI</span>
-          <span><i style="background:#FEF9E7;border:2px solid #9A7414;"></i>MENA P0</span>
+          <span><i style="background:#FEF9E7;border:2px solid #9A7414;"></i>GCC &amp; MENA</span>
         </div>
       </div>
 
@@ -501,6 +506,9 @@
 
       <h3 class="subhead">M · I · C · E Breakdown</h3>
       <div class="infra-telemetry-grid" id="micePillarMatrixGrid"></div>
+
+      <h3 class="subhead">Market Segment Distribution (8 Executive Segments)</h3>
+      <div class="infra-telemetry-grid" id="marketSegmentMatrixGrid"></div>
 
       <h3 class="subhead">APIs, Protocols &amp; Core Architecture Stack</h3>
       <div class="cards-grid" id="apiIntegrationsGrid"></div>
@@ -604,13 +612,18 @@
           </label>
           <label>PAX Tier <input name="paxTier" placeholder="e.g. Large · 500–1,500 PAX" value="Mid · 150–400 PAX" /></label>
           <label>Room Setup <input name="roomSetup" placeholder="e.g. Plenary + 4 Breakouts" value="Plenary + Breakouts" /></label>
-          <label>Budget Tier <input name="budgetTier" placeholder="e.g. Tier 2 · $45K–$100K" value="Tier 2 · $45K–$100K Turnkey" /></label>
+          <label>Budget Bracket <input name="budgetTier" placeholder="e.g. Full Turnkey ($45K–$100K)" value="Full Turnkey ($45K–$100K)" /></label>
           <label>Origin Country / City * <input required name="country" placeholder="e.g. UAE (Dubai)" /></label>
-          <label>Segment
+          <label>Market Segment
             <select name="segment">
-              <option value="P0-ARAP">P0 — MENA &amp; Gulf</option>
-              <option value="P1-YABANCI">P1 — Global International</option>
-              <option value="P2-TR">P2 — Türkiye Corporate</option>
+              <option value="GCC & Gulf Markets">GCC &amp; Gulf Markets</option>
+              <option value="MENA & Levant">MENA &amp; Levant</option>
+              <option value="Luxury & Real Estate VIP">Luxury &amp; Real Estate VIP</option>
+              <option value="Diplomatic & Humanitarian">Diplomatic &amp; Humanitarian</option>
+              <option value="Medical & Life Sciences">Medical &amp; Life Sciences</option>
+              <option value="Europe & UK">Europe &amp; UK</option>
+              <option value="Global & APAC">Global &amp; APAC</option>
+              <option value="Türkiye Enterprise">Türkiye Enterprise</option>
             </select>
           </label>
           <label>HQ Address <input name="hqAddress" placeholder="Street, district, city, country" /></label>
@@ -662,15 +675,15 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="data/reference.js?v=v12_0"></script>
-  <script src="js/settings.js?v=v12_0"></script>
-  <script src="js/store.js?v=v12_0"></script>
-  <script src="js/charts.js?v=v12_0"></script>
-  <script src="js/grid.js?v=v12_0"></script>
-  <script src="js/drawer.js?v=v12_0"></script>
-  <script src="js/map.js?v=v12_0"></script>
-  <script src="js/pipeline.js?v=v12_0"></script>
-  <script src="js/mobile.js?v=v12_0"></script>
-  <script src="app.js?v=v12_0"></script>
+  <script src="data/reference.js?v=v13_0"></script>
+  <script src="js/settings.js?v=v13_0"></script>
+  <script src="js/store.js?v=v13_0"></script>
+  <script src="js/charts.js?v=v13_0"></script>
+  <script src="js/grid.js?v=v13_0"></script>
+  <script src="js/drawer.js?v=v13_0"></script>
+  <script src="js/map.js?v=v13_0"></script>
+  <script src="js/pipeline.js?v=v13_0"></script>
+  <script src="js/mobile.js?v=v13_0"></script>
+  <script src="app.js?v=v13_0"></script>
 </body>
 </html>

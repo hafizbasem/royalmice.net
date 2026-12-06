@@ -20,7 +20,7 @@ window.ROYAL_CHARTS = (() => {
     $('#kpiWillDo').textContent = leads.filter((l) => S.normalizeStage(l) === 'YAPACAK').length;
     $('#kpiCanDo').textContent = leads.filter((l) => S.normalizeStage(l) === 'YAPABİLİR').length;
     $('#kpiDidDo').textContent = leads.filter((l) => S.normalizeStage(l) === 'YAPTI').length;
-    $('#kpiArab').textContent = leads.filter((l) => l.segment === 'P0-ARAP').length;
+    $('#kpiArab').textContent = leads.filter((l) => (ST ? ST.isMenaOrGcc(l) : (l.geoRegion === 'GCC & Gulf' || l.geoRegion === 'MENA & Levant'))).length;
     const pMails = leads.filter((l) => Boolean(l.personalEmail)).length;
     const wa = leads.filter((l) => S.cleanPhone(l.whatsapp).length >= 7).length;
     $('#kpiDirectReach').textContent = `${pMails} / ${wa}`;

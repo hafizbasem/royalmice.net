@@ -186,82 +186,151 @@ def classify_mice_and_planner(r: dict) -> None:
         r["rfpScope"] = ["Main Stage LED & Sound", "Simultaneous (AR/EN/TR)", "VIP Speaker Hospitality", "Stage Lighting"]
         r["leadTime"] = "4–8 Months Out"
 
-    # Parse PAX & Budget Tier faithfully from observed scale & format
+    # Parse PAX & Executive Budget Classification cleanly (zero Tier 1..4 jargon)
     nums = [int(n.replace(",", "")) for n in re.findall(r"\b(\d{1,3}(?:,\d{3})+|\d{3,5})\+?\s*(?:attendees|participants|visitors|delegates|katılımcı|ziyaretçi|delege|pax|kişi|seats)", scale_txt)]
     top_n = max(nums) if nums else 0
     if category == "Expo Exhibitors & Brand Stands":
         r["paxTier"] = "Expo Booth · 18–72 m²"
         r["paxBand"] = "booth"
-        r["budgetTier"] = "Tier 3 · $15K–$45K Booth & Hospitality"
-        r["budgetBand"] = "tier3"
+        r["budgetTier"] = "Mid-Scale ($15K–$45K Booth & DMC)"
+        r["budgetBand"] = "midscale"
         r["budgetEstimateUsd"] = 30000
         r["leadTimeBand"] = "short"
     elif top_n >= 2000 or "mega" in size_txt or category == "Trade Exhibitions & Organizers":
         r["paxTier"] = "Mega · 2,000+ PAX" if not top_n else f"Mega · {top_n:,}+ PAX"
         r["paxBand"] = "mega"
-        r["budgetTier"] = "Tier 1 · $120K+ Full Production"
-        r["budgetBand"] = "tier1"
+        r["budgetTier"] = "Enterprise ($120K+ Full Production)"
+        r["budgetBand"] = "enterprise"
         r["budgetEstimateUsd"] = 145000
         r["leadTimeBand"] = "long"
     elif top_n >= 500 or category == "Medical & Scientific Congresses":
         r["paxTier"] = "Large · 500–2,000 PAX" if not top_n else f"Large · {top_n:,}+ PAX"
         r["paxBand"] = "large"
-        r["budgetTier"] = "Tier 1 · $100K+ Congress DMC" if top_n >= 1200 else "Tier 2 · $45K–$100K Turnkey"
-        r["budgetBand"] = "tier1" if top_n >= 1200 else "tier2"
+        r["budgetTier"] = "Enterprise ($100K+ Congress DMC)" if top_n >= 1200 else "Full Turnkey ($45K–$100K)"
+        r["budgetBand"] = "enterprise" if top_n >= 1200 else "turnkey"
         r["budgetEstimateUsd"] = 120000 if top_n >= 1200 else 72000
         r["leadTimeBand"] = "long"
     elif category == "Luxury VIP Galas & Brand Launches":
         r["paxTier"] = "VIP · 80–300 PAX"
         r["paxBand"] = "vip"
-        r["budgetTier"] = "Tier 2 · $50K–$150K Luxury Gala"
-        r["budgetBand"] = "tier2"
+        r["budgetTier"] = "Full Turnkey ($50K–$150K VIP Gala)"
+        r["budgetBand"] = "turnkey"
         r["budgetEstimateUsd"] = 85000
         r["leadTimeBand"] = "short"
     elif category == "Executive Training & Clinic Academies":
         r["paxTier"] = "Boutique · 25–120 PAX"
         r["paxBand"] = "boutique"
-        r["budgetTier"] = "Tier 4 · $8K–$25K Hotel & DMC"
-        r["budgetBand"] = "tier4"
+        r["budgetTier"] = "Boutique Executive ($8K–$25K)"
+        r["budgetBand"] = "boutique"
         r["budgetEstimateUsd"] = 16000
         r["leadTimeBand"] = "immediate"
     elif top_n >= 150 or "orta" in size_txt or "mid" in size_txt:
         r["paxTier"] = "Mid · 150–500 PAX" if not top_n else f"Mid · {top_n:,} PAX"
         r["paxBand"] = "mid"
-        r["budgetTier"] = "Tier 2 · $35K–$85K Turnkey"
-        r["budgetBand"] = "tier2"
+        r["budgetTier"] = "Full Turnkey ($35K–$85K)"
+        r["budgetBand"] = "turnkey"
         r["budgetEstimateUsd"] = 58000
         r["leadTimeBand"] = "mid"
     else:
         r["paxTier"] = "Mid · 150–400 PAX"
         r["paxBand"] = "mid"
-        r["budgetTier"] = "Tier 3 · $20K–$55K Turnkey"
-        r["budgetBand"] = "tier3"
+        r["budgetTier"] = "Mid-Scale ($20K–$55K Turnkey)"
+        r["budgetBand"] = "midscale"
         r["budgetEstimateUsd"] = 36000
         r["leadTimeBand"] = "mid"
 
-    # Granular Sub-Segment classification for fine-grained multi-facet filtering
-    seg = r.get("segment") or "P1-YABANCI"
+    # Determine Clean Geographic Region (5 Regions)
+    geo_txt = f"{r.get('country', '')} {r.get('hqAddress', '')} {r.get('originHub', '')}".lower()
+    if any(k in geo_txt for k in ("saudi", "suudi", "riyad", "jeddah", "uae", "bae", "dubai", "abu dhabi", "qatar", "katar", "doha", "kuwait", "kuveyt", "bahrain", "bahreyn", "oman", "umman", "gcc", "gulf", "körfez")):
+        geo = "GCC & Gulf"
+    elif any(k in geo_txt for k in ("egypt", "mısır", "cairo", "kahire", "jordan", "ürdün", "amman", "iraq", "ırak", "erbil", "baghdad", "lebanon", "lübnan", "beirut", "libya", "syria", "suriye", "morocco", "fas", "tunisia", "tunus", "palestine", "filistin", "mena")):
+        geo = "MENA & Levant"
+    elif any(k in geo_txt for k in ("united kingdom", "uk", "ingiltere", "london", "germany", "almanya", "france", "fransa", "switzerland", "isviçre", "belgium", "belçika", "austria", "avusturya", "spain", "ispanya", "italy", "italya", "netherlands", "hollanda", "poland", "polonya", "ireland", "irlanda", "lithuania", "litvanya", "bulgaria", "greece", "europe", "sweden", "norway")):
+        geo = "Europe & UK"
+    elif any(k in geo_txt for k in ("usa", "united states", "abd", "canada", "kanada", "singapore", "korea", "kore", "india", "hindistan", "vietnam", "malaysia", "malezya", "indonesia", "hong kong", "china", "çin", "brazil", "azerbaijan", "azerbaycan", "kazakhstan")):
+        geo = "Americas & APAC"
+    else:
+        geo = "Türkiye"
+    r["geoRegion"] = geo
+
+    # 8 Executive Market Segments (replacing internal P0/P1/P2 shorthand codes cleanly)
+    if category in ("Luxury VIP Galas & Brand Launches", "Incentive Trips & Dealer Reward Programs"):
+        market_seg = "Luxury & Real Estate VIP"
+    elif category == "Medical & Scientific Congresses":
+        market_seg = "Medical & Life Sciences"
+    elif any(k in primary for k in ("un ocha", "watan", "acu", "kadem", "humanitarian", "yeşilay", "council of arab", "caeu", "boğaziçi zirvesi", "uip", "al sharq", "muslim impact")) or category == "Chambers, Trade Councils & B2B Missions":
+        market_seg = "Diplomatic & Humanitarian"
+    elif geo == "GCC & Gulf":
+        market_seg = "GCC & Gulf Markets"
+    elif geo == "MENA & Levant":
+        market_seg = "MENA & Levant"
+    elif geo == "Europe & UK":
+        market_seg = "Europe & UK"
+    elif geo == "Americas & APAC":
+        market_seg = "Global & APAC"
+    else:
+        market_seg = "Türkiye Enterprise"
+    r["segment"] = market_seg
+
+    # Granular Sub-Segment (12+ refined specializations without P0/P1/P2 codes)
     if category == "Medical & Scientific Congresses":
-        r["subSegment"] = "MENA Medical & Health" if seg == "P0-ARAP" else ("TR National Medical Society" if seg == "P2-TR" else "Global Scientific Association")
+        r["subSegment"] = "MENA Medical & Health" if geo in ("GCC & Gulf", "MENA & Levant") else ("TR National Medical Society" if geo == "Türkiye" else "Global Scientific Association")
     elif category == "Trade Exhibitions & Organizers":
-        r["subSegment"] = "GCC / MENA Expo Organizer" if seg == "P0-ARAP" else "TÜYAP & İFM Fair Organizer"
+        r["subSegment"] = "GCC / MENA Expo Organizer" if geo in ("GCC & Gulf", "MENA & Levant") else "TÜYAP & İFM Fair Organizer"
     elif category == "Expo Exhibitors & Brand Stands":
-        r["subSegment"] = "MENA Food & Perfume Exhibitor" if seg == "P0-ARAP" else ("TR Industrial Booth Client" if seg == "P2-TR" else "International Auto & Tech Brand")
+        r["subSegment"] = "MENA Food & Fragrance Exhibitor" if geo in ("GCC & Gulf", "MENA & Levant") else ("TR Industrial Booth Client" if geo == "Türkiye" else "International Auto & Tech Brand")
     elif category == "Luxury VIP Galas & Brand Launches":
-        r["subSegment"] = "Gulf Real Estate & Sovereign VIP" if seg == "P0-ARAP" else "Luxury Maison & Global Brand"
+        r["subSegment"] = "Gulf Real Estate & Sovereign VIP" if geo in ("GCC & Gulf", "MENA & Levant") else "Luxury Maison & Global Brand"
     elif category == "Incentive Trips & Dealer Reward Programs":
         r["subSegment"] = "Dealer Reward & Incentive DMC"
     elif category == "Chambers, Trade Councils & B2B Missions":
-        r["subSegment"] = "Arab Chambers & Diplomatic Forum" if seg == "P0-ARAP" else "Bilateral Trade Council"
+        r["subSegment"] = "Arab Chambers & Diplomatic Forum" if geo in ("GCC & Gulf", "MENA & Levant") else "Bilateral Trade Council"
     elif category == "Executive Training & Clinic Academies":
-        r["subSegment"] = "GCC Executive Training Hub" if seg == "P0-ARAP" else "Medical & Aesthetics Academy"
+        r["subSegment"] = "GCC & MENA Executive Training" if geo in ("GCC & Gulf", "MENA & Levant") else "Medical & Aesthetics Academy"
     else:
-        if any(k in primary for k in ("un ocha", "watan", "acu", "kadem", "humanitarian", "vakf", "yeşilay", "charity", "ngo")):
-            r["subSegment"] = "Humanitarian & Foundation Forum"
+        if market_seg == "Diplomatic & Humanitarian":
+            r["subSegment"] = "Humanitarian & Policy Forum"
         elif any(k in primary for k in ("ai", "yapay zeka", "cyber", "fintech", "blockchain", "tech", "bilişim", "dodotik", "cytomate", "sentinelone")):
             r["subSegment"] = "Tech, AI & Cybersecurity Summit"
         else:
             r["subSegment"] = "Corporate & Sector Summit"
+
+    # Decision-Maker Buyer Persona
+    title_txt = f"{r.get('contactTitle', '')} {r.get('contactName', '')}".lower()
+    if any(k in title_txt for k in ("ceo", "founder", "kurucu", "president", "başkan", "chairman", "genel müdür", "general manager", "managing")):
+        r["buyerPersona"] = "C-Suite & Founders"
+    elif any(k in title_txt for k in ("pco", "congress", "sekreter", "secretariat", "dekon", "topkon", "opteamist", "kenes", "dmr", "maven", "organizer")):
+        r["buyerPersona"] = "Congress Secretariat (PCO)"
+    elif any(k in title_txt for k in ("marketing", "sales", "satış", "export", "ihracat", "business dev", "commercial", "brand", "growth")):
+        r["buyerPersona"] = "Marketing & Export Head"
+    elif category == "Chambers, Trade Councils & B2B Missions" or any(k in title_txt for k in ("board", "council", "chamber", "association", "committee")):
+        r["buyerPersona"] = "Chambers & Boards"
+    else:
+        r["buyerPersona"] = "Corporate Events Desk"
+
+    # Primary Production Service Demand
+    if category == "Expo Exhibitors & Brand Stands":
+        r["serviceDemand"] = "Custom Expo Booth"
+    elif category == "Luxury VIP Galas & Brand Launches":
+        r["serviceDemand"] = "Turnkey Gala & Lighting"
+    elif category in ("Incentive Trips & Dealer Reward Programs", "Executive Training & Clinic Academies"):
+        r["serviceDemand"] = "5★ Room Block & DMC"
+    elif geo in ("GCC & Gulf", "MENA & Levant") or category == "Medical & Scientific Congresses":
+        r["serviceDemand"] = "Simultaneous Interpretation"
+    else:
+        r["serviceDemand"] = "LED Stage & Full AV"
+
+    # Booking Horizon Window
+    ed_txt = str(r.get("eventDate") or "").lower()
+    if stg == "YAPACAK":
+        if any(k in ed_txt for k in ("2026", "ocak 2027", "şubat 2027", "mart 2027", "jan 2027", "feb 2027", "mar 2027", "2027-01", "2027-02", "2027-03")):
+            r["bookingWindow"] = "Immediate · Q4 2026–Q1 2027"
+        else:
+            r["bookingWindow"] = "Pipeline 2027 · Q2–Q4"
+    elif stg == "YAPABİLİR":
+        r["bookingWindow"] = "Strategic Prospect"
+    else:
+        r["bookingWindow"] = "Alumni · Past Proof"
 
     # 3. Clean Status + Eradicate AI Boilerplate in hookTr / whyTurkey
     old_st = str(r.get("status") or "").strip()
@@ -292,9 +361,9 @@ def classify_mice_and_planner(r: dict) -> None:
 
     cur_why = str(r.get("whyTurkey") or "")
     if "geleneği" in cur_why.lower() or "maliyet avantajı" in cur_why.lower() or not cur_why.strip():
-        if r.get("segment") == "P0-ARAP":
+        if r.get("geoRegion") in ("GCC & Gulf", "MENA & Levant"):
             r["whyTurkey"] = "MENA pazarı için 4 saat uçuş mesafesi, vize kolaylığı ve İstanbul'daki üst segment kongre/otel kapasitesi."
-        elif r.get("segment") == "P1-YABANCI":
+        elif r.get("geoRegion") in ("Europe & UK", "Americas & APAC"):
             r["whyTurkey"] = "EMEA-Asya bağlantı noktası, THY direkt uçuş ağı ve rekabetçi 5★ kongre oteli envanteri."
         else:
             r["whyTurkey"] = "İstanbul merkezli aktif bayi/sektör buluşmaları ve uluslararası katılımcı erişimi."
@@ -482,6 +551,18 @@ def geocode_row(row):
     row["mapLat"] = round(lat + dlat, 5)
     row["mapLng"] = round(lng + dlng, 5)
     row["mapCluster"] = cluster_name
+    if "basın ekspres" in cluster_name.lower() or "i̇fm" in cluster_name.lower():
+        row["venueCorridor"] = "Basın Ekspres & Airport Corridor"
+    elif "tüyap" in cluster_name.lower():
+        row["venueCorridor"] = "Beylikdüzü · TÜYAP Fair Complex"
+    elif "levent" in cluster_name.lower():
+        row["venueCorridor"] = "Levent & Maslak Business Hub"
+    elif "haliç" in cluster_name.lower():
+        row["venueCorridor"] = "Golden Horn & Waterfront"
+    elif "boğaz" in cluster_name.lower() or "anadolu" in cluster_name.lower():
+        row["venueCorridor"] = "Bosphorus, Taksim & Anatolia"
+    else:
+        row["venueCorridor"] = "Congress Valley · Bomonti & ICC"
 
     ctry = f"{row.get('country', '')} {row.get('hqAddress', '')}".lower()
     olat, olng, olabel = 41.0082, 28.9784, "Türkiye (İstanbul)"
@@ -653,8 +734,6 @@ def main():
 
     # Normalize, Verify MX, Geocode, Build Hooks & Score ALL rows
     for r in merged:
-        if r.get("segment") in ("P2-TURK", "TURK"):
-            r["segment"] = "P2-TR"
         r["eventStage"] = infer_stage(r)
         r["whatsapp"] = sanitize_whatsapp(r.get("whatsapp"))
         r["waBusiness"] = len(re.sub(r"[^\d]", "", r["whatsapp"])) >= 7
@@ -668,7 +747,7 @@ def main():
         r["completeness"] = compute_completeness(r)
 
         if not r.get("hookAr"):
-            if r.get("segment") == "P0-ARAP":
+            if r.get("geoRegion") in ("GCC & Gulf", "MENA & Levant"):
                 v = r.get("targetVenue") or r.get("pastVenue") or "إسطنبول"
                 r["hookAr"] = f"مرحباً فريق {r['company']}، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في ({v}) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية."
             else:
@@ -676,8 +755,8 @@ def main():
 
         if not r.get("score"):
             sc = 54
-            if r["segment"] == "P0-ARAP": sc += 14
-            elif r["segment"] == "P1-YABANCI": sc += 8
+            if r.get("geoRegion") in ("GCC & Gulf", "MENA & Levant"): sc += 14
+            elif r.get("geoRegion") in ("Europe & UK", "Americas & APAC"): sc += 8
             if r["eventStage"] == "YAPACAK": sc += 12
             elif r["eventStage"] == "YAPABİLİR": sc += 7
             if r.get("whatsapp"): sc += 8

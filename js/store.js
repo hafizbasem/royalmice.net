@@ -206,8 +206,8 @@ window.ROYAL_STORE = (() => {
 
   function inferWhyTurkey(l) {
     if (l.whyTurkey) return l.whyTurkey;
-    if (l.segment === 'P0-ARAP') return 'MENA pazarı için 4 saat uçuş mesafesi, vize kolaylığı ve İstanbul\'daki üst segment kongre/otel kapasitesi.';
-    if (l.segment === 'P1-YABANCI') return 'EMEA-Asya bağlantı noktası, THY direkt uçuş ağı ve rekabetçi 5★ kongre oteli envanteri.';
+    if (l.geoRegion === 'GCC & Gulf' || l.geoRegion === 'MENA & Levant') return 'MENA pazarı için 4 saat uçuş mesafesi, vize kolaylığı ve İstanbul\'daki üst segment kongre/otel kapasitesi.';
+    if (l.geoRegion !== 'Türkiye') return 'EMEA-Asya bağlantı noktası, THY direkt uçuş ağı ve rekabetçi 5★ kongre oteli envanteri.';
     return 'İstanbul merkezli aktif bayi/sektör buluşmaları ve uluslararası katılımcı erişimi.';
   }
 
@@ -238,25 +238,25 @@ window.ROYAL_STORE = (() => {
         render: (l) => `<span class="badge ${miceBadgeClass(l.micePillar)}">${esc(l.micePillar || 'Meetings')}</span><span class="cell-sub clamp-2">${esc(l.miceCategory || '-')}</span><span class="cell-sub" style="color:var(--sapphire);font-weight:600;">${esc(l.subSegment || '')}</span>`
       },
       {
-        id: 'paxSetup', label: 'PAX & Room Setup', sortKey: 'paxTier', group: 'MICE & RFP Specs',
-        render: (l) => `<span class="cell-title">${esc(l.paxTier || 'Mid · 150–400 PAX')}</span><span class="cell-sub clamp-2">${esc(l.roomSetup || 'Plenary + Breakouts')}</span>`
+        id: 'paxSetup', label: 'PAX, Setup & Persona', sortKey: 'paxTier', group: 'MICE & RFP Specs',
+        render: (l) => `<span class="cell-title">${esc(l.paxTier || 'Mid · 150–400 PAX')}</span><span class="cell-sub clamp-2">${esc(l.roomSetup || 'Plenary + Breakouts')}</span><span class="cell-sub" style="color:var(--brass);font-weight:600;">${esc(l.buyerPersona || 'Corporate Events Desk')} · ${esc(l.serviceDemand || '')}</span>`
       },
       {
         id: 'rfpScope', label: 'RFP Scope & Est. Value', sortKey: 'budgetEstimateUsd', group: 'MICE & RFP Specs',
         render: (l) => {
           const tags = (l.rfpScope || []).slice(0, 3).map((t) => `<span class="scope-tag">${esc(t)}</span>`).join('');
           const money = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.formatCurrency(l.budgetEstimateUsd || 45000) : `$${Math.round((l.budgetEstimateUsd || 45000) / 1000)}K`;
-          return `<div class="scope-tags">${tags || '<span class="scope-tag">Turnkey DMC</span>'}</div><span class="cell-sub mono"><strong style="color:var(--emerald);">${esc(money)}</strong> · ${esc(l.budgetTier || 'Tier 2')} · ${esc(l.leadTime || '3–6 Mo')}</span>`;
+          return `<div class="scope-tags">${tags || '<span class="scope-tag">Turnkey DMC</span>'}</div><span class="cell-sub mono"><strong style="color:var(--emerald);">${esc(money)}</strong> · ${esc(l.budgetTier || 'Full Turnkey')} · ${esc(l.bookingWindow || l.leadTime || '')}</span>`;
         }
       },
       {
-        id: 'score', label: 'Score & Segment', sortKey: 'score', group: 'Core',
+        id: 'score', label: 'Score & Market Segment', sortKey: 'score', group: 'Core',
         render: (l) => {
           const n = Number(l.score) || 0;
           const cls = n >= 80 ? 'score-high' : n >= 65 ? 'score-mid' : 'score-low';
-          const segCls = l.segment === 'P0-ARAP' ? 'badge-brass' : l.segment === 'P1-YABANCI' ? 'badge-blue' : 'badge-slate';
-          const segLbl = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.getSegmentLabel(l.segment) : (l.segment || 'P1');
-          return `<div style="display:flex;align-items:center;gap:6px;"><span class="score-pill ${cls}">${n}</span><span class="badge ${segCls}" title="${esc(segLbl)}">${esc(l.segment || 'P1')}</span></div>`;
+          const segCls = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.getSegmentBadgeClass(l.segment) : 'badge-slate';
+          const segLbl = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.getSegmentLabel(l.segment) : (l.segment || 'Global');
+          return `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span class="score-pill ${cls}">${n}</span><span class="badge ${segCls}" title="${esc(l.geoRegion || '')}">${esc(segLbl)}</span></div>`;
         }
       },
       {

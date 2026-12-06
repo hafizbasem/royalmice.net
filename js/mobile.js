@@ -26,14 +26,14 @@ window.ROYAL_MOBILE = (() => {
         if (S.normalizeStage(l) !== 'YAPACAK') return false;
       } else if (activeChip === 'YAPABILIR') {
         if (S.normalizeStage(l) !== 'YAPABİLİR') return false;
-      } else if (activeChip === 'P0-ARAP') {
-        if (l.segment !== 'P0-ARAP') return false;
+      } else if (activeChip === 'GCC_MENA') {
+        if (!window.ROYAL_SETTINGS || !window.ROYAL_SETTINGS.isMenaOrGcc(l)) return false;
       } else if (activeChip === 'WA') {
         if (S.cleanPhone(l.whatsapp).length < 7) return false;
       }
 
       if (q) {
-        const hay = `${l.company} ${l.country} ${l.subSegment || ''} ${l.micePillar} ${l.miceCategory} ${l.targetVenue} ${l.pastVenue} ${l.hqAddress} ${l.whatsapp} ${l.corpEmail} ${l.workedVenueMatch || ''}`.toLowerCase();
+        const hay = `${l.company} ${l.country} ${l.segment || ''} ${l.geoRegion || ''} ${l.buyerPersona || ''} ${l.serviceDemand || ''} ${l.subSegment || ''} ${l.micePillar} ${l.miceCategory} ${l.targetVenue} ${l.pastVenue} ${l.hqAddress} ${l.whatsapp} ${l.corpEmail} ${l.workedVenueMatch || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       if (window.ROYAL_SETTINGS && !window.ROYAL_SETTINGS.matchesFacets(l, S)) return false;
@@ -61,13 +61,17 @@ window.ROYAL_MOBILE = (() => {
       const waNum = S.cleanPhone(l.whatsapp);
       const mail = l.personalEmail || l.corpEmail || l.email || '';
       const waHref = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(l.hookAr || l.hookTr || '')}` : '';
+      const ST = window.ROYAL_SETTINGS;
+      const segBadge = ST
+        ? `<span class="badge ${ST.getSegmentBadgeClass(l.segment)}">${esc(ST.getSegmentLabel(l.segment))}</span>`
+        : `<span class="badge badge-tr">${esc(l.segment || 'Türkiye Enterprise')}</span>`;
       return `
         <article class="m-lead-card" data-m-id="${esc(l.id)}">
           <div class="m-card-top">
             <div class="m-badges">
               <span class="badge ${S.miceBadgeClass(l.micePillar)}">${esc(l.micePillar || 'Meetings')}</span>
               <span class="badge ${stgCls}">${stg}</span>
-              ${l.workedVenueMatch ? '<span class="badge badge-brass">★ Worked</span>' : (l.segment === 'P0-ARAP' ? '<span class="badge badge-brass">P0</span>' : '')}
+              ${l.workedVenueMatch ? '<span class="badge badge-brass">★ Worked</span>' : segBadge}
             </div>
             <span class="m-score-badge">${Number(l.score) || 0}</span>
           </div>
@@ -81,9 +85,9 @@ window.ROYAL_MOBILE = (() => {
           </div>
 
           <div class="m-planner-line">
-            <span>${esc(l.subSegment || l.paxTier || 'Mid · PAX')}</span>
+            <span>${esc(l.buyerPersona || l.subSegment || l.paxTier || 'Mid · PAX')}</span>
             <span>·</span>
-            <strong style="color:var(--emerald);">${esc(window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.formatCurrency(l.budgetEstimateUsd || 45000) : (l.budgetTier || 'Tier 2'))}</strong>
+            <strong style="color:var(--emerald);">${esc(ST ? ST.formatCurrency(l.budgetEstimateUsd || 45000) : (l.budgetTier || 'Full Turnkey'))}</strong>
           </div>
 
           <div class="m-card-actions" onclick="event.stopPropagation()">
@@ -181,7 +185,7 @@ window.ROYAL_MOBILE = (() => {
         <div><span>2+ HTTP Proof Sources</span><strong>%${srcPct}</strong></div>
         <div><span>Direct WhatsApp Numbers</span><strong>${waCnt}</strong></div>
         <div><span>Worked Royal MICE Halls</span><strong>${allLeads.filter((l) => l.isWorkedVenue).length}</strong></div>
-        <div><span>MENA / Arab Desk (P0)</span><strong>${allLeads.filter((l) => l.segment === 'P0-ARAP').length}</strong></div>
+        <div><span>GCC &amp; MENA Markets</span><strong>${allLeads.filter((l) => window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.isMenaOrGcc(l) : false).length}</strong></div>
       </div>
     `;
 
@@ -222,7 +226,8 @@ window.ROYAL_MOBILE = (() => {
     const srcs = S.getSources(lead);
     const curSt = S.normalizeStatus(lead.status);
     const lanes = window.ROYAL_PIPELINE ? window.ROYAL_PIPELINE.LANES : [];
-    const pitch = window.ROYAL_DRAWER ? window.ROYAL_DRAWER.composeStudioMessage(lead, lead.segment === 'P0-ARAP' ? 'AR' : lead.segment === 'P2-TR' ? 'TR' : 'EN', 'wa', lead.rfpScope || []) : (lead.hookAr || lead.hookTr || '');
+    const pitchLang = window.ROYAL_SETTINGS?.isMenaOrGcc(lead) ? 'AR' : lead.geoRegion === 'Türkiye' ? 'TR' : 'EN';
+    const pitch = window.ROYAL_DRAWER ? window.ROYAL_DRAWER.composeStudioMessage(lead, pitchLang, 'wa', lead.rfpScope || []) : (lead.hookAr || lead.hookTr || '');
 
     $('#mSheetBadges').innerHTML = `
       <span class="badge ${S.miceBadgeClass(lead.micePillar)}">${esc(lead.micePillar || 'MICE')}</span>
@@ -318,11 +323,15 @@ window.ROYAL_MOBILE = (() => {
     };
     body.innerHTML = `
       <div class="m-sheet-section">
-        <span class="m-sheet-eyebrow">SEGMENTS (MULTI-SELECT)</span>
+        <span class="m-sheet-eyebrow">MARKET SEGMENTS (8 EXECUTIVE)</span>
         <div class="facet-pill-list">
-          ${pill('segments', 'P0-ARAP', 'P0 MENA')}
-          ${pill('segments', 'P1-YABANCI', 'P1 Global')}
-          ${pill('segments', 'P2-TR', 'P2 Türkiye')}
+          ${(ST.MARKET_SEGMENTS || []).map((s) => pill('segments', s, ST.getSegmentLabel(s))).join('')}
+        </div>
+      </div>
+      <div class="m-sheet-section">
+        <span class="m-sheet-eyebrow">GEOGRAPHIC ORIGIN (5)</span>
+        <div class="facet-pill-list">
+          ${(ST.GEO_REGIONS || []).map((g) => pill('geoRegions', g, g)).join('')}
         </div>
       </div>
       <div class="m-sheet-section">
@@ -334,18 +343,27 @@ window.ROYAL_MOBILE = (() => {
         </div>
       </div>
       <div class="m-sheet-section">
-        <span class="m-sheet-eyebrow">BUDGET TIER &amp; CURRENCY (${cfg.currency})</span>
+        <span class="m-sheet-eyebrow">EXECUTIVE BUDGET &amp; CURRENCY (${cfg.currency})</span>
         <div class="facet-pill-list" style="margin-bottom:8px;">
-          ${pill('budgetBands', 'tier1', 'Tier 1 ($100K+)')}
-          ${pill('budgetBands', 'tier2', 'Tier 2 ($35K–100K)')}
-          ${pill('budgetBands', 'tier3', 'Tier 3 ($15K–55K)')}
-          ${pill('budgetBands', 'tier4', 'Tier 4 ($8K–25K)')}
+          ${pill('budgetBands', 'enterprise', 'Enterprise ($100K+)')}
+          ${pill('budgetBands', 'turnkey', 'Full Turnkey ($35K–$100K)')}
+          ${pill('budgetBands', 'midscale', 'Mid-Scale ($15K–$55K)')}
+          ${pill('budgetBands', 'boutique', 'Boutique ($8K–$25K)')}
         </div>
         <select id="mCfgCurrency" style="width:100%;padding:7px 9px;border-radius:8px;border:1px solid var(--hairline-strong);">
           <option value="USD" ${cfg.currency === 'USD' ? 'selected' : ''}>Display Currency: USD ($)</option>
           <option value="EUR" ${cfg.currency === 'EUR' ? 'selected' : ''}>Display Currency: EUR (€)</option>
           <option value="TRY" ${cfg.currency === 'TRY' ? 'selected' : ''}>Display Currency: TRY (₺)</option>
         </select>
+      </div>
+      <div class="m-sheet-section">
+        <span class="m-sheet-eyebrow">SERVICE DEMANDS &amp; VENUE CORRIDORS</span>
+        <div class="facet-pill-list" style="margin-bottom:8px;">
+          ${(ST.SERVICE_DEMANDS || []).map((sd) => pill('serviceDemands', sd, sd)).join('')}
+        </div>
+        <div class="facet-pill-list">
+          ${(ST.VENUE_CORRIDORS || []).map((vc) => pill('venueCorridors', vc, vc)).join('')}
+        </div>
       </div>
       <div class="m-sheet-section">
         <span class="m-sheet-eyebrow">READINESS &amp; WORKED HALLS</span>
