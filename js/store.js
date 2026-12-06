@@ -1,15 +1,39 @@
 /* ==========================================================================
-   Royal MICE v7 — Data Store, Completeness Engine, Columns & Export Utilities
+   Royal MICE v8 — Event Planner Store, MICE Taxonomy & Completeness Engine
    ========================================================================== */
 window.ROYAL_STORE = (() => {
-  const STORAGE_KEY = 'royal_mice_v7_leads_cache';
-  const LEGACY_V6_KEY = 'royal_mice_v6_leads_cache';
-  const COLS_STORAGE_KEY = 'royal_mice_v7_visible_cols';
-  const DENSITY_STORAGE_KEY = 'royal_mice_v7_density';
+  const STORAGE_KEY = 'royal_mice_v8_leads_cache';
+  const LEGACY_KEYS = ['royal_mice_v7_leads_cache', 'royal_mice_v6_leads_cache'];
+  const COLS_STORAGE_KEY = 'royal_mice_v8_visible_cols';
+  const DENSITY_STORAGE_KEY = 'royal_mice_v8_density';
 
   const STATUSES = [
-    'Yeni Keşif', 'Doğrulandı', 'DM / Sosyal Atıldı', 'WhatsApp Atıldı',
-    'Mail Atıldı', 'Görüşmede', 'Teklif Verildi', 'Anlaşıldı', 'Arşiv'
+    'New Lead', 'Verified', 'DM Sent', 'WhatsApp Sent',
+    'RFP Sent', 'Discovery Call', 'Proposal Sent', 'Confirmed (Won)', 'Archived'
+  ];
+
+  const STATUS_MIGRATION = {
+    'Yeni Keşif': 'New Lead',
+    'Doğrulandı': 'Verified',
+    'DM / Sosyal Atıldı': 'DM Sent',
+    'WhatsApp Atıldı': 'WhatsApp Sent',
+    'Mail Atıldı': 'RFP Sent',
+    'Görüşmede': 'Discovery Call',
+    'Teklif Verildi': 'Proposal Sent',
+    'Anlaşıldı': 'Confirmed (Won)',
+    'Arşiv': 'Archived'
+  };
+
+  const MICE_PILLARS = ['Meetings', 'Incentives', 'Conferences', 'Exhibitions'];
+  const MICE_CATEGORIES = [
+    'Executive Summits & Business Forums',
+    'Medical & Scientific Congresses',
+    'Trade Exhibitions & Organizers',
+    'Expo Exhibitors & Brand Stands',
+    'Chambers, Trade Councils & B2B Missions',
+    'Executive Training & Clinic Academies',
+    'Luxury VIP Galas & Brand Launches',
+    'Incentive Trips & Dealer Reward Programs'
   ];
 
   const VAGUE_VENUES = new Set([
@@ -39,6 +63,18 @@ window.ROYAL_STORE = (() => {
     pin: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-6-5.5-6-11a6 6 0 1 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>'
   };
 
+  function normalizeStatus(st) {
+    const s = String(st || '').trim();
+    return STATUS_MIGRATION[s] || (STATUSES.includes(s) ? s : 'New Lead');
+  }
+
+  function miceBadgeClass(pillar) {
+    if (pillar === 'Exhibitions') return 'badge-brass';
+    if (pillar === 'Conferences') return 'badge-blue';
+    if (pillar === 'Incentives') return 'badge-will';
+    return 'badge-slate';
+  }
+
   function isBlank(v) {
     const s = String(v || '').trim();
     return !s || s === '—' || s === '-' || s === 'N/A' || s === 'Yok';
@@ -56,11 +92,8 @@ window.ROYAL_STORE = (() => {
     if (typeof s === 'string') {
       const u = s.trim();
       if (!u.startsWith('http')) return null;
-      try {
-        return { label: new URL(u).hostname.replace(/^www\./, ''), url: u };
-      } catch (_) {
-        return { label: 'Kaynak', url: u };
-      }
+      try { return { label: new URL(u).hostname.replace(/^www\./, ''), url: u }; }
+      catch (_) { return { label: 'Kaynak', url: u }; }
     }
     if (s && typeof s === 'object' && s.url) {
       const u = String(s.url).trim();
@@ -81,35 +114,21 @@ window.ROYAL_STORE = (() => {
     const missing = [];
     let pts = 0;
     const hasHq = !isBlank(l.hqAddress) && String(l.hqAddress).trim().length >= 12;
-    if (hasHq) pts += 15; else missing.push('Açık Adres');
-
+    if (hasHq) pts += 15; else missing.push('HQ Address');
     const hasPast = !isVagueVenue(l.pastVenue);
-    if (hasPast) pts += 12; else missing.push('Nerede Yaptı');
-
+    if (hasPast) pts += 12; else missing.push('Past Venue');
     const hasTarget = !isVagueVenue(l.targetVenue);
-    if (hasTarget) pts += 13; else missing.push('Nerede Yapacak');
-
-    if (!isBlank(l.corpEmail) || !isBlank(l.email)) pts += 12; else missing.push('Kurumsal Mail');
-    if (!isBlank(l.personalEmail) || cleanPhone(l.whatsapp).length >= 7) pts += 12; else missing.push('WA / Direkt Mail');
-
-    if (l.instagram || l.tiktok || l.facebook || l.linkedin || l.youtube) pts += 12; else missing.push('Sosyal Medya');
-
+    if (hasTarget) pts += 13; else missing.push('Target Venue');
+    if (!isBlank(l.corpEmail) || !isBlank(l.email)) pts += 12; else missing.push('Corp Mail');
+    if (!isBlank(l.personalEmail) || cleanPhone(l.whatsapp).length >= 7) pts += 12; else missing.push('WA / Direct');
+    if (l.instagram || l.tiktok || l.facebook || l.linkedin || l.youtube) pts += 12; else missing.push('Social');
     const hasScale = !isBlank(l.estimatedScale) && !isBlank(l.productionNeed);
-    if (hasScale) pts += 12; else missing.push('Ölçek & Detay');
-
+    if (hasScale) pts += 12; else missing.push('PAX / Scale');
     const srcs = getSources(l);
     if (srcs.length >= 2) pts += 12;
-    else {
-      if (srcs.length === 1) pts += 6;
-      missing.push('2+ Kanıt Kaynağı');
-    }
+    else { if (srcs.length === 1) pts += 6; missing.push('2+ Sources'); }
 
-    return {
-      pct: Math.min(100, pts),
-      missing,
-      hasHq, hasPast, hasTarget, hasScale,
-      srcCount: srcs.length
-    };
+    return { pct: Math.min(100, pts), missing, hasHq, hasPast, hasTarget, hasScale, srcCount: srcs.length };
   }
 
   function normalizeStage(l) {
@@ -158,9 +177,7 @@ window.ROYAL_STORE = (() => {
       if (parts.length === 0) return u.hostname;
       const last = parts[parts.length - 1];
       return parts[0].startsWith('@') ? parts[0] : `@${last}`;
-    } catch (_) {
-      return raw;
-    }
+    } catch (_) { return raw; }
   }
 
   function socialHref(urlOrHandle, platform) {
@@ -189,21 +206,21 @@ window.ROYAL_STORE = (() => {
 
   function inferWhyTurkey(l) {
     if (l.whyTurkey) return l.whyTurkey;
-    if (l.segment === 'P0-ARAP') return 'Arap/MENA yatırımcı ve heyetler için 4 saat uçuş, vize kolaylığı ve lüks kongre altyapısı.';
-    if (l.segment === 'P1-YABANCI') return 'Avrupa-Asya-MENA ortak merkezi, 5 yıldızlı kongre otelleri ve bütçe verimliliği.';
-    return 'İstanbul merkezli bayi, hekim ve fuar ekosistemi; yıllık kurumsal buluşma geleneği.';
+    if (l.segment === 'P0-ARAP') return 'MENA pazarı için 4 saat uçuş mesafesi, vize kolaylığı ve İstanbul\'daki üst segment kongre/otel kapasitesi.';
+    if (l.segment === 'P1-YABANCI') return 'EMEA-Asya bağlantı noktası, THY direkt uçuş ağı ve rekabetçi 5★ kongre oteli envanteri.';
+    return 'İstanbul merkezli aktif bayi/sektör buluşmaları ve uluslararası katılımcı erişimi.';
   }
 
   function createColumns(selectedIdsRef) {
     return [
       {
-        id: 'select', label: '✓', sticky: 'sticky-col-1', locked: true, noRowClick: true, group: 'Temel',
-        headerRender: () => `<input type="checkbox" id="chkSelectAll" title="Bu sayfadaki satırları seç" />`,
+        id: 'select', label: '✓', sticky: 'sticky-col-1', locked: true, noRowClick: true, group: 'Core',
+        headerRender: () => `<input type="checkbox" id="chkSelectAll" title="Sayfadakileri seç" />`,
         render: (l) => `<input type="checkbox" class="row-select-chk" data-sel-id="${esc(l.id)}" ${selectedIdsRef.has(l.id) ? 'checked' : ''} />`
       },
-      { id: 'num', label: '#', sticky: 'sticky-col-2', locked: true, group: 'Temel', render: (_, i) => `<span class="col-num">${i + 1}</span>` },
+      { id: 'num', label: '#', sticky: 'sticky-col-2', locked: true, group: 'Core', render: (_, i) => `<span class="col-num">${i + 1}</span>` },
       {
-        id: 'eventStage', label: 'Evre', sortKey: 'eventStage', sticky: 'sticky-col-3', locked: true, group: 'Konum & Mekan',
+        id: 'eventStage', label: 'Stage', sortKey: 'eventStage', sticky: 'sticky-col-3', locked: true, group: 'Core',
         render: (l) => {
           const st = normalizeStage(l);
           if (st === 'YAPACAK') return '<span class="badge badge-will">YAPACAK</span>';
@@ -212,11 +229,26 @@ window.ROYAL_STORE = (() => {
         }
       },
       {
-        id: 'company', label: 'Firma / Kurum & Ölçek', sortKey: 'company', sticky: 'sticky-col-4', locked: true, group: 'Temel',
-        render: (l) => `<span class="cell-title">${esc(l.company)}</span><span class="cell-sub">${esc(l.companySize || 'Orta Ölçek')} · ${esc(l.vertical || '-')}</span>`
+        id: 'company', label: 'Organization & Sector', sortKey: 'company', sticky: 'sticky-col-4', locked: true, group: 'Core',
+        render: (l) => `<span class="cell-title">${esc(l.company)}</span><span class="cell-sub">${esc(l.companySize || 'Mid-Size')} · ${esc(l.vertical || '-')}</span>`
       },
       {
-        id: 'score', label: 'Skor & Segment', sortKey: 'score', group: 'Temel',
+        id: 'miceCategory', label: 'MICE Category', sortKey: 'micePillar', group: 'MICE & RFP Specs',
+        render: (l) => `<span class="badge ${miceBadgeClass(l.micePillar)}">${esc(l.micePillar || 'Meetings')}</span><span class="cell-sub clamp-2">${esc(l.miceCategory || '-')}</span>`
+      },
+      {
+        id: 'paxSetup', label: 'PAX & Room Setup', sortKey: 'paxTier', group: 'MICE & RFP Specs',
+        render: (l) => `<span class="cell-title">${esc(l.paxTier || 'Mid · 150–400 PAX')}</span><span class="cell-sub clamp-2">${esc(l.roomSetup || 'Plenary + Breakouts')}</span>`
+      },
+      {
+        id: 'rfpScope', label: 'RFP Scope & Budget', sortKey: 'budgetTier', group: 'MICE & RFP Specs',
+        render: (l) => {
+          const tags = (l.rfpScope || []).slice(0, 3).map((t) => `<span class="scope-tag">${esc(t)}</span>`).join('');
+          return `<div class="scope-tags">${tags || '<span class="scope-tag">Turnkey DMC</span>'}</div><span class="cell-sub mono">${esc(l.budgetTier || 'Tier 2')} · ${esc(l.leadTime || '3–6 Mo')}</span>`;
+        }
+      },
+      {
+        id: 'score', label: 'Lead Score', sortKey: 'score', group: 'Core',
         render: (l) => {
           const n = Number(l.score) || 0;
           const cls = n >= 80 ? 'score-high' : n >= 65 ? 'score-mid' : 'score-low';
@@ -225,68 +257,68 @@ window.ROYAL_STORE = (() => {
         }
       },
       {
-        id: 'completeness', label: 'Veri %', sortKey: 'completeness', group: 'Temel',
+        id: 'completeness', label: 'Readiness %', sortKey: 'completeness', group: 'Core',
         render: (l) => {
           const c = getCompleteness(l);
           const color = c.pct >= 88 ? '#047857' : c.pct >= 70 ? '#1D4ED8' : '#B45309';
-          return `<div class="comp-cell"><span class="mono" style="font-weight:700;color:${color};">%${c.pct}</span><div class="comp-bar"><div style="width:${c.pct}%;background:${color};"></div></div>${c.missing.length ? `<span class="cell-sub" title="${esc(c.missing.join(', '))}">Eksik: ${esc(c.missing.slice(0, 2).join(', '))}${c.missing.length > 2 ? '…' : ''}</span>` : '<span class="cell-sub" style="color:#047857;">Tam Dosya</span>'}</div>`;
+          return `<div class="comp-cell"><span class="mono" style="font-weight:700;color:${color};">%${c.pct}</span><div class="comp-bar"><div style="width:${c.pct}%;background:${color};"></div></div>${c.missing.length ? `<span class="cell-sub" title="${esc(c.missing.join(', '))}">Gap: ${esc(c.missing.slice(0, 2).join(', '))}</span>` : '<span class="cell-sub" style="color:#047857;">Ready to Pitch</span>'}</div>`;
         }
       },
-      { id: 'country', label: 'Ülke & Dil', sortKey: 'country', group: 'Temel', render: (l) => `<span class="cell-title">${esc(l.country || '-')}</span><span class="cell-sub">${esc(l.language || '-')}</span>` },
+      { id: 'country', label: 'Origin & Language', sortKey: 'country', group: 'Core', render: (l) => `<span class="cell-title">${esc(l.country || '-')}</span><span class="cell-sub">${esc(l.language || '-')}</span>` },
       {
-        id: 'hqAddress', label: 'Firma Açık Adresi', sortKey: 'hqAddress', group: 'Konum & Mekan',
+        id: 'hqAddress', label: 'HQ Street Address', sortKey: 'hqAddress', group: 'Venues & Location',
         render: (l) => l.hqAddress
           ? `<span class="cell-sub clamp-2" style="color:var(--ink); display:flex; gap:5px; align-items:flex-start;">${SVG_ICONS.pin}<span>${esc(l.hqAddress)}</span></span>`
-          : '<span class="badge badge-warn">Adres Eksik</span>'
+          : '<span class="badge badge-warn">Missing Address</span>'
       },
       {
-        id: 'pastVenue', label: 'Nerede Yaptı?', sortKey: 'pastVenue', group: 'Konum & Mekan',
+        id: 'pastVenue', label: 'Past Venue (Nerede Yaptı)', sortKey: 'pastVenue', group: 'Venues & Location',
         render: (l) => isVagueVenue(l.pastVenue)
-          ? `<span class="cell-sub" style="color:#9A7414;">${esc(l.pastVenue || 'Genel İstanbul — Teyit Bekliyor')}</span>`
+          ? `<span class="cell-sub" style="color:#9A7414;">${esc(l.pastVenue || 'City Only — Confirm Hotel')}</span>`
           : `<span class="cell-title clamp-2">${esc(l.pastVenue)}</span>`
       },
       {
-        id: 'targetVenue', label: 'Nerede Yapacak / Yapabilir?', sortKey: 'targetVenue', group: 'Konum & Mekan',
+        id: 'targetVenue', label: 'Target Venue (Nerede Yapacak)', sortKey: 'targetVenue', group: 'Venues & Location',
         render: (l) => isVagueVenue(l.targetVenue)
-          ? `<span class="badge badge-warn">${esc(l.targetVenue || 'Mekan Belirlenecek')}</span>`
+          ? `<span class="badge badge-warn">${esc(l.targetVenue || 'TBD / Venue Sourcing')}</span>`
           : `<span class="cell-sub clamp-2" style="color:var(--ink); font-weight:600;">${esc(l.targetVenue)}</span>`
       },
-      { id: 'eventDate', label: 'Etkinlik & Tarih', sortKey: 'eventDate', group: 'Konum & Mekan', render: (l) => `<span class="cell-title clamp-2">${esc(l.eventTitle || '-')}</span><span class="cell-sub mono">${esc(l.eventDate || '-')}</span>` },
-      { id: 'frequency', label: 'Tekrar Sıklığı', sortKey: 'frequency', group: 'Konum & Mekan', render: (l) => `<span class="badge badge-slate">${esc(l.frequency || 'Yılda 1x')}</span>` },
-      { id: 'whyTurkey', label: 'Nasıl & Neden Türkiye?', group: 'Konum & Mekan', render: (l) => `<span class="cell-sub clamp-2" style="color:var(--ink-secondary);">${esc(l.whyTurkey || inferWhyTurkey(l))}</span>` },
-      { id: 'contactName', label: 'Karar Verici & Rol', sortKey: 'contactName', group: 'İletişim & Doğrudan', render: (l) => `<span class="cell-title">${esc(l.contactName || '-')}</span><span class="cell-sub">${esc(l.contactTitle || '-')}</span>` },
+      { id: 'eventDate', label: 'Event & Dates', sortKey: 'eventDate', group: 'Venues & Location', render: (l) => `<span class="cell-title clamp-2">${esc(l.eventTitle || '-')}</span><span class="cell-sub mono">${esc(l.eventDate || '-')}</span>` },
+      { id: 'frequency', label: 'Frequency', sortKey: 'frequency', group: 'Venues & Location', render: (l) => `<span class="badge badge-slate">${esc(l.frequency || 'Annual')}</span>` },
+      { id: 'whyTurkey', label: 'Why Istanbul?', group: 'Venues & Location', render: (l) => `<span class="cell-sub clamp-2" style="color:var(--ink-secondary);">${esc(l.whyTurkey || inferWhyTurkey(l))}</span>` },
+      { id: 'contactName', label: 'Decision Maker', sortKey: 'contactName', group: 'Contacts & Direct', render: (l) => `<span class="cell-title">${esc(l.contactName || '-')}</span><span class="cell-sub">${esc(l.contactTitle || '-')}</span>` },
       {
-        id: 'corpEmail', label: 'Kurumsal E-posta', sortKey: 'corpEmail', group: 'İletişim & Doğrudan',
+        id: 'corpEmail', label: 'Corporate Email', sortKey: 'corpEmail', group: 'Contacts & Direct',
         render: (l) => {
           const mail = l.corpEmail || l.email || '';
           if (!mail) return '<span class="cell-sub">—</span>';
-          return `<span class="mono">${esc(mail)}</span><div class="action-row">${l.emailVerified ? '<span class="badge badge-mx">MX ✓</span>' : ''}<button class="mini-btn" onclick="event.stopPropagation(); copyText('${esc(mail)}','Kurumsal e-posta kopyalandı')">Kopyala</button></div>`;
+          return `<span class="mono">${esc(mail)}</span><div class="action-row">${l.emailVerified ? '<span class="badge badge-mx">MX ✓</span>' : ''}<button class="mini-btn" onclick="event.stopPropagation(); copyText('${esc(mail)}','Corporate email copied')">Copy</button></div>`;
         }
       },
       {
-        id: 'personalEmail', label: 'Bireysel / Direkt E-posta', sortKey: 'personalEmail', group: 'İletişim & Doğrudan',
+        id: 'personalEmail', label: 'Direct / Personal Email', sortKey: 'personalEmail', group: 'Contacts & Direct',
         render: (l) => {
           const pmail = l.personalEmail || '';
-          if (!pmail) return '<span class="cell-sub" style="color:#94A3B8;">Şahsi mail yok</span>';
-          return `<span class="mono" style="color:var(--sapphire); font-weight:600;">${esc(pmail)}</span><div class="action-row"><span class="badge badge-blue">Direkt</span><button class="mini-btn" onclick="event.stopPropagation(); copyText('${esc(pmail)}','Bireysel e-posta kopyalandı')">Kopyala</button></div>`;
+          if (!pmail) return '<span class="cell-sub" style="color:#94A3B8;">—</span>';
+          return `<span class="mono" style="color:var(--sapphire); font-weight:600;">${esc(pmail)}</span><div class="action-row"><span class="badge badge-blue">Direct</span><button class="mini-btn" onclick="event.stopPropagation(); copyText('${esc(pmail)}','Direct email copied')">Copy</button></div>`;
         }
       },
       {
-        id: 'whatsapp', label: 'Doğrudan WhatsApp', sortKey: 'whatsapp', group: 'İletişim & Doğrudan',
+        id: 'whatsapp', label: 'WhatsApp Direct', sortKey: 'whatsapp', group: 'Contacts & Direct',
         render: (l) => {
           const num = cleanPhone(l.whatsapp);
           if (!l.whatsapp) return '<span class="cell-sub">—</span>';
           const waHref = num ? `https://wa.me/${num}?text=${encodeURIComponent(l.hookAr || l.hookTr || '')}` : '#';
-          return `<span class="mono">${esc(l.whatsapp)}</span><div class="action-row">${l.waBusiness ? '<span class="badge badge-will">WA Biz</span>' : ''}${num ? `<a class="mini-btn wa" href="${waHref}" target="_blank" rel="noopener" onclick="event.stopPropagation()">WA Aç</a>` : ''}<button class="mini-btn" onclick="event.stopPropagation(); copyText('${esc(l.whatsapp)}','WhatsApp kopyalandı')">Kopyala</button></div>`;
+          return `<span class="mono">${esc(l.whatsapp)}</span><div class="action-row">${l.waBusiness ? '<span class="badge badge-will">WA Biz</span>' : ''}${num ? `<a class="mini-btn wa" href="${waHref}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open WA</a>` : ''}<button class="mini-btn" onclick="event.stopPropagation(); copyText('${esc(l.whatsapp)}','WhatsApp copied')">Copy</button></div>`;
         }
       },
-      { id: 'altPhone', label: 'Sabit / 2. Telefon', group: 'İletişim & Doğrudan', render: (l) => l.altPhone ? `<span class="mono">${esc(l.altPhone)}</span>` : '<span class="cell-sub">—</span>' },
-      { id: 'instagram', label: 'Instagram', group: 'Sosyal Medya', render: (l) => renderSocialChip(l.instagram, 'ig', SVG_ICONS.ig) },
-      { id: 'tiktok', label: 'TikTok', group: 'Sosyal Medya', render: (l) => renderSocialChip(l.tiktok, 'tt', SVG_ICONS.tt) },
-      { id: 'facebook', label: 'Facebook', group: 'Sosyal Medya', render: (l) => renderSocialChip(l.facebook, 'fb', SVG_ICONS.fb) },
-      { id: 'linkedin', label: 'LinkedIn', group: 'Sosyal Medya', render: (l) => renderSocialChip(l.linkedin, 'li', SVG_ICONS.li) },
+      { id: 'altPhone', label: 'Office Line', group: 'Contacts & Direct', render: (l) => l.altPhone ? `<span class="mono">${esc(l.altPhone)}</span>` : '<span class="cell-sub">—</span>' },
+      { id: 'instagram', label: 'Instagram', group: 'Social Channels', render: (l) => renderSocialChip(l.instagram, 'ig', SVG_ICONS.ig) },
+      { id: 'tiktok', label: 'TikTok', group: 'Social Channels', render: (l) => renderSocialChip(l.tiktok, 'tt', SVG_ICONS.tt) },
+      { id: 'facebook', label: 'Facebook', group: 'Social Channels', render: (l) => renderSocialChip(l.facebook, 'fb', SVG_ICONS.fb) },
+      { id: 'linkedin', label: 'LinkedIn', group: 'Social Channels', render: (l) => renderSocialChip(l.linkedin, 'li', SVG_ICONS.li) },
       {
-        id: 'youtubeX', label: 'YouTube & X', group: 'Sosyal Medya',
+        id: 'youtubeX', label: 'YouTube & X', group: 'Social Channels',
         render: (l) => {
           const parts = [];
           if (l.youtube) parts.push(renderSocialChip(l.youtube, 'yt', SVG_ICONS.yt));
@@ -294,46 +326,50 @@ window.ROYAL_STORE = (() => {
           return parts.length ? `<div style="display:flex;flex-direction:column;gap:4px;">${parts.join('')}</div>` : '<span class="cell-sub">—</span>';
         }
       },
-      { id: 'socialSignals', label: 'Sosyal Sinyal & Meta Reklamı', group: 'Sosyal Medya', render: (l) => l.socialSignals ? `<span class="cell-sub clamp-2" style="color:var(--ink);">${esc(l.socialSignals)}</span>` : '<span class="cell-sub">—</span>' },
+      { id: 'socialSignals', label: 'Social Signals', group: 'Social Channels', render: (l) => l.socialSignals ? `<span class="cell-sub clamp-2" style="color:var(--ink);">${esc(l.socialSignals)}</span>` : '<span class="cell-sub">—</span>' },
       {
-        id: 'productionNeed', label: 'Teknik İhtiyaç & Ölçek', group: 'Kanıt & Satış',
-        render: (l) => `<span class="cell-sub clamp-2" style="color:var(--ink);">${esc(l.productionNeed || '-')}</span>${l.estimatedScale ? `<span class="cell-sub"><strong>Ölçek:</strong> ${esc(l.estimatedScale)}</span>` : '<span class="badge badge-warn">Ölçek Eksik</span>'}`
+        id: 'productionNeed', label: 'Production Brief & Scale', group: 'MICE & RFP Specs',
+        render: (l) => `<span class="cell-sub clamp-2" style="color:var(--ink);">${esc(l.productionNeed || '-')}</span>${l.estimatedScale ? `<span class="cell-sub"><strong>Scale:</strong> ${esc(l.estimatedScale)}</span>` : '<span class="badge badge-warn">Scale Missing</span>'}`
       },
       {
-        id: 'sources', label: 'Kanıt Kaynakları (2+)', group: 'Kanıt & Satış',
+        id: 'sources', label: 'Proof Sources (2+)', group: 'Pipeline & Proof',
         render: (l) => {
           const chips = getSources(l).map((s) => `<a class="source-chip" href="${esc(s.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="${esc(s.url)}">${esc(s.label)}</a>`).join('');
           return `<div class="source-chips">${chips || '<span class="cell-sub">—</span>'}</div>`;
         }
       },
       {
-        id: 'status', label: 'CRM Durumu', sortKey: 'status', group: 'Kanıt & Satış', noRowClick: true,
-        render: (l) => `<select class="inline-status" data-status-id="${esc(l.id)}">${STATUSES.map((st) => `<option value="${esc(st)}" ${l.status === st ? 'selected' : ''}>${esc(st)}</option>`).join('')}</select>`
+        id: 'status', label: 'Pipeline Stage', sortKey: 'status', group: 'Pipeline & Proof', noRowClick: true,
+        render: (l) => {
+          const cur = normalizeStatus(l.status);
+          return `<select class="inline-status" data-status-id="${esc(l.id)}">${STATUSES.map((st) => `<option value="${esc(st)}" ${cur === st ? 'selected' : ''}>${esc(st)}</option>`).join('')}</select>`;
+        }
       },
       {
-        id: 'hook', label: 'Satış Kancası & İşlem', group: 'Kanıt & Satış', noRowClick: true,
-        render: (l) => `<span class="cell-sub">${esc((l.hookTr || '').slice(0, 68))}${(l.hookTr || '').length > 68 ? '…' : ''}</span><div class="action-row"><button class="mini-btn" onclick="openDrawer('${esc(l.id)}')">360° + Teklif</button><button class="mini-btn danger" onclick="deleteLead('${esc(l.id)}')">Sil</button></div>`
+        id: 'hook', label: 'Pitch Strategy & Actions', group: 'Pipeline & Proof', noRowClick: true,
+        render: (l) => `<span class="cell-sub">${esc((l.hookTr || '').slice(0, 68))}${(l.hookTr || '').length > 68 ? '…' : ''}</span><div class="action-row"><button class="mini-btn" onclick="openDrawer('${esc(l.id)}')">Dossier &amp; RFP</button><button class="mini-btn danger" onclick="deleteLead('${esc(l.id)}')">Sil</button></div>`
       }
     ];
   }
 
   function buildCsvRows(list) {
     const headers = [
-      'Evre', 'Skor', 'Veri Tamamlık %', 'Segment', 'Firma Adı', 'Ülke', 'Dil', 'Sektör', 'Ölçek',
-      'Açık Adres', 'Nerede Yaptı', 'Nerede Yapacak / Yapabilir', 'Etkinlik Adı', 'Tarih', 'Tekrar',
-      'Nasıl ve Neden Türkiye', 'Karar Verici', 'Unvan', 'Kurumsal E-posta', 'Bireysel E-posta',
-      'WhatsApp', 'Alternatif Telefon', 'Instagram', 'TikTok', 'Facebook', 'LinkedIn',
-      'YouTube', 'X', 'Sosyal Sinyal', 'Tahmini Ölçek', 'Prodüksiyon İhtiyacı', 'Kaynaklar', 'Durum', 'Kanca TR', 'Mesaj AR', 'Notlar'
+      'Stage', 'MICE Pillar', 'MICE Category', 'Lead Score', 'Readiness %', 'Segment', 'Organization', 'Origin Country', 'Language',
+      'PAX Tier', 'Room Setup', 'Budget Tier', 'Lead Time', 'RFP Scope',
+      'HQ Address', 'Past Venue', 'Target Venue', 'Event Title', 'Event Dates', 'Frequency', 'Why Istanbul',
+      'Decision Maker', 'Role', 'Corporate Email', 'Direct Email', 'WhatsApp', 'Office Phone',
+      'Instagram', 'TikTok', 'Facebook', 'LinkedIn', 'YouTube', 'X', 'Estimated Scale', 'Production Brief', 'Sources', 'Pipeline Stage', 'Pitch TR', 'Pitch AR', 'Notes'
     ];
     const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const rows = list.map((l) => [
-      normalizeStage(l), l.score, getCompleteness(l).pct, l.segment, l.company, l.country, l.language, l.vertical, l.companySize,
+      normalizeStage(l), l.micePillar || '', l.miceCategory || '', l.score, getCompleteness(l).pct, l.segment, l.company, l.country, l.language,
+      l.paxTier || '', l.roomSetup || '', l.budgetTier || '', l.leadTime || '', (l.rfpScope || []).join(' | '),
       l.hqAddress || '', l.pastVenue || l.venue || '', l.targetVenue || '', l.eventTitle, l.eventDate, l.frequency,
       l.whyTurkey || inferWhyTurkey(l), l.contactName, l.contactTitle, l.corpEmail || l.email || '', l.personalEmail || '',
       l.whatsapp || '', l.altPhone || '', l.instagram || '', l.tiktok || '', l.facebook || '', l.linkedin || '',
-      l.youtube || '', l.xAccount || '', l.socialSignals || '', l.estimatedScale || '', l.productionNeed || '',
+      l.youtube || '', l.xAccount || '', l.estimatedScale || '', l.productionNeed || '',
       getSources(l).map((s) => `${s.label} (${s.url})`).join(' | '),
-      l.status, l.hookTr || '', l.hookAr || '', l.notes || ''
+      normalizeStatus(l.status), l.hookTr || '', l.hookAr || '', l.notes || ''
     ].map(csvEsc).join(','));
     return '\uFEFF' + headers.map(csvEsc).join(',') + '\r\n' + rows.join('\r\n');
   }
@@ -347,8 +383,9 @@ window.ROYAL_STORE = (() => {
   }
 
   return {
-    STORAGE_KEY, LEGACY_V6_KEY, COLS_STORAGE_KEY, DENSITY_STORAGE_KEY,
-    STATUSES, SVG_ICONS, esc, cleanPhone, isBlank, isVagueVenue,
+    STORAGE_KEY, LEGACY_KEYS, COLS_STORAGE_KEY, DENSITY_STORAGE_KEY,
+    STATUSES, MICE_PILLARS, MICE_CATEGORIES, SVG_ICONS, esc, cleanPhone,
+    normalizeStatus, miceBadgeClass, isBlank, isVagueVenue,
     getSources, getCompleteness, normalizeStage, getTimeBucket, getVenueCluster,
     socialDisplayHandle, socialHref, renderSocialChip, inferWhyTurkey,
     createColumns, downloadCsv

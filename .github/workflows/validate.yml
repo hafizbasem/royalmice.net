@@ -28,6 +28,8 @@ jobs:
             assert row.get('eventStage') in ('YAPACAK', 'YAPABİLİR', 'YAPTI'), f'Invalid stage: {row.get(\"eventStage\")}'
             assert isinstance(row.get('mapLat'), (int, float)) and isinstance(row.get('mapLng'), (int, float)), 'Missing coordinates'
             assert all(isinstance(s, dict) and str(s.get('url', '')).startswith('http') for s in (row.get('sources') or [])), 'Malformed source object'
+            assert row.get('micePillar') in ('Meetings', 'Incentives', 'Conferences', 'Exhibitions'), f'Bad MICE pillar: {row.get(\"micePillar\")}'
+            assert row.get('miceCategory') and row.get('paxTier') and row.get('roomSetup'), f'Missing planner fields on {row[\"id\"]}'
             wa = str(row.get('whatsapp') or '')
             assert 'http' not in wa and 'channel' not in wa, f'Bad WA: {wa}'
           print(f'Verified {len(data)} unique geocoded Royal MICE leads successfully.')

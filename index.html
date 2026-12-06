@@ -10,44 +10,143 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="styles.css?v=v7_0" />
+  <link rel="stylesheet" href="styles.css?v=v8_0" />
 </head>
 <body>
   <div class="ambient-light" aria-hidden="true"></div>
 
+  <!-- INDEPENDENT NATIVE-STYLE MOBILE APP SHELL (Only visible <= 768px) -->
+  <div class="mobile-app-shell" id="mobileAppShell">
+    <header class="m-header">
+      <div class="m-brand">
+        <div class="m-logo-box"><img src="assets/logo-raw.png" alt="Royal MICE" /></div>
+        <div>
+          <strong id="mHeaderTitle">Royal MICE · Leads</strong>
+          <span>Istanbul Event Planner CRM</span>
+        </div>
+      </div>
+      <div class="m-head-right">
+        <span class="pill-count" id="mLeadCountBadge">343</span>
+        <button class="m-add-btn" id="mBtnAdd" title="Add New Lead">+</button>
+      </div>
+    </header>
+
+    <main class="m-screens">
+      <!-- Screen 1: Native Card Feed -->
+      <section class="m-screen active" id="m-screen-leads">
+        <div class="m-search-dock">
+          <div class="search-wrap">
+            <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="mSearchInput" placeholder="Search brand, venue, WA, MICE..." />
+          </div>
+          <div class="m-chip-rail">
+            <button class="m-chip active" data-mchip="ALL">All</button>
+            <button class="m-chip" data-mchip="Meetings">Meetings</button>
+            <button class="m-chip" data-mchip="Incentives">Incentives</button>
+            <button class="m-chip" data-mchip="Conferences">Conferences</button>
+            <button class="m-chip" data-mchip="Exhibitions">Exhibitions</button>
+            <button class="m-chip" data-mchip="YAPACAK">YAPACAK</button>
+            <button class="m-chip" data-mchip="P0-ARAP">P0 MENA</button>
+            <button class="m-chip" data-mchip="WA">WhatsApp</button>
+          </div>
+        </div>
+        <div class="m-feed" id="mCardsFeed"></div>
+      </section>
+
+      <!-- Screen 2: Fullscreen Map Placeholder (activates #tab-map fullscreen) -->
+      <section class="m-screen" id="m-screen-map"></section>
+
+      <!-- Screen 3: Mobile Sales Pipeline -->
+      <section class="m-screen" id="m-screen-pipeline">
+        <div class="m-search-dock">
+          <div class="m-chip-rail" id="mPipelineLanes"></div>
+        </div>
+        <div class="m-feed" id="mPipelineFeed"></div>
+      </section>
+
+      <!-- Screen 4: MICE Overview & Metrics -->
+      <section class="m-screen" id="m-screen-mice">
+        <div class="m-feed" id="mOverviewFeed"></div>
+      </section>
+
+      <!-- Screen 5: Istanbul Venues -->
+      <section class="m-screen" id="m-screen-venues">
+        <div class="m-feed" id="mVenuesFeed"></div>
+      </section>
+    </main>
+
+    <!-- Native 5-Tab Bottom App Bar -->
+    <nav class="m-bottom-nav" aria-label="Mobile Navigation">
+      <button class="m-nav-btn active" data-mscreen="leads">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg>
+        <span>Leads</span>
+      </button>
+      <button class="m-nav-btn" data-mscreen="map">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 21s-6-5.5-6-11a6 6 0 1 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>
+        <span>Venue Map</span>
+      </button>
+      <button class="m-nav-btn" data-mscreen="pipeline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="14" rx="1.5"/></svg>
+        <span>Pipeline</span>
+      </button>
+      <button class="m-nav-btn" data-mscreen="mice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg>
+        <span>MICE</span>
+      </button>
+      <button class="m-nav-btn" data-mscreen="venues">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4"/></svg>
+        <span>Venues</span>
+      </button>
+    </nav>
+
+    <!-- Mobile iOS Slide-Up Bottom Sheet -->
+    <div class="m-sheet-backdrop" id="mSheetBackdrop"></div>
+    <aside class="m-bottom-sheet" id="mLeadSheet" aria-hidden="true">
+      <div class="m-sheet-grab"><span></span></div>
+      <div class="m-sheet-head">
+        <div>
+          <div id="mSheetBadges" style="display:flex;gap:5px;margin-bottom:4px;"></div>
+          <h3 id="mSheetTitle">Organization</h3>
+        </div>
+        <button class="btn btn-glass btn-sm" id="mBtnCloseSheet">Close</button>
+      </div>
+      <div class="m-sheet-body" id="mSheetBody"></div>
+    </aside>
+  </div>
+
   <div class="app-shell">
-    <!-- Floating Liquid Glass Header (Clean Single-Tier Command Bar) -->
+    <!-- Floating Liquid Glass Header -->
     <header class="glass-topbar" id="topBar">
       <div class="brand">
-        <div class="brand-squircle" title="Royal MICE İstanbul">
+        <div class="brand-squircle" title="Royal MICE Istanbul">
           <img src="assets/logo-raw.png" alt="Royal MICE Logo" />
         </div>
         <div class="brand-text">
           <div class="brand-title-row">
             <h1>Royal MICE</h1>
-            <span class="brand-edition">royalmice.net · v7</span>
+            <span class="brand-edition">royalmice.net · v8</span>
           </div>
-          <p class="subtitle">İstanbul Odaklı B2B Karar Verici, Harita, Sosyal Medya &amp; Veri İstihbaratı</p>
+          <p class="subtitle">MICE Event Pipeline, Venue Map &amp; Planner CRM · Istanbul</p>
         </div>
       </div>
 
-      <nav class="glass-segmented-nav" role="tablist" aria-label="Ana Görünümler">
-        <button class="nav-tab active" data-tab="crm" role="tab" aria-selected="true">CRM &amp; Veri Gridi</button>
-        <button class="nav-tab" data-tab="map" role="tab" aria-selected="false">Harita &amp; Küme Radarı</button>
-        <button class="nav-tab" data-tab="kanban" role="tab" aria-selected="false">Satış Hattı (Kanban)</button>
-        <button class="nav-tab" data-tab="osint" role="tab" aria-selected="false">Sosyal &amp; OSINT</button>
-        <button class="nav-tab" data-tab="venues" role="tab" aria-selected="false">Mekanlar</button>
-        <button class="nav-tab" data-tab="github" role="tab" aria-selected="false">Altyapı &amp; Sistem</button>
+      <nav class="glass-segmented-nav" role="tablist" aria-label="Main Views">
+        <button class="nav-tab active" data-tab="crm" role="tab" aria-selected="true">Lead Grid (MICE)</button>
+        <button class="nav-tab" data-tab="map" role="tab" aria-selected="false">Venue Map</button>
+        <button class="nav-tab" data-tab="kanban" role="tab" aria-selected="false">Pipeline</button>
+        <button class="nav-tab" data-tab="osint" role="tab" aria-selected="false">OSINT Lab</button>
+        <button class="nav-tab" data-tab="venues" role="tab" aria-selected="false">Venues</button>
+        <button class="nav-tab" data-tab="github" role="tab" aria-selected="false">System</button>
       </nav>
 
       <div class="top-actions">
-        <button id="btnCmdPalette" class="btn btn-glass" title="Hızlı Arama ve Komut Paleti (Ctrl+K)">
+        <button id="btnCmdPalette" class="btn btn-glass" title="Quick Search (Ctrl+K)">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-          Hızlı Ara <span class="kbd-hint">⌘K</span>
+          Search <span class="kbd-hint">⌘K</span>
         </button>
         <button id="btnAddLead" class="btn btn-primary">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 5v14M5 12h14"/></svg>
-          Yeni Kurum
+          New Account
         </button>
       </div>
     </header>
@@ -55,49 +154,49 @@
     <!-- Interactive KPI Strip -->
     <section class="kpi-strip" id="kpiStrip">
       <div class="kpi-card clickable" data-kpi-view="ALL" title="Tümünü göster">
-        <span class="kpi-label">Toplam Kurum</span>
+        <span class="kpi-label">Total Portfolio</span>
         <strong class="kpi-val" id="kpiTotal">0</strong>
-        <span class="kpi-sub">Doğrulanmış B2B havuzu</span>
+        <span class="kpi-sub">Aktif MICE portföyü</span>
       </div>
       <div class="kpi-card clickable kpi-emerald" data-kpi-view="YAPACAK" title="YAPACAK filtresi uygula">
-        <span class="kpi-label">YAPACAK (Kesin Yaklaşan)</span>
+        <span class="kpi-label">YAPACAK · Confirmed</span>
         <strong class="kpi-val" id="kpiWillDo">0</strong>
-        <span class="kpi-sub">2026 Ara – 2027 takvimli</span>
+        <span class="kpi-sub">2026–2027 takvimli</span>
       </div>
       <div class="kpi-card clickable kpi-sapphire" data-kpi-view="YAPABILIR" title="YAPABİLİR filtresi uygula">
-        <span class="kpi-label">YAPABİLİR (Sıcak Aday)</span>
+        <span class="kpi-label">YAPABİLİR · High-Fit</span>
         <strong class="kpi-val" id="kpiCanDo">0</strong>
-        <span class="kpi-sub">Fuar, roadshow, yeni ofis</span>
+        <span class="kpi-sub">Fuar, roadshow, potansiyel</span>
       </div>
       <div class="kpi-card clickable" data-kpi-view="YAPTI" title="YAPTI filtresi uygula">
-        <span class="kpi-label">YAPTI (5Y Referans)</span>
+        <span class="kpi-label">YAPTI · Past Proof</span>
         <strong class="kpi-val" id="kpiDidDo">0</strong>
-        <span class="kpi-sub">2021–2026 kanıtlı mekan</span>
+        <span class="kpi-sub">Son 5 yılda düzenleyenler</span>
       </div>
-      <div class="kpi-card clickable kpi-brass" data-kpi-view="ARAB_P0" title="Arap & Körfez P0 filtresi uygula">
-        <span class="kpi-label">Arap &amp; Körfez (P0)</span>
+      <div class="kpi-card clickable kpi-brass" data-kpi-view="ARAB_P0" title="MENA & Körfez Masası (P0)">
+        <span class="kpi-label">MENA &amp; Gulf (P0)</span>
         <strong class="kpi-val" id="kpiArab">0</strong>
-        <span class="kpi-sub">Öncelikli rekabet avantajı</span>
+        <span class="kpi-sub">Arapça organizasyon masası</span>
       </div>
-      <div class="kpi-card clickable" data-kpi-view="PERSONAL_WA" title="Bireysel Mail veya WhatsApp hazır olanlar">
-        <span class="kpi-label">Bireysel Mail + WA</span>
+      <div class="kpi-card clickable" data-kpi-view="PERSONAL_WA" title="Direkt Mail veya WhatsApp hazır">
+        <span class="kpi-label">Direct Mail + WA</span>
         <strong class="kpi-val" id="kpiDirectReach">0 / 0</strong>
-        <span class="kpi-sub">Doğrudan yönetici &amp; WhatsApp</span>
+        <span class="kpi-sub">Yönetici maili &amp; WhatsApp</span>
       </div>
-      <div class="kpi-card clickable" data-kpi-view="SOCIAL_IG_TT" title="Instagram / TikTok aktif olanlar">
-        <span class="kpi-label">Sosyal Medya Profili</span>
+      <div class="kpi-card clickable" data-kpi-view="SOCIAL_IG_TT" title="Sosyal medya erişimli hesaplar">
+        <span class="kpi-label">Social Channels</span>
         <strong class="kpi-val" id="kpiSocial">0</strong>
         <span class="kpi-sub">IG / TikTok / FB / LinkedIn</span>
       </div>
     </section>
 
-    <!-- TAB 1: CRM + INFOGRAPHICS + 27-COLUMN GRID -->
+    <!-- TAB 1: CRM + INFOGRAPHICS + MICE GRID -->
     <main class="tab-panel active" id="tab-crm">
       <section class="infographic-section" id="infographicSection">
         <div class="infographic-head">
           <div class="infographic-title-wrap">
-            <h2>Kronolojik Zaman Tüneli, Mekan Kümeleri &amp; Sosyal Medya Erişim İnfografiği</h2>
-            <span class="info-hint">Tarih, mekan kümesi veya sosyal kanala tıklayarak tabloyu anında süzebilirsiniz.</span>
+            <h2>Etkinlik Takvimi, İstanbul Mekan Kümesi &amp; İletişim Dağılımı</h2>
+            <span class="info-hint">Tarih, bölge veya kanala tıklayarak listeyi süzebilirsiniz.</span>
           </div>
           <button class="btn btn-glass btn-sm" id="btnToggleInfographics">Paneli Daralt</button>
         </div>
@@ -106,7 +205,7 @@
           <div class="info-card">
             <div class="info-card-head">
               <div>
-                <span class="info-eyebrow">ETKİNLİK TAKVİMİ (2021–2027)</span>
+                <span class="info-eyebrow">EVENT CALENDAR (2021–2027)</span>
                 <h3>Dönemsel Dağılım (Yaptı · Yapacak · Yapabilir)</h3>
               </div>
               <button class="link-reset" id="btnResetTimelineFilter" hidden>Tüm Tarihler</button>
@@ -117,8 +216,8 @@
           <div class="info-card">
             <div class="info-card-head">
               <div>
-                <span class="info-eyebrow">İSTANBUL MEKAN KÜMELERİ</span>
-                <h3>Geçmiş &amp; Hedef Bölge Yoğunluğu</h3>
+                <span class="info-eyebrow">ISTANBUL VENUE CLUSTERS</span>
+                <h3>Bölge &amp; Mekan Yoğunluğu</h3>
               </div>
               <button class="link-reset" id="btnResetClusterFilter" hidden>Tüm Bölgeler</button>
             </div>
@@ -128,8 +227,8 @@
           <div class="info-card">
             <div class="info-card-head">
               <div>
-                <span class="info-eyebrow">SOSYAL MEDYA &amp; DOĞRUDAN HATLAR</span>
-                <h3>Kanal Kapsama Oranı</h3>
+                <span class="info-eyebrow">DIRECT CHANNELS &amp; SOCIAL</span>
+                <h3>Erişim Kanalları</h3>
               </div>
               <button class="link-reset" id="btnResetChannelFilter" hidden>Tüm Kanallar</button>
             </div>
@@ -137,6 +236,16 @@
           </div>
         </div>
       </section>
+
+      <!-- Dedicated M-I-C-E Event Planner Pillar Strip -->
+      <div class="mice-pillar-bar" aria-label="MICE Pillars">
+        <span class="mice-bar-label">M · I · C · E:</span>
+        <button class="mice-pill active" data-pillar="ALL">All MICE <span class="pill-count">343</span></button>
+        <button class="mice-pill" data-pillar="Meetings">Meetings <span class="pill-count">0</span></button>
+        <button class="mice-pill" data-pillar="Incentives">Incentives <span class="pill-count">0</span></button>
+        <button class="mice-pill" data-pillar="Conferences">Conferences <span class="pill-count">0</span></button>
+        <button class="mice-pill" data-pillar="Exhibitions">Exhibitions <span class="pill-count">0</span></button>
+      </div>
 
       <div class="smart-views-row">
         <section class="smart-views-bar" id="smartViewsBar" aria-label="Akıllı Görünümler">
@@ -171,31 +280,43 @@
           <input type="text" id="searchInput" placeholder="Firma, adres, kişi, bireysel mail, @instagram, @tiktok, mekan veya kaynak ara..." />
         </div>
 
+        <select id="filterMiceCat" title="MICE Sub-category">
+          <option value="ALL">All Categories (8)</option>
+          <option value="Executive Summits & Business Forums">Executive Summits &amp; Forums</option>
+          <option value="Medical & Scientific Congresses">Medical &amp; Scientific Congresses</option>
+          <option value="Trade Exhibitions & Organizers">Trade Exhibitions &amp; Organizers</option>
+          <option value="Expo Exhibitors & Brand Stands">Expo Exhibitors &amp; Stands</option>
+          <option value="Chambers, Trade Councils & B2B Missions">Chambers &amp; B2B Missions</option>
+          <option value="Executive Training & Clinic Academies">Executive Training &amp; Clinics</option>
+          <option value="Luxury VIP Galas & Brand Launches">Luxury VIP Galas &amp; Launches</option>
+          <option value="Incentive Trips & Dealer Reward Programs">Incentive &amp; Dealer Trips</option>
+        </select>
+
         <select id="filterSegment" title="Segment">
-          <option value="ALL">Tüm Segmentler</option>
-          <option value="P0-ARAP">P0 — Arap &amp; Körfez</option>
-          <option value="P1-YABANCI">P1 — Yabancı Bölgesel</option>
-          <option value="P2-TR">P2 — Türkiye Orta Ölçek</option>
+          <option value="ALL">All Segments</option>
+          <option value="P0-ARAP">P0 — MENA &amp; Gulf</option>
+          <option value="P1-YABANCI">P1 — Global International</option>
+          <option value="P2-TR">P2 — Türkiye Corporate</option>
         </select>
 
-        <select id="filterStage" title="Etkinlik Evresi">
-          <option value="ALL">Tüm Evreler</option>
-          <option value="YAPACAK">YAPACAK (Kesin Yaklaşan)</option>
-          <option value="YAPABİLİR">YAPABİLİR (Potansiyel)</option>
-          <option value="YAPTI">YAPTI (Geçmiş 2021–2026)</option>
+        <select id="filterStage" title="Event Stage">
+          <option value="ALL">All Stages</option>
+          <option value="YAPACAK">YAPACAK (Confirmed)</option>
+          <option value="YAPABİLİR">YAPABİLİR (Prospect)</option>
+          <option value="YAPTI">YAPTI (5Y Proof)</option>
         </select>
 
-        <select id="filterStatus" title="CRM Durumu">
-          <option value="ALL">Tüm Durumlar</option>
-          <option value="Yeni Keşif">Yeni Keşif</option>
-          <option value="Doğrulandı">Doğrulandı</option>
-          <option value="DM / Sosyal Atıldı">DM / Sosyal Atıldı</option>
-          <option value="WhatsApp Atıldı">WhatsApp Atıldı</option>
-          <option value="Mail Atıldı">Mail Atıldı</option>
-          <option value="Görüşmede">Görüşmede</option>
-          <option value="Teklif Verildi">Teklif Verildi</option>
-          <option value="Anlaşıldı">Anlaşıldı</option>
-          <option value="Arşiv">Arşiv</option>
+        <select id="filterStatus" title="Pipeline Stage">
+          <option value="ALL">All Pipeline Stages</option>
+          <option value="New Lead">New Lead</option>
+          <option value="Verified">Verified</option>
+          <option value="DM Sent">DM Sent</option>
+          <option value="WhatsApp Sent">WhatsApp Sent</option>
+          <option value="RFP Sent">RFP Sent</option>
+          <option value="Discovery Call">Discovery Call</option>
+          <option value="Proposal Sent">Proposal Sent</option>
+          <option value="Confirmed (Won)">Confirmed (Won)</option>
+          <option value="Archived">Archived</option>
         </select>
 
         <label class="range-wrap" title="Minimum Fırsat Skoru">
@@ -216,17 +337,17 @@
       <div class="column-studio" id="columnStudio" hidden>
         <div class="column-studio-head">
           <div>
-            <strong>Sütun Yöneticisi (28 Alan · Gruplanmış)</strong>
-            <span>Hazır paketleri veya özel sütun gruplarını seçin.</span>
+            <strong>Column Manager (31 Fields · Grouped)</strong>
+            <span>Event Planner paketini veya özel sütun gruplarını seçin.</span>
           </div>
-          <button class="btn btn-glass btn-sm" id="btnCloseColumnStudio">Kapat</button>
+          <button class="btn btn-glass btn-sm" id="btnCloseColumnStudio">Close</button>
         </div>
         <div class="preset-row">
-          <button class="preset-btn active" data-preset="all">Tümü (28)</button>
-          <button class="preset-btn" data-preset="venues_focus">Adres, Mekanlar &amp; Kanıtlar</button>
-          <button class="preset-btn" data-preset="outreach">Satış &amp; Doğrudan İletişim</button>
-          <button class="preset-btn" data-preset="social">Sosyal Medya Tam Paket</button>
-          <button class="preset-btn" data-preset="venue">Etkinlik, Tarih &amp; Mekan</button>
+          <button class="preset-btn active" data-preset="all">All Columns (31)</button>
+          <button class="preset-btn" data-preset="planner_rfp">Event Planner Core (MICE · PAX · RFP)</button>
+          <button class="preset-btn" data-preset="venues_focus">HQ Address, Venues &amp; Proof</button>
+          <button class="preset-btn" data-preset="outreach">Outreach &amp; Direct WA</button>
+          <button class="preset-btn" data-preset="social">Social Channels Stack</button>
         </div>
         <div class="column-groups-wrap" id="columnCheckboxes"></div>
       </div>
@@ -364,15 +485,15 @@
   <!-- Floating Bulk Action Liquid Glass Bar -->
   <div class="bulk-bar" id="bulkActionBar" hidden>
     <span class="bulk-count"><strong id="bulkCountNum">0</strong> kurum seçildi</span>
-    <select id="bulkStatusSelect" title="Toplu Durum Değiştir">
-      <option value="">Toplu Durum Uygula...</option>
-      <option value="Doğrulandı">Doğrulandı</option>
-      <option value="DM / Sosyal Atıldı">DM / Sosyal Atıldı</option>
-      <option value="WhatsApp Atıldı">WhatsApp Atıldı</option>
-      <option value="Mail Atıldı">Mail Atıldı</option>
-      <option value="Görüşmede">Görüşmede</option>
-      <option value="Teklif Verildi">Teklif Verildi</option>
-      <option value="Anlaşıldı">Anlaşıldı</option>
+    <select id="bulkStatusSelect" title="Bulk Pipeline Stage">
+      <option value="">Move Pipeline Stage...</option>
+      <option value="Verified">Verified</option>
+      <option value="DM Sent">DM Sent</option>
+      <option value="WhatsApp Sent">WhatsApp Sent</option>
+      <option value="RFP Sent">RFP Sent</option>
+      <option value="Discovery Call">Discovery Call</option>
+      <option value="Proposal Sent">Proposal Sent</option>
+      <option value="Confirmed (Won)">Confirmed (Won)</option>
     </select>
     <button class="btn btn-glass btn-sm" id="btnBulkCopyEmails">E-postaları Kopyala</button>
     <button class="btn btn-emerald btn-sm" id="btnBulkExportCsv">Seçilenleri CSV İndir</button>
@@ -469,13 +590,14 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="data/reference.js?v=v7_0"></script>
-  <script src="js/store.js?v=v7_0"></script>
-  <script src="js/charts.js?v=v7_0"></script>
-  <script src="js/grid.js?v=v7_0"></script>
-  <script src="js/drawer.js?v=v7_0"></script>
-  <script src="js/map.js?v=v7_0"></script>
-  <script src="js/pipeline.js?v=v7_0"></script>
-  <script src="app.js?v=v7_0"></script>
+  <script src="data/reference.js?v=v8_0"></script>
+  <script src="js/store.js?v=v8_0"></script>
+  <script src="js/charts.js?v=v8_0"></script>
+  <script src="js/grid.js?v=v8_0"></script>
+  <script src="js/drawer.js?v=v8_0"></script>
+  <script src="js/map.js?v=v8_0"></script>
+  <script src="js/pipeline.js?v=v8_0"></script>
+  <script src="js/mobile.js?v=v8_0"></script>
+  <script src="app.js?v=v8_0"></script>
 </body>
 </html>

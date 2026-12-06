@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Royal MICE v7 — Modular Orchestrator (Store + Charts + Grid + Drawer + Map + Pipeline)
+   Royal MICE v8 — Event Planner Orchestrator (Desktop + Independent Mobile App)
    ========================================================================== */
 (() => {
   const S = window.ROYAL_STORE;
@@ -12,14 +12,15 @@
 
   const COLUMN_PRESETS = {
     all: COLUMNS.map((c) => c.id),
-    venues_focus: ['select', 'num', 'eventStage', 'company', 'completeness', 'score', 'hqAddress', 'pastVenue', 'targetVenue', 'eventDate', 'productionNeed', 'sources', 'status'],
-    outreach: ['select', 'num', 'eventStage', 'company', 'score', 'country', 'hqAddress', 'targetVenue', 'contactName', 'corpEmail', 'personalEmail', 'whatsapp', 'altPhone', 'instagram', 'status', 'hook'],
-    social: ['select', 'num', 'eventStage', 'company', 'country', 'contactName', 'instagram', 'tiktok', 'facebook', 'linkedin', 'youtubeX', 'socialSignals', 'whatsapp', 'status', 'hook'],
-    venue: ['select', 'num', 'eventStage', 'company', 'country', 'hqAddress', 'pastVenue', 'targetVenue', 'eventDate', 'frequency', 'whyTurkey', 'productionNeed', 'sources', 'status']
+    planner_rfp: ['select', 'num', 'eventStage', 'company', 'miceCategory', 'paxSetup', 'rfpScope', 'score', 'hqAddress', 'pastVenue', 'targetVenue', 'eventDate', 'corpEmail', 'whatsapp', 'sources', 'status', 'hook'],
+    venues_focus: ['select', 'num', 'eventStage', 'company', 'miceCategory', 'completeness', 'score', 'hqAddress', 'pastVenue', 'targetVenue', 'eventDate', 'productionNeed', 'sources', 'status'],
+    outreach: ['select', 'num', 'eventStage', 'company', 'miceCategory', 'score', 'country', 'hqAddress', 'targetVenue', 'contactName', 'corpEmail', 'personalEmail', 'whatsapp', 'altPhone', 'instagram', 'status', 'hook'],
+    social: ['select', 'num', 'eventStage', 'company', 'country', 'contactName', 'instagram', 'tiktok', 'facebook', 'linkedin', 'youtubeX', 'socialSignals', 'whatsapp', 'status', 'hook']
   };
 
   let visibleCols = new Set(COLUMN_PRESETS.all);
   let activeView = 'ALL';
+  let activeMicePillar = 'ALL';
   let activeTimeBucket = null;
   let activeCluster = null;
   let activeChannel = null;
@@ -52,14 +53,14 @@
       if (res.ok) fileLeads = await res.json();
     } catch (_) { /* ignore */ }
 
-    const savedRaw = localStorage.getItem(S.STORAGE_KEY) || localStorage.getItem(S.LEGACY_V6_KEY);
+    const savedRaw = localStorage.getItem(S.STORAGE_KEY) || S.LEGACY_KEYS.map((k) => localStorage.getItem(k)).find(Boolean);
     if (savedRaw && Array.isArray(fileLeads) && fileLeads.length > 0) {
       try {
         const saved = JSON.parse(savedRaw);
         const savedMap = new Map(saved.map((x) => [x.id, x]));
         const merged = fileLeads.map((fl) => {
           const prev = savedMap.get(fl.id);
-          return prev ? { ...fl, status: prev.status || fl.status, notes: prev.notes || fl.notes } : fl;
+          return prev ? { ...fl, status: S.normalizeStatus(prev.status || fl.status), notes: prev.notes || fl.notes } : fl;
         });
         const fileIds = new Set(fileLeads.map((x) => x.id));
         for (const st of saved) {
@@ -79,13 +80,16 @@
     const seg = $('#filterSegment').value;
     const stg = $('#filterStage').value;
     const st = $('#filterStatus').value;
+    const cat = $('#filterMiceCat')?.value || 'ALL';
     const minScore = Number($('#filterMinScore').value) || 0;
 
     const list = leads.filter((l) => {
       const stage = S.normalizeStage(l);
+      if (activeMicePillar !== 'ALL' && l.micePillar !== activeMicePillar) return false;
+      if (cat !== 'ALL' && l.miceCategory !== cat) return false;
       if (seg !== 'ALL' && l.segment !== seg) return false;
       if (stg !== 'ALL' && stage !== stg) return false;
-      if (st !== 'ALL' && l.status !== st) return false;
+      if (st !== 'ALL' && S.normalizeStatus(l.status) !== st) return false;
       if ((Number(l.score) || 0) < minScore) return false;
 
       if (activeView === 'YAPACAK' && stage !== 'YAPACAK') return false;
@@ -107,8 +111,8 @@
 
       if (q) {
         const hay = [
-          l.company, l.country, l.language, l.vertical, l.hqAddress,
-          l.pastVenue, l.targetVenue, l.venue, l.eventTitle, l.eventDate, l.whyTurkey,
+          l.company, l.country, l.language, l.vertical, l.micePillar, l.miceCategory, l.paxTier, l.roomSetup, l.budgetTier,
+          l.hqAddress, l.pastVenue, l.targetVenue, l.venue, l.eventTitle, l.eventDate, l.whyTurkey,
           l.contactName, l.contactTitle, l.corpEmail, l.email, l.personalEmail, l.whatsapp, l.altPhone,
           l.instagram, l.tiktok, l.facebook, l.linkedin, l.youtube, l.xAccount, l.socialSignals,
           l.estimatedScale, l.productionNeed, l.hookTr, l.hookAr, S.getSources(l).map((s) => `${s.label} ${s.url}`).join(' ')
@@ -128,6 +132,16 @@
       return String(a[k] || '').localeCompare(String(b[k] || ''), 'tr') * mul;
     });
     return list;
+  }
+
+  function renderMicePillarCounts() {
+    $$('.mice-pill[data-pillar]').forEach((btn) => {
+      const p = btn.dataset.pillar;
+      const cnt = p === 'ALL' ? leads.length : leads.filter((l) => l.micePillar === p).length;
+      const badge = btn.querySelector('.pill-count');
+      if (badge) badge.textContent = cnt;
+      btn.classList.toggle('active', activeMicePillar === p);
+    });
   }
 
   function renderTableOnly() {
@@ -162,6 +176,7 @@
   }
 
   function renderAll() {
+    renderMicePillarCounts();
     window.ROYAL_CHARTS.renderKPIs(leads, activeView, (v) => setSmartView(v));
     window.ROYAL_CHARTS.renderTimelineChart(leads, activeTimeBucket, (b) => { activeTimeBucket = activeTimeBucket === b ? null : b; page = 1; renderAll(); });
     window.ROYAL_CHARTS.renderClusterChart(leads, activeCluster, (c) => { activeCluster = activeCluster === c ? null : c; page = 1; renderAll(); });
@@ -172,6 +187,7 @@
     if (activeTab === 'map' && window.ROYAL_MAP) window.ROYAL_MAP.render(leads);
     if (activeTab === 'kanban' && window.ROYAL_PIPELINE) window.ROYAL_PIPELINE.renderKanban(leads, moveLeadStatus);
     if (activeTab === 'github' && window.ROYAL_PIPELINE) window.ROYAL_PIPELINE.renderInfraTelemetry(leads);
+    if (window.ROYAL_MOBILE) window.ROYAL_MOBILE.renderAll(leads, moveLeadStatus);
   }
 
   function setSmartView(viewKey) {
@@ -183,13 +199,17 @@
 
   function moveLeadStatus(id, newStatus) {
     const item = leads.find((x) => x.id === id);
-    if (item) { item.status = newStatus; saveLeads(); showToast(`${item.company} -> ${newStatus}`); }
+    if (item) { item.status = newStatus; saveLeads(); showToast(`${item.company} → ${newStatus}`); }
   }
 
   window.openDrawer = (id) => {
+    if (window.innerWidth <= 768 && window.ROYAL_MOBILE) {
+      window.ROYAL_MOBILE.openSheetById(id, leads);
+      return;
+    }
     const lead = leads.find((x) => x.id === id);
     window.ROYAL_DRAWER.open(lead, {
-      onSaveNote: (item, note) => { item.notes = note; saveLeads(); showToast('Firma notu kaydedildi'); },
+      onSaveNote: (item, note) => { item.notes = note; saveLeads(); showToast('Not kaydedildi'); },
       onFocusMap: (item) => {
         window.ROYAL_DRAWER.close();
         switchTab('map');
@@ -204,7 +224,7 @@
     selectedIds.delete(id);
     if (window.ROYAL_DRAWER.getActiveId() === id) window.ROYAL_DRAWER.close();
     saveLeads();
-    showToast('Kayıt silindi');
+    showToast('Kayıt kaldırıldı');
   };
 
   function switchTab(tabId) {
@@ -228,7 +248,7 @@
       return `<div class="intel-card">
         <div><span class="badge badge-brass">${S.esc(m.layer)}</span><h4>${S.esc(m.title)}</h4><p>${S.esc(m.desc)}</p></div>
         <div class="dork-code">${S.esc(query)}</div>
-        <div class="action-row"><a class="btn btn-primary btn-sm" href="${S.esc(url)}" target="_blank" rel="noopener">Canlı Ara</a><button class="btn btn-glass btn-sm" onclick='copyText(${JSON.stringify(query)}, "Sorgu kopyalandı")'>Kopyala</button></div>
+        <div class="action-row"><a class="btn btn-primary btn-sm" href="${S.esc(url)}" target="_blank" rel="noopener">Run Query</a><button class="btn btn-glass btn-sm" onclick='copyText(${JSON.stringify(query)}, "Query copied")'>Copy</button></div>
       </div>`;
     }).join('');
   }
@@ -245,8 +265,8 @@
           <h4>${S.esc(v.name)}</h4><p>${S.esc(v.capacity)}</p>
         </div>
         <div class="action-row">
-          <button class="btn btn-primary btn-sm" onclick='launchVenueDork(${JSON.stringify(v.name)})'>Dork Motorunda Ara</button>
-          <a class="btn btn-glass btn-sm" href="${S.esc(v.url)}" target="_blank" rel="noopener">Resmi Kaynak</a>
+          <button class="btn btn-primary btn-sm" onclick='launchVenueDork(${JSON.stringify(v.name)})'>Search OSINT</button>
+          <a class="btn btn-glass btn-sm" href="${S.esc(v.url)}" target="_blank" rel="noopener">Official Site</a>
         </div>
       </div>
     `).join('');
@@ -256,7 +276,7 @@
     $('#dorkTargetInput').value = venueName.split(',')[0].replace(/\s*\(.*?\)\s*/g, '').trim();
     renderOsintTab();
     switchTab('osint');
-    showToast(`Dork motoru "${$('#dorkTargetInput').value}" için güncellendi`);
+    showToast(`OSINT Lab "${$('#dorkTargetInput').value}" için güncellendi`);
   };
 
   function renderGithubTab() {
@@ -265,7 +285,7 @@
     $('#githubToolsGrid').innerHTML = window.ROYAL_REF.GITHUB_TOOLS.map((g) => `
       <div class="intel-card">
         <div><div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:4px;"><span class="badge badge-blue">${S.esc(g.role)}</span><span class="badge badge-slate">${S.esc(g.lang)}</span></div><h4>${S.esc(g.repo)}</h4><p>${S.esc(g.desc)}</p></div>
-        <div class="action-row"><a class="btn btn-emerald btn-sm" href="${S.esc(g.url)}" target="_blank" rel="noopener">GitHub Repo</a><button class="btn btn-glass btn-sm" onclick="copyText('git clone ${S.esc(g.url)}.git', 'git clone komutu kopyalandı')">git clone</button></div>
+        <div class="action-row"><a class="btn btn-emerald btn-sm" href="${S.esc(g.url)}" target="_blank" rel="noopener">GitHub Repo</a><button class="btn btn-glass btn-sm" onclick="copyText('git clone ${S.esc(g.url)}.git', 'git clone copied')">git clone</button></div>
       </div>
     `).join('');
   }
@@ -273,16 +293,16 @@
   function renderCmdResults(q) {
     const term = (q || '').trim().toLowerCase();
     const quickActions = [
-      { title: 'Harita & İstanbul Küme Radarı', sub: 'Görünüme geç', action: () => switchTab('map') },
-      { title: 'Satış Hattı (Kanban Panosu)', sub: 'Görünüme geç', action: () => switchTab('kanban') },
-      { title: 'Altyapı & Canlı Veri Telemetrisi', sub: 'Görünüme geç', action: () => switchTab('github') }
+      { title: 'Venue & Hub Map', sub: 'Switch view', action: () => switchTab('map') },
+      { title: 'Sales Pipeline (Kanban)', sub: 'Switch view', action: () => switchTab('kanban') },
+      { title: 'System & Readiness Matrix', sub: 'Switch view', action: () => switchTab('github') }
     ].filter((a) => !term || a.title.toLowerCase().includes(term));
 
-    const matches = leads.filter((l) => !term || `${l.company} ${l.country} ${l.hqAddress} ${l.instagram} ${l.targetVenue} ${l.pastVenue} ${l.corpEmail}`.toLowerCase().includes(term)).slice(0, 14);
+    const matches = leads.filter((l) => !term || `${l.company} ${l.micePillar} ${l.miceCategory} ${l.country} ${l.hqAddress} ${l.instagram} ${l.targetVenue} ${l.pastVenue} ${l.corpEmail}`.toLowerCase().includes(term)).slice(0, 14);
     const el = $('#cmdPaletteResults');
     el.innerHTML = [
-      ...quickActions.map((a, i) => `<button class="cmd-item" data-cmd-action="${i}"><div><strong>${S.esc(a.title)}</strong><span>${a.sub}</span></div><span class="badge badge-slate">Sekme</span></button>`),
-      ...matches.map((l) => `<button class="cmd-item" data-cmd-lead="${S.esc(l.id)}"><div><strong>${S.esc(l.company)}</strong><span>${S.esc(l.country)} · ${S.esc(l.targetVenue || l.pastVenue || '')}</span></div><span class="badge badge-will">${S.normalizeStage(l)}</span></button>`)
+      ...quickActions.map((a, i) => `<button class="cmd-item" data-cmd-action="${i}"><div><strong>${S.esc(a.title)}</strong><span>${a.sub}</span></div><span class="badge badge-slate">View</span></button>`),
+      ...matches.map((l) => `<button class="cmd-item" data-cmd-lead="${S.esc(l.id)}"><div><strong>${S.esc(l.company)}</strong><span>${S.esc(l.micePillar || 'MICE')} · ${S.esc(l.country)} · ${S.esc(l.targetVenue || l.pastVenue || '')}</span></div><span class="badge badge-will">${S.normalizeStage(l)}</span></button>`)
     ].join('');
 
     el.querySelectorAll('[data-cmd-action]').forEach((b) => b.addEventListener('click', () => {
@@ -330,14 +350,19 @@
   // Wire UI Events
   $$('.nav-tab').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
   $$('.smart-pill').forEach((pill) => pill.addEventListener('click', () => setSmartView(pill.dataset.view)));
+  $$('.mice-pill').forEach((btn) => btn.addEventListener('click', () => {
+    activeMicePillar = btn.dataset.pillar;
+    page = 1;
+    renderAll();
+  }));
 
   let searchTimer = null;
   $('#searchInput').addEventListener('input', () => {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => { page = 1; renderTableOnly(); }, 110);
   });
-  ['#filterSegment', '#filterStage', '#filterStatus'].forEach((id) => {
-    $(id).addEventListener('change', () => { page = 1; renderTableOnly(); });
+  ['#filterSegment', '#filterStage', '#filterStatus', '#filterMiceCat'].forEach((id) => {
+    $(id)?.addEventListener('change', () => { page = 1; renderTableOnly(); });
   });
   $('#filterMinScore').addEventListener('input', (e) => { $('#minScoreVal').textContent = e.target.value; page = 1; renderTableOnly(); });
 
@@ -346,9 +371,10 @@
     $('#filterSegment').value = 'ALL';
     $('#filterStage').value = 'ALL';
     $('#filterStatus').value = 'ALL';
+    if ($('#filterMiceCat')) $('#filterMiceCat').value = 'ALL';
     $('#filterMinScore').value = 0;
     $('#minScoreVal').textContent = '0';
-    activeTimeBucket = null; activeCluster = null; activeChannel = null;
+    activeMicePillar = 'ALL'; activeTimeBucket = null; activeCluster = null; activeChannel = null;
     page = 1;
     setSmartView('ALL');
   });
@@ -361,7 +387,7 @@
     const deck = $('#infographicDeck');
     const hidden = deck.style.display === 'none';
     deck.style.display = hidden ? 'grid' : 'none';
-    $('#btnToggleInfographics').textContent = hidden ? 'Paneli Daralt' : 'İnfografikleri Aç';
+    $('#btnToggleInfographics').textContent = hidden ? 'Paneli Daralt' : 'Grafikleri Aç';
   });
 
   $('#btnColumnStudio').addEventListener('click', () => { $('#columnStudio').hidden = !$('#columnStudio').hidden; });
@@ -379,17 +405,17 @@
   $('#bulkStatusSelect').addEventListener('change', (e) => {
     const val = e.target.value; if (!val) return;
     leads.forEach((l) => { if (selectedIds.has(l.id)) l.status = val; });
-    e.target.value = ''; saveLeads(); showToast(`${selectedIds.size} kurum durumu -> ${val}`);
+    e.target.value = ''; saveLeads(); showToast(`${selectedIds.size} accounts → ${val}`);
   });
   $('#btnBulkCopyEmails').addEventListener('click', () => {
     const mails = leads.filter((l) => selectedIds.has(l.id)).map((l) => l.personalEmail || l.corpEmail || l.email).filter(Boolean);
     if (!mails.length) { showToast('Seçili satırlarda e-posta bulunamadı'); return; }
-    window.copyText(mails.join(', '), `${mails.length} e-posta kopyalandı`);
+    window.copyText(mails.join(', '), `${mails.length} emails copied`);
   });
   $('#btnBulkExportCsv').addEventListener('click', () => {
     const sel = leads.filter((l) => selectedIds.has(l.id));
     S.downloadCsv(sel, `Royal_MICE_Selected_${sel.length}.csv`);
-    showToast(`${sel.length} seçili kurum CSV indirildi`);
+    showToast(`${sel.length} selected accounts exported`);
   });
   $('#btnClearSelection').addEventListener('click', () => { selectedIds.clear(); renderTableOnly(); });
 
@@ -398,17 +424,17 @@
   $('#cmdPaletteInput').addEventListener('input', (e) => renderCmdResults(e.target.value));
   window.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmdPalette(); }
-    if (e.key === 'Escape') { closeCmdPalette(); window.ROYAL_DRAWER.close(); }
+    if (e.key === 'Escape') { closeCmdPalette(); window.ROYAL_DRAWER.close(); window.ROYAL_MOBILE?.closeSheet(); }
   });
 
   $('#btnCloseDrawer').addEventListener('click', window.ROYAL_DRAWER.close);
   $('#drawerBackdrop').addEventListener('click', window.ROYAL_DRAWER.close);
-  $('#btnExportCsv').addEventListener('click', () => { S.downloadCsv(getFilteredLeads(), `Royal_MICE_v7_CRM_${new Date().toISOString().slice(0, 10)}.csv`); showToast('Excel CSV indirildi'); });
+  $('#btnExportCsv').addEventListener('click', () => { S.downloadCsv(getFilteredLeads(), `Royal_MICE_v8_CRM_${new Date().toISOString().slice(0, 10)}.csv`); showToast('Excel CSV exported'); });
   $('#btnExportJson').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(leads, null, 2)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
     a.download = `royalmice-leads-${new Date().toISOString().slice(0, 10)}.json`; a.click();
-    showToast('JSON yedeği indirildi');
+    showToast('JSON exported');
   });
   $('#fileImport').addEventListener('change', (e) => {
     const file = e.target.files[0]; if (!file) return;
@@ -416,8 +442,8 @@
     reader.onload = (ev) => {
       try {
         const parsed = JSON.parse(String(ev.target.result || ''));
-        if (Array.isArray(parsed)) { leads = [...parsed, ...leads]; saveLeads(); showToast(`${parsed.length} kurum içe aktarıldı`); }
-      } catch (_) { showToast('Geçersiz JSON dosyası'); }
+        if (Array.isArray(parsed)) { leads = [...parsed, ...leads]; saveLeads(); showToast(`${parsed.length} leads imported`); }
+      } catch (_) { showToast('Invalid JSON file'); }
     };
     reader.readAsText(file, 'utf-8');
     e.target.value = '';
@@ -433,8 +459,13 @@
     e.preventDefault();
     const fd = new FormData(e.target);
     const corpEmail = fd.get('corpEmail') || '', personalEmail = fd.get('personalEmail') || '';
+    const pillar = fd.get('micePillar') || 'Conferences';
     leads.unshift({
       id: `lead-${Date.now()}`, score: Number(fd.get('score')) || 82, eventStage: fd.get('eventStage') || 'YAPACAK',
+      micePillar: pillar, miceCategory: fd.get('miceCategory') || 'Executive Summits & Business Forums',
+      paxTier: fd.get('paxTier') || 'Mid · 150–400 PAX', roomSetup: fd.get('roomSetup') || 'Plenary + Breakouts',
+      budgetTier: fd.get('budgetTier') || 'Tier 2 · $45K–$100K', leadTime: fd.get('leadTime') || '3–6 Months Out',
+      rfpScope: ['Venue Sourcing', 'AV & LED Stage', 'Simultaneous'],
       company: fd.get('company'), country: fd.get('country'), language: fd.get('language'), segment: fd.get('segment'),
       vertical: fd.get('vertical'), hqAddress: fd.get('hqAddress'), pastVenue: fd.get('pastVenue'), targetVenue: fd.get('targetVenue'),
       venue: fd.get('targetVenue') || fd.get('pastVenue') || '', eventTitle: fd.get('eventTitle'), eventDate: fd.get('eventDate') || '2027',
@@ -445,17 +476,18 @@
       whyTurkey: fd.get('whyTurkey'), productionNeed: fd.get('productionNeed'), hookTr: fd.get('hookTr'), hookAr: fd.get('hookTr'),
       mapLat: 41.0468, mapLng: 28.9885, mapCluster: 'İstanbul Merkez / Kongre Vadisi', originLat: 25.2048, originLng: 55.2708,
       originHub: fd.get('country'), sources: fd.get('sourceLabel') ? [{ label: fd.get('sourceLabel'), url: fd.get('sourceUrl') || 'https://royalmice.net' }] : [],
-      status: 'Yeni Keşif', notes: ''
+      status: 'New Lead', notes: ''
     });
-    saveLeads(); e.target.reset(); closeModal(); showToast('Yeni kurum harita & CRM tablosuna eklendi');
+    saveLeads(); e.target.reset(); closeModal(); showToast('New account added to pipeline');
   });
 
   $('#dorkTargetInput').addEventListener('input', renderOsintTab);
   $('#dorkCityInput').addEventListener('input', renderOsintTab);
   $('#venueSearchInput').addEventListener('input', renderVenuesTab);
-  window.addEventListener('scroll', () => $('#topBar').classList.toggle('scrolled', window.scrollY > 18), { passive: true });
+  window.addEventListener('scroll', () => $('#topBar')?.classList.toggle('scrolled', window.scrollY > 18), { passive: true });
 
   if (window.ROYAL_MAP) window.ROYAL_MAP.bindControls(() => leads);
+  if (window.ROYAL_MOBILE) window.ROYAL_MOBILE.bind({ getLeads: () => leads, onMoveStatus: moveLeadStatus, onOpenAddModal: openModal });
   initSettings();
   renderOsintTab();
   renderVenuesTab();

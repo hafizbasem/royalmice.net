@@ -75,6 +75,154 @@ def compute_completeness(r: dict) -> int:
         pts += 6
     return min(100, pts)
 
+STATUS_MIGRATION = {
+    "Yeni Keşif": "New Lead",
+    "Doğrulandı": "Verified",
+    "DM / Sosyal Atıldı": "DM Sent",
+    "WhatsApp Atıldı": "WhatsApp Sent",
+    "Mail Atıldı": "RFP Sent",
+    "Görüşmede": "Discovery Call",
+    "Teklif Verildi": "Proposal Sent",
+    "Anlaşıldı": "Confirmed (Won)",
+    "Arşiv": "Archived",
+}
+
+def classify_mice_and_planner(r: dict) -> None:
+    """Classify each org into 1 of 4 M-I-C-E pillars + 8 planner categories + real RFP/PAX/Setup specs."""
+    primary = f"{r.get('company', '')} {r.get('vertical', '')} {r.get('eventTitle', '')}".lower()
+    scale_txt = str(r.get("estimatedScale") or "").lower()
+    prod_txt = str(r.get("productionNeed") or "").lower()
+    size_txt = str(r.get("companySize") or "").lower()
+    stg = infer_stage(r)
+
+    # 1. Determine Pillar + Granular Category using ONLY primary fields (zero false note substring hits)
+    if any(k in primary for k in ("bayi", "dealer", "incentive", "reward", "teşvik seyahati", "site global", "aviareps", "vigoti", "ondokuz organizasyon")):
+        pillar = "Incentives"
+        category = "Incentive Trips & Dealer Reward Programs"
+    elif any(k in primary for k in ("cartier", "bvlgari", "bulgari", "messika", "hublot", "damac", "binghatti", "azizi", "danube", "berkeley", "aldar", "london square", "astons", "arton", "henley", "the agency", "nas luxury", "golden investments", "white collar", "springboks", "almal", "dugasta", "tatweer", "bridal", "luxury high jewellery", "haute", "watchmaking")):
+        pillar = "Incentives"
+        category = "Luxury VIP Galas & Brand Launches"
+    elif any(k in primary for k in ("worldfood", "ifco", "iiff", "solarex", "icci", "emitt", "automechanika", "unicera", "hometex", "icfe", "beautyistanbul", "exhibitor", "pavilion", "katılımcısı", "katılımcı", "mobilefest exhibitor", "bayim olur musun", "legor", "hrd antwerp", "sisma", "fiore d'oro", "alaseel", "karwanchi", "elmarwa", "chocolate lake", "pharco", "albajes", "egypt sunmarine", "khadlaj", "assaf perfume", "hemani", "reef perfumes", "my perfumes", "fridal", "kawan", "bio planet", "garmo", "bindewald", "mamako", "alwefag", "regina co", "ocean food", "gulf canning", "pickalbatros", "selvert", "inglot", "pyunkang", "astra make-up", "diego dalla palma", "nuon medical", "bandido", "blanbleu", "alfasa", "balizza", "alkusa", "adore mobilya", "sesli tekstil", "adell", "sanica", "vandewiele", "kovantex", "balta", "diederichs", "gat gmbh", "litens", "autovei", "autoscan", "ampro", "360 international", "istisu", "aneka coffee", "the dates farm", "the q lab", "snuw", "low calories", "ice station", "yoyo! fresh")):
+        if any(k in primary for k in ("organizer", "fuarcılık", "fuarı", "exhibition", "fairs", "discover events", "index conferences", "oite global", "al-hilal future", "nile property", "united expo", "jnr group", "masar limited", "itkib", "mos fuarcılık", "ica events", "tg expo", "emirates franchise", "ed fuarcılık", "sektörel fuarcılık", "voli fuar", "advent group", "icef")):
+            pillar = "Exhibitions"
+            category = "Trade Exhibitions & Organizers"
+        else:
+            pillar = "Exhibitions"
+            category = "Expo Exhibitors & Brand Stands"
+    elif any(k in primary for k in ("fuar", "exhibition", "expo", "icci 2027", "ifco 2027", "iiff 2027", "property show", "edu fair", "icef", "advent group")):
+        pillar = "Exhibitions"
+        category = "Trade Exhibitions & Organizers"
+    elif any(k in primary for k in ("training", "academy", "akademi", "course", "workshop", "bootcamp", "eğitim", "diploma", "saç ekimi", "hair clinic", "dental clinic", "diş kliniği", "estetik kliniği", "sağlık turizmi", "cadaver", "masterclass")):
+        pillar = "Meetings"
+        category = "Executive Training & Clinic Academies"
+    elif any(k in primary for k in ("sicot", "pres ", "epos", "esvs", "escvs", "esnr", "esag", "fdi world", "easo", "isqua", "tts 2024", "buiatrics", "wsrm", "wlnc", "evf", "asdp", "iti annual", "ifos", "siu", "wfo", "world foundry", "wvpa", "icam 2026", "estro", "ehc", "haemophilia", "icmart", "sams", "pics", "aaem", "memc 2027", "idad", "edad", "febs", "aesop", "ivr ", "ifla", "fib symposium", "arffwg", "uitp", "iwra", "intercem", "aci world", "world water congress", "eufeps", "eahp", "neurovascular", "orthop", "radiotherapy", "medical congress", "medikal kongre", "dental congress", "tıp", "rimar academy", "iikv", "bediüzzaman", "eurasia research", "research fora", "dental", "aesthetic", "oncology", "cardiol", "vascular", "transplant", "pharma")):
+        pillar = "Conferences"
+        category = "Medical & Scientific Congresses"
+    elif any(k in primary for k in ("chamber", "ticaret odası", "business council", "iş konseyi", "ticaret konseyi", "trade delegation", "trade mission", "business forum", "iş forumu", "musiad ibf", "artiad", "arti̇ad", "suriad", "tisiad", "tisi̇ad", "taba", "deik", "türkiye exporters", "invitexpo", "masaya", "union of arab", "saudi chambers", "qatar chamber", "bahrain chamber", "beirut", "amman chamber", "zarqa chamber", "basrah chamber", "iraqi business council", "jordanian businessmen", "arab medical union", "jordan medical", "saudi council of engineers", "arab federation of engineers", "ally law")):
+        pillar = "Meetings"
+        category = "Chambers, Trade Councils & B2B Missions"
+    else:
+        pillar = "Conferences"
+        category = "Executive Summits & Business Forums"
+
+    r["micePillar"] = pillar
+    r["miceCategory"] = category
+
+    # 2. Authentic Event Planner Operational Specs (Room Setup, PAX Tier, RFP Scope, Lead Time, Budget Tier)
+    if category == "Trade Exhibitions & Organizers":
+        r["roomSetup"] = "Expo Halls + Keynote Plenary & B2B Matchmaking"
+        r["rfpScope"] = ["Turnkey Expo Production", "Keynote LED Stage", "Simultaneous (AR/EN/TR)", "Hosted Buyer Lounge"]
+        r["leadTime"] = "9–15 Months Out"
+    elif category == "Expo Exhibitors & Brand Stands":
+        r["roomSetup"] = "Custom Pavilion / Raw Space Island Booth (18–72 m²)"
+        r["rfpScope"] = ["Custom Booth Fabrication", "LED Wall & AV", "Bilingual Staff", "Distributor Dinner"]
+        r["leadTime"] = "2–4 Months Out"
+    elif category == "Medical & Scientific Congresses":
+        r["roomSetup"] = "Main Plenary + 3–6 Parallel Breakouts + Poster/Expo Foyer"
+        r["rfpScope"] = ["Full PCO / DMC", "Simultaneous (AR/EN/TR)", "5★ Room Block", "Gala & Airport VIP"]
+        r["leadTime"] = "12–18 Months Out"
+    elif category == "Luxury VIP Galas & Brand Launches":
+        r["roomSetup"] = "Bosphorus Heritage Ballroom / Gala Dining & Lounge Showcase"
+        r["rfpScope"] = ["Luxury Venue Sourcing", "Custom Stage & Lighting", "VIP Transfers", "Catering & Gala AV"]
+        r["leadTime"] = "2–5 Months Out"
+    elif category == "Incentive Trips & Dealer Reward Programs":
+        r["roomSetup"] = "5★ Resort Banquet + Bosphorus Gala Dinner & Executive Breakout"
+        r["rfpScope"] = ["Full Incentive DMC", "5★ Room Block", "Gala Entertainment AV", "VIP Yacht / Transfers"]
+        r["leadTime"] = "3–6 Months Out"
+    elif category == "Chambers, Trade Councils & B2B Missions":
+        r["roomSetup"] = "Roundtable Boardroom + Bilateral 1-to-1 Matchmaking Tables"
+        r["rfpScope"] = ["Protocol & Diplomatic AV", "Simultaneous (AR/TR/EN)", "VIP Transfers", "Hosted Reception"]
+        r["leadTime"] = "2–4 Months Out"
+    elif category == "Executive Training & Clinic Academies":
+        r["roomSetup"] = "Classroom / U-Shape Executive Suite + Live Demo AV"
+        r["rfpScope"] = ["Hotel Meeting Package", "Airport VIP & Transfers", "Translation & AV", "5★ Group Stays"]
+        r["leadTime"] = "4–10 Weeks Out"
+    else:
+        r["roomSetup"] = "Keynote Plenary Auditorium + Networking Foyer & Sponsor Pods"
+        r["rfpScope"] = ["Main Stage LED & Sound", "Simultaneous (AR/EN/TR)", "VIP Speaker Hospitality", "Stage Lighting"]
+        r["leadTime"] = "4–8 Months Out"
+
+    # Parse PAX & Budget Tier faithfully from observed scale & format
+    nums = [int(n.replace(",", "")) for n in re.findall(r"\b(\d{1,3}(?:,\d{3})+|\d{3,5})\+?\s*(?:attendees|participants|visitors|delegates|katılımcı|ziyaretçi|delege|pax|kişi|seats)", scale_txt)]
+    top_n = max(nums) if nums else 0
+    if category == "Expo Exhibitors & Brand Stands":
+        r["paxTier"] = "Expo Booth · 18–72 m²"
+        r["budgetTier"] = "Tier 3 · $15K–$45K Booth & Hospitality"
+    elif top_n >= 2000 or "mega" in size_txt or category == "Trade Exhibitions & Organizers":
+        r["paxTier"] = "Mega · 2,000+ PAX" if not top_n else f"Mega · {top_n:,}+ PAX"
+        r["budgetTier"] = "Tier 1 · $120K+ Full Production"
+    elif top_n >= 500 or category == "Medical & Scientific Congresses":
+        r["paxTier"] = "Large · 500–2,000 PAX" if not top_n else f"Large · {top_n:,}+ PAX"
+        r["budgetTier"] = "Tier 1 · $100K+ Congress DMC" if top_n >= 1200 else "Tier 2 · $45K–$100K Turnkey"
+    elif category == "Luxury VIP Galas & Brand Launches":
+        r["paxTier"] = "VIP · 80–300 PAX"
+        r["budgetTier"] = "Tier 2 · $50K–$150K Luxury Gala"
+    elif category == "Executive Training & Clinic Academies":
+        r["paxTier"] = "Boutique · 25–120 PAX"
+        r["budgetTier"] = "Tier 4 · $8K–$25K Hotel & DMC"
+    elif top_n >= 150 or "orta" in size_txt or "mid" in size_txt:
+        r["paxTier"] = "Mid · 150–500 PAX" if not top_n else f"Mid · {top_n:,} PAX"
+        r["budgetTier"] = "Tier 2 · $35K–$85K Turnkey"
+    else:
+        r["paxTier"] = "Mid · 150–400 PAX"
+        r["budgetTier"] = "Tier 3 · $20K–$55K Turnkey"
+
+    # 3. Clean Status + Eradicate AI Boilerplate in hookTr / whyTurkey
+    old_st = str(r.get("status") or "").strip()
+    if old_st in STATUS_MIGRATION:
+        r["status"] = STATUS_MIGRATION[old_st]
+    elif not old_st:
+        r["status"] = "New Lead"
+
+    # Upgrade repetitive AI-generated hookTr lines with natural planner-written outreach notes
+    cur_hook = str(r.get("hookTr") or "")
+    is_generic_ai_hook = (not cur_hook) or ("organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca" in cur_hook)
+    if is_generic_ai_hook:
+        v = r.get("targetVenue") or r.get("pastVenue") or "İstanbul"
+        if pillar == "Exhibitions" and category == "Expo Exhibitors & Brand Stands":
+            r["hookTr"] = f"{v} fuar haftası için özel tasarım stant, Arapça/İngilizce host desteği ve bayi akşam yemeği organizasyonu teklifi paylaş."
+        elif pillar == "Exhibitions":
+            r["hookTr"] = f"{v} edisyonu için ana sahne AV prodüksiyonu, çok dilli simultane kabinleri ve Hosted Buyer VIP transfer paketi öner."
+        elif pillar == "Incentives":
+            r["hookTr"] = f"Boğaz hattında özel gala mekânı, sahne/ışık tasarımı, VIP karşılama ve 5★ room block için doğrudan marka ekibiyle görüş."
+        elif pillar == "Conferences" and category == "Medical & Scientific Congresses":
+            r["hookTr"] = f"{v} kongresi için PCO destek, paralel oturum AV altyapısı, medikal simultane tercüme ve grup konaklama teklifi hazırla."
+        elif pillar == "Conferences":
+            r["hookTr"] = f"{v} zirvesi için P2.6 sahne LED duvarı, konuşmacı VIP ağırlama ve 3 dilli simultane paketi sun."
+        elif category == "Executive Training & Clinic Academies":
+            r["hookTr"] = f"İstanbul eğitim takvimleri için periyodik 5★ otel toplantı paketi, havalimanı transferi ve teknik ekip desteği teklif et."
+        else:
+            r["hookTr"] = f"Heyet ve B2B ikili görüşmeler için otel/salon tahsisi, protokol simultane çeviri ve VIP transfer çözümü sun."
+
+    cur_why = str(r.get("whyTurkey") or "")
+    if "geleneği" in cur_why.lower() or "maliyet avantajı" in cur_why.lower() or not cur_why.strip():
+        if r.get("segment") == "P0-ARAP":
+            r["whyTurkey"] = "MENA pazarı için 4 saat uçuş mesafesi, vize kolaylığı ve İstanbul'daki üst segment kongre/otel kapasitesi."
+        elif r.get("segment") == "P1-YABANCI":
+            r["whyTurkey"] = "EMEA-Asya bağlantı noktası, THY direkt uçuş ağı ve rekabetçi 5★ kongre oteli envanteri."
+        else:
+            r["whyTurkey"] = "İstanbul merkezli aktif bayi/sektör buluşmaları ve uluslararası katılımcı erişimi."
+
 # Verified Istanbul venue/district coordinates
 ISTANBUL_COORDS = [
     (["tüyap", "tuyap", "beylikdüzü", "beylikduzu"], 41.0253, 28.6256, "TÜYAP / Beylikdüzü"),
@@ -435,17 +583,16 @@ def main():
         r["sources"] = clean_sources(r.get("sources"))
         if not args.skip_mx:
             r["emailVerified"] = bool(check_mx(r.get("corpEmail", "")) or check_mx(r.get("personalEmail", "")))
+        classify_mice_and_planner(r)
         geocode_row(r)
         r["completeness"] = compute_completeness(r)
 
-        if not r.get("hookTr"):
-            v = r.get("targetVenue") or r.get("pastVenue") or "İstanbul"
-            r["hookTr"] = f"{v} organizasyonunuz için P2.6 LED sahne, AR-TR-EN simultane ve uçtan uca prodüksiyon paketi sun."
         if not r.get("hookAr"):
             if r.get("segment") == "P0-ARAP":
-                r["hookAr"] = f"مرحباً فريق {r['company']}، نهنئكم بنشاطكم المميز؛ يسعدنا في Royal MICE إسطنبول دعم فعاليتكم القادمة من حجز القاعات وشاشات LED والترجمة الفورية بالكامل."
+                v = r.get("targetVenue") or r.get("pastVenue") or "إسطنبول"
+                r["hookAr"] = f"مرحباً فريق {r['company']}، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في ({v}) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية."
             else:
-                r["hookAr"] = f"Hello {r['company']} team, we noticed your active event footprint and would love to support your Istanbul production (LED stage, AV, interpretation & venue logistics)."
+                r["hookAr"] = f"Hello {r['company']} team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
 
         if not r.get("score"):
             sc = 54
