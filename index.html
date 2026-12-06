@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="styles.css?v=v11_0" />
+  <link rel="stylesheet" href="styles.css?v=v12_0" />
 </head>
 <body>
   <div class="ambient-light" aria-hidden="true"></div>
@@ -27,6 +27,7 @@
       </div>
       <div class="m-head-right">
         <span class="pill-count" id="mLeadCountBadge">394</span>
+        <button class="m-filter-btn" id="mBtnFilters" title="Multi-Facet Filters &amp; Settings">⚙</button>
         <button class="m-add-btn" id="mBtnAdd" title="Add New Lead">+</button>
       </div>
     </header>
@@ -113,6 +114,20 @@
       </div>
       <div class="m-sheet-body" id="mSheetBody"></div>
     </aside>
+
+    <!-- Mobile Multi-Facet Filter & Config Sheet -->
+    <div class="m-sheet-backdrop" id="mFilterBackdrop"></div>
+    <aside class="m-bottom-sheet" id="mFilterSheet" aria-hidden="true">
+      <div class="m-sheet-grab"><span></span></div>
+      <div class="m-sheet-head">
+        <div>
+          <span class="m-sheet-eyebrow">PLANNER CONFIG &amp; FILTERS</span>
+          <h3>Segments, Stages, Budget &amp; Scoring</h3>
+        </div>
+        <button class="btn btn-glass btn-sm" id="mBtnCloseFilter">Done</button>
+      </div>
+      <div class="m-sheet-body" id="mFilterBody"></div>
+    </aside>
   </div>
 
   <div class="app-shell">
@@ -125,7 +140,7 @@
         <div class="brand-text">
           <div class="brand-title-row">
             <h1>Royal MICE</h1>
-            <span class="brand-edition">royalmice.net · v10</span>
+            <span class="brand-edition">royalmice.net · v12</span>
           </div>
           <p class="subtitle">MICE Pipeline, Venue Sourcing &amp; Client Outreach · Istanbul</p>
         </div>
@@ -141,6 +156,10 @@
       </nav>
 
       <div class="top-actions">
+        <button id="btnOpenSettings" class="btn btn-glass" title="Segments, Stages, Scoring &amp; Workspace Config">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Configure
+        </button>
         <button id="btnCmdPalette" class="btn btn-glass" title="Quick Search (Ctrl+K)">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
           Search <span class="kbd-hint">⌘K</span>
@@ -157,7 +176,7 @@
       <div class="kpi-card clickable" data-kpi-view="ALL" title="Tümünü göster">
         <span class="kpi-label">Total Portfolio</span>
         <strong class="kpi-val" id="kpiTotal">0</strong>
-        <span class="kpi-sub">Aktif MICE portföyü</span>
+        <span class="kpi-sub" id="kpiPortfolioValue">Aktif MICE portföyü</span>
       </div>
       <div class="kpi-card clickable kpi-emerald" data-kpi-view="YAPACAK" title="YAPACAK filtresi uygula">
         <span class="kpi-label">YAPACAK · Confirmed</span>
@@ -264,6 +283,9 @@
         </section>
 
         <div class="crm-data-actions">
+          <button id="btnToggleFacets" class="btn btn-glass btn-sm" title="Multi-Select Segments, Stages, Categories, PAX, Budget &amp; Readiness">
+            Multi-Filters <span class="pill-count" id="activeFacetBadge">0</span>
+          </button>
           <button id="btnColumnStudio" class="btn btn-glass btn-sm" title="Manage columns & presets">
             Columns <span class="pill-count" id="visibleColBadge">31</span>
           </button>
@@ -275,6 +297,9 @@
           <button id="btnExportJson" class="btn btn-glass btn-sm">JSON</button>
         </div>
       </div>
+
+      <!-- Saved Workspace Views Strip -->
+      <div class="saved-views-bar" id="savedViewsBar"></div>
 
       <div class="toolbar-glass">
         <div class="search-wrap">
@@ -334,6 +359,10 @@
 
         <button id="btnResetFilters" class="btn btn-glass btn-sm">Reset</button>
       </div>
+
+      <!-- Expandable Multi-Facet Filter Studio -->
+      <div class="facet-studio" id="advancedFilterPanel" hidden></div>
+      <div class="active-chips-bar" id="activeFilterChips" hidden></div>
 
       <!-- Column Studio Floating Popover -->
       <div class="column-studio" id="columnStudio" hidden>
@@ -610,17 +639,38 @@
     </div>
   </div>
 
+  <!-- Workspace Configurator & Scoring Studio Modal -->
+  <div class="modal" id="settingsModal" aria-hidden="true">
+    <div class="modal-card settings-modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="info-eyebrow">WORKSPACE INFRASTRUCTURE &amp; RULES</span>
+          <h3>Segments, Stages, Categories, Scoring &amp; Currency</h3>
+        </div>
+        <button class="btn btn-glass btn-sm" id="btnCloseSettings">Close</button>
+      </div>
+      <div class="settings-tabs" id="settingsTabs">
+        <button class="smart-pill active" data-stab="weights">Scoring Engine</button>
+        <button class="smart-pill" data-stab="segments">Segments &amp; Stages</button>
+        <button class="smart-pill" data-stab="categories">Categories &amp; Layout</button>
+        <button class="smart-pill" data-stab="currency">Currency, RFP &amp; Reset</button>
+      </div>
+      <div class="settings-body" id="settingsModalBody"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="data/reference.js?v=v11_0"></script>
-  <script src="js/store.js?v=v11_0"></script>
-  <script src="js/charts.js?v=v11_0"></script>
-  <script src="js/grid.js?v=v11_0"></script>
-  <script src="js/drawer.js?v=v11_0"></script>
-  <script src="js/map.js?v=v11_0"></script>
-  <script src="js/pipeline.js?v=v11_0"></script>
-  <script src="js/mobile.js?v=v11_0"></script>
-  <script src="app.js?v=v11_0"></script>
+  <script src="data/reference.js?v=v12_0"></script>
+  <script src="js/settings.js?v=v12_0"></script>
+  <script src="js/store.js?v=v12_0"></script>
+  <script src="js/charts.js?v=v12_0"></script>
+  <script src="js/grid.js?v=v12_0"></script>
+  <script src="js/drawer.js?v=v12_0"></script>
+  <script src="js/map.js?v=v12_0"></script>
+  <script src="js/pipeline.js?v=v12_0"></script>
+  <script src="js/mobile.js?v=v12_0"></script>
+  <script src="app.js?v=v12_0"></script>
 </body>
 </html>

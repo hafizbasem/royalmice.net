@@ -24,9 +24,11 @@
   let activeTimeBucket = null;
   let activeCluster = null;
   let activeChannel = null;
+  let activeSavedViewId = null;
+  let activeSettingsTab = 'weights';
   let sortState = { key: 'score', dir: 'desc' };
   let page = 1;
-  let pageSize = 50;
+  let pageSize = window.ROYAL_SETTINGS ? Number(window.ROYAL_SETTINGS.getConfig().defaultPageSize || 50) : 50;
 
   function showToast(msg) {
     const t = $('#toast');
@@ -42,6 +44,7 @@
   };
 
   function saveLeads() {
+    if (window.ROYAL_SETTINGS) leads.forEach((l) => window.ROYAL_SETTINGS.computeLeadScore(l));
     localStorage.setItem(S.STORAGE_KEY, JSON.stringify(leads));
     renderAll();
   }
@@ -91,6 +94,7 @@
       if (stg !== 'ALL' && stage !== stg) return false;
       if (st !== 'ALL' && S.normalizeStatus(l.status) !== st) return false;
       if ((Number(l.score) || 0) < minScore) return false;
+      if (window.ROYAL_SETTINGS && !window.ROYAL_SETTINGS.matchesFacets(l, S)) return false;
 
       if (activeView === 'YAPACAK' && stage !== 'YAPACAK') return false;
       if (activeView === 'YAPABILIR' && stage !== 'YAPABİLİR') return false;
@@ -127,6 +131,7 @@
       const k = sortState.key;
       const mul = sortState.dir === 'asc' ? 1 : -1;
       if (k === 'score') return ((Number(a.score) || 0) - (Number(b.score) || 0)) * mul;
+      if (k === 'budgetEstimateUsd') return ((Number(a.budgetEstimateUsd) || 0) - (Number(b.budgetEstimateUsd) || 0)) * mul;
       if (k === 'completeness') return (S.getCompleteness(a).pct - S.getCompleteness(b).pct) * mul;
       if (k === 'eventStage') return S.normalizeStage(a).localeCompare(S.normalizeStage(b), 'tr') * mul;
       if (k === 'corpEmail') return String(a.corpEmail || a.email || '').localeCompare(String(b.corpEmail || b.email || ''), 'tr') * mul;
@@ -176,9 +181,345 @@
     });
   }
 
+  function renderSavedViewsBar() {
+    const bar = $('#savedViewsBar');
+    const ST = window.ROYAL_SETTINGS;
+    if (!bar || !ST) return;
+    const views = ST.getSavedViews();
+    bar.innerHTML = [
+      '<span style="font-size:11px;font-weight:700;color:var(--ink-muted);margin-right:4px;">SAVED VIEWS:</span>',
+      ...views.map((v) => `
+        <button class="saved-view-chip ${activeSavedViewId === v.id ? 'active' : ''}" data-sview="${S.esc(v.id)}">
+          <span>${S.esc(v.name)}</span>
+          ${v.builtin ? '' : `<span class="saved-view-del" data-del-view="${S.esc(v.id)}" title="Remove view">✕</span>`}
+        </button>
+      `),
+      '<button class="saved-view-chip" id="btnSaveCurrentView" style="border-style:dashed;color:var(--emerald);border-color:var(--emerald-border);">+ Save Current Filters</button>'
+    ].join('');
+
+    bar.querySelectorAll('[data-sview]').forEach((b) => b.addEventListener('click', (e) => {
+      if (e.target.dataset.delView) {
+        e.stopPropagation();
+        ST.deleteSavedView(e.target.dataset.delView);
+        if (activeSavedViewId === e.target.dataset.delView) activeSavedViewId = null;
+        renderSavedViewsBar();
+        return;
+      }
+      const id = b.dataset.sview;
+      if (activeSavedViewId === id) {
+        activeSavedViewId = null;
+        ST.resetFacets();
+      } else {
+        const view = views.find((x) => x.id === id);
+        if (view) {
+          activeSavedViewId = id;
+          ST.applyFacetPreset(view.facets);
+          if (view.preset && COLUMN_PRESETS[view.preset]) {
+            visibleCols = new Set(COLUMN_PRESETS[view.preset]);
+            initSettings();
+          }
+        }
+      }
+      page = 1;
+      renderAll();
+    }));
+
+    $('#btnSaveCurrentView')?.addEventListener('click', () => {
+      const name = prompt('Save current filter matrix & column preset as:');
+      if (!name) return;
+      const curPreset = document.querySelector('.preset-btn.active')?.dataset.preset || 'all';
+      ST.saveCustomView(name, curPreset);
+      renderSavedViewsBar();
+      showToast(`Saved view "${name}"`);
+    });
+  }
+
+  function renderFacetStudio() {
+    const panel = $('#advancedFilterPanel');
+    const ST = window.ROYAL_SETTINGS;
+    if (!panel || !ST) return;
+    const f = ST.getFacets();
+    const subSegs = Array.from(new Set(leads.map((l) => l.subSegment).filter(Boolean))).sort();
+    const workedClusters = Array.from(new Set(leads.map((l) => l.workedVenueMatch).filter(Boolean))).sort();
+    const lanes = window.ROYAL_PIPELINE ? window.ROYAL_PIPELINE.LANES.map((x) => x.id) : S.STATUSES;
+
+    const pillGroup = (title, groupKey, items) => `
+      <div class="facet-group">
+        <span class="facet-group-title">${title}</span>
+        <div class="facet-pill-list">
+          ${items.map((it) => {
+            const val = typeof it === 'string' ? it : it.val;
+            const lbl = typeof it === 'string' ? it : it.lbl;
+            const on = f[groupKey] && f[groupKey].has(val);
+            return `<button type="button" class="facet-pill ${on ? 'selected' : ''}" data-fg="${groupKey}" data-fv="${S.esc(val)}">${S.esc(lbl)}</button>`;
+          }).join('')}
+        </div>
+      </div>
+    `;
+
+    panel.innerHTML = `
+      <div class="facet-grid">
+        ${pillGroup('Segments (Multi-Select)', 'segments', [
+          { val: 'P0-ARAP', lbl: ST.getSegmentLabel('P0-ARAP') },
+          { val: 'P1-YABANCI', lbl: ST.getSegmentLabel('P1-YABANCI') },
+          { val: 'P2-TR', lbl: ST.getSegmentLabel('P2-TR') }
+        ])}
+        ${pillGroup('Event Stages (Multi-Select)', 'stages', [
+          { val: 'YAPACAK', lbl: ST.getStageLabel('YAPACAK', true) },
+          { val: 'YAPABİLİR', lbl: ST.getStageLabel('YAPABİLİR', true) },
+          { val: 'YAPTI', lbl: ST.getStageLabel('YAPTI', true) }
+        ])}
+        ${pillGroup('Budget Tier', 'budgetBands', [
+          { val: 'tier1', lbl: 'Tier 1 · $100K+' },
+          { val: 'tier2', lbl: 'Tier 2 · $35K–$100K' },
+          { val: 'tier3', lbl: 'Tier 3 · $15K–$55K' },
+          { val: 'tier4', lbl: 'Tier 4 · $8K–$25K' }
+        ])}
+        ${pillGroup('PAX Scale', 'paxBands', [
+          { val: 'mega', lbl: 'Mega (2,000+)' },
+          { val: 'large', lbl: 'Large (500–2,000)' },
+          { val: 'mid', lbl: 'Mid (150–500)' },
+          { val: 'vip', lbl: 'VIP (80–300)' },
+          { val: 'boutique', lbl: 'Boutique (25–120)' },
+          { val: 'booth', lbl: 'Expo Booth' }
+        ])}
+        ${pillGroup('MICE Categories (8)', 'categories', S.MICE_CATEGORIES)}
+        ${pillGroup('Worked Royal MICE Venues', 'workedMatches', workedClusters)}
+        ${pillGroup('Pipeline Lanes', 'statuses', lanes)}
+        <div class="facet-group">
+          <span class="facet-group-title">Sub-Segment &amp; Readiness Checks</span>
+          <select id="facetSubSegSelect" style="width:100%;margin-bottom:8px;padding:5px 8px;border-radius:8px;border:1px solid var(--hairline-strong);font-size:11.5px;">
+            <option value="ALL">All Sub-Segments (${subSegs.length})</option>
+            ${subSegs.map((ss) => `<option value="${S.esc(ss)}" ${f.subSegment === ss ? 'selected' : ''}>${S.esc(ss)}</option>`).join('')}
+          </select>
+          <div class="facet-checks">
+            <label><input type="checkbox" class="facet-chk" data-rf="workedOnly" ${f.readiness.workedOnly ? 'checked' : ''} /> ★ Worked Halls / Royal Portfolio Only</label>
+            <label><input type="checkbox" class="facet-chk" data-rf="waOnly" ${f.readiness.waOnly ? 'checked' : ''} /> Active WhatsApp (E.164)</label>
+            <label><input type="checkbox" class="facet-chk" data-rf="mxOnly" ${f.readiness.mxOnly ? 'checked' : ''} /> DNS MX Verified Email</label>
+            <label><input type="checkbox" class="facet-chk" data-rf="personalOnly" ${f.readiness.personalOnly ? 'checked' : ''} /> Direct Decision-Maker Mail</label>
+            <label><input type="checkbox" class="facet-chk" data-rf="hqOnly" ${f.readiness.hqOnly ? 'checked' : ''} /> Full Street HQ Address</label>
+            <label><input type="checkbox" class="facet-chk" data-rf="src2Only" ${f.readiness.src2Only ? 'checked' : ''} /> 2+ Proof HTTP Sources</label>
+            <label><input type="checkbox" class="facet-chk" data-rf="socialOnly" ${f.readiness.socialOnly ? 'checked' : ''} /> Social Channels Active (IG/TT/LI)</label>
+          </div>
+        </div>
+      </div>
+      <div class="facet-studio-foot">
+        <span class="cell-sub" id="facetMatchSummary">${getFilteredLeads().length} matching accounts · ${ST.getActiveFacetCount()} active facets</span>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-glass btn-sm" id="btnClearFacets">Clear All Facets</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnDoneFacets">Done</button>
+        </div>
+      </div>
+    `;
+
+    panel.querySelectorAll('[data-fg]').forEach((b) => b.addEventListener('click', () => {
+      ST.toggleFacetValue(b.dataset.fg, b.dataset.fv);
+      activeSavedViewId = null;
+      page = 1;
+      renderAll();
+    }));
+    panel.querySelectorAll('.facet-chk').forEach((chk) => chk.addEventListener('change', () => {
+      ST.setReadinessFlag(chk.dataset.rf, chk.checked);
+      activeSavedViewId = null;
+      page = 1;
+      renderAll();
+    }));
+    $('#facetSubSegSelect')?.addEventListener('change', (e) => {
+      ST.getFacets().subSegment = e.target.value;
+      activeSavedViewId = null;
+      page = 1;
+      renderAll();
+    });
+    $('#btnClearFacets')?.addEventListener('click', () => { ST.resetFacets(); activeSavedViewId = null; page = 1; renderAll(); });
+    $('#btnDoneFacets')?.addEventListener('click', () => { panel.hidden = true; });
+  }
+
+  function renderActiveFilterChips() {
+    const bar = $('#activeFilterChips');
+    const ST = window.ROYAL_SETTINGS;
+    if (!bar || !ST) return;
+    const chips = ST.getActiveFacetChips();
+    const badge = $('#activeFacetBadge');
+    if (badge) badge.textContent = chips.length;
+    if (!chips.length) { bar.hidden = true; bar.innerHTML = ''; return; }
+    bar.hidden = false;
+    bar.innerHTML = [
+      '<span style="font-size:11px;font-weight:700;color:var(--ink-muted);">ACTIVE FACETS:</span>',
+      ...chips.map((c) => `<button type="button" class="filter-chip" data-rc-g="${S.esc(c.group)}" data-rc-v="${S.esc(c.value)}">${S.esc(c.label)} ✕</button>`),
+      '<button type="button" class="link-reset" id="btnResetChipsInline">Clear All</button>'
+    ].join('');
+    bar.querySelectorAll('[data-rc-g]').forEach((b) => b.addEventListener('click', () => {
+      const g = b.dataset.rcG, v = b.dataset.rcV;
+      if (g === 'readiness') ST.setReadinessFlag(v, false);
+      else if (g === 'subSegment') ST.getFacets().subSegment = 'ALL';
+      else ST.toggleFacetValue(g, v);
+      activeSavedViewId = null;
+      page = 1;
+      renderAll();
+    }));
+    $('#btnResetChipsInline')?.addEventListener('click', () => { ST.resetFacets(); activeSavedViewId = null; page = 1; renderAll(); });
+  }
+
+  function renderSettingsModal() {
+    const ST = window.ROYAL_SETTINGS;
+    const body = $('#settingsModalBody');
+    if (!ST || !body) return;
+    const cfg = ST.getConfig();
+    $$('#settingsTabs .smart-pill').forEach((t) => t.classList.toggle('active', t.dataset.stab === activeSettingsTab));
+
+    if (activeSettingsTab === 'weights') {
+      const w = cfg.weights;
+      const sliders = [
+        { k: 'p0Bonus', label: 'MENA P0 Segment Weight', min: 0, max: 30 },
+        { k: 'p1Bonus', label: 'Global Int\'l Segment Weight', min: 0, max: 25 },
+        { k: 'yapacakBonus', label: 'Confirmed (YAPACAK) Weight', min: 0, max: 25 },
+        { k: 'yapabilirBonus', label: 'Prospect (YAPABİLİR) Weight', min: 0, max: 20 },
+        { k: 'workedHallBonus', label: '★ Worked Royal Hall Bonus', min: 0, max: 25 },
+        { k: 'waBonus', label: 'Active WhatsApp Bonus', min: 0, max: 20 },
+        { k: 'directMailBonus', label: 'Direct Executive Mail Bonus', min: 0, max: 20 },
+        { k: 'mxVerifiedBonus', label: 'DNS MX Verified Bonus', min: 0, max: 15 },
+        { k: 'tier1BudgetBonus', label: 'Tier 1 / Mega PAX Weight', min: 0, max: 20 }
+      ];
+      body.innerHTML = `
+        <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;">
+          <input type="checkbox" id="cfgUseDynamicScore" ${cfg.useDynamicScoring ? 'checked' : ''} />
+          Enable Real-Time Weighted Scoring Across All ${leads.length} Accounts
+        </label>
+        <div class="weight-grid">
+          ${sliders.map((s) => `
+            <div class="weight-card">
+              <div class="weight-card-head"><span>${s.label}</span><strong class="mono">+${w[s.k]}</strong></div>
+              <input type="range" class="cfg-weight-rng" data-wk="${s.k}" min="${s.min}" max="${s.max}" value="${w[s.k]}" />
+            </div>
+          `).join('')}
+        </div>
+      `;
+      $('#cfgUseDynamicScore')?.addEventListener('change', (e) => { ST.saveConfig({ useDynamicScoring: e.target.checked }); saveLeads(); });
+      body.querySelectorAll('.cfg-weight-rng').forEach((rng) => {
+        rng.addEventListener('input', (e) => {
+          rng.previousElementSibling.querySelector('strong').textContent = `+${e.target.value}`;
+        });
+        rng.addEventListener('change', (e) => {
+          ST.saveConfig({ weights: { [e.target.dataset.wk]: Number(e.target.value) } });
+          saveLeads();
+          showToast('Lead scores recalculated dynamically');
+        });
+      });
+    } else if (activeSettingsTab === 'segments') {
+      body.innerHTML = `
+        <h4 style="margin:0;">Customizable Segments (Labels &amp; Visibility)</h4>
+        <div class="cfg-row-list">
+          ${Object.entries(cfg.segmentMeta).map(([k, m]) => `
+            <div class="cfg-row-item">
+              <strong class="mono">${S.esc(k)}</strong>
+              <input type="text" class="cfg-seg-lbl" data-segk="${S.esc(k)}" value="${S.esc(m.label)}" />
+              <label style="font-size:12px;"><input type="checkbox" class="cfg-seg-en" data-segk="${S.esc(k)}" ${m.enabled ? 'checked' : ''} /> Active</label>
+            </div>
+          `).join('')}
+        </div>
+        <h4 style="margin:8px 0 0;">Event Stage Display Labels</h4>
+        <div class="cfg-row-list">
+          ${Object.entries(cfg.stageMeta).map(([k, m]) => `
+            <div class="cfg-row-item">
+              <strong class="mono">${S.esc(k)}</strong>
+              <input type="text" class="cfg-stg-lbl" data-stgk="${S.esc(k)}" value="${S.esc(m.label)}" />
+              <span class="badge ${m.cls}">${S.esc(m.shortLabel)}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      body.querySelectorAll('.cfg-seg-lbl').forEach((inp) => inp.addEventListener('change', (e) => {
+        ST.saveConfig({ segmentMeta: { [e.target.dataset.segk]: { label: e.target.value } } });
+        renderAll();
+      }));
+      body.querySelectorAll('.cfg-seg-en').forEach((chk) => chk.addEventListener('change', (e) => {
+        ST.saveConfig({ segmentMeta: { [e.target.dataset.segk]: { enabled: e.target.checked } } });
+        renderAll();
+      }));
+      body.querySelectorAll('.cfg-stg-lbl').forEach((inp) => inp.addEventListener('change', (e) => {
+        ST.saveConfig({ stageMeta: { [e.target.dataset.stgk]: { label: e.target.value } } });
+        renderAll();
+      }));
+    } else if (activeSettingsTab === 'categories') {
+      body.innerHTML = `
+        <h4 style="margin:0;">Active MICE Categories (Uncheck to Hide From Grid)</h4>
+        <div class="cfg-row-list">
+          ${S.MICE_CATEGORIES.map((cat) => {
+            const hidden = (cfg.hiddenCategories || []).includes(cat);
+            return `<div class="cfg-row-item" style="grid-template-columns:1fr auto;">
+              <strong>${S.esc(cat)}</strong>
+              <label style="font-size:12px;"><input type="checkbox" class="cfg-cat-chk" value="${S.esc(cat)}" ${hidden ? '' : 'checked'} /> Visible</label>
+            </div>`;
+          }).join('')}
+        </div>
+        <h4 style="margin:8px 0 0;">Workspace Panels</h4>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;">
+          <label><input type="checkbox" id="cfgShowKpis" ${cfg.showKpis ? 'checked' : ''} /> Show KPI Strip</label>
+          <label><input type="checkbox" id="cfgShowCharts" ${cfg.showCharts ? 'checked' : ''} /> Show Infographics Deck</label>
+        </div>
+      `;
+      body.querySelectorAll('.cfg-cat-chk').forEach((chk) => chk.addEventListener('change', () => {
+        const hidden = Array.from(body.querySelectorAll('.cfg-cat-chk')).filter((c) => !c.checked).map((c) => c.value);
+        ST.saveConfig({ hiddenCategories: hidden });
+        page = 1; renderAll();
+      }));
+      $('#cfgShowKpis')?.addEventListener('change', (e) => { ST.saveConfig({ showKpis: e.target.checked }); renderAll(); });
+      $('#cfgShowCharts')?.addEventListener('change', (e) => { ST.saveConfig({ showCharts: e.target.checked }); renderAll(); });
+    } else {
+      body.innerHTML = `
+        <div class="weight-grid">
+          <div class="weight-card">
+            <div class="weight-card-head"><span>Display &amp; RFP Quote Currency</span></div>
+            <select id="cfgCurrencySel" style="width:100%;padding:6px;border-radius:8px;border:1px solid var(--hairline-strong);">
+              <option value="USD" ${cfg.currency === 'USD' ? 'selected' : ''}>USD ($ US Dollar)</option>
+              <option value="EUR" ${cfg.currency === 'EUR' ? 'selected' : ''}>EUR (€ Euro)</option>
+              <option value="TRY" ${cfg.currency === 'TRY' ? 'selected' : ''}>TRY (₺ Turkish Lira)</option>
+            </select>
+          </div>
+          <div class="weight-card">
+            <div class="weight-card-head"><span>Default Production Margin %</span><strong class="mono">${cfg.marginPct}%</strong></div>
+            <input type="range" id="cfgMarginRng" min="5" max="45" value="${cfg.marginPct}" />
+          </div>
+          <div class="weight-card">
+            <div class="weight-card-head"><span>Grid Page Size Default</span></div>
+            <select id="cfgPageSizeSel" style="width:100%;padding:6px;border-radius:8px;border:1px solid var(--hairline-strong);">
+              ${[25, 50, 100, 0].map((sz) => `<option value="${sz}" ${cfg.defaultPageSize === sz ? 'selected' : ''}>${sz === 0 ? 'All Rows' : `${sz} Rows / Page`}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:6px;">
+          <button class="btn btn-glass btn-sm" id="btnResetWorkspaceCfg">Reset All Settings to Default</button>
+        </div>
+      `;
+      $('#cfgCurrencySel')?.addEventListener('change', (e) => { ST.saveConfig({ currency: e.target.value }); renderAll(); showToast(`Currency → ${e.target.value}`); });
+      $('#cfgMarginRng')?.addEventListener('change', (e) => { ST.saveConfig({ marginPct: Number(e.target.value) }); renderSettingsModal(); });
+      $('#cfgPageSizeSel')?.addEventListener('change', (e) => {
+        const ps = Number(e.target.value);
+        ST.saveConfig({ defaultPageSize: ps });
+        pageSize = ps; page = 1; renderAll();
+      });
+      $('#btnResetWorkspaceCfg')?.addEventListener('click', () => {
+        ST.resetConfig();
+        pageSize = 50;
+        saveLeads();
+        renderSettingsModal();
+        showToast('Workspace settings restored to default');
+      });
+    }
+  }
+
   function renderAll() {
+    const filtered = getFilteredLeads();
+    const cfg = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.getConfig() : null;
+    if (cfg) {
+      if ($('#kpiStrip')) $('#kpiStrip').style.display = cfg.showKpis ? '' : 'none';
+      if ($('#infographicSection')) $('#infographicSection').style.display = cfg.showCharts ? '' : 'none';
+    }
     renderMicePillarCounts();
-    window.ROYAL_CHARTS.renderKPIs(leads, activeView, (v) => setSmartView(v));
+    renderSavedViewsBar();
+    if ($('#advancedFilterPanel') && !$('#advancedFilterPanel').hidden) renderFacetStudio();
+    renderActiveFilterChips();
+    window.ROYAL_CHARTS.renderKPIs(leads, activeView, (v) => setSmartView(v), filtered);
     window.ROYAL_CHARTS.renderTimelineChart(leads, activeTimeBucket, (b) => { activeTimeBucket = activeTimeBucket === b ? null : b; page = 1; renderAll(); });
     window.ROYAL_CHARTS.renderClusterChart(leads, activeCluster, (c) => { activeCluster = activeCluster === c ? null : c; page = 1; renderAll(); });
     window.ROYAL_CHARTS.renderChannelChart(leads, activeChannel, (ch) => { activeChannel = activeChannel === ch ? null : ch; page = 1; renderAll(); });
@@ -378,10 +719,24 @@
     if ($('#filterMiceCat')) $('#filterMiceCat').value = 'ALL';
     $('#filterMinScore').value = 0;
     $('#minScoreVal').textContent = '0';
-    activeMicePillar = 'ALL'; activeTimeBucket = null; activeCluster = null; activeChannel = null;
+    activeMicePillar = 'ALL'; activeTimeBucket = null; activeCluster = null; activeChannel = null; activeSavedViewId = null;
+    if (window.ROYAL_SETTINGS) window.ROYAL_SETTINGS.resetFacets();
     page = 1;
     setSmartView('ALL');
   });
+
+  $('#btnToggleFacets')?.addEventListener('click', () => {
+    const p = $('#advancedFilterPanel');
+    if (!p) return;
+    p.hidden = !p.hidden;
+    if (!p.hidden) renderFacetStudio();
+  });
+
+  const openSettings = () => { renderSettingsModal(); $('#settingsModal').classList.add('open'); $('#settingsModal').setAttribute('aria-hidden', 'false'); };
+  const closeSettings = () => { $('#settingsModal').classList.remove('open'); $('#settingsModal').setAttribute('aria-hidden', 'true'); };
+  $('#btnOpenSettings')?.addEventListener('click', openSettings);
+  $('#btnCloseSettings')?.addEventListener('click', closeSettings);
+  $$('#settingsTabs .smart-pill').forEach((t) => t.addEventListener('click', () => { activeSettingsTab = t.dataset.stab; renderSettingsModal(); }));
 
   $('#btnResetTimelineFilter').addEventListener('click', () => { activeTimeBucket = null; renderAll(); });
   $('#btnResetClusterFilter').addEventListener('click', () => { activeCluster = null; renderAll(); });
@@ -428,7 +783,7 @@
   $('#cmdPaletteInput').addEventListener('input', (e) => renderCmdResults(e.target.value));
   window.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmdPalette(); }
-    if (e.key === 'Escape') { closeCmdPalette(); window.ROYAL_DRAWER.close(); window.ROYAL_MOBILE?.closeSheet(); }
+    if (e.key === 'Escape') { closeCmdPalette(); closeSettings(); window.ROYAL_DRAWER.close(); window.ROYAL_MOBILE?.closeSheet(); }
   });
 
   $('#btnCloseDrawer').addEventListener('click', window.ROYAL_DRAWER.close);
@@ -491,7 +846,7 @@
   window.addEventListener('scroll', () => $('#topBar')?.classList.toggle('scrolled', window.scrollY > 18), { passive: true });
 
   if (window.ROYAL_MAP) window.ROYAL_MAP.bindControls(() => leads);
-  if (window.ROYAL_MOBILE) window.ROYAL_MOBILE.bind({ getLeads: () => leads, onMoveStatus: moveLeadStatus, onOpenAddModal: openModal });
+  if (window.ROYAL_MOBILE) window.ROYAL_MOBILE.bind({ getLeads: () => leads, onMoveStatus: moveLeadStatus, onOpenAddModal: openModal, onConfigChange: () => renderAll() });
   initSettings();
   renderOsintTab();
   renderVenuesTab();

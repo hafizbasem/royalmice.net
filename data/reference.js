@@ -61,10 +61,10 @@ window.ROYAL_REF = {
   ],
 
   ANTIGRAVITY_FEATURES: [
-    { tag: 'Core Skill', name: 'M-I-C-E Classification & RFP Specs', desc: 'Her hesap için MICE sütunu, alt kategori, PAX kapasitesi, oda düzeni, tahmini bütçe bandı ve satın alma takvimi üretilir.' },
-    { tag: 'QA & Testing Skill', name: 'Dual-Viewport Browser Verification', desc: '1440×900 Desktop Grid ve 390×844 Bağımsız Mobil App her yayında HTTP 200, 0 konsol hatası ve sıfır taşma için test edilir.' },
+    { tag: 'Core Engine · v12', name: 'Dynamic Weighted Scoring & Facet Matrix', desc: 'Segment, Stage, MICE Kategori, PAX, Bütçe Bandı, Çalışılmış Mekan ve MX/WA erişimine göre çoklu filtreleme + canlı skor ağırlıklandırma.' },
+    { tag: 'Planner Tool · v12', name: 'Interactive RFP Quote Calculator (USD/EUR/TRY)', desc: 'Dossier içinde PAX, gün, marj %, LED sahne, simultane kabin ve stand metrajına göre anında teklif maliyeti hesaplar.' },
     { tag: 'Outreach Skill', name: 'Multilingual Pitch Studio (AR / TR / EN)', desc: 'WhatsApp Deep Link, IG/TikTok DM ve RFP E-posta şablonlarını AV, Simultane, Room Block ve Custom Booth modülleriyle üretir.' },
-    { tag: 'Sync & Export Skill', name: 'LocalStorage + UTF-8 Excel CSV / JSON', desc: 'Pipeline durum güncellemeleri tarayıcıda tutulur; tek tıkla 40 sütunlu Excel CSV ve JSON yedeği alınır.' }
+    { tag: 'Workspace Config', name: 'Saved Views, Custom Labels & Excel Export', desc: 'Özel filtre kombinasyonlarını kaydeder, segment/aşama isimlerini özelleştirir ve tek tıkla 40 sütunlu Excel CSV / JSON yedeği alır.' }
   ],
 
   GITHUB_TOOLS: [

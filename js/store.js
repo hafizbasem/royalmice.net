@@ -4,7 +4,7 @@
 window.ROYAL_STORE = (() => {
   const STORAGE_KEY = 'royal_mice_v8_leads_cache';
   const LEGACY_KEYS = ['royal_mice_v7_leads_cache', 'royal_mice_v6_leads_cache'];
-  const COLS_STORAGE_KEY = 'royal_mice_v8_visible_cols';
+  const COLS_STORAGE_KEY = 'royal_mice_v12_visible_cols';
   const DENSITY_STORAGE_KEY = 'royal_mice_v8_density';
 
   const STATUSES = [
@@ -223,37 +223,40 @@ window.ROYAL_STORE = (() => {
         id: 'eventStage', label: 'Stage', sortKey: 'eventStage', sticky: 'sticky-col-3', locked: true, group: 'Core',
         render: (l) => {
           const st = normalizeStage(l);
-          if (st === 'YAPACAK') return '<span class="badge badge-will">YAPACAK</span>';
-          if (st === 'YAPABİLİR') return '<span class="badge badge-can">YAPABİLİR</span>';
-          return '<span class="badge badge-did">YAPTI</span>';
+          const lbl = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.getStageLabel(st, false) : st;
+          if (st === 'YAPACAK') return `<span class="badge badge-will">${esc(lbl)}</span>`;
+          if (st === 'YAPABİLİR') return `<span class="badge badge-can">${esc(lbl)}</span>`;
+          return `<span class="badge badge-did">${esc(lbl)}</span>`;
         }
       },
       {
         id: 'company', label: 'Organization & Sector', sortKey: 'company', sticky: 'sticky-col-4', locked: true, group: 'Core',
-        render: (l) => `<span class="cell-title">${esc(l.company)}</span><span class="cell-sub">${esc(l.companySize || 'Mid-Size')} · ${esc(l.vertical || '-')}</span>${l.workedVenueMatch ? `<span class="badge badge-brass" style="margin-top:3px;font-size:10px;">★ ${esc(l.workedVenueMatch)}</span>` : ''}`
+        render: (l) => `<span class="cell-title">${esc(l.company)}</span><span class="cell-sub">${esc(l.subSegment || l.companySize || 'Mid-Size')} · ${esc(l.vertical || '-')}</span>${l.workedVenueMatch ? `<span class="badge badge-brass" style="margin-top:3px;font-size:10px;">★ ${esc(l.workedVenueMatch)}</span>` : ''}`
       },
       {
-        id: 'miceCategory', label: 'MICE Category', sortKey: 'micePillar', group: 'MICE & RFP Specs',
-        render: (l) => `<span class="badge ${miceBadgeClass(l.micePillar)}">${esc(l.micePillar || 'Meetings')}</span><span class="cell-sub clamp-2">${esc(l.miceCategory || '-')}</span>`
+        id: 'miceCategory', label: 'MICE Category & Sub-Segment', sortKey: 'micePillar', group: 'MICE & RFP Specs',
+        render: (l) => `<span class="badge ${miceBadgeClass(l.micePillar)}">${esc(l.micePillar || 'Meetings')}</span><span class="cell-sub clamp-2">${esc(l.miceCategory || '-')}</span><span class="cell-sub" style="color:var(--sapphire);font-weight:600;">${esc(l.subSegment || '')}</span>`
       },
       {
         id: 'paxSetup', label: 'PAX & Room Setup', sortKey: 'paxTier', group: 'MICE & RFP Specs',
         render: (l) => `<span class="cell-title">${esc(l.paxTier || 'Mid · 150–400 PAX')}</span><span class="cell-sub clamp-2">${esc(l.roomSetup || 'Plenary + Breakouts')}</span>`
       },
       {
-        id: 'rfpScope', label: 'RFP Scope & Budget', sortKey: 'budgetTier', group: 'MICE & RFP Specs',
+        id: 'rfpScope', label: 'RFP Scope & Est. Value', sortKey: 'budgetEstimateUsd', group: 'MICE & RFP Specs',
         render: (l) => {
           const tags = (l.rfpScope || []).slice(0, 3).map((t) => `<span class="scope-tag">${esc(t)}</span>`).join('');
-          return `<div class="scope-tags">${tags || '<span class="scope-tag">Turnkey DMC</span>'}</div><span class="cell-sub mono">${esc(l.budgetTier || 'Tier 2')} · ${esc(l.leadTime || '3–6 Mo')}</span>`;
+          const money = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.formatCurrency(l.budgetEstimateUsd || 45000) : `$${Math.round((l.budgetEstimateUsd || 45000) / 1000)}K`;
+          return `<div class="scope-tags">${tags || '<span class="scope-tag">Turnkey DMC</span>'}</div><span class="cell-sub mono"><strong style="color:var(--emerald);">${esc(money)}</strong> · ${esc(l.budgetTier || 'Tier 2')} · ${esc(l.leadTime || '3–6 Mo')}</span>`;
         }
       },
       {
-        id: 'score', label: 'Lead Score', sortKey: 'score', group: 'Core',
+        id: 'score', label: 'Score & Segment', sortKey: 'score', group: 'Core',
         render: (l) => {
           const n = Number(l.score) || 0;
           const cls = n >= 80 ? 'score-high' : n >= 65 ? 'score-mid' : 'score-low';
           const segCls = l.segment === 'P0-ARAP' ? 'badge-brass' : l.segment === 'P1-YABANCI' ? 'badge-blue' : 'badge-slate';
-          return `<div style="display:flex;align-items:center;gap:6px;"><span class="score-pill ${cls}">${n}</span><span class="badge ${segCls}">${esc(l.segment || 'P1')}</span></div>`;
+          const segLbl = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.getSegmentLabel(l.segment) : (l.segment || 'P1');
+          return `<div style="display:flex;align-items:center;gap:6px;"><span class="score-pill ${cls}">${n}</span><span class="badge ${segCls}" title="${esc(segLbl)}">${esc(l.segment || 'P1')}</span></div>`;
         }
       },
       {

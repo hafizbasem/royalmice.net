@@ -191,25 +191,77 @@ def classify_mice_and_planner(r: dict) -> None:
     top_n = max(nums) if nums else 0
     if category == "Expo Exhibitors & Brand Stands":
         r["paxTier"] = "Expo Booth · 18–72 m²"
+        r["paxBand"] = "booth"
         r["budgetTier"] = "Tier 3 · $15K–$45K Booth & Hospitality"
+        r["budgetBand"] = "tier3"
+        r["budgetEstimateUsd"] = 30000
+        r["leadTimeBand"] = "short"
     elif top_n >= 2000 or "mega" in size_txt or category == "Trade Exhibitions & Organizers":
         r["paxTier"] = "Mega · 2,000+ PAX" if not top_n else f"Mega · {top_n:,}+ PAX"
+        r["paxBand"] = "mega"
         r["budgetTier"] = "Tier 1 · $120K+ Full Production"
+        r["budgetBand"] = "tier1"
+        r["budgetEstimateUsd"] = 145000
+        r["leadTimeBand"] = "long"
     elif top_n >= 500 or category == "Medical & Scientific Congresses":
         r["paxTier"] = "Large · 500–2,000 PAX" if not top_n else f"Large · {top_n:,}+ PAX"
+        r["paxBand"] = "large"
         r["budgetTier"] = "Tier 1 · $100K+ Congress DMC" if top_n >= 1200 else "Tier 2 · $45K–$100K Turnkey"
+        r["budgetBand"] = "tier1" if top_n >= 1200 else "tier2"
+        r["budgetEstimateUsd"] = 120000 if top_n >= 1200 else 72000
+        r["leadTimeBand"] = "long"
     elif category == "Luxury VIP Galas & Brand Launches":
         r["paxTier"] = "VIP · 80–300 PAX"
+        r["paxBand"] = "vip"
         r["budgetTier"] = "Tier 2 · $50K–$150K Luxury Gala"
+        r["budgetBand"] = "tier2"
+        r["budgetEstimateUsd"] = 85000
+        r["leadTimeBand"] = "short"
     elif category == "Executive Training & Clinic Academies":
         r["paxTier"] = "Boutique · 25–120 PAX"
+        r["paxBand"] = "boutique"
         r["budgetTier"] = "Tier 4 · $8K–$25K Hotel & DMC"
+        r["budgetBand"] = "tier4"
+        r["budgetEstimateUsd"] = 16000
+        r["leadTimeBand"] = "immediate"
     elif top_n >= 150 or "orta" in size_txt or "mid" in size_txt:
         r["paxTier"] = "Mid · 150–500 PAX" if not top_n else f"Mid · {top_n:,} PAX"
+        r["paxBand"] = "mid"
         r["budgetTier"] = "Tier 2 · $35K–$85K Turnkey"
+        r["budgetBand"] = "tier2"
+        r["budgetEstimateUsd"] = 58000
+        r["leadTimeBand"] = "mid"
     else:
         r["paxTier"] = "Mid · 150–400 PAX"
+        r["paxBand"] = "mid"
         r["budgetTier"] = "Tier 3 · $20K–$55K Turnkey"
+        r["budgetBand"] = "tier3"
+        r["budgetEstimateUsd"] = 36000
+        r["leadTimeBand"] = "mid"
+
+    # Granular Sub-Segment classification for fine-grained multi-facet filtering
+    seg = r.get("segment") or "P1-YABANCI"
+    if category == "Medical & Scientific Congresses":
+        r["subSegment"] = "MENA Medical & Health" if seg == "P0-ARAP" else ("TR National Medical Society" if seg == "P2-TR" else "Global Scientific Association")
+    elif category == "Trade Exhibitions & Organizers":
+        r["subSegment"] = "GCC / MENA Expo Organizer" if seg == "P0-ARAP" else "TÜYAP & İFM Fair Organizer"
+    elif category == "Expo Exhibitors & Brand Stands":
+        r["subSegment"] = "MENA Food & Perfume Exhibitor" if seg == "P0-ARAP" else ("TR Industrial Booth Client" if seg == "P2-TR" else "International Auto & Tech Brand")
+    elif category == "Luxury VIP Galas & Brand Launches":
+        r["subSegment"] = "Gulf Real Estate & Sovereign VIP" if seg == "P0-ARAP" else "Luxury Maison & Global Brand"
+    elif category == "Incentive Trips & Dealer Reward Programs":
+        r["subSegment"] = "Dealer Reward & Incentive DMC"
+    elif category == "Chambers, Trade Councils & B2B Missions":
+        r["subSegment"] = "Arab Chambers & Diplomatic Forum" if seg == "P0-ARAP" else "Bilateral Trade Council"
+    elif category == "Executive Training & Clinic Academies":
+        r["subSegment"] = "GCC Executive Training Hub" if seg == "P0-ARAP" else "Medical & Aesthetics Academy"
+    else:
+        if any(k in primary for k in ("un ocha", "watan", "acu", "kadem", "humanitarian", "vakf", "yeşilay", "charity", "ngo")):
+            r["subSegment"] = "Humanitarian & Foundation Forum"
+        elif any(k in primary for k in ("ai", "yapay zeka", "cyber", "fintech", "blockchain", "tech", "bilişim", "dodotik", "cytomate", "sentinelone")):
+            r["subSegment"] = "Tech, AI & Cybersecurity Summit"
+        else:
+            r["subSegment"] = "Corporate & Sector Summit"
 
     # 3. Clean Status + Eradicate AI Boilerplate in hookTr / whyTurkey
     old_st = str(r.get("status") or "").strip()

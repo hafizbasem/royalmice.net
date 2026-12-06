@@ -75,7 +75,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "Elite World Grand · Basın Ekspres",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "GCC / MENA Expo Organizer"
   },
   {
     "id": "real-104",
@@ -157,7 +162,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "GCC / MENA Expo Organizer"
   },
   {
     "id": "real-129",
@@ -231,7 +241,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "GCC / MENA Expo Organizer"
   },
   {
     "id": "real-142",
@@ -313,7 +328,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "MENA Food & Perfume Exhibitor"
   },
   {
     "id": "real-143",
@@ -395,7 +415,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "MENA Food & Perfume Exhibitor"
   },
   {
     "id": "real-147",
@@ -469,7 +494,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "MENA Food & Perfume Exhibitor"
   },
   {
     "id": "real-150",
@@ -543,7 +573,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "MENA Food & Perfume Exhibitor"
   },
   {
     "id": "real-186",
@@ -617,7 +652,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "TÜYAP Beylikdüzü & Palas",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "GCC / MENA Expo Organizer"
   },
   {
     "id": "real-188",
@@ -695,7 +735,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "TÜYAP Beylikdüzü & Palas",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "GCC / MENA Expo Organizer"
   },
   {
     "id": "real-190",
@@ -773,7 +818,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "TÜYAP Beylikdüzü & Palas",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "GCC / MENA Expo Organizer"
   },
   {
     "id": "real-218",
@@ -847,7 +897,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Arab Chambers & Diplomatic Forum"
   },
   {
     "id": "real-246",
@@ -929,7 +984,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-247",
@@ -1003,7 +1063,12 @@
     "paxTier": "Mega · 6,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "GCC / MENA Expo Organizer"
   },
   {
     "id": "real-326",
@@ -1077,7 +1142,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "GCC / MENA Expo Organizer"
   },
   {
     "id": "real-328",
@@ -1151,7 +1221,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-332",
@@ -1233,7 +1308,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-394",
@@ -1307,7 +1387,12 @@
     "originLng": 13.1913,
     "originHub": "Libya",
     "completeness": 100,
-    "hookAr": "مرحباً فريق DISC Professional Training Center (DISC Integrated Solution Company LTD)، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في (İstanbul & Kıbrıs 5★ Otel Konferans ve Eğitim Salonları) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية."
+    "hookAr": "مرحباً فريق DISC Professional Training Center (DISC Integrated Solution Company LTD)، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في (İstanbul & Kıbrıs 5★ Otel Konferans ve Eğitim Salonları) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية.",
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-118",
@@ -1381,7 +1466,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-168",
@@ -1463,7 +1553,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-217",
@@ -1537,7 +1632,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Arab Chambers & Diplomatic Forum"
   },
   {
     "id": "real-239",
@@ -1611,7 +1711,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-026",
@@ -1697,7 +1802,12 @@
     "paxTier": "Mega · 5,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "GCC / MENA Expo Organizer"
   },
   {
     "id": "real-113",
@@ -1771,7 +1881,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-179",
@@ -1857,7 +1972,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-180",
@@ -1935,7 +2055,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-242",
@@ -2013,7 +2138,12 @@
     "paxTier": "Mega · 7,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "GCC / MENA Expo Organizer"
   },
   {
     "id": "real-001",
@@ -2102,7 +2232,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-067",
@@ -2184,7 +2319,12 @@
     "paxTier": "Mega · 5,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-121",
@@ -2258,7 +2398,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "GCC / MENA Expo Organizer"
   },
   {
     "id": "real-132",
@@ -2332,7 +2477,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Dealer Reward & Incentive DMC"
   },
   {
     "id": "real-165",
@@ -2410,7 +2560,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-224",
@@ -2484,7 +2639,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "Royal Portfolio Client / Worked Hall",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-225",
@@ -2562,7 +2722,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-226",
@@ -2640,7 +2805,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-227",
@@ -2714,7 +2884,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-229",
@@ -2788,7 +2963,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-230",
@@ -2862,7 +3042,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-231",
@@ -2936,7 +3121,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-232",
@@ -3014,7 +3204,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "Elite World Grand · Basın Ekspres",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-233",
@@ -3088,7 +3283,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "Elite World Grand · Basın Ekspres",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-234",
@@ -3162,7 +3362,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-235",
@@ -3236,7 +3441,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-237",
@@ -3310,7 +3520,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-238",
@@ -3384,7 +3599,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "Royal Portfolio Client / Worked Hall",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-261",
@@ -3462,7 +3682,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "Grand Cevahir / Kız Kulesi / Levent",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-283",
@@ -3536,7 +3761,12 @@
     "paxTier": "VIP · 80–300 PAX",
     "budgetTier": "Tier 2 · $50K–$150K Luxury Gala",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "vip",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 85000,
+    "leadTimeBand": "short",
+    "subSegment": "Gulf Real Estate & Sovereign VIP"
   },
   {
     "id": "real-327",
@@ -3610,7 +3840,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-333",
@@ -3684,7 +3919,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-108",
@@ -3766,7 +4006,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-146",
@@ -3852,7 +4097,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "MENA Food & Perfume Exhibitor"
   },
   {
     "id": "real-157",
@@ -3930,7 +4180,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "Medical & Aesthetics Academy"
   },
   {
     "id": "real-158",
@@ -4004,7 +4259,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "Medical & Aesthetics Academy"
   },
   {
     "id": "real-160",
@@ -4078,7 +4338,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "Medical & Aesthetics Academy"
   },
   {
     "id": "real-161",
@@ -4156,7 +4421,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-163",
@@ -4238,7 +4508,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "Medical & Aesthetics Academy"
   },
   {
     "id": "real-178",
@@ -4320,7 +4595,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-335",
@@ -4402,7 +4682,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "Medical & Aesthetics Academy"
   },
   {
     "id": "real-338",
@@ -4476,7 +4761,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-355",
@@ -4554,7 +4844,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 88,
-    "hookAr": "مرحباً فريق Yeryüzü Eğitim Vakfı (Worldwide Education Organization — ICSO 2026)، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في (Elite World Grand İstanbul Basın Ekspres) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية."
+    "hookAr": "مرحباً فريق Yeryüzü Eğitim Vakfı (Worldwide Education Organization — ICSO 2026)، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في (Elite World Grand İstanbul Basın Ekspres) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية.",
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-356",
@@ -4632,7 +4927,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 88,
-    "hookAr": "مرحباً فريق IPC — Inspiration Path Co. (مسار الإلهام للتطوير المؤسسي)، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في (Elite World Grand İstanbul Basın Ekspres / Wyndham Grand Levent) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية."
+    "hookAr": "مرحباً فريق IPC — Inspiration Path Co. (مسار الإلهام للتطوير المؤسسي)، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في (Elite World Grand İstanbul Basın Ekspres / Wyndham Grand Levent) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية.",
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-374",
@@ -4710,7 +5010,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 100,
-    "hookAr": "Hello Informa Markets Turkey (Asansör İstanbul & ZUCHEX) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello Informa Markets Turkey (Asansör İstanbul & ZUCHEX) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-382",
@@ -4788,7 +5093,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 100,
-    "hookAr": "مرحباً فريق WATAN Foundation (WATAN Reviving Communities)، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في (İstanbul & Gaziantep Kongre ve Otel Salonları) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية."
+    "hookAr": "مرحباً فريق WATAN Foundation (WATAN Reviving Communities)، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في (İstanbul & Gaziantep Kongre ve Otel Salonları) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية.",
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Humanitarian & Foundation Forum"
   },
   {
     "id": "real-041",
@@ -4878,7 +5188,12 @@
     "paxTier": "Mega · 250+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "GCC / MENA Expo Organizer"
   },
   {
     "id": "real-068",
@@ -4952,7 +5267,12 @@
     "paxTier": "Large · 1,500+ PAX",
     "budgetTier": "Tier 1 · $100K+ Congress DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "large",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 120000,
+    "leadTimeBand": "long",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-069",
@@ -5034,7 +5354,12 @@
     "paxTier": "Mid · 400 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-330",
@@ -5108,7 +5433,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-042",
@@ -5193,7 +5523,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "MENA Food & Perfume Exhibitor"
   },
   {
     "id": "real-106",
@@ -5271,7 +5606,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "GCC / MENA Expo Organizer"
   },
   {
     "id": "real-189",
@@ -5349,7 +5689,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "TÜYAP Beylikdüzü & Palas",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "GCC / MENA Expo Organizer"
   },
   {
     "id": "real-240",
@@ -5423,7 +5768,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Arab Chambers & Diplomatic Forum"
   },
   {
     "id": "real-354",
@@ -5497,7 +5847,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-383",
@@ -5571,7 +5926,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 88,
-    "hookAr": "مرحباً فريق ACU — Assistance Coordination Unit (وحدة تنسيق الدعم)، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في (İstanbul / Gaziantep Otel Konferans Salonları) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية."
+    "hookAr": "مرحباً فريق ACU — Assistance Coordination Unit (وحدة تنسيق الدعم)، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في (İstanbul / Gaziantep Otel Konferans Salonları) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية.",
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Humanitarian & Foundation Forum"
   },
   {
     "id": "real-027",
@@ -5649,7 +6009,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-070",
@@ -5727,7 +6092,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-392",
@@ -5801,7 +6171,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 85,
-    "hookAr": "مرحباً فريق Taakkad (تأكد / Verify Syria)، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في (İstanbul Medya & Eğitim Toplantı Salonları) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية."
+    "hookAr": "مرحباً فريق Taakkad (تأكد / Verify Syria)، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في (İstanbul Medya & Eğitim Toplantı Salonları) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية.",
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-043",
@@ -5891,7 +6266,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "MENA Food & Perfume Exhibitor"
   },
   {
     "id": "real-071",
@@ -5969,7 +6349,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-105",
@@ -6043,7 +6428,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "GCC / MENA Expo Organizer"
   },
   {
     "id": "real-107",
@@ -6121,7 +6511,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-028",
@@ -6195,7 +6590,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-123",
@@ -6269,7 +6669,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "Elite World Grand · Basın Ekspres",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-170",
@@ -6351,7 +6756,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-260",
@@ -6433,7 +6843,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-264",
@@ -6507,7 +6922,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-329",
@@ -6581,7 +7001,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-002",
@@ -6670,7 +7095,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-162",
@@ -6752,7 +7182,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "Royal Portfolio Client / Worked Hall",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "Medical & Aesthetics Academy"
   },
   {
     "id": "real-245",
@@ -6826,7 +7261,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-029",
@@ -6904,7 +7344,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "Royal Portfolio Client / Worked Hall",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-284",
@@ -6978,7 +7423,12 @@
     "paxTier": "VIP · 80–300 PAX",
     "budgetTier": "Tier 2 · $50K–$150K Luxury Gala",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "vip",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 85000,
+    "leadTimeBand": "short",
+    "subSegment": "Gulf Real Estate & Sovereign VIP"
   },
   {
     "id": "real-287",
@@ -7052,7 +7502,12 @@
     "paxTier": "VIP · 80–300 PAX",
     "budgetTier": "Tier 2 · $50K–$150K Luxury Gala",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "vip",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 85000,
+    "leadTimeBand": "short",
+    "subSegment": "Gulf Real Estate & Sovereign VIP"
   },
   {
     "id": "real-003",
@@ -7142,7 +7597,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-045",
@@ -7228,7 +7688,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "MENA Food & Perfume Exhibitor"
   },
   {
     "id": "real-072",
@@ -7302,7 +7767,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-120",
@@ -7376,7 +7846,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "Royal Portfolio Client / Worked Hall",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-124",
@@ -7450,7 +7925,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "GCC / MENA Expo Organizer"
   },
   {
     "id": "real-138",
@@ -7524,7 +8004,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Bilateral Trade Council"
   },
   {
     "id": "real-164",
@@ -7598,7 +8083,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "Medical & Aesthetics Academy"
   },
   {
     "id": "real-169",
@@ -7680,7 +8170,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-174",
@@ -7754,7 +8249,12 @@
     "paxTier": "VIP · 80–300 PAX",
     "budgetTier": "Tier 2 · $50K–$150K Luxury Gala",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "vip",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 85000,
+    "leadTimeBand": "short",
+    "subSegment": "Gulf Real Estate & Sovereign VIP"
   },
   {
     "id": "real-175",
@@ -7840,7 +8340,12 @@
     "paxTier": "VIP · 80–300 PAX",
     "budgetTier": "Tier 2 · $50K–$150K Luxury Gala",
     "workedVenueMatch": "Grand Cevahir / Kız Kulesi / Levent",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "vip",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 85000,
+    "leadTimeBand": "short",
+    "subSegment": "Gulf Real Estate & Sovereign VIP"
   },
   {
     "id": "real-176",
@@ -7922,7 +8427,12 @@
     "paxTier": "VIP · 80–300 PAX",
     "budgetTier": "Tier 2 · $50K–$150K Luxury Gala",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "vip",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 85000,
+    "leadTimeBand": "short",
+    "subSegment": "Luxury Maison & Global Brand"
   },
   {
     "id": "real-181",
@@ -8004,7 +8514,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-220",
@@ -8078,7 +8593,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Arab Chambers & Diplomatic Forum"
   },
   {
     "id": "real-221",
@@ -8152,7 +8672,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Arab Chambers & Diplomatic Forum"
   },
   {
     "id": "real-222",
@@ -8226,7 +8751,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "Grand Cevahir / Kız Kulesi / Levent",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Arab Chambers & Diplomatic Forum"
   },
   {
     "id": "real-223",
@@ -8300,7 +8830,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Arab Chambers & Diplomatic Forum"
   },
   {
     "id": "real-228",
@@ -8374,7 +8909,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-251",
@@ -8452,7 +8992,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Arab Chambers & Diplomatic Forum"
   },
   {
     "id": "real-030",
@@ -8526,7 +9071,12 @@
     "paxTier": "Mega · 1,500+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-117",
@@ -8604,7 +9154,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-139",
@@ -8678,7 +9233,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "MENA Food & Perfume Exhibitor"
   },
   {
     "id": "real-145",
@@ -8760,7 +9320,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "MENA Food & Perfume Exhibitor"
   },
   {
     "id": "real-148",
@@ -8846,7 +9411,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "MENA Food & Perfume Exhibitor"
   },
   {
     "id": "real-159",
@@ -8924,7 +9494,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "Medical & Aesthetics Academy"
   },
   {
     "id": "real-184",
@@ -9002,7 +9577,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-187",
@@ -9080,7 +9660,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "TÜYAP Beylikdüzü & Palas",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "GCC / MENA Expo Organizer"
   },
   {
     "id": "real-191",
@@ -9154,7 +9739,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "TÜYAP Beylikdüzü & Palas",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "GCC / MENA Expo Organizer"
   },
   {
     "id": "real-241",
@@ -9232,7 +9822,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Arab Chambers & Diplomatic Forum"
   },
   {
     "id": "real-304",
@@ -9306,7 +9901,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "Medical & Aesthetics Academy"
   },
   {
     "id": "real-370",
@@ -9384,7 +9984,12 @@
     "originLng": 13.405,
     "originHub": "Almanya",
     "completeness": 100,
-    "hookAr": "Hello Messe Frankfurt Istanbul Uluslararası Fuarcılık Ltd. Şti. team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello Messe Frankfurt Istanbul Uluslararası Fuarcılık Ltd. Şti. team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-372",
@@ -9462,7 +10067,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 100,
-    "hookAr": "Hello RX Tüyap (Reed Tüyap Fuarcılık A.Ş.) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello RX Tüyap (Reed Tüyap Fuarcılık A.Ş.) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-073",
@@ -9540,7 +10150,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-074",
@@ -9626,7 +10241,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-031",
@@ -9707,7 +10327,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Bilateral Trade Council"
   },
   {
     "id": "real-075",
@@ -9789,7 +10414,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-004",
@@ -9879,7 +10509,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "MENA Medical & Health"
   },
   {
     "id": "real-046",
@@ -9957,7 +10592,12 @@
     "paxTier": "Large · 500+ PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-076",
@@ -10043,7 +10683,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-119",
@@ -10117,7 +10762,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-122",
@@ -10191,7 +10841,12 @@
     "paxTier": "VIP · 80–300 PAX",
     "budgetTier": "Tier 2 · $50K–$150K Luxury Gala",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "vip",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 85000,
+    "leadTimeBand": "short",
+    "subSegment": "Gulf Real Estate & Sovereign VIP"
   },
   {
     "id": "real-125",
@@ -10265,7 +10920,12 @@
     "paxTier": "VIP · 80–300 PAX",
     "budgetTier": "Tier 2 · $50K–$150K Luxury Gala",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "vip",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 85000,
+    "leadTimeBand": "short",
+    "subSegment": "Gulf Real Estate & Sovereign VIP"
   },
   {
     "id": "real-131",
@@ -10343,7 +11003,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-219",
@@ -10417,7 +11082,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "Royal Portfolio Client / Worked Hall",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-236",
@@ -10491,7 +11161,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-254",
@@ -10577,7 +11252,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Arab Chambers & Diplomatic Forum"
   },
   {
     "id": "real-258",
@@ -10659,7 +11339,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Arab Chambers & Diplomatic Forum"
   },
   {
     "id": "real-259",
@@ -10737,7 +11422,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Arab Chambers & Diplomatic Forum"
   },
   {
     "id": "real-262",
@@ -10815,7 +11505,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "Grand Cevahir / Kız Kulesi / Levent",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-268",
@@ -10893,7 +11588,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-387",
@@ -10967,7 +11667,12 @@
     "originLng": 51.531,
     "originHub": "Katar (Doha)",
     "completeness": 88,
-    "hookAr": "مرحباً فريق CYTOMATE، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في (Doha / MENA & İstanbul Siber Güvenlik Konferansları) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية."
+    "hookAr": "مرحباً فريق CYTOMATE، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في (Doha / MENA & İstanbul Siber Güvenlik Konferansları) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية.",
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-388",
@@ -11041,7 +11746,12 @@
     "originLng": 51.531,
     "originHub": "Katar (Doha)",
     "completeness": 88,
-    "hookAr": "مرحباً فريق CyberHive Consulting (CyberHive for IT Consulting)، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في (Doha / MENA & İstanbul Yönetici Siber Güvenlik Çalıştayları) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية."
+    "hookAr": "مرحباً فريق CyberHive Consulting (CyberHive for IT Consulting)، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في (Doha / MENA & İstanbul Yönetici Siber Güvenlik Çalıştayları) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية.",
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-047",
@@ -11123,7 +11833,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "MENA Food & Perfume Exhibitor"
   },
   {
     "id": "real-114",
@@ -11201,7 +11916,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-116",
@@ -11283,7 +12003,12 @@
     "paxTier": "Mega · 15,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-144",
@@ -11357,7 +12082,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "MENA Food & Perfume Exhibitor"
   },
   {
     "id": "real-151",
@@ -11431,7 +12161,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "MENA Food & Perfume Exhibitor"
   },
   {
     "id": "real-156",
@@ -11517,7 +12252,12 @@
     "paxTier": "Large · 1,500+ PAX",
     "budgetTier": "Tier 1 · $100K+ Congress DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "large",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 120000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-177",
@@ -11595,7 +12335,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-183",
@@ -11677,7 +12422,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Bilateral Trade Council"
   },
   {
     "id": "real-195",
@@ -11751,7 +12501,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "TÜYAP Beylikdüzü & Palas",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-196",
@@ -11825,7 +12580,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "TÜYAP Beylikdüzü & Palas",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-207",
@@ -11903,7 +12663,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-208",
@@ -11985,7 +12750,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-244",
@@ -12059,7 +12829,12 @@
     "paxTier": "Mega · 8,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-306",
@@ -12145,7 +12920,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-307",
@@ -12219,7 +12999,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-336",
@@ -12293,7 +13078,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "Elite World Grand · Basın Ekspres",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "Medical & Aesthetics Academy"
   },
   {
     "id": "real-371",
@@ -12367,7 +13157,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 88,
-    "hookAr": "Hello Hannover Fairs Turkey Fuarcılık A.Ş. team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello Hannover Fairs Turkey Fuarcılık A.Ş. team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-373",
@@ -12441,7 +13236,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 100,
-    "hookAr": "Hello İpekyolu Expo / BEAUTYISTANBUL team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello İpekyolu Expo / BEAUTYISTANBUL team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-386",
@@ -12515,7 +13315,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 100,
-    "hookAr": "Hello DODOTiK IoT Solutions team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello DODOTiK IoT Solutions team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "TR Industrial Booth Client"
   },
   {
     "id": "real-400",
@@ -12589,7 +13394,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 100,
-    "hookAr": "Hello Medikal Estetik Derneği (MED) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello Medikal Estetik Derneği (MED) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-402",
@@ -12667,7 +13477,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 76,
-    "hookAr": "مرحباً فريق UIP — Boğaziçi Zirvesi (Bosphorus Summit)، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في (Hilton İstanbul Bomonti / Shangri-La Bosphorus / Çırağan Palace) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية."
+    "hookAr": "مرحباً فريق UIP — Boğaziçi Zirvesi (Bosphorus Summit)، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في (Hilton İstanbul Bomonti / Shangri-La Bosphorus / Çırağan Palace) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية.",
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-077",
@@ -12753,7 +13568,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-078",
@@ -12827,7 +13647,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-080",
@@ -12901,7 +13726,12 @@
     "paxTier": "Large · 899+ PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "Grand Cevahir / Kız Kulesi / Levent",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-301",
@@ -12983,7 +13813,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-310",
@@ -13057,7 +13892,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-006",
@@ -13135,7 +13975,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-032",
@@ -13213,7 +14058,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-079",
@@ -13299,7 +14149,12 @@
     "paxTier": "Mega · 3,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-081",
@@ -13373,7 +14228,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-331",
@@ -13447,7 +14307,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-050",
@@ -13529,7 +14394,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "MENA Food & Perfume Exhibitor"
   },
   {
     "id": "real-140",
@@ -13603,7 +14473,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "MENA Food & Perfume Exhibitor"
   },
   {
     "id": "real-243",
@@ -13681,7 +14556,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-312",
@@ -13763,7 +14643,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "Medical & Aesthetics Academy"
   },
   {
     "id": "real-007",
@@ -13849,7 +14734,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Arab Chambers & Diplomatic Forum"
   },
   {
     "id": "real-049",
@@ -13927,7 +14817,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-082",
@@ -14009,7 +14904,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Dealer Reward & Incentive DMC"
   },
   {
     "id": "real-083",
@@ -14087,7 +14987,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-084",
@@ -14165,7 +15070,12 @@
     "paxTier": "Mega · 20,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-282",
@@ -14239,7 +15149,12 @@
     "paxTier": "VIP · 80–300 PAX",
     "budgetTier": "Tier 2 · $50K–$150K Luxury Gala",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "vip",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 85000,
+    "leadTimeBand": "short",
+    "subSegment": "Luxury Maison & Global Brand"
   },
   {
     "id": "real-008",
@@ -14317,7 +15232,12 @@
     "paxTier": "Mid · 400 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-033",
@@ -14395,7 +15315,12 @@
     "paxTier": "Large · 1,700+ PAX",
     "budgetTier": "Tier 1 · $100K+ Congress DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "large",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 120000,
+    "leadTimeBand": "long",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-054",
@@ -14472,7 +15397,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "Medical & Aesthetics Academy"
   },
   {
     "id": "real-085",
@@ -14553,7 +15483,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "Medical & Aesthetics Academy"
   },
   {
     "id": "real-300",
@@ -14631,7 +15566,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-303",
@@ -14721,7 +15661,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-309",
@@ -14803,7 +15748,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "Medical & Aesthetics Academy"
   },
   {
     "id": "real-009",
@@ -14888,7 +15838,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "Royal Portfolio Client / Worked Hall",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-034",
@@ -14962,7 +15917,12 @@
     "paxTier": "Mega · 2,500+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-052",
@@ -15052,7 +16012,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "GCC / MENA Expo Organizer"
   },
   {
     "id": "real-053",
@@ -15130,7 +16095,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Dealer Reward & Incentive DMC"
   },
   {
     "id": "real-086",
@@ -15220,7 +16190,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-087",
@@ -15298,7 +16273,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-126",
@@ -15372,7 +16352,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-130",
@@ -15450,7 +16435,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-167",
@@ -15528,7 +16518,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "Grand Cevahir / Kız Kulesi / Levent",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "Medical & Aesthetics Academy"
   },
   {
     "id": "real-173",
@@ -15610,7 +16605,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-212",
@@ -15684,7 +16684,12 @@
     "paxTier": "Mid · 100 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-216",
@@ -15762,7 +16767,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Arab Chambers & Diplomatic Forum"
   },
   {
     "id": "real-249",
@@ -15852,7 +16862,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Arab Chambers & Diplomatic Forum"
   },
   {
     "id": "real-250",
@@ -15930,7 +16945,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Arab Chambers & Diplomatic Forum"
   },
   {
     "id": "real-252",
@@ -16004,7 +17024,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "GCC / MENA Expo Organizer"
   },
   {
     "id": "real-253",
@@ -16082,7 +17107,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "GCC / MENA Expo Organizer"
   },
   {
     "id": "real-255",
@@ -16160,7 +17190,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Arab Chambers & Diplomatic Forum"
   },
   {
     "id": "real-263",
@@ -16242,7 +17277,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-265",
@@ -16332,7 +17372,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-266",
@@ -16418,7 +17463,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-267",
@@ -16500,7 +17550,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-269",
@@ -16582,7 +17637,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-270",
@@ -16660,7 +17720,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-367",
@@ -16738,7 +17803,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 100,
-    "hookAr": "Hello Çeksan Makina (Çeksan Yol Süpürme Makinaları / Çeksan Sweepers) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello Çeksan Makina (Çeksan Yol Süpürme Makinaları / Çeksan Sweepers) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "TR Industrial Booth Client"
   },
   {
     "id": "real-385",
@@ -16816,7 +17886,12 @@
     "originLng": 51.531,
     "originHub": "Katar (Doha)",
     "completeness": 76,
-    "hookAr": "مرحباً فريق Al Jazeera Media Institute (معهد الجزيرة للإعلام)، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في (İstanbul Boğaz / Kongre Otelleri (Medya Forumu)) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية."
+    "hookAr": "مرحباً فريق Al Jazeera Media Institute (معهد الجزيرة للإعلام)، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في (İstanbul Boğaz / Kongre Otelleri (Medya Forumu)) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية.",
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-391",
@@ -16894,7 +17969,12 @@
     "originLng": 2.3522,
     "originHub": "Fransa",
     "completeness": 100,
-    "hookAr": "Hello Thales Türkiye (YALTES Elektronik & Plastkart — Thales Group) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello Thales Türkiye (YALTES Elektronik & Plastkart — Thales Group) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-010",
@@ -16968,7 +18048,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "Royal Portfolio Client / Worked Hall",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "Medical & Aesthetics Academy"
   },
   {
     "id": "real-011",
@@ -17058,7 +18143,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "Medical & Aesthetics Academy"
   },
   {
     "id": "real-112",
@@ -17132,7 +18222,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "Medical & Aesthetics Academy"
   },
   {
     "id": "real-141",
@@ -17206,7 +18301,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Royal Portfolio Client / Worked Hall",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "MENA Food & Perfume Exhibitor"
   },
   {
     "id": "real-149",
@@ -17284,7 +18384,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "GCC / MENA Expo Organizer"
   },
   {
     "id": "real-153",
@@ -17358,7 +18463,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-166",
@@ -17444,7 +18554,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "Medical & Aesthetics Academy"
   },
   {
     "id": "real-192",
@@ -17522,7 +18637,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "TÜYAP Beylikdüzü & Palas",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-205",
@@ -17596,7 +18716,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-206",
@@ -17674,7 +18799,12 @@
     "paxTier": "VIP · 80–300 PAX",
     "budgetTier": "Tier 2 · $50K–$150K Luxury Gala",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "vip",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 85000,
+    "leadTimeBand": "short",
+    "subSegment": "Luxury Maison & Global Brand"
   },
   {
     "id": "real-248",
@@ -17760,7 +18890,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "GCC / MENA Expo Organizer"
   },
   {
     "id": "real-311",
@@ -17834,7 +18969,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "Grand Cevahir / Kız Kulesi / Levent",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-339",
@@ -17908,7 +19048,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "TR Industrial Booth Client"
   },
   {
     "id": "real-343",
@@ -17982,7 +19127,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "TÜYAP Beylikdüzü & Palas",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "TR Industrial Booth Client"
   },
   {
     "id": "real-384",
@@ -18060,7 +19210,12 @@
     "originLng": 36.2765,
     "originHub": "Suriye",
     "completeness": 76,
-    "hookAr": "Hello UN OCHA Türkiye (United Nations Office for the Coordination of Humanitarian Affairs) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello UN OCHA Türkiye (United Nations Office for the Coordination of Humanitarian Affairs) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Humanitarian & Foundation Forum"
   },
   {
     "id": "real-390",
@@ -18138,7 +19293,12 @@
     "originLng": 55.2708,
     "originHub": "BAE (Dubai)",
     "completeness": 76,
-    "hookAr": "Hello SentinelOne (SentinelOne MEA) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello SentinelOne (SentinelOne MEA) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-397",
@@ -18216,7 +19376,12 @@
     "originLng": -74.006,
     "originHub": "ABD",
     "completeness": 76,
-    "hookAr": "Hello Uzakrota (Uzakrota Travel Summit) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello Uzakrota (Uzakrota Travel Summit) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-035",
@@ -18290,7 +19455,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "Royal Portfolio Client / Worked Hall",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "Medical & Aesthetics Academy"
   },
   {
     "id": "real-055",
@@ -18368,7 +19538,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "Royal Portfolio Client / Worked Hall",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Dealer Reward & Incentive DMC"
   },
   {
     "id": "real-088",
@@ -18442,7 +19617,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-089",
@@ -18520,7 +19700,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-090",
@@ -18602,7 +19787,12 @@
     "paxTier": "Mega · 2,802+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-091",
@@ -18680,7 +19870,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-288",
@@ -18754,7 +19949,12 @@
     "paxTier": "VIP · 80–300 PAX",
     "budgetTier": "Tier 2 · $50K–$150K Luxury Gala",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "vip",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 85000,
+    "leadTimeBand": "short",
+    "subSegment": "Gulf Real Estate & Sovereign VIP"
   },
   {
     "id": "real-012",
@@ -18831,7 +20031,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-093",
@@ -18913,7 +20118,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-013",
@@ -18991,7 +20201,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "Grand Cevahir / Kız Kulesi / Levent",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "TR National Medical Society"
   },
   {
     "id": "real-014",
@@ -19068,7 +20283,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-056",
@@ -19158,7 +20378,12 @@
     "paxTier": "Mega · 9,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-094",
@@ -19244,7 +20469,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-095",
@@ -19326,7 +20556,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "Medical & Aesthetics Academy"
   },
   {
     "id": "real-133",
@@ -19400,7 +20635,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-134",
@@ -19474,7 +20714,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Dealer Reward & Incentive DMC"
   },
   {
     "id": "real-182",
@@ -19552,7 +20797,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-200",
@@ -19626,7 +20876,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "TÜYAP Beylikdüzü & Palas",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-201",
@@ -19700,7 +20955,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "TÜYAP Beylikdüzü & Palas",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-202",
@@ -19774,7 +21034,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "TÜYAP Beylikdüzü & Palas",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-211",
@@ -19848,7 +21113,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-256",
@@ -19926,7 +21196,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Arab Chambers & Diplomatic Forum"
   },
   {
     "id": "real-257",
@@ -20004,7 +21279,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Arab Chambers & Diplomatic Forum"
   },
   {
     "id": "real-271",
@@ -20082,7 +21362,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Arab Chambers & Diplomatic Forum"
   },
   {
     "id": "real-324",
@@ -20156,7 +21441,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "Grand Cevahir / Kız Kulesi / Levent",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-325",
@@ -20230,7 +21520,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-347",
@@ -20304,7 +21599,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "TR Industrial Booth Client"
   },
   {
     "id": "real-369",
@@ -20382,7 +21682,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 100,
-    "hookAr": "Hello Baytek-Baylar A.Ş. team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello Baytek-Baylar A.Ş. team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "TR Industrial Booth Client"
   },
   {
     "id": "real-393",
@@ -20456,7 +21761,12 @@
     "originLng": 31.2357,
     "originHub": "Mısır (Kahire)",
     "completeness": 76,
-    "hookAr": "مرحباً فريق Council of Arab Economic Unity (CAEU / مجلس الوحدة الاقتصادية العربية)، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في (Kahire / İstanbul Arap Ekonomik ve Yatırım Konferansları) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية."
+    "hookAr": "مرحباً فريق Council of Arab Economic Unity (CAEU / مجلس الوحدة الاقتصادية العربية)، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في (Kahire / İstanbul Arap Ekonomik ve Yatırım Konferansları) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية.",
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-015",
@@ -20542,7 +21852,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "TÜYAP Beylikdüzü & Palas",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-115",
@@ -20616,7 +21931,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-185",
@@ -20690,7 +22010,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "Medical & Aesthetics Academy"
   },
   {
     "id": "real-193",
@@ -20768,7 +22093,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "TÜYAP Beylikdüzü & Palas",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-194",
@@ -20846,7 +22176,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "TÜYAP Beylikdüzü & Palas",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-209",
@@ -20920,7 +22255,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-375",
@@ -20998,7 +22338,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 100,
-    "hookAr": "Hello TİAD (Takım Tezgahları Sanayici ve İş İnsanları Derneği) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello TİAD (Takım Tezgahları Sanayici ve İş İnsanları Derneği) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-376",
@@ -21072,7 +22417,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 100,
-    "hookAr": "Hello ASD (Ambalaj Sanayicileri Derneği / Turkish Packaging Manufacturers Association) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello ASD (Ambalaj Sanayicileri Derneği / Turkish Packaging Manufacturers Association) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-377",
@@ -21154,7 +22504,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 100,
-    "hookAr": "Hello PAGEV & PAGÇEV (Türk Plastik Sanayicileri Vakfı / Yeşil Dönüşüm Derneği) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello PAGEV & PAGÇEV (Türk Plastik Sanayicileri Vakfı / Yeşil Dönüşüm Derneği) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-378",
@@ -21232,7 +22587,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 100,
-    "hookAr": "Hello Tureks Uluslararası Fuarcılık A.Ş. team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello Tureks Uluslararası Fuarcılık A.Ş. team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-379",
@@ -21306,7 +22666,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 100,
-    "hookAr": "Hello TASD Fuarcılık A.Ş. team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello TASD Fuarcılık A.Ş. team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-396",
@@ -21380,7 +22745,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 100,
-    "hookAr": "Hello Gıda Perakendecileri Derneği (GPD — Food Retailers Association) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello Gıda Perakendecileri Derneği (GPD — Food Retailers Association) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-399",
@@ -21458,7 +22828,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 100,
-    "hookAr": "Hello Bilişim Zirvesi Etkinlik Şirketi (BTHABER Şirketler Grubu) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello Bilişim Zirvesi Etkinlik Şirketi (BTHABER Şirketler Grubu) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "large",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 120000,
+    "leadTimeBand": "long",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-057",
@@ -21536,7 +22911,12 @@
     "paxTier": "Mega · 50,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-059",
@@ -21614,7 +22994,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Dealer Reward & Incentive DMC"
   },
   {
     "id": "real-096",
@@ -21696,7 +23081,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-097",
@@ -21770,7 +23160,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-285",
@@ -21844,7 +23239,12 @@
     "paxTier": "VIP · 80–300 PAX",
     "budgetTier": "Tier 2 · $50K–$150K Luxury Gala",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "vip",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 85000,
+    "leadTimeBand": "short",
+    "subSegment": "Gulf Real Estate & Sovereign VIP"
   },
   {
     "id": "real-291",
@@ -21918,7 +23318,12 @@
     "paxTier": "VIP · 80–300 PAX",
     "budgetTier": "Tier 2 · $50K–$150K Luxury Gala",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "vip",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 85000,
+    "leadTimeBand": "short",
+    "subSegment": "Luxury Maison & Global Brand"
   },
   {
     "id": "real-293",
@@ -21992,7 +23397,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Dealer Reward & Incentive DMC"
   },
   {
     "id": "real-016",
@@ -22082,7 +23492,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-101",
@@ -22155,7 +23570,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-102",
@@ -22232,7 +23652,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-197",
@@ -22314,7 +23739,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "TÜYAP Beylikdüzü & Palas",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-036",
@@ -22387,7 +23817,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-061",
@@ -22460,7 +23895,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Grand Cevahir / Kız Kulesi / Levent",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "TR Industrial Booth Client"
   },
   {
     "id": "real-099",
@@ -22537,7 +23977,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-100",
@@ -22614,7 +24059,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-298",
@@ -22688,7 +24138,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Dealer Reward & Incentive DMC"
   },
   {
     "id": "real-017",
@@ -22761,7 +24216,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "Medical & Aesthetics Academy"
   },
   {
     "id": "real-018",
@@ -22842,7 +24302,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-109",
@@ -22916,7 +24381,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-110",
@@ -23002,7 +24472,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-340",
@@ -23080,7 +24555,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "TR Industrial Booth Client"
   },
   {
     "id": "real-342",
@@ -23158,7 +24638,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "TR Industrial Booth Client"
   },
   {
     "id": "real-353",
@@ -23232,7 +24717,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-360",
@@ -23306,7 +24796,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 100,
-    "hookAr": "Hello DMR Congress Incentive Organization (DMR Turizm) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello DMR Congress Incentive Organization (DMR Turizm) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Dealer Reward & Incentive DMC"
   },
   {
     "id": "real-381",
@@ -23384,7 +24879,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 88,
-    "hookAr": "Hello KADEM Vakfı (Kadın ve Demokrasi Vakfı / Women and Democracy Foundation) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello KADEM Vakfı (Kadın ve Demokrasi Vakfı / Women and Democracy Foundation) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Humanitarian & Foundation Forum"
   },
   {
     "id": "real-395",
@@ -23458,7 +24958,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 88,
-    "hookAr": "Hello Türk Eczacıları Birliği (TEB — Turkish Pharmacists' Association) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello Türk Eczacıları Birliği (TEB — Turkish Pharmacists' Association) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-398",
@@ -23536,7 +25041,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 88,
-    "hookAr": "Hello Türkiye Yapay Zeka İnisiyatifi (TRAI / TRAI Danışmanlık A.Ş.) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello Türkiye Yapay Zeka İnisiyatifi (TRAI / TRAI Danışmanlık A.Ş.) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-401",
@@ -23610,7 +25120,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 100,
-    "hookAr": "Hello Türk Oral ve Maksillofasiyal Cerrahi Derneği (TAOMS) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello Türk Oral ve Maksillofasiyal Cerrahi Derneği (TAOMS) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "TR National Medical Society"
   },
   {
     "id": "real-404",
@@ -23684,7 +25199,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 88,
-    "hookAr": "Hello Gıda Güvenliği Derneği (GGD — Gıda Güvenliği Kongresi) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello Gıda Güvenliği Derneği (GGD — Gıda Güvenliği Kongresi) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-037",
@@ -23761,7 +25281,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "TR National Medical Society"
   },
   {
     "id": "real-062",
@@ -23834,7 +25359,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "Grand Cevahir / Kız Kulesi / Levent",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-063",
@@ -23911,7 +25441,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-103",
@@ -23984,7 +25519,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-127",
@@ -24058,7 +25598,12 @@
     "paxTier": "Mid · 200 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-204",
@@ -24132,7 +25677,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "TÜYAP Beylikdüzü & Palas",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-215",
@@ -24206,7 +25756,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-286",
@@ -24284,7 +25839,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-292",
@@ -24358,7 +25918,12 @@
     "paxTier": "VIP · 80–300 PAX",
     "budgetTier": "Tier 2 · $50K–$150K Luxury Gala",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "vip",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 85000,
+    "leadTimeBand": "short",
+    "subSegment": "Gulf Real Estate & Sovereign VIP"
   },
   {
     "id": "real-334",
@@ -24432,7 +25997,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "MENA Food & Perfume Exhibitor"
   },
   {
     "id": "real-019",
@@ -24509,7 +26079,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-020",
@@ -24586,7 +26161,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-065",
@@ -24671,7 +26251,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "MENA Food & Perfume Exhibitor"
   },
   {
     "id": "real-302",
@@ -24749,7 +26334,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "Grand Cevahir / Kız Kulesi / Levent",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-305",
@@ -24827,7 +26417,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "Medical & Aesthetics Academy"
   },
   {
     "id": "real-038",
@@ -24900,7 +26495,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Dealer Reward & Incentive DMC"
   },
   {
     "id": "real-064",
@@ -24973,7 +26573,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Grand Cevahir / Kız Kulesi / Levent",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "TR Industrial Booth Client"
   },
   {
     "id": "real-171",
@@ -25047,7 +26652,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-172",
@@ -25125,7 +26735,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "GCC Executive Training Hub"
   },
   {
     "id": "real-199",
@@ -25199,7 +26814,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "TÜYAP Beylikdüzü & Palas",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-280",
@@ -25273,7 +26893,12 @@
     "paxTier": "VIP · 80–300 PAX",
     "budgetTier": "Tier 2 · $50K–$150K Luxury Gala",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "vip",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 85000,
+    "leadTimeBand": "short",
+    "subSegment": "Luxury Maison & Global Brand"
   },
   {
     "id": "real-299",
@@ -25347,7 +26972,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-337",
@@ -25421,7 +27051,12 @@
     "paxTier": "VIP · 80–300 PAX",
     "budgetTier": "Tier 2 · $50K–$150K Luxury Gala",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "vip",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 85000,
+    "leadTimeBand": "short",
+    "subSegment": "Luxury Maison & Global Brand"
   },
   {
     "id": "real-357",
@@ -25495,7 +27130,12 @@
     "originLng": 31.2357,
     "originHub": "Mısır (Kahire)",
     "completeness": 64,
-    "hookAr": "مرحباً فريق CAAIC — Afro-Asian Council for Artificial Intelligence & Cybersecurity، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في (Elite World Grand İstanbul Basın Ekspres / Hilton Bomonti) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية."
+    "hookAr": "مرحباً فريق CAAIC — Afro-Asian Council for Artificial Intelligence & Cybersecurity، يسعدنا في Royal MICE إسطنبول دعم برنامجكم في (Elite World Grand İstanbul Basın Ekspres / Hilton Bomonti) بحلول متكاملة تشمل القاعات، شاشات LED، والترجمة الفورية.",
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-389",
@@ -25569,7 +27209,12 @@
     "originLng": 55.2708,
     "originHub": "BAE (Dubai)",
     "completeness": 88,
-    "hookAr": "Hello Ascertia team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello Ascertia team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-021",
@@ -25650,7 +27295,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-039",
@@ -25723,7 +27373,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-152",
@@ -25801,7 +27456,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Dealer Reward & Incentive DMC"
   },
   {
     "id": "real-154",
@@ -25875,7 +27535,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-155",
@@ -25953,7 +27618,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-359",
@@ -26027,7 +27697,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 88,
-    "hookAr": "Hello AKATED (Altyapı ve Kazısız Teknolojiler Derneği) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello AKATED (Altyapı ve Kazısız Teknolojiler Derneği) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "TR National Medical Society"
   },
   {
     "id": "real-403",
@@ -26105,7 +27780,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 88,
-    "hookAr": "Hello Orbit Consulting (Sustainability Talks Istanbul) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello Orbit Consulting (Sustainability Talks Istanbul) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-066",
@@ -26178,7 +27858,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Dealer Reward & Incentive DMC"
   },
   {
     "id": "real-290",
@@ -26252,7 +27937,12 @@
     "paxTier": "VIP · 80–300 PAX",
     "budgetTier": "Tier 2 · $50K–$150K Luxury Gala",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "vip",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 85000,
+    "leadTimeBand": "short",
+    "subSegment": "Luxury Maison & Global Brand"
   },
   {
     "id": "real-111",
@@ -26342,7 +28032,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-308",
@@ -26420,7 +28115,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-135",
@@ -26494,7 +28194,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-136",
@@ -26572,7 +28277,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-198",
@@ -26646,7 +28356,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "TÜYAP Beylikdüzü & Palas",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-203",
@@ -26720,7 +28435,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "TÜYAP Beylikdüzü & Palas",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-214",
@@ -26798,7 +28518,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-024",
@@ -26875,7 +28600,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-358",
@@ -26949,7 +28679,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 88,
-    "hookAr": "Hello Maven Events, Congress & Exhibitions Inc. team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello Maven Events, Congress & Exhibitions Inc. team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-274",
@@ -27023,7 +28758,12 @@
     "paxTier": "VIP · 80–300 PAX",
     "budgetTier": "Tier 2 · $50K–$150K Luxury Gala",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "vip",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 85000,
+    "leadTimeBand": "short",
+    "subSegment": "Luxury Maison & Global Brand"
   },
   {
     "id": "real-275",
@@ -27101,7 +28841,12 @@
     "paxTier": "VIP · 80–300 PAX",
     "budgetTier": "Tier 2 · $50K–$150K Luxury Gala",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "vip",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 85000,
+    "leadTimeBand": "short",
+    "subSegment": "Luxury Maison & Global Brand"
   },
   {
     "id": "real-276",
@@ -27175,7 +28920,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-277",
@@ -27249,7 +28999,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-279",
@@ -27323,7 +29078,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-295",
@@ -27397,7 +29157,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Dealer Reward & Incentive DMC"
   },
   {
     "id": "real-318",
@@ -27475,7 +29240,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-320",
@@ -27553,7 +29323,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-321",
@@ -27631,7 +29406,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-323",
@@ -27709,7 +29489,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-350",
@@ -27783,7 +29568,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-351",
@@ -27857,7 +29647,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-025",
@@ -27930,7 +29725,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-137",
@@ -28004,7 +29804,12 @@
     "paxTier": "VIP · 80–300 PAX",
     "budgetTier": "Tier 2 · $50K–$150K Luxury Gala",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "vip",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 85000,
+    "leadTimeBand": "short",
+    "subSegment": "Luxury Maison & Global Brand"
   },
   {
     "id": "real-341",
@@ -28078,7 +29883,12 @@
     "paxTier": "Mega · 2,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-344",
@@ -28152,7 +29962,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "TR Industrial Booth Client"
   },
   {
     "id": "real-345",
@@ -28226,7 +30041,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "TÜYAP Beylikdüzü & Palas",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "TR Industrial Booth Client"
   },
   {
     "id": "real-348",
@@ -28300,7 +30120,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-352",
@@ -28374,7 +30199,12 @@
     "paxTier": "Mega · 3,000+ PAX",
     "budgetTier": "Tier 1 · $120K+ Full Production",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-362",
@@ -28452,7 +30282,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 88,
-    "hookAr": "Hello Gapsan Tekstil San. ve Tic. A.Ş. / Gapsan Pazarlama ve Dış Ticaret Ltd. Şti. team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello Gapsan Tekstil San. ve Tic. A.Ş. / Gapsan Pazarlama ve Dış Ticaret Ltd. Şti. team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "TR Industrial Booth Client"
   },
   {
     "id": "real-363",
@@ -28530,7 +30365,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 88,
-    "hookAr": "Hello Voksel Mühendislik ve Hızlı İmalat Teknolojileri San. Tic. A.Ş. team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello Voksel Mühendislik ve Hızlı İmalat Teknolojileri San. Tic. A.Ş. team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "TR Industrial Booth Client"
   },
   {
     "id": "real-364",
@@ -28604,7 +30444,12 @@
     "originLng": -74.006,
     "originHub": "ABD",
     "completeness": 88,
-    "hookAr": "Hello Bimaksan CNC Takım Tezgahları team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello Bimaksan CNC Takım Tezgahları team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "TR Industrial Booth Client"
   },
   {
     "id": "real-368",
@@ -28682,7 +30527,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 88,
-    "hookAr": "Hello Melasty Süt Sağım Makineleri ve Çiftlik Ekipmanları team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello Melasty Süt Sağım Makineleri ve Çiftlik Ekipmanları team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-405",
@@ -28756,7 +30606,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 76,
-    "hookAr": "Hello TETZ — Türkiye Eğitim Teknolojileri Zirvesi ve Fuarı team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello TETZ — Türkiye Eğitim Teknolojileri Zirvesi ve Fuarı team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-273",
@@ -28834,7 +30689,12 @@
     "paxTier": "VIP · 80–300 PAX",
     "budgetTier": "Tier 2 · $50K–$150K Luxury Gala",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "vip",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 85000,
+    "leadTimeBand": "short",
+    "subSegment": "Luxury Maison & Global Brand"
   },
   {
     "id": "real-294",
@@ -28908,7 +30768,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Dealer Reward & Incentive DMC"
   },
   {
     "id": "real-296",
@@ -28986,7 +30851,12 @@
     "paxTier": "Mid · 150–400 PAX",
     "budgetTier": "Tier 3 · $20K–$55K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 36000,
+    "leadTimeBand": "mid",
+    "subSegment": "Dealer Reward & Incentive DMC"
   },
   {
     "id": "real-297",
@@ -29064,7 +30934,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Dealer Reward & Incentive DMC"
   },
   {
     "id": "real-319",
@@ -29138,7 +31013,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-210",
@@ -29216,7 +31096,12 @@
     "paxTier": "Mid · 120 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "Grand Cevahir / Kız Kulesi / Levent",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-213",
@@ -29294,7 +31179,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Tech, AI & Cybersecurity Summit"
   },
   {
     "id": "real-315",
@@ -29380,7 +31270,12 @@
     "paxTier": "Large · 1,195+ PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-316",
@@ -29458,7 +31353,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "Grand Cevahir / Kız Kulesi / Levent",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-322",
@@ -29540,7 +31440,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "Grand Cevahir / Kız Kulesi / Levent",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-272",
@@ -29614,7 +31519,12 @@
     "paxTier": "VIP · 80–300 PAX",
     "budgetTier": "Tier 2 · $50K–$150K Luxury Gala",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "vip",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 85000,
+    "leadTimeBand": "short",
+    "subSegment": "Luxury Maison & Global Brand"
   },
   {
     "id": "real-278",
@@ -29688,7 +31598,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "International Auto & Tech Brand"
   },
   {
     "id": "real-289",
@@ -29766,7 +31681,12 @@
     "paxTier": "VIP · 80–300 PAX",
     "budgetTier": "Tier 2 · $50K–$150K Luxury Gala",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "vip",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 85000,
+    "leadTimeBand": "short",
+    "subSegment": "Luxury Maison & Global Brand"
   },
   {
     "id": "real-313",
@@ -29840,7 +31760,12 @@
     "paxTier": "Large · 500–2,000 PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-314",
@@ -29914,7 +31839,12 @@
     "paxTier": "Boutique · 25–120 PAX",
     "budgetTier": "Tier 4 · $8K–$25K Hotel & DMC",
     "workedVenueMatch": "Kongre Vadisi / Haliç",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "boutique",
+    "budgetBand": "tier4",
+    "budgetEstimateUsd": 16000,
+    "leadTimeBand": "immediate",
+    "subSegment": "Medical & Aesthetics Academy"
   },
   {
     "id": "real-346",
@@ -29988,7 +31918,12 @@
     "paxTier": "Expo Booth · 18–72 m²",
     "budgetTier": "Tier 3 · $15K–$45K Booth & Hospitality",
     "workedVenueMatch": "Pullman / WOW / İFM Corridor",
-    "isWorkedVenue": true
+    "isWorkedVenue": true,
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "TR Industrial Booth Client"
   },
   {
     "id": "real-361",
@@ -30062,7 +31997,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 64,
-    "hookAr": "Hello Türkiye Yeşilay Cemiyeti (Turkish Green Crescent — GCBA Congress) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello Türkiye Yeşilay Cemiyeti (Turkish Green Crescent — GCBA Congress) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "TR National Medical Society"
   },
   {
     "id": "real-281",
@@ -30136,7 +32076,12 @@
     "paxTier": "VIP · 80–300 PAX",
     "budgetTier": "Tier 2 · $50K–$150K Luxury Gala",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "vip",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 85000,
+    "leadTimeBand": "short",
+    "subSegment": "Luxury Maison & Global Brand"
   },
   {
     "id": "real-317",
@@ -30218,7 +32163,12 @@
     "paxTier": "Large · 638+ PAX",
     "budgetTier": "Tier 2 · $45K–$100K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "large",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 72000,
+    "leadTimeBand": "long",
+    "subSegment": "Global Scientific Association"
   },
   {
     "id": "real-366",
@@ -30292,7 +32242,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 76,
-    "hookAr": "Hello Beden Mermer (bedenmermer.com.tr) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello Beden Mermer (bedenmermer.com.tr) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "mega",
+    "budgetBand": "tier1",
+    "budgetEstimateUsd": 145000,
+    "leadTimeBand": "long",
+    "subSegment": "TÜYAP & İFM Fair Organizer"
   },
   {
     "id": "real-380",
@@ -30370,7 +32325,12 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 76,
-    "hookAr": "Hello Bakırcı Otomotiv / Bakırcı Group team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello Bakırcı Otomotiv / Bakırcı Group team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "TR Industrial Booth Client"
   },
   {
     "id": "real-349",
@@ -30444,7 +32404,12 @@
     "paxTier": "Mid · 150–500 PAX",
     "budgetTier": "Tier 2 · $35K–$85K Turnkey",
     "workedVenueMatch": "",
-    "isWorkedVenue": false
+    "isWorkedVenue": false,
+    "paxBand": "mid",
+    "budgetBand": "tier2",
+    "budgetEstimateUsd": 58000,
+    "leadTimeBand": "mid",
+    "subSegment": "Corporate & Sector Summit"
   },
   {
     "id": "real-365",
@@ -30518,6 +32483,11 @@
     "originLng": 28.9784,
     "originHub": "Türkiye (İstanbul)",
     "completeness": 64,
-    "hookAr": "Hello ESCO Şirketler Grubu (esco.com.tr) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
+    "hookAr": "Hello ESCO Şirketler Grubu (esco.com.tr) team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics.",
+    "paxBand": "booth",
+    "budgetBand": "tier3",
+    "budgetEstimateUsd": 30000,
+    "leadTimeBand": "short",
+    "subSegment": "TR Industrial Booth Client"
   }
 ]

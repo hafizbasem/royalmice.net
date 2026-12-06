@@ -5,9 +5,18 @@ window.ROYAL_CHARTS = (() => {
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => Array.from(document.querySelectorAll(s));
 
-  function renderKPIs(leads, activeView, onSelectView) {
+  function renderKPIs(leads, activeView, onSelectView, filteredLeads) {
     const S = window.ROYAL_STORE;
+    const ST = window.ROYAL_SETTINGS;
+    const pool = filteredLeads || leads;
+    const totalUsd = pool.reduce((sum, x) => sum + (Number(x.budgetEstimateUsd) || 35000), 0);
     $('#kpiTotal').textContent = leads.length;
+    const valSub = $('#kpiPortfolioValue');
+    if (valSub) {
+      valSub.textContent = ST
+        ? `Est. Pipeline: ${ST.formatCurrency(totalUsd)} (${pool.length} visible)`
+        : `Est. Pipeline: $${Math.round(totalUsd / 1000000)}M`;
+    }
     $('#kpiWillDo').textContent = leads.filter((l) => S.normalizeStage(l) === 'YAPACAK').length;
     $('#kpiCanDo').textContent = leads.filter((l) => S.normalizeStage(l) === 'YAPABİLİR').length;
     $('#kpiDidDo').textContent = leads.filter((l) => S.normalizeStage(l) === 'YAPTI').length;

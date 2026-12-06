@@ -30,6 +30,9 @@ jobs:
             assert all(isinstance(s, dict) and str(s.get('url', '')).startswith('http') for s in (row.get('sources') or [])), 'Malformed source object'
             assert row.get('micePillar') in ('Meetings', 'Incentives', 'Conferences', 'Exhibitions'), f'Bad MICE pillar: {row.get(\"micePillar\")}'
             assert row.get('miceCategory') and row.get('paxTier') and row.get('roomSetup'), f'Missing planner fields on {row[\"id\"]}'
+            assert row.get('budgetBand') in ('tier1', 'tier2', 'tier3', 'tier4'), f'Missing budgetBand on {row[\"id\"]}'
+            assert row.get('paxBand') in ('mega', 'large', 'mid', 'vip', 'boutique', 'booth'), f'Missing paxBand on {row[\"id\"]}'
+            assert row.get('subSegment'), f'Missing subSegment on {row[\"id\"]}'
             wa = str(row.get('whatsapp') or '')
             assert 'http' not in wa and 'channel' not in wa, f'Bad WA: {wa}'
           print(f'Verified {len(data)} unique geocoded Royal MICE leads successfully.')

@@ -73,6 +73,38 @@ window.ROYAL_DRAWER = (() => {
         <div class="scope-tags" style="margin-top:8px;">
           ${(lead.rfpScope || []).map((t) => `<span class="scope-tag">${S.esc(t)}</span>`).join('')}
         </div>
+        ${lead.scoreBreakdown ? `
+          <div class="score-breakdown-bar">
+            <span>Base <b>${lead.scoreBreakdown.base}</b></span>
+            <span>Segment <b>+${lead.scoreBreakdown.segPts}</b></span>
+            <span>Stage <b>+${lead.scoreBreakdown.stgPts}</b></span>
+            <span>Worked Hall <b>+${lead.scoreBreakdown.hallPts}</b></span>
+            <span>Contact <b>+${lead.scoreBreakdown.contactPts}</b></span>
+            <span>Trust/MX <b>+${lead.scoreBreakdown.trustPts}</b></span>
+            <span>Budget/Social <b>+${lead.scoreBreakdown.budgetPts + lead.scoreBreakdown.socPts}</b></span>
+          </div>
+        ` : ''}
+      </div>
+
+      <div class="drawer-section">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <h4 style="margin:0;">Interactive RFP Production Estimator</h4>
+          <strong class="mono" style="color:var(--emerald);font-size:14px;" id="drawerQuoteTotal">${window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.formatCurrency(lead.budgetEstimateUsd || 45000, false) : '$' + (lead.budgetEstimateUsd || 45000)}</strong>
+        </div>
+        <div class="rfp-calc-grid">
+          <label>PAX <input type="number" id="calcPax" min="20" max="15000" step="25" value="${lead.paxBand === 'mega' ? 1500 : lead.paxBand === 'large' ? 750 : lead.paxBand === 'vip' ? 180 : lead.paxBand === 'boutique' ? 60 : 300}" /></label>
+          <label>Days <input type="number" id="calcDays" min="1" max="10" value="2" /></label>
+          <label>Margin % <input type="number" id="calcMargin" min="5" max="60" value="${window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.getConfig().marginPct : 22}" /></label>
+        </div>
+        <div class="studio-checks" style="margin-top:8px;">
+          <label><input type="checkbox" class="calc-item" value="6500" data-name="P2.6 LED Stage" checked /> P2.6 LED Stage</label>
+          <label><input type="checkbox" class="calc-item" value="4200" data-name="Sound & Rigging Lighting" checked /> Sound &amp; Lighting</label>
+          <label><input type="checkbox" class="calc-item" value="3800" data-name="Simultaneous Booths (AR/EN/TR)" checked /> Simultaneous (AR/EN/TR)</label>
+          <label><input type="checkbox" class="calc-item" value="7500" data-name="Custom Booth / Foyer Branding" ${lead.micePillar === 'Exhibitions' ? 'checked' : ''} /> Custom Booths</label>
+          <label><input type="checkbox" class="calc-item" value="90" data-per-pax="1" data-name="5★ Hotel Room Block & Catering" /> 5★ Room &amp; Catering</label>
+          <label><input type="checkbox" class="calc-item" value="35" data-per-pax="1" data-name="VIP Transfers & Protocol" /> VIP Transfers</label>
+        </div>
+        <button class="btn btn-glass btn-sm" id="btnApplyCalcToPitch" style="margin-top:6px;">Insert Estimate into Pitch ↓</button>
       </div>
 
       <div class="drawer-section">
@@ -182,6 +214,44 @@ window.ROYAL_DRAWER = (() => {
     }));
     $$('.studio-mod').forEach((c) => c.addEventListener('change', refreshStudio));
     $('#btnCopyStudioMsg').addEventListener('click', () => window.copyText($('#studioMsgOutput').value, 'Pitch metni kopyalandı'));
+
+    const recomputeQuote = () => {
+      const pax = Math.max(10, Number($('#calcPax')?.value || 250));
+      const days = Math.max(1, Number($('#calcDays')?.value || 2));
+      const margin = Math.max(0, Number($('#calcMargin')?.value || 22));
+      let baseUsd = 0;
+      const chosen = [];
+      $$('.calc-item:checked').forEach((chk) => {
+        chosen.push(chk.dataset.name);
+        const unit = Number(chk.value || 0);
+        baseUsd += chk.dataset.perPax ? unit * pax * days : unit * (0.65 + 0.35 * days);
+      });
+      const totalUsd = Math.round(baseUsd * (1 + margin / 100));
+      const formatted = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.formatCurrency(totalUsd, false) : `$${totalUsd.toLocaleString('en-US')}`;
+      if ($('#drawerQuoteTotal')) $('#drawerQuoteTotal').textContent = formatted;
+      return { pax, days, formatted, chosen };
+    };
+    ['#calcPax', '#calcDays', '#calcMargin'].forEach((id) => $(id)?.addEventListener('input', recomputeQuote));
+    $$('.calc-item').forEach((c) => c.addEventListener('change', recomputeQuote));
+    recomputeQuote();
+
+    $('#btnApplyCalcToPitch')?.addEventListener('click', () => {
+      const q = recomputeQuote();
+      const line = curLang === 'AR'
+        ? `\n\n[تقدير الميزانية (${q.pax} مشارك / ${q.days} أيام): ${q.formatted} تشمل: ${q.chosen.join('، ')}]`
+        : `\n\n[Turnkey Estimate (${q.pax} PAX / ${q.days}d): ${q.formatted} covering ${q.chosen.join(', ')}]`;
+      $('#studioMsgOutput').value = $('#studioMsgOutput').value + line;
+      refreshStudioLinksOnly();
+    });
+
+    const refreshStudioLinksOnly = () => {
+      const msg = $('#studioMsgOutput').value;
+      const waBtn = $('#btnSendStudioWa');
+      if (waBtn && waNum) waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
+      const mailBtn = $('#btnSendStudioMail');
+      if (mailBtn && (persMail || corpMail)) mailBtn.href = `mailto:${encodeURIComponent(persMail || corpMail)}?subject=${encodeURIComponent('Royal MICE Istanbul — ' + (lead.eventTitle || lead.company))}&body=${encodeURIComponent(msg)}`;
+    };
+
     refreshStudio();
 
     $('#btnFocusOnMap').addEventListener('click', () => callbacks.onFocusMap(lead));

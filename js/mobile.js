@@ -33,9 +33,10 @@ window.ROYAL_MOBILE = (() => {
       }
 
       if (q) {
-        const hay = `${l.company} ${l.country} ${l.micePillar} ${l.miceCategory} ${l.targetVenue} ${l.pastVenue} ${l.hqAddress} ${l.whatsapp} ${l.corpEmail}`.toLowerCase();
+        const hay = `${l.company} ${l.country} ${l.subSegment || ''} ${l.micePillar} ${l.miceCategory} ${l.targetVenue} ${l.pastVenue} ${l.hqAddress} ${l.whatsapp} ${l.corpEmail} ${l.workedVenueMatch || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
+      if (window.ROYAL_SETTINGS && !window.ROYAL_SETTINGS.matchesFacets(l, S)) return false;
       return true;
     });
   }
@@ -80,9 +81,9 @@ window.ROYAL_MOBILE = (() => {
           </div>
 
           <div class="m-planner-line">
-            <span>${esc(l.paxTier || 'Mid · PAX')}</span>
+            <span>${esc(l.subSegment || l.paxTier || 'Mid · PAX')}</span>
             <span>·</span>
-            <span>${esc(l.budgetTier || 'Tier 2')}</span>
+            <strong style="color:var(--emerald);">${esc(window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.formatCurrency(l.budgetEstimateUsd || 45000) : (l.budgetTier || 'Tier 2'))}</strong>
           </div>
 
           <div class="m-card-actions" onclick="event.stopPropagation()">
@@ -305,6 +306,85 @@ window.ROYAL_MOBILE = (() => {
     sheetLeadId = null;
   }
 
+  function renderMobileFilterSheet(getLeads, onRefresh) {
+    const ST = window.ROYAL_SETTINGS;
+    const body = $('#mFilterBody');
+    if (!ST || !body) return;
+    const f = ST.getFacets();
+    const cfg = ST.getConfig();
+    const pill = (grp, val, lbl) => {
+      const on = f[grp] && f[grp].has(val);
+      return `<button type="button" class="facet-pill ${on ? 'selected' : ''}" data-mfg="${grp}" data-mfv="${window.ROYAL_STORE.esc(val)}">${window.ROYAL_STORE.esc(lbl)}</button>`;
+    };
+    body.innerHTML = `
+      <div class="m-sheet-section">
+        <span class="m-sheet-eyebrow">SEGMENTS (MULTI-SELECT)</span>
+        <div class="facet-pill-list">
+          ${pill('segments', 'P0-ARAP', 'P0 MENA')}
+          ${pill('segments', 'P1-YABANCI', 'P1 Global')}
+          ${pill('segments', 'P2-TR', 'P2 Türkiye')}
+        </div>
+      </div>
+      <div class="m-sheet-section">
+        <span class="m-sheet-eyebrow">EVENT STAGES</span>
+        <div class="facet-pill-list">
+          ${pill('stages', 'YAPACAK', 'YAPACAK')}
+          ${pill('stages', 'YAPABİLİR', 'YAPABİLİR')}
+          ${pill('stages', 'YAPTI', 'YAPTI')}
+        </div>
+      </div>
+      <div class="m-sheet-section">
+        <span class="m-sheet-eyebrow">BUDGET TIER &amp; CURRENCY (${cfg.currency})</span>
+        <div class="facet-pill-list" style="margin-bottom:8px;">
+          ${pill('budgetBands', 'tier1', 'Tier 1 ($100K+)')}
+          ${pill('budgetBands', 'tier2', 'Tier 2 ($35K–100K)')}
+          ${pill('budgetBands', 'tier3', 'Tier 3 ($15K–55K)')}
+          ${pill('budgetBands', 'tier4', 'Tier 4 ($8K–25K)')}
+        </div>
+        <select id="mCfgCurrency" style="width:100%;padding:7px 9px;border-radius:8px;border:1px solid var(--hairline-strong);">
+          <option value="USD" ${cfg.currency === 'USD' ? 'selected' : ''}>Display Currency: USD ($)</option>
+          <option value="EUR" ${cfg.currency === 'EUR' ? 'selected' : ''}>Display Currency: EUR (€)</option>
+          <option value="TRY" ${cfg.currency === 'TRY' ? 'selected' : ''}>Display Currency: TRY (₺)</option>
+        </select>
+      </div>
+      <div class="m-sheet-section">
+        <span class="m-sheet-eyebrow">READINESS &amp; WORKED HALLS</span>
+        <div class="facet-checks">
+          <label><input type="checkbox" class="m-fchk" data-mrf="workedOnly" ${f.readiness.workedOnly ? 'checked' : ''} /> ★ Worked Royal MICE Halls Only</label>
+          <label><input type="checkbox" class="m-fchk" data-mrf="waOnly" ${f.readiness.waOnly ? 'checked' : ''} /> Active WhatsApp Only</label>
+          <label><input type="checkbox" class="m-fchk" data-mrf="mxOnly" ${f.readiness.mxOnly ? 'checked' : ''} /> DNS MX Verified Email</label>
+          <label><input type="checkbox" class="m-fchk" data-mrf="personalOnly" ${f.readiness.personalOnly ? 'checked' : ''} /> Direct Decision-Maker Mail</label>
+        </div>
+        <button type="button" class="btn btn-glass btn-sm" id="mBtnResetAllFacets" style="margin-top:10px;width:100%;">Reset Mobile Filters</button>
+      </div>
+    `;
+    body.querySelectorAll('[data-mfg]').forEach((b) => b.addEventListener('click', () => {
+      ST.toggleFacetValue(b.dataset.mfg, b.dataset.mfv);
+      limitCount = 20;
+      renderMobileFilterSheet(getLeads, onRefresh);
+      renderLeadsScreen(getLeads());
+      onRefresh?.();
+    }));
+    body.querySelectorAll('.m-fchk').forEach((chk) => chk.addEventListener('change', () => {
+      ST.setReadinessFlag(chk.dataset.mrf, chk.checked);
+      limitCount = 20;
+      renderLeadsScreen(getLeads());
+      onRefresh?.();
+    }));
+    $('#mCfgCurrency')?.addEventListener('change', (e) => {
+      ST.saveConfig({ currency: e.target.value });
+      renderLeadsScreen(getLeads());
+      onRefresh?.();
+    });
+    $('#mBtnResetAllFacets')?.addEventListener('click', () => {
+      ST.resetFacets();
+      limitCount = 20;
+      renderMobileFilterSheet(getLeads, onRefresh);
+      renderLeadsScreen(getLeads());
+      onRefresh?.();
+    });
+  }
+
   function switchScreen(screen, allLeads, onMoveStatus, skipMapRender = false) {
     activeScreen = screen;
     const titles = { leads: 'Royal MICE · Leads', map: 'Istanbul Venue Map', pipeline: 'Sales Pipeline', mice: 'MICE Overview', venues: 'Istanbul Venues' };
@@ -330,9 +410,22 @@ window.ROYAL_MOBILE = (() => {
     if (screen === 'venues') renderVenuesMobile();
   }
 
-  function bind({ getLeads, onMoveStatus, onOpenAddModal }) {
+  function bind({ getLeads, onMoveStatus, onOpenAddModal, onConfigChange }) {
     window._royalMobileMoveStatus = onMoveStatus;
     $$('.m-nav-btn').forEach((b) => b.addEventListener('click', () => switchScreen(b.dataset.mscreen, getLeads(), onMoveStatus)));
+    const closeMFilter = () => {
+      $('#mFilterSheet')?.classList.remove('open');
+      $('#mFilterBackdrop')?.classList.remove('open');
+      $('#mFilterSheet')?.setAttribute('aria-hidden', 'true');
+    };
+    $('#mBtnFilters')?.addEventListener('click', () => {
+      renderMobileFilterSheet(getLeads, onConfigChange);
+      $('#mFilterSheet')?.classList.add('open');
+      $('#mFilterBackdrop')?.classList.add('open');
+      $('#mFilterSheet')?.setAttribute('aria-hidden', 'false');
+    });
+    $('#mBtnCloseFilter')?.addEventListener('click', closeMFilter);
+    $('#mFilterBackdrop')?.addEventListener('click', closeMFilter);
     $$('.m-chip').forEach((c) => c.addEventListener('click', () => {
       $$('.m-chip').forEach((x) => x.classList.remove('active'));
       c.classList.add('active');
