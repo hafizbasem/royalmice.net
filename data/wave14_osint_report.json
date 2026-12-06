@@ -1,0 +1,1290 @@
+{
+  "schemaVersion": "wave14-osint-1.0",
+  "generatedAtUtc": "2026-12-06T17:33:29Z",
+  "elapsedSeconds": 58.85,
+  "overpassIstanbul5StarAudit": {
+    "ok": false,
+    "usedMirror": null,
+    "mirrorAttempts": [
+      {
+        "mirror": "https://z.overpass-api.de/api/interpreter",
+        "ok": false,
+        "elapsedSec": 0.23,
+        "error": "HTTP Error 502: Bad Gateway"
+      },
+      {
+        "mirror": "https://overpass-api.de/api/interpreter",
+        "ok": false,
+        "elapsedSec": 0.24,
+        "error": "HTTP Error 502: Bad Gateway"
+      },
+      {
+        "mirror": "https://lz4.overpass-api.de/api/interpreter",
+        "ok": false,
+        "elapsedSec": 0.23,
+        "error": "HTTP Error 502: Bad Gateway"
+      },
+      {
+        "mirror": "https://overpass.kumi.systems/api/interpreter",
+        "ok": false,
+        "elapsedSec": 0.22,
+        "error": "Non-JSON response: <?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict"
+      },
+      {
+        "mirror": "https://overpass.private.coffee/api/interpreter",
+        "ok": false,
+        "elapsedSec": 0.14,
+        "error": "Non-JSON response: <?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict"
+      }
+    ],
+    "error": "All Overpass mirrors failed",
+    "totalRawElements": 0,
+    "uniqueOsmHotels": 0,
+    "matchedExisting": [],
+    "missingCandidates": []
+  },
+  "organizerCtAndRdapScan": {
+    "scannedDomainsCount": 24,
+    "arabGccDomainsCount": 12,
+    "internationalDomainsCount": 12,
+    "domainsWithEventSubdomains": 3,
+    "totalEventMicrositeHits": 6,
+    "rdapVerifiedCount": 18,
+    "ctProviderTelemetry": {
+      "crtShSucceeded": 4,
+      "ctFallbackSucceeded": 20
+    },
+    "eventMicrositeHighlights": [
+      {
+        "domain": "rimaracademy.com",
+        "company": "Rimar Academy (أكاديمية ريمار)",
+        "targetPriority": "Arab & GCC Priority",
+        "eventStage": "YAPACAK",
+        "hits": [
+          {
+            "subdomain": "dubai-conference.rimaracademy.com",
+            "matchedTokens": [
+              "conference"
+            ],
+            "url": "https://dubai-conference.rimaracademy.com"
+          },
+          {
+            "subdomain": "engineer-conf.rimaracademy.com",
+            "matchedTokens": [
+              "conf"
+            ],
+            "url": "https://engineer-conf.rimaracademy.com"
+          },
+          {
+            "subdomain": "manchester-conf.rimaracademy.com",
+            "matchedTokens": [
+              "conf"
+            ],
+            "url": "https://manchester-conf.rimaracademy.com"
+          }
+        ]
+      },
+      {
+        "domain": "bioplanet.pl",
+        "company": "Bio Planet S.A.",
+        "targetPriority": "International Priority",
+        "eventStage": "YAPACAK",
+        "hits": [
+          {
+            "subdomain": "b2b.bioplanet.pl",
+            "matchedTokens": [
+              "b2b"
+            ],
+            "url": "https://b2b.bioplanet.pl"
+          },
+          {
+            "subdomain": "www.b2b.bioplanet.pl",
+            "matchedTokens": [
+              "b2b"
+            ],
+            "url": "https://www.b2b.bioplanet.pl"
+          }
+        ]
+      },
+      {
+        "domain": "unitedpropertyexpo.com",
+        "company": "UNITED EXPO (United Property Expo)",
+        "targetPriority": "International Priority",
+        "eventStage": "YAPACAK",
+        "hits": [
+          {
+            "subdomain": "events.unitedpropertyexpo.com",
+            "matchedTokens": [
+              "event",
+              "events"
+            ],
+            "url": "https://events.unitedpropertyexpo.com"
+          }
+        ]
+      }
+    ],
+    "domainReports": [
+      {
+        "domain": "rimaracademy.com",
+        "sourceField": "corpEmail",
+        "orgId": "ORG-SA-0326",
+        "company": "Rimar Academy (أكاديمية ريمار)",
+        "country": "Türkiye",
+        "segment": "GCC & Gulf Markets",
+        "targetPriority": "Arab & GCC Priority",
+        "eventStage": "YAPACAK",
+        "primaryVenueId": "VNU-IFC-FIN",
+        "score": 100,
+        "ctSourcesUsed": [
+          "hackertarget"
+        ],
+        "ctSourceStatus": {
+          "crt.sh": "The read operation timed out",
+          "certspotter": "HTTP Error 429: Too Many Requests",
+          "hackertarget": "ok (43 hosts)"
+        },
+        "totalSubdomainsDiscovered": 43,
+        "eventSubdomainHitsCount": 3,
+        "eventSubdomainHits": [
+          {
+            "subdomain": "dubai-conference.rimaracademy.com",
+            "matchedTokens": [
+              "conference"
+            ],
+            "url": "https://dubai-conference.rimaracademy.com"
+          },
+          {
+            "subdomain": "engineer-conf.rimaracademy.com",
+            "matchedTokens": [
+              "conf"
+            ],
+            "url": "https://engineer-conf.rimaracademy.com"
+          },
+          {
+            "subdomain": "manchester-conf.rimaracademy.com",
+            "matchedTokens": [
+              "conf"
+            ],
+            "url": "https://manchester-conf.rimaracademy.com"
+          }
+        ],
+        "sampleAllSubdomains": [
+          "agr-con.rimaracademy.com",
+          "alanya-con.rimaracademy.com",
+          "appliedscience.rimaracademy.com",
+          "art-con.rimaracademy.com",
+          "az-con.rimaracademy.com",
+          "baghdad-con.rimaracademy.com",
+          "cairo-con.rimaracademy.com",
+          "cambridge.rimaracademy.com",
+          "cdn.rimaracademy.com",
+          "century-con.rimaracademy.com",
+          "cms.rimaracademy.com",
+          "dubai-con.rimaracademy.com",
+          "dubai-conference.rimaracademy.com",
+          "duhok-con.rimaracademy.com",
+          "eco-con.rimaracademy.com"
+        ],
+        "rdap": {
+          "ok": true,
+          "ldhName": "RIMARACADEMY.COM",
+          "registered": "2020-05-31T20:40:37Z",
+          "expiration": "2031-05-31T20:40:37Z",
+          "lastChanged": "2026-08-26T19:10:48Z",
+          "registrar": "Realtime Register B.V.",
+          "status": [
+            "client transfer prohibited"
+          ]
+        }
+      },
+      {
+        "domain": "bioplanet.pl",
+        "sourceField": "corpEmail",
+        "orgId": "ORG-PL-0208",
+        "company": "Bio Planet S.A.",
+        "country": "Poland",
+        "segment": "Europe & UK",
+        "targetPriority": "International Priority",
+        "eventStage": "YAPACAK",
+        "primaryVenueId": "VNU-PUL-IST",
+        "score": 100,
+        "ctSourcesUsed": [
+          "hackertarget"
+        ],
+        "ctSourceStatus": {
+          "crt.sh": "HTTP Error 429: Too Many Requests",
+          "certspotter": "HTTP Error 429: Too Many Requests",
+          "hackertarget": "ok (50 hosts)"
+        },
+        "totalSubdomainsDiscovered": 50,
+        "eventSubdomainHitsCount": 2,
+        "eventSubdomainHits": [
+          {
+            "subdomain": "b2b.bioplanet.pl",
+            "matchedTokens": [
+              "b2b"
+            ],
+            "url": "https://b2b.bioplanet.pl"
+          },
+          {
+            "subdomain": "www.b2b.bioplanet.pl",
+            "matchedTokens": [
+              "b2b"
+            ],
+            "url": "https://www.b2b.bioplanet.pl"
+          }
+        ],
+        "sampleAllSubdomains": [
+          "2bebio.bioplanet.pl",
+          "agrisicilia.bioplanet.pl",
+          "albgold.bioplanet.pl",
+          "alcenero.bioplanet.pl",
+          "allos.bioplanet.pl",
+          "almacabio.bioplanet.pl",
+          "almawin.bioplanet.pl",
+          "alternativa.bioplanet.pl",
+          "amaizin.bioplanet.pl",
+          "amylon.bioplanet.pl",
+          "apotheke.bioplanet.pl",
+          "aquaeast.bioplanet.pl",
+          "arche.bioplanet.pl",
+          "b2b.bioplanet.pl",
+          "babyzdroj.bioplanet.pl"
+        ],
+        "rdap": {
+          "ok": false,
+          "error": "HTTP Error 429: Too Many Requests"
+        }
+      },
+      {
+        "domain": "unitedpropertyexpo.com",
+        "sourceField": "corpEmail",
+        "orgId": "ORG-TR-0030",
+        "company": "UNITED EXPO (United Property Expo)",
+        "country": "Uluslararası (Türkiye / Kazakistan)",
+        "segment": "Global & APAC",
+        "targetPriority": "International Priority",
+        "eventStage": "YAPACAK",
+        "primaryVenueId": "VNU-INT-TAK",
+        "score": 100,
+        "ctSourcesUsed": [
+          "hackertarget"
+        ],
+        "ctSourceStatus": {
+          "crt.sh": "HTTP Error 429: Too Many Requests",
+          "certspotter": "HTTP Error 429: Too Many Requests",
+          "hackertarget": "ok (5 hosts)"
+        },
+        "totalSubdomainsDiscovered": 5,
+        "eventSubdomainHitsCount": 1,
+        "eventSubdomainHits": [
+          {
+            "subdomain": "events.unitedpropertyexpo.com",
+            "matchedTokens": [
+              "event",
+              "events"
+            ],
+            "url": "https://events.unitedpropertyexpo.com"
+          }
+        ],
+        "sampleAllSubdomains": [
+          "2.unitedpropertyexpo.com",
+          "click.unitedpropertyexpo.com",
+          "events.unitedpropertyexpo.com",
+          "stand.unitedpropertyexpo.com",
+          "www.unitedpropertyexpo.com"
+        ],
+        "rdap": {
+          "ok": true,
+          "ldhName": "UNITEDPROPERTYEXPO.COM",
+          "registered": "2021-11-03T19:46:02Z",
+          "expiration": "2027-11-03T19:46:02Z",
+          "lastChanged": "2026-10-04T13:01:04Z",
+          "registrar": "Hosting Ukraine LLC",
+          "status": [
+            "active"
+          ]
+        }
+      },
+      {
+        "domain": "mci-group.com",
+        "sourceField": "corpEmail",
+        "orgId": "ORG-CH-0307",
+        "company": "Paediatric Rheumatology European Society (PReS)",
+        "country": "Switzerland / Europe",
+        "segment": "Medical & Life Sciences",
+        "targetPriority": "International Priority",
+        "eventStage": "YAPACAK",
+        "primaryVenueId": "VNU-ICC-HAR",
+        "score": 100,
+        "ctSourcesUsed": [
+          "hackertarget"
+        ],
+        "ctSourceStatus": {
+          "crt.sh": "HTTP Error 429: Too Many Requests",
+          "certspotter": "HTTP Error 429: Too Many Requests",
+          "hackertarget": "ok (43 hosts)"
+        },
+        "totalSubdomainsDiscovered": 43,
+        "eventSubdomainHitsCount": 0,
+        "eventSubdomainHits": [],
+        "sampleAllSubdomains": [
+          "aedubsbc001p.mci-group.com",
+          "amazrsbc001p.mci-group.com",
+          "appli-expenses-staging.mci-group.com",
+          "appli-expenses.mci-group.com",
+          "aura.mci-group.com",
+          "avatars.mci-group.com",
+          "b-com.mci-group.com",
+          "b-comapi1.mci-group.com",
+          "b-comapitest1.mci-group.com",
+          "b-comtest.mci-group.com",
+          "careers.mci-group.com",
+          "comms.mci-group.com",
+          "crl.mci-group.com",
+          "daa-dev.mci-group.com",
+          "daa.mci-group.com"
+        ],
+        "rdap": {
+          "ok": false,
+          "error": "HTTP Error 429: Too Many Requests"
+        }
+      },
+      {
+        "domain": "sc-2030.com",
+        "sourceField": "corpEmail",
+        "orgId": "ORG-SA-0246",
+        "company": "SC-2030 (Supply Chain & Logistics Conference)",
+        "country": "Saudi Arabia",
+        "segment": "GCC & Gulf Markets",
+        "targetPriority": "Arab & GCC Priority",
+        "eventStage": "YAPACAK",
+        "primaryVenueId": "VNU-IST-CTY",
+        "score": 100,
+        "ctSourcesUsed": [
+          "certspotter",
+          "hackertarget"
+        ],
+        "ctSourceStatus": {
+          "crt.sh": "The read operation timed out",
+          "certspotter": "ok (8 issuances)",
+          "hackertarget": "ok (13 hosts)"
+        },
+        "totalSubdomainsDiscovered": 20,
+        "eventSubdomainHitsCount": 0,
+        "eventSubdomainHits": [],
+        "sampleAllSubdomains": [
+          "agreement.sc-2030.com",
+          "autoconfig.sc-2030.com",
+          "autodiscover.sc-2030.com",
+          "beta.sc-2030.com",
+          "cpanel.sc-2030.com",
+          "cpcalendars.sc-2030.com",
+          "cpcontacts.sc-2030.com",
+          "ems.sc-2030.com",
+          "mail.sc-2030.com",
+          "media.sc-2030.com",
+          "sc-2030.com",
+          "visitor.sc-2030.com",
+          "webdisk.sc-2030.com",
+          "webmail.sc-2030.com",
+          "www.agreement.sc-2030.com"
+        ],
+        "rdap": {
+          "ok": true,
+          "ldhName": "SC-2030.COM",
+          "registered": "2022-03-17T07:41:34Z",
+          "expiration": "2027-03-17T07:41:34Z",
+          "lastChanged": "2026-11-07T09:58:59Z",
+          "registrar": "GoDaddy.com, LLC",
+          "status": [
+            "client delete prohibited",
+            "client renew prohibited",
+            "client transfer prohibited"
+          ]
+        }
+      },
+      {
+        "domain": "itcga.co.uk",
+        "sourceField": "corpEmail",
+        "orgId": "ORG-GB-0158",
+        "company": "ITCGA (International Training Centre of Cosmetic Gynaecology and Aesthetics)",
+        "country": "United Kingdom",
+        "segment": "Europe & UK",
+        "targetPriority": "International Priority",
+        "eventStage": "YAPACAK",
+        "primaryVenueId": "VNU-IST-CTY",
+        "score": 100,
+        "ctSourcesUsed": [
+          "certspotter",
+          "hackertarget"
+        ],
+        "ctSourceStatus": {
+          "crt.sh": "HTTP Error 429: Too Many Requests",
+          "certspotter": "ok (8 issuances)",
+          "hackertarget": "ok (2 hosts)"
+        },
+        "totalSubdomainsDiscovered": 12,
+        "eventSubdomainHitsCount": 0,
+        "eventSubdomainHits": [],
+        "sampleAllSubdomains": [
+          "data.itcga.co.uk",
+          "demo.itcga.co.uk",
+          "edu.itcga.co.uk",
+          "itcga.co.uk",
+          "online.itcga.co.uk",
+          "participant.itcga.co.uk",
+          "test.itcga.co.uk",
+          "www.data.itcga.co.uk",
+          "www.edu.itcga.co.uk",
+          "www.itcga.co.uk",
+          "www.online.itcga.co.uk",
+          "www.participant.itcga.co.uk"
+        ],
+        "rdap": {
+          "ok": true,
+          "ldhName": "itcga.co.uk",
+          "registered": "2022-05-16T12:01:20Z",
+          "expiration": "2027-05-16T12:01:20Z",
+          "lastChanged": "2026-10-11T06:28:36.340532Z",
+          "registrar": "GoDaddy.com, LLC.",
+          "status": [
+            "client transfer prohibited",
+            "client update prohibited",
+            "client renew prohibited"
+          ]
+        }
+      },
+      {
+        "domain": "glomacs.com",
+        "sourceField": "corpEmail",
+        "orgId": "ORG-SA-0456",
+        "company": "GLOMACS Training & Consultancy",
+        "country": "United Arab Emirates / Saudi Arabia",
+        "segment": "GCC & Gulf Markets",
+        "targetPriority": "Arab & GCC Priority",
+        "eventStage": "YAPACAK",
+        "primaryVenueId": "VNU-HIL-BSP",
+        "score": 100,
+        "ctSourcesUsed": [
+          "hackertarget"
+        ],
+        "ctSourceStatus": {
+          "crt.sh": "The read operation timed out",
+          "certspotter": "HTTP Error 429: Too Many Requests",
+          "hackertarget": "ok (11 hosts)"
+        },
+        "totalSubdomainsDiscovered": 11,
+        "eventSubdomainHitsCount": 0,
+        "eventSubdomainHits": [],
+        "sampleAllSubdomains": [
+          "ar.glomacs.com",
+          "dev-ar.glomacs.com",
+          "dev.glomacs.com",
+          "sa-ar.glomacs.com",
+          "sa.glomacs.com",
+          "saudi-ar.glomacs.com",
+          "server.ar.glomacs.com",
+          "www.ar.glomacs.com",
+          "www.dev.glomacs.com",
+          "www.glomacs.com",
+          "www.sa.glomacs.com"
+        ],
+        "rdap": {
+          "ok": true,
+          "ldhName": "GLOMACS.COM",
+          "registered": "2002-08-06T07:27:48Z",
+          "expiration": "2027-08-06T07:27:48Z",
+          "lastChanged": "2026-08-06T03:04:26Z",
+          "registrar": "GoDaddy.com, LLC",
+          "status": [
+            "client delete prohibited",
+            "client renew prohibited",
+            "client transfer prohibited"
+          ]
+        }
+      },
+      {
+        "domain": "logistex.global",
+        "sourceField": "corpEmail",
+        "orgId": "ORG-OM-0247",
+        "company": "OITE Global (LOGISTEX)",
+        "country": "Oman",
+        "segment": "GCC & Gulf Markets",
+        "targetPriority": "Arab & GCC Priority",
+        "eventStage": "YAPACAK",
+        "primaryVenueId": "VNU-IST-CTY",
+        "score": 100,
+        "ctSourcesUsed": [
+          "crt.sh"
+        ],
+        "ctSourceStatus": {
+          "crt.sh": "ok (80 certs)"
+        },
+        "totalSubdomainsDiscovered": 9,
+        "eventSubdomainHitsCount": 0,
+        "eventSubdomainHits": [],
+        "sampleAllSubdomains": [
+          "beta.logistex.global",
+          "logistex.global",
+          "mail.logistex.global",
+          "staging.logistex.global",
+          "wpt.logistex.global",
+          "www.beta.logistex.global",
+          "www.logistex.global",
+          "www.staging.logistex.global",
+          "www.wpt.logistex.global"
+        ],
+        "rdap": {
+          "ok": true,
+          "ldhName": "logistex.global",
+          "registered": "2024-10-03T11:57:56.587Z",
+          "expiration": "2028-10-03T11:57:56.587Z",
+          "lastChanged": "2026-11-17T11:58:05.417Z",
+          "registrar": "GoDaddy.com, LLC",
+          "status": [
+            "client delete prohibited",
+            "client renew prohibited",
+            "client transfer prohibited"
+          ]
+        }
+      },
+      {
+        "domain": "aztechtraining.com",
+        "sourceField": "corpEmail",
+        "orgId": "ORG-SA-0457",
+        "company": "AZTech Training & Consultancy",
+        "country": "United Arab Emirates / Saudi Arabia",
+        "segment": "GCC & Gulf Markets",
+        "targetPriority": "Arab & GCC Priority",
+        "eventStage": "YAPACAK",
+        "primaryVenueId": "VNU-HIL-BOM",
+        "score": 100,
+        "ctSourcesUsed": [
+          "certspotter",
+          "hackertarget"
+        ],
+        "ctSourceStatus": {
+          "crt.sh": "HTTP Error 429: Too Many Requests",
+          "certspotter": "ok (11 issuances)",
+          "hackertarget": "ok (8 hosts)"
+        },
+        "totalSubdomainsDiscovered": 9,
+        "eventSubdomainHitsCount": 0,
+        "eventSubdomainHits": [],
+        "sampleAllSubdomains": [
+          "ar.aztechtraining.com",
+          "aztechtraining.com",
+          "mail.aztechtraining.com",
+          "mailshot-ar.aztechtraining.com",
+          "mailshot-mix.aztechtraining.com",
+          "mailshot.aztechtraining.com",
+          "www.ar.aztechtraining.com",
+          "www.aztechtraining.com",
+          "www.mailshot.aztechtraining.com"
+        ],
+        "rdap": {
+          "ok": true,
+          "ldhName": "AZTECHTRAINING.COM",
+          "registered": "2016-11-23T04:01:59Z",
+          "expiration": "2027-11-23T04:01:59Z",
+          "lastChanged": "2026-11-23T20:36:33Z",
+          "registrar": "GoDaddy.com, LLC",
+          "status": [
+            "client delete prohibited",
+            "client renew prohibited",
+            "client transfer prohibited"
+          ]
+        }
+      },
+      {
+        "domain": "petroknowledge.com",
+        "sourceField": "corpEmail",
+        "orgId": "ORG-AE-0458",
+        "company": "PetroKnowledge",
+        "country": "United Arab Emirates",
+        "segment": "GCC & Gulf Markets",
+        "targetPriority": "Arab & GCC Priority",
+        "eventStage": "YAPACAK",
+        "primaryVenueId": "VNU-HIL-BSP",
+        "score": 100,
+        "ctSourcesUsed": [
+          "certspotter",
+          "hackertarget"
+        ],
+        "ctSourceStatus": {
+          "crt.sh": "HTTP Error 429: Too Many Requests",
+          "certspotter": "ok (5 issuances)",
+          "hackertarget": "ok (7 hosts)"
+        },
+        "totalSubdomainsDiscovered": 8,
+        "eventSubdomainHitsCount": 0,
+        "eventSubdomainHits": [],
+        "sampleAllSubdomains": [
+          "cpanel.petroknowledge.com",
+          "cpcalendars.petroknowledge.com",
+          "cpcontacts.petroknowledge.com",
+          "mail.petroknowledge.com",
+          "petroknowledge.com",
+          "webdisk.petroknowledge.com",
+          "webmail.petroknowledge.com",
+          "www.petroknowledge.com"
+        ],
+        "rdap": {
+          "ok": true,
+          "ldhName": "PETROKNOWLEDGE.COM",
+          "registered": "2006-04-02T05:27:13Z",
+          "expiration": "2027-04-02T04:27:13Z",
+          "lastChanged": "2026-04-02T10:44:40Z",
+          "registrar": "GoDaddy.com, LLC",
+          "status": [
+            "client delete prohibited",
+            "client renew prohibited",
+            "client transfer prohibited"
+          ]
+        }
+      },
+      {
+        "domain": "dicm.ae",
+        "sourceField": "corpEmail",
+        "orgId": "ORG-AE-0129",
+        "company": "INDEX Conferences & Exhibitions Org. L.L.C.",
+        "country": "United Arab Emirates",
+        "segment": "GCC & Gulf Markets",
+        "targetPriority": "Arab & GCC Priority",
+        "eventStage": "YAPACAK",
+        "primaryVenueId": "VNU-IST-CTY",
+        "score": 100,
+        "ctSourcesUsed": [
+          "crt.sh"
+        ],
+        "ctSourceStatus": {
+          "crt.sh": "ok (109 certs)"
+        },
+        "totalSubdomainsDiscovered": 7,
+        "eventSubdomainHitsCount": 0,
+        "eventSubdomainHits": [],
+        "sampleAllSubdomains": [
+          "cpanel.dicm.ae",
+          "dicm.ae",
+          "mail.dicm.ae",
+          "tracking.marketing.dicm.ae",
+          "webdisk.dicm.ae",
+          "webmail.dicm.ae",
+          "www.dicm.ae"
+        ],
+        "rdap": {
+          "ok": false,
+          "error": "HTTP Error 404: Not Found"
+        }
+      },
+      {
+        "domain": "theyace.org",
+        "sourceField": "corpEmail",
+        "orgId": "ORG-GB-0108",
+        "company": "Young Ambassadors for Cultural Exchange (YACE)",
+        "country": "ABD / Almanya / İngiltere",
+        "segment": "Europe & UK",
+        "targetPriority": "International Priority",
+        "eventStage": "YAPACAK",
+        "primaryVenueId": "VNU-IST-CTY",
+        "score": 100,
+        "ctSourcesUsed": [
+          "certspotter",
+          "hackertarget"
+        ],
+        "ctSourceStatus": {
+          "crt.sh": "HTTP Error 429: Too Many Requests",
+          "certspotter": "ok (15 issuances)",
+          "hackertarget": "ok (6 hosts)"
+        },
+        "totalSubdomainsDiscovered": 6,
+        "eventSubdomainHitsCount": 0,
+        "eventSubdomainHits": [],
+        "sampleAllSubdomains": [
+          "dashboard.theyace.org",
+          "email.mail.theyace.org",
+          "go.theyace.org",
+          "pay.theyace.org",
+          "theyace.org",
+          "www.theyace.org"
+        ],
+        "rdap": {
+          "ok": true,
+          "ldhName": "theyace.org",
+          "registered": "2026-10-05T21:46:48.343Z",
+          "expiration": "2029-10-05T21:46:48.343Z",
+          "lastChanged": "2026-11-22T18:54:22.211Z",
+          "registrar": "Cloudflare, Inc.",
+          "status": [
+            "client transfer prohibited"
+          ]
+        }
+      },
+      {
+        "domain": "shirin.az",
+        "sourceField": "corpEmail",
+        "orgId": "ORG-AZ-0071",
+        "company": "«CHOCO-ARS» LLC / Shirin (WorldFood 2026 Azerbaijan)",
+        "country": "Azerbaycan",
+        "segment": "Global & APAC",
+        "targetPriority": "International Priority",
+        "eventStage": "YAPACAK",
+        "primaryVenueId": "VNU-PUL-IST",
+        "score": 100,
+        "ctSourcesUsed": [
+          "hackertarget"
+        ],
+        "ctSourceStatus": {
+          "crt.sh": "HTTP Error 429: Too Many Requests",
+          "certspotter": "HTTP Error 429: Too Many Requests",
+          "hackertarget": "ok (6 hosts)"
+        },
+        "totalSubdomainsDiscovered": 6,
+        "eventSubdomainHitsCount": 0,
+        "eventSubdomainHits": [],
+        "sampleAllSubdomains": [
+          "cpanel.shirin.az",
+          "cpcalendars.shirin.az",
+          "cpcontacts.shirin.az",
+          "webdisk.shirin.az",
+          "webmail.shirin.az",
+          "www.shirin.az"
+        ],
+        "rdap": {
+          "ok": false,
+          "error": "HTTP Error 404: Not Found"
+        }
+      },
+      {
+        "domain": "globalsummitplatform.org",
+        "sourceField": "corpEmail",
+        "orgId": "ORG-MY-0107",
+        "company": "Global Summit Council (GS Council)",
+        "country": "Malezya / Hindistan",
+        "segment": "Global & APAC",
+        "targetPriority": "International Priority",
+        "eventStage": "YAPACAK",
+        "primaryVenueId": "VNU-IST-CTY",
+        "score": 100,
+        "ctSourcesUsed": [
+          "hackertarget"
+        ],
+        "ctSourceStatus": {
+          "crt.sh": "HTTP Error 429: Too Many Requests",
+          "certspotter": "HTTP Error 429: Too Many Requests",
+          "hackertarget": "ok (4 hosts)"
+        },
+        "totalSubdomainsDiscovered": 4,
+        "eventSubdomainHitsCount": 0,
+        "eventSubdomainHits": [],
+        "sampleAllSubdomains": [
+          "globalsummitplatform.org",
+          "r.em.globalsummitplatform.org",
+          "staging.globalsummitplatform.org",
+          "www.globalsummitplatform.org"
+        ],
+        "rdap": {
+          "ok": true,
+          "ldhName": "globalsummitplatform.org",
+          "registered": "2026-02-26T07:37:12.879Z",
+          "expiration": "2027-02-26T07:37:12.879Z",
+          "lastChanged": "2026-10-14T06:24:24.754Z",
+          "registrar": "GoDaddy.com, LLC",
+          "status": [
+            "client delete prohibited",
+            "client renew prohibited",
+            "client transfer prohibited"
+          ]
+        }
+      },
+      {
+        "domain": "gh4tplus.com",
+        "sourceField": "corpEmail",
+        "orgId": "ORG-GB-0332",
+        "company": "Global Horizon Plus Training Center (GH4T Plus)",
+        "country": "UK / Türkiye",
+        "segment": "Europe & UK",
+        "targetPriority": "International Priority",
+        "eventStage": "YAPACAK",
+        "primaryVenueId": "VNU-IST-CTY",
+        "score": 100,
+        "ctSourcesUsed": [
+          "certspotter",
+          "hackertarget"
+        ],
+        "ctSourceStatus": {
+          "crt.sh": "HTTP Error 429: Too Many Requests",
+          "certspotter": "ok (2 issuances)",
+          "hackertarget": "ok (2 hosts)"
+        },
+        "totalSubdomainsDiscovered": 3,
+        "eventSubdomainHitsCount": 0,
+        "eventSubdomainHits": [],
+        "sampleAllSubdomains": [
+          "gh4tplus.com",
+          "mail.gh4tplus.com",
+          "www.gh4tplus.com"
+        ],
+        "rdap": {
+          "ok": true,
+          "ldhName": "GH4TPLUS.COM",
+          "registered": "2020-07-29T12:10:19Z",
+          "expiration": "2028-07-29T12:10:19Z",
+          "lastChanged": "2026-11-10T13:33:14Z",
+          "registrar": "Name.com, Inc.",
+          "status": [
+            "client transfer prohibited"
+          ]
+        }
+      },
+      {
+        "domain": "uluslararasielmasodulleri.com",
+        "sourceField": "corpEmail",
+        "orgId": "ORG-GB-0441",
+        "company": "Luna Medya & Ratel Medya (Uluslararası Elmas Ödülleri)",
+        "country": "Türkiye",
+        "segment": "Europe & UK",
+        "targetPriority": "International Priority",
+        "eventStage": "YAPACAK",
+        "primaryVenueId": "VNU-MER-ETL",
+        "score": 100,
+        "ctSourcesUsed": [
+          "hackertarget"
+        ],
+        "ctSourceStatus": {
+          "crt.sh": "HTTP Error 429: Too Many Requests",
+          "certspotter": "HTTP Error 429: Too Many Requests",
+          "hackertarget": "ok (3 hosts)"
+        },
+        "totalSubdomainsDiscovered": 3,
+        "eventSubdomainHitsCount": 0,
+        "eventSubdomainHits": [],
+        "sampleAllSubdomains": [
+          "en.uluslararasielmasodulleri.com",
+          "uluslararasielmasodulleri.com",
+          "www.uluslararasielmasodulleri.com"
+        ],
+        "rdap": {
+          "ok": true,
+          "ldhName": "ULUSLARARASIELMASODULLERI.COM",
+          "registered": "2021-10-31T10:41:48Z",
+          "expiration": "2027-10-31T10:41:48Z",
+          "lastChanged": "2026-11-01T19:46:05Z",
+          "registrar": "Nics Telekomunikasyon A.S.",
+          "status": [
+            "active"
+          ]
+        }
+      },
+      {
+        "domain": "muslimimpactforum.com",
+        "sourceField": "corpEmail",
+        "orgId": "ORG-GB-0183",
+        "company": "Muslim Impact Forum (MIF)",
+        "country": "United Kingdom",
+        "segment": "Diplomatic & Humanitarian",
+        "targetPriority": "International Priority",
+        "eventStage": "YAPACAK",
+        "primaryVenueId": "VNU-IST-CTY",
+        "score": 100,
+        "ctSourcesUsed": [
+          "hackertarget"
+        ],
+        "ctSourceStatus": {
+          "crt.sh": "HTTP Error 429: Too Many Requests",
+          "certspotter": "HTTP Error 429: Too Many Requests",
+          "hackertarget": "ok (3 hosts)"
+        },
+        "totalSubdomainsDiscovered": 3,
+        "eventSubdomainHitsCount": 0,
+        "eventSubdomainHits": [],
+        "sampleAllSubdomains": [
+          "apollo.muslimimpactforum.com",
+          "muslimimpactforum.com",
+          "www.muslimimpactforum.com"
+        ],
+        "rdap": {
+          "ok": true,
+          "ldhName": "MUSLIMIMPACTFORUM.COM",
+          "registered": "2025-04-21T17:20:23Z",
+          "expiration": "2027-04-21T17:20:23Z",
+          "lastChanged": "2026-04-26T14:47:24Z",
+          "registrar": "GoDaddy.com, LLC",
+          "status": [
+            "client delete prohibited",
+            "client renew prohibited",
+            "client transfer prohibited"
+          ]
+        }
+      },
+      {
+        "domain": "disc.com",
+        "sourceField": "corpEmail",
+        "orgId": "ORG-LY-0394",
+        "company": "DISC Professional Training Center (DISC Integrated Solution Company LTD)",
+        "country": "Türkiye / Kuzey Kıbrıs / Libya",
+        "segment": "MENA & Levant",
+        "targetPriority": "Arab & GCC Priority",
+        "eventStage": "YAPACAK",
+        "primaryVenueId": "VNU-IST-CTY",
+        "score": 100,
+        "ctSourcesUsed": [
+          "certspotter",
+          "hackertarget"
+        ],
+        "ctSourceStatus": {
+          "crt.sh": "HTTP Error 429: Too Many Requests",
+          "certspotter": "ok (2 issuances)",
+          "hackertarget": "ok (2 hosts)"
+        },
+        "totalSubdomainsDiscovered": 2,
+        "eventSubdomainHitsCount": 0,
+        "eventSubdomainHits": [],
+        "sampleAllSubdomains": [
+          "docs.disc.com",
+          "www.disc.com"
+        ],
+        "rdap": {
+          "ok": true,
+          "ldhName": "DISC.COM",
+          "registered": "1993-01-29T05:00:00Z",
+          "expiration": "2027-01-30T05:00:00Z",
+          "lastChanged": "2025-01-31T18:47:14Z",
+          "registrar": "GoDaddy.com, LLC",
+          "status": [
+            "client delete prohibited",
+            "client renew prohibited",
+            "client transfer prohibited"
+          ]
+        }
+      },
+      {
+        "domain": "jnrorg.com",
+        "sourceField": "corpEmail",
+        "orgId": "ORG-SA-0026",
+        "company": "JNR Group Fuarcılık (Global Luxury Real Estate Show)",
+        "country": "Türkiye / Körfez Yatırımcı Ağı (Katar, Kuveyt, BAE, Suudi)",
+        "segment": "GCC & Gulf Markets",
+        "targetPriority": "Arab & GCC Priority",
+        "eventStage": "YAPACAK",
+        "primaryVenueId": "VNU-WOW-YSL",
+        "score": 100,
+        "ctSourcesUsed": [
+          "certspotter",
+          "hackertarget"
+        ],
+        "ctSourceStatus": {
+          "crt.sh": "HTTP Error 429: Too Many Requests",
+          "certspotter": "ok (0 issuances)",
+          "hackertarget": "ok (2 hosts)"
+        },
+        "totalSubdomainsDiscovered": 2,
+        "eventSubdomainHitsCount": 0,
+        "eventSubdomainHits": [],
+        "sampleAllSubdomains": [
+          "jnrorg.com",
+          "mail.jnrorg.com"
+        ],
+        "rdap": {
+          "ok": true,
+          "ldhName": "JNRORG.COM",
+          "registered": "2005-08-22T11:18:57Z",
+          "expiration": "2027-08-22T11:18:57Z",
+          "lastChanged": "2026-08-19T12:17:03Z",
+          "registrar": "Cizgi Telekomunikasyon A.S.",
+          "status": [
+            "client transfer prohibited"
+          ]
+        }
+      },
+      {
+        "domain": "eventify-organizer.com",
+        "sourceField": "corpEmail",
+        "orgId": "ORG-SA-0040",
+        "company": "Seredo Global (Saudi Real Estate Expo Istanbul)",
+        "country": "Suudi Arabistan (Riyad)",
+        "segment": "GCC & Gulf Markets",
+        "targetPriority": "Arab & GCC Priority",
+        "eventStage": "YAPACAK",
+        "primaryVenueId": "VNU-IST-CTY",
+        "score": 100,
+        "ctSourcesUsed": [
+          "certspotter",
+          "hackertarget"
+        ],
+        "ctSourceStatus": {
+          "crt.sh": "The read operation timed out",
+          "certspotter": "ok (1 issuances)",
+          "hackertarget": "ok (2 hosts)"
+        },
+        "totalSubdomainsDiscovered": 2,
+        "eventSubdomainHitsCount": 0,
+        "eventSubdomainHits": [],
+        "sampleAllSubdomains": [
+          "eventify-organizer.com",
+          "www.eventify-organizer.com"
+        ],
+        "rdap": {
+          "ok": true,
+          "ldhName": "EVENTIFY-ORGANIZER.COM",
+          "registered": "2024-11-13T21:36:18Z",
+          "expiration": "2027-11-13T21:36:18Z",
+          "lastChanged": "2026-10-12T06:52:52Z",
+          "registrar": "HOSTINGER operations, UAB",
+          "status": [
+            "client transfer prohibited"
+          ]
+        }
+      },
+      {
+        "domain": "kawanfood.com",
+        "sourceField": "corpEmail",
+        "orgId": "ORG-MY-0207",
+        "company": "Kawan Food Manufacturing Sdn Bhd",
+        "country": "Malaysia",
+        "segment": "Global & APAC",
+        "targetPriority": "International Priority",
+        "eventStage": "YAPACAK",
+        "primaryVenueId": "VNU-PUL-IST",
+        "score": 100,
+        "ctSourcesUsed": [
+          "hackertarget"
+        ],
+        "ctSourceStatus": {
+          "crt.sh": "HTTP Error 429: Too Many Requests",
+          "certspotter": "HTTP Error 429: Too Many Requests",
+          "hackertarget": "ok (2 hosts)"
+        },
+        "totalSubdomainsDiscovered": 2,
+        "eventSubdomainHitsCount": 0,
+        "eventSubdomainHits": [],
+        "sampleAllSubdomains": [
+          "kawanfood.com",
+          "www.kawanfood.com"
+        ],
+        "rdap": {
+          "ok": false,
+          "error": "HTTP Error 429: Too Many Requests"
+        }
+      },
+      {
+        "domain": "mercury-training.com",
+        "sourceField": "corpEmail",
+        "orgId": "ORG-AE-0328",
+        "company": "Mercury Training Center (مركز ميركوري للتدريب والاستشارات)",
+        "country": "UAE / Türkiye / Jordan",
+        "segment": "GCC & Gulf Markets",
+        "targetPriority": "Arab & GCC Priority",
+        "eventStage": "YAPACAK",
+        "primaryVenueId": "VNU-IST-CTY",
+        "score": 100,
+        "ctSourcesUsed": [
+          "crt.sh"
+        ],
+        "ctSourceStatus": {
+          "crt.sh": "ok (57 certs)"
+        },
+        "totalSubdomainsDiscovered": 1,
+        "eventSubdomainHitsCount": 0,
+        "eventSubdomainHits": [],
+        "sampleAllSubdomains": [
+          "mercury-training.com"
+        ],
+        "rdap": {
+          "ok": true,
+          "ldhName": "MERCURY-TRAINING.COM",
+          "registered": "2017-12-15T11:38:04Z",
+          "expiration": "2027-12-15T11:38:04Z",
+          "lastChanged": "2026-10-16T05:18:46Z",
+          "registrar": "Spaceship, Inc.",
+          "status": [
+            "client transfer prohibited"
+          ]
+        }
+      },
+      {
+        "domain": "euromatech.ae",
+        "sourceField": "corpEmail",
+        "orgId": "ORG-SA-0455",
+        "company": "EuroMaTech Training & Consultancy",
+        "country": "United Arab Emirates / Saudi Arabia",
+        "segment": "GCC & Gulf Markets",
+        "targetPriority": "Arab & GCC Priority",
+        "eventStage": "YAPACAK",
+        "primaryVenueId": "VNU-HIL-BOM",
+        "score": 100,
+        "ctSourcesUsed": [
+          "crt.sh",
+          "certspotter",
+          "hackertarget"
+        ],
+        "ctSourceStatus": {
+          "crt.sh": "ok (0 certs)",
+          "certspotter": "ok (0 issuances)",
+          "hackertarget": "ok (1 hosts)"
+        },
+        "totalSubdomainsDiscovered": 1,
+        "eventSubdomainHitsCount": 0,
+        "eventSubdomainHits": [],
+        "sampleAllSubdomains": [
+          "www.euromatech.ae"
+        ],
+        "rdap": {
+          "ok": false,
+          "error": "HTTP Error 404: Not Found"
+        }
+      },
+      {
+        "domain": "invitexpo.com",
+        "sourceField": "corpEmail",
+        "orgId": "ORG-TR-0042",
+        "company": "Invitexpo (العرب في معارض إسطنبول)",
+        "country": "Arap Pazarı / İstanbul",
+        "segment": "Europe & UK",
+        "targetPriority": "International Priority",
+        "eventStage": "YAPACAK",
+        "primaryVenueId": "VNU-PUL-IST",
+        "score": 100,
+        "ctSourcesUsed": [],
+        "ctSourceStatus": {
+          "crt.sh": "HTTP Error 429: Too Many Requests",
+          "certspotter": "HTTP Error 429: Too Many Requests",
+          "hackertarget": "API count exceeded - Increase Quota with Membership"
+        },
+        "totalSubdomainsDiscovered": 0,
+        "eventSubdomainHitsCount": 0,
+        "eventSubdomainHits": [],
+        "sampleAllSubdomains": [],
+        "rdap": {
+          "ok": true,
+          "ldhName": "INVITEXPO.COM",
+          "registered": "2022-02-14T09:42:52Z",
+          "expiration": "2027-02-14T09:42:52Z",
+          "lastChanged": "2025-12-25T08:47:52Z",
+          "registrar": "IHS Telekom, Inc.",
+          "status": [
+            "active"
+          ]
+        }
+      }
+    ]
+  },
+  "referenceJsProposals": {
+    "GITHUB_TOOLS_ADDITIONS": [
+      {
+        "repo": "santosomar/certspy",
+        "lang": "Python CLI",
+        "role": "crt.sh CT Log Subdomain Miner",
+        "desc": "crt.sh Certificate Transparency JSON loglarını sorgulayarak organizatörlerin events., summit. ve congress. alt alan adlarını çıkarır.",
+        "url": "https://github.com/santosomar/certspy",
+        "category": "Subdomain & CT Intelligence"
+      },
+      {
+        "repo": "alexbieber/subenum",
+        "lang": "Python Async",
+        "role": "Multi-Source Passive Subdomain Enumerator",
+        "desc": "crt.sh, CertSpotter, HackerTarget ve URLScan pasif DNS kaynaklarını birleştirerek etkinlik mikro-sitelerini tespit eder.",
+        "url": "https://github.com/alexbieber/subenum",
+        "category": "Subdomain & CT Intelligence"
+      },
+      {
+        "repo": "meeb/whoisit",
+        "lang": "Python RDAP",
+        "role": "Keyless RDAP Domain Registration Client",
+        "desc": "Legacy WHOIS yerine modern JSON tabanlı RDAP (rdap.org + IANA bootstrap) ile organizatör domain yaşını ve kayıtçı durumunu doğrular.",
+        "url": "https://github.com/meeb/whoisit",
+        "category": "Domain Registration & WHOIS"
+      },
+      {
+        "repo": "scrapinghub/extruct",
+        "lang": "Python Metadata",
+        "role": "Schema.org/Event JSON-LD Extractor",
+        "desc": "Otel ve konferans sayfalarındaki gömülü application/ld+json Schema.org/Event (tarih, mekan, organizatör) bloklarını otomatik ayıklar.",
+        "url": "https://github.com/scrapinghub/extruct",
+        "category": "Event Discovery & Calendars"
+      },
+      {
+        "repo": "allenporter/ical",
+        "lang": "Python RFC 5545",
+        "role": "Async iCal / ICS Conference Feed Parser",
+        "desc": "Kurumsal konferans ve otel etkinlik takvimlerindeki tekrarlayan .ics (VEVENT) yayınlarını asenkron olarak okuyup JSON'a çevirir.",
+        "url": "https://github.com/allenporter/ical",
+        "category": "Event Discovery & Calendars"
+      },
+      {
+        "repo": "datalab-to/surya",
+        "lang": "Python OCR",
+        "role": "Multilingual Arabic/TR/EN Flyer OCR",
+        "desc": "Arapça dahil 90+ dilde etkinlik afişi, PDF broşür ve tablo düzenini yüksek doğrulukla metne ve satır koordinatlarına dönüştürür.",
+        "url": "https://github.com/datalab-to/surya",
+        "category": "Arabic & Multilingual OCR"
+      },
+      {
+        "repo": "PaddlePaddle/PaddleOCR",
+        "lang": "Python OCR",
+        "role": "Arabic Poster Text & Contact Extractor",
+        "desc": "arabic_PP-OCRv3 modeliyle Instagram/Telegram Arapça konferans görsellerindeki WhatsApp ve telefon numaralarını yakalar.",
+        "url": "https://github.com/PaddlePaddle/PaddleOCR",
+        "category": "Arabic & Multilingual OCR"
+      },
+      {
+        "repo": "pjryan126/opyncorporates",
+        "lang": "Python API",
+        "role": "OpenCorporates Registry Wrapper",
+        "desc": "140+ ülkedeki şirket sicil ve kuruluş kayıtlarını OpenCorporates REST API üzerinden arayıp doğrular.",
+        "url": "https://github.com/pjryan126/opyncorporates",
+        "category": "Corporate Registry & Entity Check"
+      },
+      {
+        "repo": "ardazeybek-dev/efatura",
+        "lang": "Python UBL-TR",
+        "role": "Turkish MERSIS / VKN / Sicil Parser",
+        "desc": "Türkiye UBL-TR kurumsal belgelerinden MERSIS numarası, VKN ve Ticaret Sicil alanlarını yapılandırılmış JSON'a ayrıştırır.",
+        "url": "https://github.com/ardazeybek-dev/efatura",
+        "category": "Turkish Registry & Compliance"
+      },
+      {
+        "repo": "SuLab/WikidataIntegrator",
+        "lang": "Python SPARQL",
+        "role": "Wikidata SPARQL Organization & Venue Graph",
+        "desc": "Wikidata SPARQL uç noktası üzerinden uluslararası dernek, kongre ve lüks otel varlık kimliklerini eşler.",
+        "url": "https://github.com/SuLab/WikidataIntegrator",
+        "category": "Knowledge Graph & Venues"
+      },
+      {
+        "repo": "geopy/geopy",
+        "lang": "Python Geocoder",
+        "role": "OSM Nominatim Corridor Geocoder",
+        "desc": "Keyless OpenStreetMap Nominatim servisiyle yeni keşfedilen İstanbul 5★ otel ve organizatör merkez adreslerini koordinatlar.",
+        "url": "https://github.com/geopy/geopy",
+        "category": "Cartography & OSM Geo"
+      },
+      {
+        "repo": "mistaht33/whatsapp-chat-url-extractor",
+        "lang": "Python OSINT",
+        "role": "WhatsApp & Registration Link Extractor",
+        "desc": "Dışa aktarılan WhatsApp duyuru ve grup metinlerinden wa.me, kayıt formu ve organizatör linklerini toplu ayıklar.",
+        "url": "https://github.com/mistaht33/whatsapp-chat-url-extractor",
+        "category": "WhatsApp & Social Extraction"
+      }
+    ],
+    "API_STACK_ADDITIONS": [
+      {
+        "tag": "Certificate Transparency",
+        "title": "Keyless crt.sh + CertSpotter CT Scanner",
+        "desc": "Organizatör domainlerinin SSL sertifika kayıtlarından events., summit., conference. ve congress. mikro-sitelerini API anahtarsız tespit eder."
+      },
+      {
+        "tag": "Domain Registration",
+        "title": "RDAP JSON Protocol (rdap.org)",
+        "desc": "WHOIS'in modern JSON halefi olan RDAP üzerinden organizatör domainlerinin kayıt tarihi, bitiş tarihi ve DNS durumunu doğrular."
+      },
+      {
+        "tag": "Knowledge Graph",
+        "title": "Wikidata SPARQL Endpoint (query.wikidata.org)",
+        "desc": "Küresel dernekler, uluslararası kongre serileri ve İstanbul 5★ oteller için açık SPARQL varlık doğrulaması sağlar."
+      }
+    ]
+  }
+}

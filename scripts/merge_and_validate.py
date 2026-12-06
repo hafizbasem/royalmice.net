@@ -42,7 +42,7 @@ SPECIFIC_VENUE_KEYWORDS = (
     "jw ", "zorlu", "tersane", "rixos", "mövenpick", "movenpick", "lazzoni", "akm",
     "taşkışla", "taskisla", "ifc", "financial center", "bomonti", "icec", "cnr",
     "yenikapı", "yenikapi", "tekno", "üniversite", "university", "palace", "kongre",
-    "st. regis", "st regis", "ritz-carlton", "ritz carlton", "grand hyatt", "tarabya", "pera palace", "soho house", "mall of istanbul", "address istanbul",
+    "st. regis", "st regis", "ritz-carlton", "ritz carlton", "grand hyatt", "tarabya", "pera palace", "soho house", "mall of istanbul", "address istanbul", "doubletree", "mercure", "fişekhane", "fisekhane", "ng enjoy",
     "expo center", "fuar merkezi", "case", "cultural center", "kültür merkezi"
 )
 

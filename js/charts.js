@@ -170,6 +170,8 @@ window.ROYAL_CHARTS = (() => {
     const fairground = leads.filter((l) => l.isFairgroundMegaExpo).length;
     const arab = leads.filter((l) => l.targetPriority === 'Arab & GCC Priority').length;
     const intl = leads.filter((l) => l.targetPriority === 'International Priority').length;
+    const vet5y = leads.filter((l) => l.recurrenceTier === '5Y Annual Veteran (3+ Yrs)').length;
+    const rep2y = leads.filter((l) => l.recurrenceTier === 'Multi-Year Repeat (2+ Yrs)').length;
 
     el.innerHTML = `
       <div class="analytics-mix-group">
@@ -178,6 +180,12 @@ window.ROYAL_CHARTS = (() => {
         </button>
         <button type="button" class="mix-pill inc" data-mix-f="targetPriority" data-mix-v="International Priority">
           <span>International</span><strong>${intl} (%${Math.round(intl * 100 / total)})</strong>
+        </button>
+        <button type="button" class="mix-pill inc" data-mix-f="recurrenceTier" data-mix-v="5Y Annual Veteran (3+ Yrs)" title="Click to filter proven 3–5Y recurring accounts">
+          <span>5Y Veterans</span><strong>${vet5y}</strong>
+        </button>
+        <button type="button" class="mix-pill" data-mix-f="recurrenceTier" data-mix-v="Multi-Year Repeat (2+ Yrs)">
+          <span>2Y+ Repeat</span><strong>${rep2y}</strong>
         </button>
         <button type="button" class="mix-pill" data-mix-f="venueFormat" data-mix-v="5★ Hotel & Ballroom Events">
           <span>5★ Ballroom</span><strong>${hotelBallroom}</strong>
