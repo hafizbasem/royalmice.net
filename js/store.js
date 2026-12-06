@@ -288,10 +288,19 @@ window.ROYAL_STORE = (() => {
           : '<span class="badge badge-warn">Missing Address</span>'
       },
       {
-        id: 'pastVenue', label: 'Past Venue (Nerede Yaptı)', sortKey: 'pastVenue', defaultWidth: 205, group: 'Venues & Location',
-        render: (l) => isVagueVenue(l.pastVenue)
-          ? `<span class="cell-sub" style="color:#9A7414;">${esc(l.pastVenue || 'City Only — Confirm Hotel')}</span>`
-          : `<span class="cell-title clamp-2">${esc(l.pastVenue)}</span>`
+        id: 'pastVenue', label: 'Nerede Yaptı (Mekân · Yer · Adres · Tarih · Konu)', sortKey: 'pastVenue', defaultWidth: 300, group: 'Venues & Location',
+        render: (l) => {
+          const pvVenue = l.pastActivityVenue || l.pastVenue || 'İstanbul 5★ Otel / Mekân';
+          const pvLoc = l.pastActivityLocation || '';
+          const pvAddr = l.pastActivityAddress || '';
+          const pvDate = l.pastActivityDate || '';
+          const pvTopic = l.pastActivityTopic || l.eventTitle || '';
+          return `
+            <span class="cell-title clamp-2" title="${esc(pvVenue)}">${esc(pvVenue)}</span>
+            ${(pvLoc || pvAddr) ? `<span class="cell-sub clamp-2" style="color:var(--ink-secondary);margin-top:2px;"><b>Yer/Adres:</b> ${esc([pvLoc, pvAddr].filter(Boolean).join(' — '))}</span>` : ''}
+            <span class="cell-sub clamp-2" style="color:var(--sapphire);margin-top:2px;"><b>${esc(pvDate || 'Tarih')}</b> · ${esc(pvTopic)}</span>
+          `;
+        }
       },
       {
         id: 'targetVenue', label: 'Target Venue (✎ DblClick)', sortKey: 'targetVenue', defaultWidth: 225, editable: 'targetVenue', group: 'Venues & Location',
@@ -388,7 +397,7 @@ window.ROYAL_STORE = (() => {
       'Org ID', 'Event ID', 'Primary Venue ID', 'Target Priority', 'Venue Format',
       'Stage', 'MICE Pillar', 'MICE Category', 'Lead Score', 'Readiness %', 'Segment', 'Organization', 'Origin Country', 'Language',
       'PAX Tier', 'Room Setup', 'Budget Tier', 'Lead Time', 'RFP Scope',
-      'HQ Address', 'Past Venue', 'Target Venue', 'Event Title', 'Event Dates', 'Frequency', 'Why Istanbul',
+      'HQ Address', 'Past Venue', 'Past Location', 'Past Address', 'Past Activity Date', 'Past Activity Topic', 'Target Venue', 'Event Title', 'Event Dates', 'Frequency', 'Why Istanbul',
       'Decision Maker', 'Role', 'Corporate Email', 'Direct Email', 'WhatsApp', 'Office Phone',
       'Instagram', 'TikTok', 'Facebook', 'LinkedIn', 'YouTube', 'X', 'Estimated Scale', 'Production Brief', 'Sources', 'PCO Group', 'Pipeline Stage', '5Y Track Record', 'Potential Reason', 'Pitch TR', 'Pitch AR', 'Notes'
     ];
@@ -397,7 +406,7 @@ window.ROYAL_STORE = (() => {
       l.orgId || l.id, l.eventId || '', l.primaryVenueId || '', l.targetPriority || '', l.venueFormat || '',
       normalizeStage(l), l.micePillar || '', l.miceCategory || '', l.score, getCompleteness(l).pct, l.segment, l.company, l.country, l.language,
       l.paxTier || '', l.roomSetup || '', l.budgetTier || '', l.leadTime || '', (l.rfpScope || []).join(' | '),
-      l.hqAddress || '', l.pastVenue || l.venue || '', l.targetVenue || '', l.eventTitle, l.eventDate, l.frequency,
+      l.hqAddress || '', l.pastActivityVenue || l.pastVenue || l.venue || '', l.pastActivityLocation || '', l.pastActivityAddress || '', l.pastActivityDate || '', l.pastActivityTopic || '', l.targetVenue || '', l.eventTitle, l.eventDate, l.frequency,
       l.whyTurkey || inferWhyTurkey(l), l.contactName, l.contactTitle, l.corpEmail || l.email || '', l.personalEmail || '',
       l.whatsapp || '', l.altPhone || '', l.instagram || '', l.tiktok || '', l.facebook || '', l.linkedin || '',
       l.youtube || '', l.xAccount || '', l.estimatedScale || '', l.productionNeed || '',
@@ -428,7 +437,7 @@ window.ROYAL_STORE = (() => {
       completeness: ['Readiness %', (l) => getCompleteness(l).pct],
       country: ['Country', (l) => `${l.country} (${l.language})`],
       hqAddress: ['HQ Address', (l) => l.hqAddress || ''],
-      pastVenue: ['Past Venue', (l) => l.pastVenue || ''],
+      pastVenue: ['Nerede Yaptı (Mekân | Yer | Adres | Tarih | Konu)', (l) => [l.pastActivityVenue || l.pastVenue || '', l.pastActivityLocation || '', l.pastActivityAddress || '', l.pastActivityDate || '', l.pastActivityTopic || ''].filter(Boolean).join(' | ')],
       targetVenue: ['Target Venue', (l) => l.targetVenue || ''],
       eventDate: ['Event & Date', (l) => `${l.eventTitle || ''} (${l.eventDate || ''})`],
       trackRecord5Y: ['5Y Track Record & Potential', (l) => `${l.yearlyHistory || ''} | ${l.potentialReason || ''}`.trim()],

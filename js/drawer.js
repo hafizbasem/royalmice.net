@@ -132,8 +132,14 @@ window.ROYAL_DRAWER = (() => {
         </div>
         <div class="drawer-venue-compare">
           <div class="venue-box">
-            <span>PAST VENUE (NEREDE YAPTI?)</span>
-            <strong>${S.esc(lead.pastVenue || lead.venue || 'Belirtilmemiş')}</strong>
+            <span>NEREDE YAPTI? (MEKÂN · YER · ADRES · TARİH · KONU)</span>
+            <strong>${S.esc(lead.pastActivityVenue || lead.pastVenue || lead.venue || 'Belirtilmemiş')}</strong>
+            <div style="margin-top:6px;display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--ink-secondary);line-height:1.35;">
+              <div><b style="color:var(--ink);">Yer:</b> ${S.esc(lead.pastActivityLocation || 'İstanbul, Türkiye')}</div>
+              <div><b style="color:var(--ink);">Adres:</b> ${S.esc(lead.pastActivityAddress || lead.hqAddress || 'İstanbul Kongre & Otel Hattı')}</div>
+              <div><b style="color:var(--ink);">Tarih:</b> ${S.esc(lead.pastActivityDate || lead.eventDate || '2022–2026')}</div>
+              <div><b style="color:var(--ink);">Konu:</b> ${S.esc(lead.pastActivityTopic || lead.eventTitle || lead.miceCategory || '-')}</div>
+            </div>
           </div>
           <div class="venue-box target">
             <span>TARGET VENUE (HEDEF OTEL)</span>

@@ -337,7 +337,8 @@ window.ROYAL_QUERY = (() => {
           lead.hqAddress, lead.pastVenue, lead.targetVenue, lead.venue, lead.eventTitle, lead.eventDate,
           lead.contactName, lead.contactTitle, lead.corpEmail, lead.email, lead.personalEmail,
           lead.whatsapp, lead.instagram, lead.tiktok, lead.facebook, lead.linkedin,
-          lead.pcoGroup, lead.hookTr, lead.hookAr, lead.yearlyHistory, lead.potentialReason, lead.recurrenceTier
+          lead.pcoGroup, lead.hookTr, lead.hookAr, lead.yearlyHistory, lead.potentialReason, lead.recurrenceTier,
+          lead.turkeyProofTier, lead.pastActivityVenue, lead.pastActivityLocation, lead.pastActivityAddress, lead.pastActivityDate, lead.pastActivityTopic
         ].join(' ').toLowerCase();
         for (const term of plainTerms) {
           if (!hay.includes(term)) return false;

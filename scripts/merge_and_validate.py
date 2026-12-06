@@ -1045,6 +1045,107 @@ def main():
             r["turkeyProofTier"] = "Confirmed 2026–2027 Türkiye"
         else:
             r["turkeyProofTier"] = "Active Türkiye Presence"
+
+        # Structured 5-part "Nerede Yaptı" record: Mekan İsmi, Yeri, Adresi, Tarihi, Konusu
+        tr_sub_hints = [
+            (["istanbul university", "i̇stanbul üniversitesi", "beyazıt"], "İstanbul Üniversitesi Kongre / Kampüs", "Fatih / Beyazıt, İstanbul", "Beyazıt Meydanı, 34452 Fatih, İstanbul"),
+            (["ng enjoy", "sapanca"], "NG Enjoy Sapanca & Wellness Convention", "Sapanca, Sakarya", "Rüstempaşa Mah. İpekyolu Cad. No:116, Sapanca, Sakarya"),
+            (["belek", "antalya", "kaya palazzo", "regnum", "titanic mardan", "sueno", "calista"], "Antalya Belek 5★ Resort & Congress Center", "Belek / Serik, Antalya", "Belek Turizm Merkezi, Serik, Antalya"),
+            (["ankara", "congrestium", "ato ", "bilkent"], "Ankara 5★ Congress / Business Venues", "Çankaya / Söğütözü, Ankara", "Söğütözü Cad. No:1/A, Çankaya, Ankara"),
+            (["izmir", "i̇zmir", "fuar izmir", "swisshotel izmir"], "İzmir Kongre ve Otel Mekânları", "Konak / Gaziemir, İzmir", "Cumhuriyet Blv. / Gaziemir, İzmir"),
+            (["feriye"], "Feriye Palace Bosphorus", "Ortaköy / Beşiktaş, İstanbul", "Çırağan Cad. No:44, Ortaköy, Beşiktaş, İstanbul"),
+            (["esma sultan"], "Esma Sultan Yalısı", "Ortaköy / Beşiktaş, İstanbul", "Yalı Boyu Cad. Ortaçeşme Meydanı, Ortaköy, Beşiktaş, İstanbul"),
+            (["sait halim"], "Sait Halim Paşa Yalısı", "Yeniköy / Sarıyer, İstanbul", "Köybaşı Cad. No:83, Yeniköy, Sarıyer, İstanbul"),
+            (["zorlu psm"], "Zorlu PSM & Raffles Precinct", "Beşiktaş / Zorlu, İstanbul", "Levazım Mah. Koru Sok. No:2, Beşiktaş, İstanbul"),
+            (["uniq istanbul", "unıq"], "UNIQ İstanbul Hall", "Maslak / Sarıyer, İstanbul", "Huzur Mah. Maslak Ayazağa Cad. No:4, Sarıyer, İstanbul"),
+            (["fişekhane", "fisekhane"], "Fişekhane Historic Gallery & Event Hall", "Kazlıçeşme / Zeytinburnu, İstanbul", "Kazlıçeşme Mah. Kennedy Cad. No:52, Zeytinburnu, İstanbul"),
+            (["mio giardino", "kemerburgaz"], "Mio Giardino & Kemerburgaz Event Estates", "Kemerburgaz / Eyüpsultan, İstanbul", "Kemerburgaz Yolu, Kemerburgaz, Eyüpsultan, İstanbul"),
+            (["borsa istanbul", "borsa i̇stanbul"], "Borsa İstanbul Conference & Bell Ceremony Hall", "İstinye / Sarıyer, İstanbul", "Reşitpaşa Mah. Borsa İstanbul Cad. No:4, Sarıyer, İstanbul"),
+            (["ramada plaza"], "Ramada Plaza Istanbul City Center", "Pangaltı / Şişli, İstanbul", "Halaskargazi Cad. No:63, Şişli, İstanbul"),
+            (["doubletree", "piyalepaşa"], "DoubleTree by Hilton Istanbul - Piyalepaşa", "Piyalepaşa / Beyoğlu, İstanbul", "Kaptanpaşa Mah. Piyalepaşa Blv. No:5, Beyoğlu, İstanbul"),
+            (["kadir has"], "Kadir Has Üniversitesi / Cibali Kampüsü", "Cibali / Fatih, İstanbul", "Cibali Mah. Kadir Has Cad., Fatih, İstanbul"),
+            (["sabancı", "the seed", "sakıp sabancı"], "The Seed / Sakıp Sabancı Museum", "Emirgan / Sarıyer, İstanbul", "Sakıp Sabancı Cad. No:42, Emirgan, Sarıyer, İstanbul"),
+            (["itü", "i̇tü", "süleyman demirel"], "İTÜ Ayazağa / Süleyman Demirel Kültür Merkezi", "Maslak / Sarıyer, İstanbul", "İTÜ Ayazağa Kampüsü, Maslak, Sarıyer, İstanbul"),
+            (["boğaziçi üniversitesi", "bogazici university", "albert long"], "Boğaziçi Üniversitesi Albert Long Hall", "Bebek / Beşiktaş, İstanbul", "Bebek, 34342 Beşiktaş, İstanbul"),
+        ]
+        v_map = {vv["venueId"]: vv for vv in VENUE_CATALOG}
+        raw_hist_src = "" if str(r.get("yearlyHistory") or "").startswith("Documented Editions") else str(r.get("yearlyHistory") or "")
+        pv_and_hist_txt = f"{r.get('pastVenue') or ''} {raw_hist_src}"
+        matched_past_vids = [vid for vid in _match_venue_ids_in_text(pv_and_hist_txt) if vid != "VNU-IST-CTY"]
+        if not matched_past_vids and r.get("primaryVenueId") and r.get("primaryVenueId") != "VNU-IST-CTY":
+            if has_past_tr_hist or c_hq_tr:
+                matched_past_vids = [r["primaryVenueId"]]
+
+        tr_seg_txt = _norm_tr(pv_and_hist_txt)
+        p_venue, p_loc, p_addr = "", "", ""
+        # Prefer concrete named hotel matches (excl. generic IFC academic fallback) first; check tr_sub_hints before generic IFC fallback
+        if matched_past_vids and matched_past_vids[0] in v_map and matched_past_vids[0] != "VNU-IFC-FIN":
+            vv = v_map[matched_past_vids[0]]
+            raw_pv_clean = str(r.get("pastVenue") or "").strip()
+            p_venue = raw_pv_clean if (raw_pv_clean and not is_vague_venue(raw_pv_clean) and any(k in _norm_tr(raw_pv_clean) for k in ("istanbul", "türkiye", "turkiye", "çırağan", "swiss", "hilton", "four seasons", "mandarin", "raffles", "ritz", "peninsula", "wyndham", "pullman", "cevahir", "wow", "tüyap", "ifm", "haliç", "lütfi", "ter", "conrad", "divan", "marriott", "crowne"))) else vv["name"]
+            p_loc = f"{vv['district']}, İstanbul"
+            p_addr = vv["address"]
+        else:
+            for keys, v_title, v_loc, v_addr in tr_sub_hints:
+                if any(k in tr_seg_txt for k in keys):
+                    p_venue = str(r.get("pastVenue") or v_title).strip()
+                    p_loc = v_loc
+                    p_addr = v_addr
+                    break
+
+        if not p_venue and matched_past_vids and matched_past_vids[0] in v_map:
+            vv = v_map[matched_past_vids[0]]
+            p_venue = str(r.get("pastVenue") or vv["name"]).strip()
+            p_loc = f"{vv['district']}, İstanbul"
+            p_addr = vv["address"]
+        if not p_venue:
+            raw_pv_clean = str(r.get("pastVenue") or "").strip()
+            if raw_pv_clean and not is_vague_venue(raw_pv_clean):
+                p_venue = raw_pv_clean
+            elif c_hq_tr:
+                p_venue = f"{r.get('company')} — İstanbul Kurumsal & Otel Programları"
+            else:
+                p_venue = str(r.get("targetVenue") or "İstanbul 5★ Kongre Otelleri")
+        if not p_loc:
+            if r.get("mapCluster") and r.get("mapCluster") != "İstanbul Merkez / Kongre Vadisi":
+                p_loc = f"{r['mapCluster']}, İstanbul"
+            elif c_hq_tr and r.get("hqAddress"):
+                p_loc = ", ".join(str(r["hqAddress"]).split(",")[-2:]).strip() or "İstanbul, Türkiye"
+            else:
+                p_loc = "Kongre Vadisi / Beşiktaş · İstanbul"
+        if not p_addr:
+            hq_s = str(r.get("hqAddress") or "").strip()
+            if c_hq_tr and len(hq_s) >= 12:
+                p_addr = hq_s
+            else:
+                p_addr = v_map.get(r.get("primaryVenueId"), {}).get("address") or "Harbiye / Beşiktaş Kongre Hattı, İstanbul, Türkiye"
+
+        # Extract latest Türkiye activity date & topic from yearlyHistory (prioritizing most recent year)
+        segs = [s.strip() for s in re.split(r"\s*[|;]\s*", raw_hist_src) if s.strip()]
+        tr_segs = [s for s in segs if any(tok in s.lower() for tok in tr_proof_tokens)]
+        pool_segs = tr_segs if tr_segs else segs
+        def _seg_year(seg):
+            ym = re.search(r"(20\d\d)", seg)
+            return int(ym.group(1)) if ym else 0
+        best_seg = max(pool_segs, key=_seg_year) if pool_segs else ""
+        date_m = re.match(r"^(20\d\d(?:[-–/]\d{1,4})?(?:\s*\([^)]+\))?)\s*:\s*(.+)$", best_seg)
+        if date_m:
+            p_date = date_m.group(1).strip()
+            p_topic = date_m.group(2).strip()
+            md_m = re.match(r"^((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Oca|Şub|Mar|Nis|May|Haz|Tem|Ağu|Eyl|Eki|Kas|Ara)[a-zığüşöç]*\s+\d{1,2}(?:[–-]\d{1,2})?)\s*[,:-]?\s*\((.+)\)$", p_topic, re.I)
+            if md_m:
+                p_date = f"{md_m.group(1)} {p_date}"
+                p_topic = md_m.group(2).strip()
+        else:
+            p_date = str(r.get("eventDate") or (", ".join(yrs_found) if yrs_found else "2022–2026"))
+            p_topic = best_seg or str(r.get("eventTitle") or r.get("miceCategory") or "Kurumsal Kongre / Etkinlik")
+        if len(p_topic) > 155:
+            p_topic = p_topic[:152].rstrip() + "..."
+        r["pastActivityVenue"] = p_venue
+        r["pastActivityLocation"] = p_loc
+        r["pastActivityAddress"] = p_addr
+        r["pastActivityDate"] = p_date
+        r["pastActivityTopic"] = p_topic
         if not r.get("yearlyHistory"):
             pv_str = r.get("pastVenue") or r.get("venue") or "Istanbul / Regional Hotels"
             ed_str = r.get("eventDate") or "Annual Series"
@@ -1151,6 +1252,7 @@ def export_normalized_backend(merged: list[dict], venues_out: list[dict]) -> Non
         "leadTime", "bookingWindow", "buyerPersona", "serviceDemand", "venueCorridor",
         "rfpScope", "productionNeed", "estimatedScale", "yearlyHistory", "potentialReason",
         "activeYears", "activeYearsCount", "recurrenceTier", "turkeyProven", "turkeyProofTier",
+        "pastActivityVenue", "pastActivityLocation", "pastActivityAddress", "pastActivityDate", "pastActivityTopic",
         "score", "status", "completeness",
         "mapLat", "mapLng", "mapCluster", "hookTr", "hookAr", "sources", "notes", "followUpDate"
     )
@@ -1257,6 +1359,11 @@ def export_normalized_backend(merged: list[dict], venues_out: list[dict]) -> Non
             activeYearsCount INTEGER,
             turkeyProven INTEGER,
             turkeyProofTier TEXT,
+            pastActivityVenue TEXT,
+            pastActivityLocation TEXT,
+            pastActivityAddress TEXT,
+            pastActivityDate TEXT,
+            pastActivityTopic TEXT,
             yearlyHistory TEXT,
             potentialReason TEXT
         );
@@ -1298,7 +1405,7 @@ def export_normalized_backend(merged: list[dict], venues_out: list[dict]) -> Non
         )
     for e in events_out:
         cur.execute(
-            "INSERT INTO events VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            "INSERT INTO events VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (e["id"], e.get("eventId"), e["orgId"], e.get("primaryVenueId"), e.get("eventStage"),
              e.get("eventTitle"), e.get("eventDate"), e.get("micePillar"), e.get("miceCategory"),
              e.get("venueFormat"), int(bool(e.get("isFairgroundMegaExpo"))), e.get("venueMatchType"),
@@ -1306,6 +1413,8 @@ def export_normalized_backend(merged: list[dict], venues_out: list[dict]) -> Non
              int(e.get("completeness") or 0), e.get("pastVenue"), e.get("targetVenue"),
              e.get("recurrenceTier"), int(e.get("activeYearsCount") or 0),
              int(bool(e.get("turkeyProven"))), e.get("turkeyProofTier") or "",
+             e.get("pastActivityVenue") or "", e.get("pastActivityLocation") or "",
+             e.get("pastActivityAddress") or "", e.get("pastActivityDate") or "", e.get("pastActivityTopic") or "",
              e.get("yearlyHistory") or "", e.get("potentialReason") or "")
         )
         for vid in (e.get("targetVenueIds") or []):
