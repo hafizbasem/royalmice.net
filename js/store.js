@@ -299,7 +299,7 @@ window.ROYAL_STORE = (() => {
           const inner = isVagueVenue(l.targetVenue)
             ? `<span class="badge badge-warn">${esc(l.targetVenue || 'TBD / Venue Sourcing')}</span>`
             : `<span class="cell-sub clamp-2" style="color:var(--ink); font-weight:600;">${esc(l.targetVenue)}</span>`;
-          return `<div class="inline-editable-cell" data-inline-edit="targetVenue" data-lead-id="${esc(l.id)}" title="Double-click to change target hotel (VNU-*)">${inner}</div>`;
+          return `<div class="inline-editable-cell" data-inline-edit="targetVenue" data-lead-id="${esc(l.id)}" title="Double-click to change target hotel">${inner}</div>`;
         }
       },
       { id: 'eventDate', label: 'Event & Dates', sortKey: 'eventDate', defaultWidth: 185, group: 'Venues & Location', render: (l) => `<span class="cell-title clamp-2">${esc(l.eventTitle || '-')}</span><span class="cell-sub mono">${esc(l.eventDate || '-')}</span>` },

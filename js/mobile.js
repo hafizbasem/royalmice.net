@@ -397,7 +397,7 @@ window.ROYAL_MOBILE = (() => {
         </div>
         <select id="mGroupBySelect" style="width:100%;padding:7px 9px;border-radius:8px;border:1px solid var(--hairline-strong);font-size:12px;margin-bottom:8px;">
           <option value="none" ${ast.groupBy === 'none' ? 'selected' : ''}>Group By: None (Flat Cards)</option>
-          <option value="venue" ${ast.groupBy === 'venue' ? 'selected' : ''}>Group By: Hotel / Venue (VNU-*)</option>
+          <option value="venue" ${ast.groupBy === 'venue' ? 'selected' : ''}>Group By: Hotel / Venue</option>
           <option value="stage" ${ast.groupBy === 'stage' ? 'selected' : ''}>Group By: Event Stage</option>
           <option value="country" ${ast.groupBy === 'country' ? 'selected' : ''}>Group By: Country</option>
           <option value="segment" ${ast.groupBy === 'segment' ? 'selected' : ''}>Group By: Segment</option>

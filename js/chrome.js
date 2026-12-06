@@ -5,12 +5,12 @@
    ========================================================================== */
 window.ROYAL_CHROME = (() => {
   const PAGES = [
-    { id: 'crm', href: 'index.html', label: 'Lead Grid & Analytics' },
-    { id: 'calendar', href: 'calendar.html', label: 'Calendar & Markets' },
+    { id: 'crm', href: 'index.html', label: 'Lead Grid' },
+    { id: 'calendar', href: 'calendar.html', label: 'Calendar' },
     { id: 'map', href: 'map.html', label: 'Venue Map' },
-    { id: 'pipeline', href: 'pipeline.html', label: 'Pipeline & Finder' },
-    { id: 'venues', href: 'venues.html', label: '5★ Hotels & Venues' },
-    { id: 'system', href: 'system.html', label: 'Backend DB & APIs' }
+    { id: 'pipeline', href: 'pipeline.html', label: 'Pipeline' },
+    { id: 'venues', href: 'venues.html', label: '5★ Hotels' },
+    { id: 'system', href: 'system.html', label: 'Backend DB' }
   ];
 
   function renderHeader(activePage) {
@@ -25,7 +25,7 @@ window.ROYAL_CHROME = (() => {
           <div class="brand-text">
             <div class="brand-title-row">
               <h1>Royal MICE</h1>
-              <span class="brand-edition">v17 Multi-Page</span>
+              <span class="brand-edition">v17</span>
             </div>
           </div>
         </a>
