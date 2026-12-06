@@ -71,6 +71,10 @@ window.ROYAL_QUERY = (() => {
       label: 'Event Calendar Month',
       getValues: (l) => (Array.isArray(l.eventMonths) && l.eventMonths.length ? l.eventMonths : ['RECURRING'])
     },
+    recurrenceTier: {
+      label: '5Y Recurrence & Potential',
+      getValues: (l) => [l.recurrenceTier || 'Strategic 5★ Hotel Fit']
+    },
     pcoGroup: {
       label: 'PCO / Ecosystem Cluster',
       getValues: (l) => [l.pcoGroup || 'Independent Brand / Organizers']
@@ -113,6 +117,17 @@ window.ROYAL_QUERY = (() => {
       builtin: true,
       ast: {
         groups: [{ id: 'g1', combinator: 'AND', rules: [{ field: 'targetPriority', op: 'IN', values: ['Arab & GCC Priority', 'International Priority'] }] }],
+        globalExcludes: [{ field: 'venueFormat', op: 'NOT_IN', values: ['Fairground Mega-Expo (TÜYAP / İFM)'] }],
+        groupBy: 'none',
+        venueScope: 'any'
+      }
+    },
+    {
+      id: 'rcp-5y-veterans',
+      name: '★ 5-Year Repeat & Multi-Year Hotel Fit',
+      builtin: true,
+      ast: {
+        groups: [{ id: 'g1', combinator: 'AND', rules: [{ field: 'recurrenceTier', op: 'IN', values: ['5Y Annual Veteran (3+ Yrs)', 'Multi-Year Repeat (2+ Yrs)'] }] }],
         globalExcludes: [{ field: 'venueFormat', op: 'NOT_IN', values: ['Fairground Mega-Expo (TÜYAP / İFM)'] }],
         groupBy: 'none',
         venueScope: 'any'
@@ -318,7 +333,7 @@ window.ROYAL_QUERY = (() => {
           lead.hqAddress, lead.pastVenue, lead.targetVenue, lead.venue, lead.eventTitle, lead.eventDate,
           lead.contactName, lead.contactTitle, lead.corpEmail, lead.email, lead.personalEmail,
           lead.whatsapp, lead.instagram, lead.tiktok, lead.facebook, lead.linkedin,
-          lead.pcoGroup, lead.hookTr, lead.hookAr
+          lead.pcoGroup, lead.hookTr, lead.hookAr, lead.yearlyHistory, lead.potentialReason, lead.recurrenceTier
         ].join(' ').toLowerCase();
         for (const term of plainTerms) {
           if (!hay.includes(term)) return false;

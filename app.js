@@ -34,7 +34,7 @@
 
   const COLUMN_PRESETS = {
     all: COLUMNS.map((c) => c.id),
-    planner_rfp: ['select', 'num', 'eventStage', 'company', 'venueFormat', 'miceCategory', 'paxSetup', 'rfpScope', 'score', 'hqAddress', 'pastVenue', 'targetVenue', 'eventDate', 'corpEmail', 'whatsapp', 'sources', 'status', 'followUpDate', 'hook'],
+    planner_rfp: ['select', 'num', 'eventStage', 'company', 'venueFormat', 'miceCategory', 'trackRecord5Y', 'paxSetup', 'rfpScope', 'score', 'hqAddress', 'pastVenue', 'targetVenue', 'eventDate', 'corpEmail', 'whatsapp', 'sources', 'status', 'followUpDate', 'hook'],
     venues_focus: ['select', 'num', 'eventStage', 'company', 'venueFormat', 'miceCategory', 'completeness', 'score', 'hqAddress', 'pastVenue', 'targetVenue', 'eventDate', 'productionNeed', 'sources', 'status'],
     outreach: ['select', 'num', 'eventStage', 'company', 'miceCategory', 'score', 'country', 'hqAddress', 'targetVenue', 'contactName', 'corpEmail', 'personalEmail', 'whatsapp', 'altPhone', 'instagram', 'status', 'followUpDate', 'hook'],
     social: ['select', 'num', 'eventStage', 'company', 'country', 'contactName', 'instagram', 'tiktok', 'facebook', 'linkedin', 'youtubeX', 'socialSignals', 'whatsapp', 'status', 'hook']

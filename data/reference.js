@@ -56,7 +56,8 @@ window.ROYAL_REF = {
     { tag: 'Cartography API', title: 'Leaflet 1.9.4 + OSM & Esri Light Tiles', desc: 'İstanbul 15 mekan kümesi ve 38 global kaynak hubını sıfır API anahtarı kilidiyle çift katmanlı haritalar.' },
     { tag: 'Browser Automation', title: 'Parallel Headless Chromium Runners', desc: '4 eş zamanlı tarayıcı işçisiyle resmi iletişim, venue, katılımcı ve basın sayfalarını DOM seviyesinde doğrular.' },
     { tag: 'Phone & Social Parser', title: 'E.164 WhatsApp & Social Sanitizer', desc: 'wa.me / api.whatsapp.com numaralarını standart E.164 formatına çeker, kanal linklerini ayıklar ve IG/TikTok/LI profillerini temizler.' },
-    { tag: 'MICE Classifier Engine', title: 'Python 3.12 Taxonomy & Worked-Venue Matcher', desc: '394 kaydı 4 MICE sütununa, 8 kategoriye ve Royal Events çalışılmış salonlarına göre otomatik eşler; PAX, Room Setup ve RFP Bütçesi üretir.' },
+    { tag: 'MICE Classifier Engine', title: 'Python 3.13 Relational DB & 5Y Recurrence Engine', desc: '550+ kurumu 4 MICE sütununa, 5-Yıllık tekrarlama kademesine (`recurrenceTier`) ve İstanbul 5★ otel kümesine eşler; SQLite + JSON tablo üretir.' },
+    { tag: 'OSM Overpass API', title: 'Keyless Overpass API (`tourism=hotel`)', desc: 'İstanbul 5★ otelleri, balo salonları ve koordinatlarını API anahtarı olmadan GeoJSON olarak sorgular.' },
     { tag: 'CI / CD Pipeline', title: 'GitHub Actions Schema Gate (`validate.yml`)', desc: 'Her main pushunda ID tekilliği, MICE taksonomisi, koordinat bütünlüğü ve HTTP kanıt linki şemasını otomatik test eder.' }
   ],
 
@@ -76,6 +77,13 @@ window.ROYAL_REF = {
     { repo: 'projectdiscovery/subfinder', lang: 'Go CLI', role: 'Subdomain Enumeration', desc: 'Kurumların events., summit. veya congress. alt alan adlarını listeler.', url: 'https://github.com/projectdiscovery/subfinder' },
     { repo: 'laramies/theHarvester', lang: 'Python', role: 'Public Domain Mail Check', desc: 'Açık kaynaklı kurumsal ve yönetici e-posta formatlarını doğrular.', url: 'https://github.com/laramies/theHarvester' },
     { repo: 'JaidedAI/EasyOCR', lang: 'Python OCR', role: 'Event Flyer Text Reader', desc: 'Arapça ve İngilizce etkinlik afişlerindeki iletişim numaralarını metne çevirir.', url: 'https://github.com/JaidedAI/EasyOCR' },
-    { repo: 'walookup/whatsapp-bulk-business-api', lang: 'Python / API', role: 'WhatsApp Number Check', desc: 'Çıkarılan hatların WhatsApp Business aktifliğini doğrular.', url: 'https://github.com/walookup/whatsapp-bulk-business-api' }
+    { repo: 'walookup/whatsapp-bulk-business-api', lang: 'Python / API', role: 'WhatsApp Number Check', desc: 'Çıkarılan hatların WhatsApp Business aktifliğini doğrular.', url: 'https://github.com/walookup/whatsapp-bulk-business-api' },
+    { repo: 'joshuachestang/eventbrite-mcp-server', lang: 'TypeScript MCP', role: 'Eventbrite Discovery MCP', desc: 'Eventbrite üzerindeki İstanbul 5★ otel etkinliklerini, bilet tiplerini ve organizatör verilerini JSON olarak çeker.', url: 'https://github.com/joshuachestang/eventbrite-mcp-server' },
+    { repo: 'montaguegabe/luma-events-mcp', lang: 'TypeScript MCP', role: 'Luma Tech/VIP Events MCP', desc: 'Luma (lu.ma) API üzerinden İstanbul butik teknoloji, AI ve ikili kurucu buluşmalarını tarar.', url: 'https://github.com/montaguegabe/luma-events-mcp' },
+    { repo: 'LensmorOfficial/trade-show-calendar', lang: 'CSV / JSON Data', role: 'Global Expo & Showcase Dataset', desc: 'Açık kaynaklı global fuar ve niş sergi takvimi veritabanı; sektör ve tarih eşleştirmesinde kullanılır.', url: 'https://github.com/LensmorOfficial/trade-show-calendar' },
+    { repo: 'api-evangelist/istanbul-i-bb-open-data', lang: 'Open Data API', role: 'İBB Open Data & Chamber Index', desc: 'İstanbul Büyükşehir Belediyesi açık veri API ve kurumsal dizin uç noktalarını indeksler.', url: 'https://github.com/api-evangelist/istanbul-i-bb-open-data' },
+    { repo: 'ubeydeozdmr/turkiye-api', lang: 'REST / GeoJSON', role: 'Türkiye District & Corridor API', desc: 'İstanbul ilçe ve mahalle hiyerarşisini otel kümesi haritalama için sunar.', url: 'https://github.com/ubeydeozdmr/turkiye-api' },
+    { repo: 'CodeRockets/event-crawler', lang: 'Crawler', role: 'Venue & Event Schedule Crawler', desc: 'Mekan ve organizatör takvimlerinden çok yıllık etkinlik geçmişi çıkarır.', url: 'https://github.com/CodeRockets/event-crawler' },
+    { repo: 'oracle/hospitality-api-docs', lang: 'OpenAPI / REST', role: 'Enterprise Hotel Block Spec', desc: '5★ otel konaklama bloğu ve kurumsal MICE grup rezervasyon API şeması.', url: 'https://github.com/oracle/hospitality-api-docs' }
   ]
 };

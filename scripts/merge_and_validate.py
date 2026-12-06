@@ -42,6 +42,7 @@ SPECIFIC_VENUE_KEYWORDS = (
     "jw ", "zorlu", "tersane", "rixos", "mövenpick", "movenpick", "lazzoni", "akm",
     "taşkışla", "taskisla", "ifc", "financial center", "bomonti", "icec", "cnr",
     "yenikapı", "yenikapi", "tekno", "üniversite", "university", "palace", "kongre",
+    "st. regis", "st regis", "ritz-carlton", "ritz carlton", "grand hyatt", "tarabya", "pera palace", "soho house", "mall of istanbul", "address istanbul",
     "expo center", "fuar merkezi", "case", "cultural center", "kültür merkezi"
 )
 
@@ -459,7 +460,12 @@ VENUE_CATALOG = [
     {"venueId": "VNU-WOW-YSL", "keys": ["wow istanbul", "wow convention", "wow hotel"], "name": "WOW Istanbul Hotels & Convention Center", "category": "5\u2605 Convention Hotel", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": True, "corridor": "Bas\u0131n Ekspres & Airport Corridor", "district": "Ye\u015filk\u00f6y / Bak\u0131rk\u00f6y", "address": "Atat\u00fcrk Havaliman\u0131 Cad. No:15, Ye\u015filk\u00f6y, \u0130stanbul", "capacity": "4,000 PAX Convention Hall", "lat": 40.9852, "lng": 28.8214, "url": "https://www.wowhotelsistanbul.com/"},
     {"venueId": "VNU-MOV-MRM", "keys": ["m\u00f6venpick", "movenpick"], "name": "M\u00f6venpick Istanbul Marmara Sea / Bosphorus", "category": "5\u2605 Hotel", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Bas\u0131n Ekspres & Airport Corridor", "district": "Zeytinburnu / Be\u015fikta\u015f", "address": "Kennedy Cad. Zeytinburnu / Barbaros Blv., \u0130stanbul", "capacity": "450 PAX Sea-View Meeting Hall", "lat": 40.9838, "lng": 28.8980, "url": "https://movenpick.accor.com/"},
     {"venueId": "VNU-CVK-TAK", "keys": ["cvk park", "the marmara", "crowne plaza", "divan ", "titanic"], "name": "CVK Park Bosphorus / The Marmara / Crowne Plaza Group", "category": "5\u2605 Business Hotels", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Bosphorus, Taksim & Anatolia", "district": "Taksim / Kurtk\u00f6y", "address": "G\u00fcm\u00fc\u015fsuyu Mah. \u0130n\u00f6n\u00fc Cad. No:8, Beyo\u011flu, \u0130stanbul", "capacity": "750 PAX Taksim & Airport Business Salons", "lat": 41.0365, "lng": 28.9890, "url": "https://www.cvkhotelsandresorts.com/"},
-    {"venueId": "VNU-MER-ETL", "keys": ["le m\u00e9ridien", "le meridien", "address hotel", "lionel hotel"], "name": "Le M\u00e9ridien Etiler / Address Hotel / Lionel 5\u2605 Hotels", "category": "5\u2605 Boutique & Award Gala Hotels", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Levent & Maslak Business Hub", "district": "Etiler / \u00dcsk\u00fcdar / Bayrampa\u015fa", "address": "Cengiz Topel Cad. No:39, Etiler, Be\u015fikta\u015f, \u0130stanbul", "capacity": "400\u2013700 PAX VIP Awards & Roadshow Ballrooms", "lat": 41.0846, "lng": 29.0352, "url": "https://www.marriott.com/"},
+    {"venueId": "VNU-MER-ETL", "keys": ["le m\u00e9ridien", "le meridien", "address hotel", "address istanbul", "lionel hotel"], "name": "Le M\u00e9ridien Etiler / Address Istanbul / Lionel 5\u2605 Hotels", "category": "5\u2605 Boutique & Award Gala Hotels", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Levent & Maslak Business Hub", "district": "Etiler / \u00dcsk\u00fcdar / Bayrampa\u015fa", "address": "Cengiz Topel Cad. No:39, Etiler, Be\u015fikta\u015f, \u0130stanbul", "capacity": "400\u2013700 PAX VIP Awards & Roadshow Ballrooms", "lat": 41.0846, "lng": 29.0352, "url": "https://www.marriott.com/"},
+    {"venueId": "VNU-PEN-KRY", "keys": ["peninsula", "the peninsula istanbul"], "name": "The Peninsula Istanbul", "category": "Bosphorus Ultra-Luxury Hotel", "venueFormat": "5★ Hotel & Ballroom Events", "worked": False, "corridor": "Bosphorus, Taksim & Anatolia", "district": "Karaköy / Beyoğlu", "address": "Kemankeş Cad. No:34, Karaköy, Beyoğlu, İstanbul", "capacity": "Yalı Ballroom & Heritage Suites (50–350 PAX)", "lat": 41.0238, "lng": 28.9788, "url": "https://www.peninsula.com/en/istanbul"},
+    {"venueId": "VNU-REG-NIS", "keys": ["st. regis", "st regis", "ritz-carlton", "ritz carlton"], "name": "The St. Regis Istanbul & The Ritz-Carlton, Istanbul", "category": "5★ Ultra-Luxury City Hotels", "venueFormat": "5★ Hotel & Ballroom Events", "worked": False, "corridor": "Congress Valley · Bomonti & ICC", "district": "Nişantaşı / Dolmabahçe, Şişli", "address": "Mim Kemal Öke Cad. No:35, Nişantaşı, Şişli, İstanbul", "capacity": "Boutique Collector Salons & Bosphorus Summit Halls", "lat": 41.0492, "lng": 28.9935, "url": "https://www.marriott.com/"},
+    {"venueId": "VNU-HYT-TAK", "keys": ["grand hyatt"], "name": "Grand Hyatt Istanbul", "category": "5★ Luxury Conference Hotel", "venueFormat": "5★ Hotel & Ballroom Events", "worked": False, "corridor": "Congress Valley · Bomonti & ICC", "district": "Harbiye / Taksim", "address": "Harbiye Mah. Taşkışla Cad. No:1, Şişli, İstanbul", "capacity": "18 Meeting Rooms · 600 PAX Grand Ballroom", "lat": 41.0431, "lng": 28.9896, "url": "https://www.hyatt.com/"},
+    {"venueId": "VNU-MOI-BAS", "keys": ["hilton mall of istanbul", "mall of istanbul", "wyndham grand istanbul europe"], "name": "Hilton Mall of Istanbul & Wyndham Grand Europe", "category": "5★ Conference Hotel", "venueFormat": "5★ Hotel & Ballroom Events", "worked": False, "corridor": "Basın Ekspres & Airport Corridor", "district": "Başakşehir / Güneşli", "address": "Süleyman Demirel Bulv. Mall of Istanbul, Başakşehir, İstanbul", "capacity": "1,000+ PAX Arabia & MENA Summit Ballroom", "lat": 41.0617, "lng": 28.8079, "url": "https://www.hilton.com/"},
+    {"venueId": "VNU-TRB-TAR", "keys": ["grand tarabya", "pera palace", "soho house istanbul"], "name": "The Grand Tarabya, Pera Palace & Soho House Istanbul", "category": "Bosphorus & Heritage Luxury", "venueFormat": "5★ Hotel & Ballroom Events", "worked": False, "corridor": "Bosphorus, Taksim & Anatolia", "district": "Tarabya / Tepebaşı", "address": "Haydar Aliyev Cad. No:154, Tarabya, Sarıyer, İstanbul", "capacity": "VIP Heritage Salons & Collector Showcases (100–500 PAX)", "lat": 41.1355, "lng": 29.0558, "url": "https://www.thegrandtarabya.com/"},
     {"venueId": "VNU-ICC-HAR", "keys": ["istanbul congress center", "i\u0307stanbul kongre merkezi", "(icc)", "l\u00fctfi k\u0131rdar", "lutfi kirdar", "icec"], "name": "Istanbul Congress Center (ICC) & L\u00fctfi K\u0131rdar (ICEC)", "category": "Congress Center", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": True, "corridor": "Congress Valley \u00b7 Bomonti & ICC", "district": "Harbiye / \u015ei\u015fli", "address": "Ta\u015fk\u0131\u015fla Cad. Harbiye, \u015ei\u015fli, \u0130stanbul", "capacity": "3,705 PAX Auditorium + 2,000 PAX Hall", "lat": 41.0468, "lng": 28.9885, "url": "https://www.iccistanbul.com/"},
     {"venueId": "VNU-HAL-KNG", "keys": ["hali\u00e7 kongre", "halic congress", "ataturk kultur", "atat\u00fcrk k\u00fclt\u00fcr", "akm "], "name": "Hali\u00e7 Congress Center & AKM Taksim", "category": "Congress Center", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": True, "corridor": "Golden Horn & Waterfront", "district": "S\u00fctl\u00fcce / Taksim", "address": "Karaa\u011fa\u00e7 Cad. S\u00fctl\u00fcce, Beyo\u011flu, \u0130stanbul", "capacity": "3,008 PAX Congress Auditorium", "lat": 41.0504, "lng": 28.9408, "url": "https://www.halic.com/"},
     {"venueId": "VNU-IFC-FIN", "keys": ["financial center", "finances", "tekno", "\u00fcniversite", "university", "ta\u015fk\u0131\u015fla", "turgut \u00f6zal"], "name": "Istanbul Financial Center (IFC) / Academic & Summit Halls", "category": "Institutional Summit Center", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Bosphorus, Taksim & Anatolia", "district": "\u00dcmraniye / Taksim", "address": "Finanskent Mah., \u00dcmraniye, \u0130stanbul", "capacity": "500\u20131,500 PAX Institutional Summit Venues", "lat": 40.9968, "lng": 29.1180, "url": "https://ifm.gov.tr/"},
@@ -606,11 +612,11 @@ def assign_relational_ids(r: dict) -> list[str]:
 ISTANBUL_COORDS = [
     (["tüyap", "tuyap", "beylikdüzü", "beylikduzu", "esenyurt", "büyükçekmece", "buyukcekmece"], 41.0253, 28.6256, "TÜYAP / Beylikdüzü"),
     (["ifm", "istanbul expo", "istanbul fuar", "yeşilköy", "yesilkoy", "cnr", "wow ", "bakırköy", "bakirkoy", "ataköy", "atakoy", "florya", "avcılar", "avcilar"], 40.9863, 28.8280, "İFM / Ataköy / Havalimanı"),
-    (["pullman", "elite world", "basin ekspres", "basın ekspres", "yenibosna", "küçükçekmece", "kucukcekmece", "güneşli", "gunesli", "bağcılar", "bagcilar", "halkalı", "halkali", "ikitelli", "başakşehir", "basaksehir"], 41.0245, 28.8075, "Basın Ekspres / Elite World · Pullman"),
+    (["pullman", "elite world", "basin ekspres", "basın ekspres", "yenibosna", "küçükçekmece", "kucukcekmece", "güneşli", "gunesli", "bağcılar", "bagcilar", "halkalı", "halkali", "ikitelli", "başakşehir", "basaksehir", "mall of istanbul"], 41.0245, 28.8075, "Basın Ekspres / Elite World · Pullman"),
     (["bomonti", "hilton istanbul bomonti", "grand cevahir", "halide edip", "sürmeli", "surmeli", "gayrettepe"], 41.0608, 28.9832, "Kongre Vadisi / Bomonti · Cevahir"),
-    (["icc", "lütfi kırdar", "lutfi kirdar", "icec", "harbiye", "nişantaşı", "nisantasi", "fulya"], 41.0472, 28.9890, "Kongre Vadisi / Harbiye"),
-    (["çırağan", "ciragan", "kempinski", "four seasons", "beşiktaş", "besiktas", "balmumcu", "yıldız", "yildiz"], 41.0436, 29.0110, "Boğaz / Beşiktaş"),
-    (["swissôtel", "swissotel", "shangri", "conrad", "cvk", "taksim", "akm", "atatürk kültür", "intercontinental", "sofitel", "beyoğlu", "beyoglu"], 41.0402, 28.9935, "Boğaz & Taksim Hattı"),
+    (["icc", "lütfi kırdar", "lutfi kirdar", "icec", "harbiye", "nişantaşı", "nisantasi", "fulya", "st. regis", "st regis", "ritz-carlton", "grand hyatt"], 41.0472, 28.9890, "Kongre Vadisi / Harbiye"),
+    (["çırağan", "ciragan", "kempinski", "four seasons", "beşiktaş", "besiktas", "balmumcu", "yıldız", "yildiz", "grand tarabya"], 41.0436, 29.0110, "Boğaz / Beşiktaş"),
+    (["swissôtel", "swissotel", "shangri", "conrad", "cvk", "taksim", "akm", "atatürk kültür", "intercontinental", "sofitel", "beyoğlu", "beyoglu", "peninsula", "pera palace", "soho house"], 41.0402, 28.9935, "Boğaz & Taksim Hattı"),
     (["haliç", "halic", "tersane", "rixos tersane", "lazzoni", "golden horn", "sütlüce", "sutluce"], 41.0425, 28.9520, "Haliç & Tersane"),
     (["wyndham grand", "levent", "maslak", "sarıyer", "sariyer", "ayazağa", "ayazaga", "fairmont", "itü", "itu", "zorlu"], 41.0840, 29.0094, "Levent / Maslak İş Hattı"),
     (["şişli", "sisli", "esentepe", "mecidiyeköy", "mecidiyekoy", "osmanbey"], 41.0630, 28.9945, "Şişli / Mecidiyeköy"),
@@ -844,11 +850,16 @@ def main():
                 continue
             changed = False
             # Standard text/contact/social enrichment (fill if blank or upgrade weak fields)
-            for k in ("hqAddress", "estimatedScale", "whyTurkey", "productionNeed", "notes", "eventDate", "eventTitle", "contactName", "contactTitle", "corpEmail", "personalEmail", "altPhone"):
-                val = str(p.get(k) or "").strip()
+            for k in ("hqAddress", "estimatedScale", "whyTurkey", "productionNeed", "notes", "eventDate", "eventTitle", "contactName", "contactTitle", "corpEmail", "personalEmail", "altPhone", "yearlyHistory", "potentialReason"):
+                raw_v = p.get(k)
+                if isinstance(raw_v, list):
+                    val = " | ".join(str(x).strip() for x in raw_v if str(x).strip())
+                else:
+                    val = str(raw_v or "").strip()
                 if not val or val in ("—", "-"):
                     continue
                 cur = str(row.get(k) or "").strip()
+                replace_richer_meta = (k in ("yearlyHistory", "potentialReason") and len(val) > len(cur) + 8)
                 replace_weak_hq = (k == "hqAddress" and is_weak_hq(cur) and len(val) > len(cur) + 4)
                 replace_single_day_date = (k == "eventDate" and re.fullmatch(r"20\d\d-\d{2}-\d{2}", cur) and ("to" in val or "/" in val or len(val) > len(cur) + 4))
                 replace_richer_date = (k == "eventDate" and ("to" in val or "next:" in val or "(15th" in val) and len(val) > len(cur) + 6 and not cur.startswith(val[:10]))
@@ -856,7 +867,7 @@ def main():
                 replace_richer_scale = (k == "estimatedScale" and len(val) > len(cur) + 12 and bool(re.search(r"\d", val)))
                 replace_staging_mail = (k in ("corpEmail", "personalEmail") and "hostingersite.com" in cur.lower())
                 replace_placeholder_contact = (k == "contactName" and ("Desk" in cur or "Lead" in cur or cur == "-") and len(val) >= 4)
-                if is_blank(cur) or replace_weak_hq or replace_vague_date or replace_richer_scale or replace_staging_mail or replace_placeholder_contact:
+                if is_blank(cur) or replace_weak_hq or replace_vague_date or replace_richer_scale or replace_staging_mail or replace_placeholder_contact or replace_richer_meta:
                     row[k] = val
                     changed = True
                     patched_fields += 1
@@ -968,6 +979,8 @@ def main():
                 "xAccount": sanitize_social_url(it.get("xAccount")),
                 "socialSignals": it.get("socialSignals") or "",
                 "whyTurkey": it.get("whyTurkey") or "",
+                "yearlyHistory": " | ".join(str(x).strip() for x in it.get("yearlyHistory") if str(x).strip()) if isinstance(it.get("yearlyHistory"), list) else str(it.get("yearlyHistory") or "").strip(),
+                "potentialReason": str(it.get("potentialReason") or "").strip(),
                 "estimatedScale": it.get("estimatedScale") or "",
                 "productionNeed": it.get("productionNeed") or "LED sahne, simultane tercüme ve kongre lojistiği",
                 "sources": clean_sources(it.get("sources"), it.get("evidenceUrls")),
@@ -991,7 +1004,36 @@ def main():
             r["emailVerified"] = bool(check_mx(r.get("corpEmail", "")) or check_mx(r.get("personalEmail", "")))
         assign_relational_ids(r)
         classify_mice_and_planner(r)
+        if r.get("geoRegion") in ("GCC & Gulf", "MENA & Levant") or r.get("segment") in ("GCC & Gulf Markets", "MENA & Levant"):
+            r["targetPriority"] = "Arab & GCC Priority"
+        elif r.get("geoRegion") in ("Europe & UK", "Americas & APAC") or r.get("segment") in ("Europe & UK", "Global & APAC"):
+            r["targetPriority"] = "International Priority"
+        else:
+            r["targetPriority"] = "Türkiye Enterprise"
         geocode_row(r)
+        # 5-Year Recurrence & Potential Fit Indexing
+        hist_txt = " ".join([str(r.get("yearlyHistory") or ""), str(r.get("eventDate") or ""), str(r.get("pastVenue") or ""), str(r.get("eventTitle") or "")])
+        yrs_found = sorted(set(re.findall(r"\b(202[1-7])\b", hist_txt)))
+        r["activeYears"] = yrs_found
+        r["activeYearsCount"] = len(yrs_found)
+        freq_l = str(r.get("frequency") or "").lower()
+        if len(yrs_found) >= 3 or ("annual" in freq_l and r["eventStage"] in ("YAPACAK", "YAPTI")):
+            r["recurrenceTier"] = "5Y Annual Veteran (3+ Yrs)"
+        elif len(yrs_found) >= 2:
+            r["recurrenceTier"] = "Multi-Year Repeat (2+ Yrs)"
+        elif r["eventStage"] == "YAPACAK":
+            r["recurrenceTier"] = "2026-2027 Confirmed Pipeline"
+        else:
+            r["recurrenceTier"] = "Strategic 5★ Hotel Fit"
+        if not r.get("yearlyHistory"):
+            pv_str = r.get("pastVenue") or r.get("venue") or "Istanbul / Regional Hotels"
+            ed_str = r.get("eventDate") or "Annual Series"
+            r["yearlyHistory"] = f"Documented Editions ({', '.join(yrs_found) if yrs_found else 'Recurring'}): {r.get('eventTitle') or r.get('miceCategory')} @ {pv_str} ({ed_str})"
+        if not r.get("potentialReason"):
+            if r.get("isFairgroundMegaExpo"):
+                r["potentialReason"] = f"Mega fairground exhibitor/organizer ({r.get('targetVenue')}); secondary fit for hotel distributor dinners or partner cocktails alongside fair dates."
+            else:
+                r["potentialReason"] = f"Strong 5★ Hotel Fit ({r.get('targetPriority')} · {r.get('paxTier')}): Operates {r.get('frequency') or 'annual'} {r.get('miceCategory')} targeting {r.get('targetVenue') or 'Istanbul 5★ ballrooms'}; high turnkey need for {r.get('serviceDemand')}."
         # Keep priority & fairground score deterministic after venueMatchType resolution
         r["completeness"] = compute_completeness(r)
 
@@ -1087,7 +1129,8 @@ def export_normalized_backend(merged: list[dict], venues_out: list[dict]) -> Non
         "micePillar", "miceCategory", "venueFormat", "isFairgroundMegaExpo", "venueMatchType",
         "paxTier", "paxBand", "roomSetup", "budgetTier", "budgetBand", "budgetEstimateUsd",
         "leadTime", "bookingWindow", "buyerPersona", "serviceDemand", "venueCorridor",
-        "rfpScope", "productionNeed", "estimatedScale", "score", "status", "completeness",
+        "rfpScope", "productionNeed", "estimatedScale", "yearlyHistory", "potentialReason",
+        "activeYears", "recurrenceTier", "score", "status", "completeness",
         "mapLat", "mapLng", "mapCluster", "hookTr", "hookAr", "sources", "notes", "followUpDate"
     )
 
@@ -1188,7 +1231,11 @@ def export_normalized_backend(merged: list[dict], venues_out: list[dict]) -> Non
             status TEXT,
             completeness INTEGER,
             pastVenue TEXT,
-            targetVenue TEXT
+            targetVenue TEXT,
+            recurrenceTier TEXT,
+            activeYearsCount INTEGER,
+            yearlyHistory TEXT,
+            potentialReason TEXT
         );
         CREATE TABLE event_venues (
             eventRowId TEXT NOT NULL REFERENCES events(id),
@@ -1228,12 +1275,14 @@ def export_normalized_backend(merged: list[dict], venues_out: list[dict]) -> Non
         )
     for e in events_out:
         cur.execute(
-            "INSERT INTO events VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            "INSERT INTO events VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (e["id"], e.get("eventId"), e["orgId"], e.get("primaryVenueId"), e.get("eventStage"),
              e.get("eventTitle"), e.get("eventDate"), e.get("micePillar"), e.get("miceCategory"),
              e.get("venueFormat"), int(bool(e.get("isFairgroundMegaExpo"))), e.get("venueMatchType"),
              int(e.get("budgetEstimateUsd") or 35000), int(e.get("score") or 50), e.get("status"),
-             int(e.get("completeness") or 0), e.get("pastVenue"), e.get("targetVenue"))
+             int(e.get("completeness") or 0), e.get("pastVenue"), e.get("targetVenue"),
+             e.get("recurrenceTier"), int(e.get("activeYearsCount") or 0),
+             e.get("yearlyHistory") or "", e.get("potentialReason") or "")
         )
         for vid in (e.get("targetVenueIds") or []):
             cur.execute("INSERT OR IGNORE INTO event_venues VALUES (?,?,?)", (e["id"], vid, "target"))

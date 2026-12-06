@@ -303,6 +303,14 @@ window.ROYAL_STORE = (() => {
         }
       },
       { id: 'eventDate', label: 'Event & Dates', sortKey: 'eventDate', defaultWidth: 185, group: 'Venues & Location', render: (l) => `<span class="cell-title clamp-2">${esc(l.eventTitle || '-')}</span><span class="cell-sub mono">${esc(l.eventDate || '-')}</span>` },
+      {
+        id: 'trackRecord5Y', label: '5Y History & Potential (Why/How)', sortKey: 'recurrenceTier', defaultWidth: 255, group: 'Venues & Location',
+        render: (l) => {
+          const yrs = Array.isArray(l.activeYears) ? l.activeYears : [];
+          const pills = yrs.slice(-5).map((y) => `<span class="scope-tag mono" style="font-size:9.5px;">${esc(y)}</span>`).join('');
+          return `<div class="scope-tags">${pills || `<span class="scope-tag">${esc(l.recurrenceTier || 'Annual')}</span>`}</div><span class="cell-sub clamp-2" title="${esc(l.potentialReason || '')}">${esc(l.potentialReason || l.yearlyHistory || '')}</span>`;
+        }
+      },
       { id: 'frequency', label: 'Frequency', sortKey: 'frequency', defaultWidth: 105, group: 'Venues & Location', render: (l) => `<span class="badge badge-slate">${esc(l.frequency || 'Annual')}</span>` },
       { id: 'whyTurkey', label: 'Why Istanbul?', defaultWidth: 210, group: 'Venues & Location', render: (l) => `<span class="cell-sub clamp-2" style="color:var(--ink-secondary);">${esc(l.whyTurkey || inferWhyTurkey(l))}</span>` },
       { id: 'contactName', label: 'Decision Maker', sortKey: 'contactName', defaultWidth: 165, group: 'Contacts & Direct', render: (l) => `<span class="cell-title">${esc(l.contactName || '-')}</span><span class="cell-sub">${esc(l.contactTitle || '-')}</span>` },
@@ -382,7 +390,7 @@ window.ROYAL_STORE = (() => {
       'PAX Tier', 'Room Setup', 'Budget Tier', 'Lead Time', 'RFP Scope',
       'HQ Address', 'Past Venue', 'Target Venue', 'Event Title', 'Event Dates', 'Frequency', 'Why Istanbul',
       'Decision Maker', 'Role', 'Corporate Email', 'Direct Email', 'WhatsApp', 'Office Phone',
-      'Instagram', 'TikTok', 'Facebook', 'LinkedIn', 'YouTube', 'X', 'Estimated Scale', 'Production Brief', 'Sources', 'Pipeline Stage', 'Pitch TR', 'Pitch AR', 'Notes'
+      'Instagram', 'TikTok', 'Facebook', 'LinkedIn', 'YouTube', 'X', 'Estimated Scale', 'Production Brief', 'Sources', 'PCO Group', 'Pipeline Stage', '5Y Track Record', 'Potential Reason', 'Pitch TR', 'Pitch AR', 'Notes'
     ];
     const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const rows = list.map((l) => [
@@ -394,7 +402,7 @@ window.ROYAL_STORE = (() => {
       l.whatsapp || '', l.altPhone || '', l.instagram || '', l.tiktok || '', l.facebook || '', l.linkedin || '',
       l.youtube || '', l.xAccount || '', l.estimatedScale || '', l.productionNeed || '',
       getSources(l).map((s) => `${s.label} (${s.url})`).join(' | '),
-      normalizeStatus(l.status), l.hookTr || '', l.hookAr || '', l.notes || ''
+      l.pcoGroup || 'Independent', normalizeStatus(l.status), l.yearlyHistory || '', l.potentialReason || '', l.hookTr || '', l.hookAr || '', l.notes || ''
     ].map(csvEsc).join(','));
     return '\uFEFF' + headers.map(csvEsc).join(',') + '\r\n' + rows.join('\r\n');
   }
@@ -423,6 +431,7 @@ window.ROYAL_STORE = (() => {
       pastVenue: ['Past Venue', (l) => l.pastVenue || ''],
       targetVenue: ['Target Venue', (l) => l.targetVenue || ''],
       eventDate: ['Event & Date', (l) => `${l.eventTitle || ''} (${l.eventDate || ''})`],
+      trackRecord5Y: ['5Y Track Record & Potential', (l) => `${l.yearlyHistory || ''} | ${l.potentialReason || ''}`.trim()],
       frequency: ['Frequency', (l) => l.frequency || ''],
       whyTurkey: ['Why Istanbul', (l) => l.whyTurkey || ''],
       contactName: ['Contact', (l) => `${l.contactName || ''} (${l.contactTitle || ''})`],
