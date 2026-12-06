@@ -39,6 +39,7 @@ window.ROYAL_DRAWER = (() => {
     $('#drawerBadges').innerHTML = `
       <span class="badge ${stgCls}">${stg}</span>
       <span class="badge ${S.miceBadgeClass(lead.micePillar)}">${S.esc(lead.micePillar || 'MICE')}</span>
+      ${lead.workedVenueMatch ? `<span class="badge badge-brass">★ ${S.esc(lead.workedVenueMatch)}</span>` : ''}
       <span class="badge ${segCls}">${S.esc(lead.segment)} · Score ${Number(lead.score) || 0}</span>
       <span class="badge ${comp.pct >= 88 ? 'badge-will' : 'badge-brass'}">Readiness %${comp.pct}</span>
     `;

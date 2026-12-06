@@ -230,7 +230,7 @@ window.ROYAL_STORE = (() => {
       },
       {
         id: 'company', label: 'Organization & Sector', sortKey: 'company', sticky: 'sticky-col-4', locked: true, group: 'Core',
-        render: (l) => `<span class="cell-title">${esc(l.company)}</span><span class="cell-sub">${esc(l.companySize || 'Mid-Size')} · ${esc(l.vertical || '-')}</span>`
+        render: (l) => `<span class="cell-title">${esc(l.company)}</span><span class="cell-sub">${esc(l.companySize || 'Mid-Size')} · ${esc(l.vertical || '-')}</span>${l.workedVenueMatch ? `<span class="badge badge-brass" style="margin-top:3px;font-size:10px;">★ ${esc(l.workedVenueMatch)}</span>` : ''}`
       },
       {
         id: 'miceCategory', label: 'MICE Category', sortKey: 'micePillar', group: 'MICE & RFP Specs',

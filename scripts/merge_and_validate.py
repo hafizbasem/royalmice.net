@@ -102,20 +102,20 @@ def classify_mice_and_planner(r: dict) -> None:
     elif any(k in primary for k in ("cartier", "bvlgari", "bulgari", "messika", "hublot", "damac", "binghatti", "azizi", "danube", "berkeley", "aldar", "london square", "astons", "arton", "henley", "the agency", "nas luxury", "golden investments", "white collar", "springboks", "almal", "dugasta", "tatweer", "bridal", "luxury high jewellery", "haute", "watchmaking")):
         pillar = "Incentives"
         category = "Luxury VIP Galas & Brand Launches"
-    elif any(k in primary for k in ("worldfood", "ifco", "iiff", "solarex", "icci", "emitt", "automechanika", "unicera", "hometex", "icfe", "beautyistanbul", "exhibitor", "pavilion", "katılımcısı", "katılımcı", "mobilefest exhibitor", "bayim olur musun", "legor", "hrd antwerp", "sisma", "fiore d'oro", "alaseel", "karwanchi", "elmarwa", "chocolate lake", "pharco", "albajes", "egypt sunmarine", "khadlaj", "assaf perfume", "hemani", "reef perfumes", "my perfumes", "fridal", "kawan", "bio planet", "garmo", "bindewald", "mamako", "alwefag", "regina co", "ocean food", "gulf canning", "pickalbatros", "selvert", "inglot", "pyunkang", "astra make-up", "diego dalla palma", "nuon medical", "bandido", "blanbleu", "alfasa", "balizza", "alkusa", "adore mobilya", "sesli tekstil", "adell", "sanica", "vandewiele", "kovantex", "balta", "diederichs", "gat gmbh", "litens", "autovei", "autoscan", "ampro", "360 international", "istisu", "aneka coffee", "the dates farm", "the q lab", "snuw", "low calories", "ice station", "yoyo! fresh")):
-        if any(k in primary for k in ("organizer", "fuarcılık", "fuarı", "exhibition", "fairs", "discover events", "index conferences", "oite global", "al-hilal future", "nile property", "united expo", "jnr group", "masar limited", "itkib", "mos fuarcılık", "ica events", "tg expo", "emirates franchise", "ed fuarcılık", "sektörel fuarcılık", "voli fuar", "advent group", "icef")):
+    elif any(k in primary for k in ("worldfood", "ifco", "iiff", "solarex", "icci", "emitt", "automechanika", "unicera", "hometex", "icfe", "beautyistanbul", "exhibitor", "pavilion", "katılımcısı", "katılımcı", "mobilefest exhibitor", "bayim olur musun", "legor", "hrd antwerp", "sisma", "fiore d'oro", "alaseel", "karwanchi", "elmarwa", "chocolate lake", "pharco", "albajes", "egypt sunmarine", "khadlaj", "assaf perfume", "hemani", "reef perfumes", "my perfumes", "fridal", "kawan", "bio planet", "garmo", "bindewald", "mamako", "alwefag", "regina co", "ocean food", "gulf canning", "pickalbatros", "selvert", "inglot", "pyunkang", "astra make-up", "diego dalla palma", "nuon medical", "bandido", "blanbleu", "alfasa", "balizza", "alkusa", "adore mobilya", "sesli tekstil", "adell", "sanica", "vandewiele", "kovantex", "balta", "diederichs", "gat gmbh", "litens", "autovei", "autoscan", "ampro", "360 international", "istisu", "aneka coffee", "the dates farm", "the q lab", "snuw", "low calories", "ice station", "yoyo! fresh", "gapsan", "voksel", "bimaksan", "esco şirketler", "beden mermer", "çeksan", "melasty", "baytek", "bakırcı otomotiv", "dodotik")):
+        if any(k in primary for k in ("organizer", "fuarcılık", "fuarı", "exhibition", "fairs", "discover events", "index conferences", "oite global", "al-hilal future", "nile property", "united expo", "jnr group", "masar limited", "itkib", "mos fuarcılık", "ica events", "tg expo", "emirates franchise", "ed fuarcılık", "sektörel fuarcılık", "voli fuar", "advent group", "icef", "messe frankfurt", "hannover fairs", "rx tüyap", "reed tüyap", "beautyistanbul", "informa markets", "tasd ", "tureks", "tiad", "tİad", "ambalaj sanayicileri", "pagev", "pagçev")):
             pillar = "Exhibitions"
             category = "Trade Exhibitions & Organizers"
         else:
             pillar = "Exhibitions"
             category = "Expo Exhibitors & Brand Stands"
-    elif any(k in primary for k in ("fuar", "exhibition", "expo", "icci 2027", "ifco 2027", "iiff 2027", "property show", "edu fair", "icef", "advent group")):
+    elif any(k in primary for k in ("fuar", "exhibition", "expo", "icci 2027", "ifco 2027", "iiff 2027", "property show", "edu fair", "icef", "advent group", "uzakrota", "tetz", "paper eurasia", "atrAx".lower())):
         pillar = "Exhibitions"
         category = "Trade Exhibitions & Organizers"
-    elif any(k in primary for k in ("training", "academy", "akademi", "course", "workshop", "bootcamp", "eğitim", "diploma", "saç ekimi", "hair clinic", "dental clinic", "diş kliniği", "estetik kliniği", "sağlık turizmi", "cadaver", "masterclass")):
+    elif any(k in primary for k in ("training", "academy", "akademi", "course", "workshop", "bootcamp", "eğitim", "diploma", "saç ekimi", "hair clinic", "dental clinic", "diş kliniği", "estetik kliniği", "sağlık turizmi", "cadaver", "masterclass", "disc professional")):
         pillar = "Meetings"
         category = "Executive Training & Clinic Academies"
-    elif any(k in primary for k in ("sicot", "pres ", "epos", "esvs", "escvs", "esnr", "esag", "fdi world", "easo", "isqua", "tts 2024", "buiatrics", "wsrm", "wlnc", "evf", "asdp", "iti annual", "ifos", "siu", "wfo", "world foundry", "wvpa", "icam 2026", "estro", "ehc", "haemophilia", "icmart", "sams", "pics", "aaem", "memc 2027", "idad", "edad", "febs", "aesop", "ivr ", "ifla", "fib symposium", "arffwg", "uitp", "iwra", "intercem", "aci world", "world water congress", "eufeps", "eahp", "neurovascular", "orthop", "radiotherapy", "medical congress", "medikal kongre", "dental congress", "tıp", "rimar academy", "iikv", "bediüzzaman", "eurasia research", "research fora", "dental", "aesthetic", "oncology", "cardiol", "vascular", "transplant", "pharma")):
+    elif any(k in primary for k in ("sicot", "pres ", "epos", "esvs", "escvs", "esnr", "esag", "fdi world", "easo", "isqua", "tts 2024", "buiatrics", "wsrm", "wlnc", "evf", "asdp", "iti annual", "ifos", "siu", "wfo", "world foundry", "wvpa", "icam 2026", "estro", "ehc", "haemophilia", "icmart", "sams", "pics", "aaem", "memc 2027", "idad", "edad", "febs", "aesop", "ivr ", "ifla", "fib symposium", "arffwg", "uitp", "iwra", "intercem", "aci world", "world water congress", "eufeps", "eahp", "neurovascular", "orthop", "radiotherapy", "medical congress", "medikal kongre", "dental congress", "tıp", "rimar academy", "iikv", "bediüzzaman", "eurasia research", "research fora", "dental", "aesthetic", "oncology", "cardiol", "vascular", "transplant", "pharma", "eczacı", "oral ve maksillo", "gıda güvenliği", "yeşilay", "gcba", "akated")):
         pillar = "Conferences"
         category = "Medical & Scientific Congresses"
     elif any(k in primary for k in ("chamber", "ticaret odası", "business council", "iş konseyi", "ticaret konseyi", "trade delegation", "trade mission", "business forum", "iş forumu", "musiad ibf", "artiad", "arti̇ad", "suriad", "tisiad", "tisi̇ad", "taba", "deik", "türkiye exporters", "invitexpo", "masaya", "union of arab", "saudi chambers", "qatar chamber", "bahrain chamber", "beirut", "amman chamber", "zarqa chamber", "basrah chamber", "iraqi business council", "jordanian businessmen", "arab medical union", "jordan medical", "saudi council of engineers", "arab federation of engineers", "ally law")):
@@ -127,6 +127,30 @@ def classify_mice_and_planner(r: dict) -> None:
 
     r["micePillar"] = pillar
     r["miceCategory"] = category
+
+    # Cross-match against Founder Worked Venues & Royal Events Direct Portfolio (royalmice.net + Profile PDF)
+    v_hay = " ".join(str(r.get(k) or "") for k in ("company", "venue", "pastVenue", "targetVenue", "vertical", "notes")).lower()
+    portfolio_clients = (
+        "kadem", "watan", "assistance coordination unit", "un ocha", "al jazeera media", "dodotik", "cytomate",
+        "cyberhive", "ascertia", "sentinelone", "thales türkiye", "taakkad", "council of arab economic unity",
+        "disc professional", "yeryüzü eğitim", "inspiration path", "caaic", "gapsan", "voksel", "bimaksan",
+        "esco şirketler", "beden mermer", "çeksan makina", "melasty", "baytek-baylar"
+    )
+    if any(k in v_hay for k in portfolio_clients):
+        r["workedVenueMatch"] = "Royal Portfolio Client / Worked Hall"
+    elif any(k in v_hay for k in ("elite world", "basin ekspres", "basın ekspres")):
+        r["workedVenueMatch"] = "Elite World Grand · Basın Ekspres"
+    elif any(k in v_hay for k in ("tüyap", "tuyap", "tüyap palas", "kaya istanbul")):
+        r["workedVenueMatch"] = "TÜYAP Beylikdüzü & Palas"
+    elif any(k in v_hay for k in ("pullman", "wow istanbul", "wow convention", "ifm", "i̇fm", "istanbul expo", "istanbul fuar")):
+        r["workedVenueMatch"] = "Pullman / WOW / İFM Corridor"
+    elif any(k in v_hay for k in ("grand cevahir", "sürmeli", "surmeli", "kız kulesi", "kiz kulesi", "shangri-la", "wyndham grand")):
+        r["workedVenueMatch"] = "Grand Cevahir / Kız Kulesi / Levent"
+    elif any(k in v_hay for k in ("hilton bomonti", "hilton istanbul bomonti", "lütfi kırdar", "lutfi kirdar", "haliç kongre", "icc")):
+        r["workedVenueMatch"] = "Kongre Vadisi / Haliç"
+    else:
+        r["workedVenueMatch"] = ""
+    r["isWorkedVenue"] = bool(r["workedVenueMatch"])
 
     # 2. Authentic Event Planner Operational Specs (Room Setup, PAX Tier, RFP Scope, Lead Time, Budget Tier)
     if category == "Trade Exhibitions & Organizers":
@@ -225,13 +249,13 @@ def classify_mice_and_planner(r: dict) -> None:
 
 # Verified Istanbul venue/district coordinates
 ISTANBUL_COORDS = [
-    (["tüyap", "tuyap", "beylikdüzü", "beylikduzu"], 41.0253, 28.6256, "TÜYAP / Beylikdüzü"),
-    (["ifm", "istanbul expo", "istanbul fuar", "yeşilköy", "yesilkoy", "cnr", "wow ", "bakırköy", "bakirkoy", "ataköy", "atakoy", "florya"], 40.9863, 28.8280, "İFM / Ataköy / Havalimanı"),
-    (["pullman", "yenibosna", "basın ekspres", "basin ekspres", "küçükçekmece", "kucukcekmece", "güneşli", "gunesli", "bağcılar", "bagcilar"], 41.0120, 28.8185, "İFM / Basın Ekspres"),
-    (["bomonti", "hilton istanbul bomonti"], 41.0593, 28.9794, "Kongre Vadisi / Bomonti"),
+    (["tüyap", "tuyap", "beylikdüzü", "beylikduzu", "esenyurt", "büyükçekmece", "buyukcekmece"], 41.0253, 28.6256, "TÜYAP / Beylikdüzü"),
+    (["ifm", "istanbul expo", "istanbul fuar", "yeşilköy", "yesilkoy", "cnr", "wow ", "bakırköy", "bakirkoy", "ataköy", "atakoy", "florya", "avcılar", "avcilar"], 40.9863, 28.8280, "İFM / Ataköy / Havalimanı"),
+    (["pullman", "elite world", "basin ekspres", "basın ekspres", "yenibosna", "küçükçekmece", "kucukcekmece", "güneşli", "gunesli", "bağcılar", "bagcilar", "halkalı", "halkali", "ikitelli", "başakşehir", "basaksehir"], 41.0245, 28.8075, "Basın Ekspres / Elite World · Pullman"),
+    (["bomonti", "hilton istanbul bomonti", "grand cevahir", "halide edip", "sürmeli", "surmeli", "gayrettepe"], 41.0608, 28.9832, "Kongre Vadisi / Bomonti · Cevahir"),
     (["icc", "lütfi kırdar", "lutfi kirdar", "icec", "harbiye", "nişantaşı", "nisantasi", "fulya"], 41.0472, 28.9890, "Kongre Vadisi / Harbiye"),
     (["çırağan", "ciragan", "kempinski", "four seasons", "beşiktaş", "besiktas", "balmumcu", "yıldız", "yildiz"], 41.0436, 29.0110, "Boğaz / Beşiktaş"),
-    (["swissôtel", "swissotel", "shangri", "conrad", "cvk", "taksim", "intercontinental", "sofitel", "beyoğlu", "beyoglu"], 41.0402, 28.9935, "Boğaz & Taksim Hattı"),
+    (["swissôtel", "swissotel", "shangri", "conrad", "cvk", "taksim", "akm", "atatürk kültür", "intercontinental", "sofitel", "beyoğlu", "beyoglu"], 41.0402, 28.9935, "Boğaz & Taksim Hattı"),
     (["haliç", "halic", "tersane", "rixos tersane", "lazzoni", "golden horn", "sütlüce", "sutluce"], 41.0425, 28.9520, "Haliç & Tersane"),
     (["wyndham grand", "levent", "maslak", "sarıyer", "sariyer", "ayazağa", "ayazaga", "fairmont", "itü", "itu", "zorlu"], 41.0840, 29.0094, "Levent / Maslak İş Hattı"),
     (["şişli", "sisli", "esentepe", "mecidiyeköy", "mecidiyekoy", "osmanbey"], 41.0630, 28.9945, "Şişli / Mecidiyeköy"),
@@ -527,6 +551,8 @@ def main():
 
             max_num += 1
             wa = sanitize_whatsapp(it.get("whatsapp"))
+            raw_seg = str(it.get("segment") or "").strip().upper()
+            seg = "P2-TR" if raw_seg in ("P2-TURK", "P2-TR", "TURK", "TR") else (raw_seg or ("P0-ARAP" if "AR" in str(it.get("language", "")).upper() else "P1-YABANCI"))
             row = {
                 "id": f"real-{max_num:03d}",
                 "isTemplate": False,
@@ -534,7 +560,7 @@ def main():
                 "company": cname,
                 "country": it.get("country") or "-",
                 "language": it.get("language") or "EN",
-                "segment": it.get("segment") or ("P0-ARAP" if "AR" in str(it.get("language", "")).upper() else "P1-YABANCI"),
+                "segment": seg,
                 "vertical": it.get("vertical") or "-",
                 "companySize": it.get("companySize") or "Orta Ölçek",
                 "eventStage": infer_stage(it),
@@ -565,8 +591,8 @@ def main():
                 "estimatedScale": it.get("estimatedScale") or "",
                 "productionNeed": it.get("productionNeed") or "LED sahne, simultane tercüme ve kongre lojistiği",
                 "sources": clean_sources(it.get("sources"), it.get("evidenceUrls")),
-                "status": "Yeni Keşif",
-                "notes": it.get("notes") or f"Keşif Dalgası ({os.path.basename(fpath)})",
+                "status": "New Lead",
+                "notes": it.get("notes") or f"Cross-Venue Wave ({os.path.basename(fpath)})",
                 "isForeign5Y": True
             }
             merged.append(row)
@@ -575,6 +601,8 @@ def main():
 
     # Normalize, Verify MX, Geocode, Build Hooks & Score ALL rows
     for r in merged:
+        if r.get("segment") in ("P2-TURK", "TURK"):
+            r["segment"] = "P2-TR"
         r["eventStage"] = infer_stage(r)
         r["whatsapp"] = sanitize_whatsapp(r.get("whatsapp"))
         r["waBusiness"] = len(re.sub(r"[^\d]", "", r["whatsapp"])) >= 7

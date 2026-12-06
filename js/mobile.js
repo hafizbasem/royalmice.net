@@ -20,6 +20,8 @@ window.ROYAL_MOBILE = (() => {
     return allLeads.filter((l) => {
       if (activeChip === 'Meetings' || activeChip === 'Incentives' || activeChip === 'Conferences' || activeChip === 'Exhibitions') {
         if (l.micePillar !== activeChip) return false;
+      } else if (activeChip === 'WORKED_VENUES') {
+        if (!l.isWorkedVenue) return false;
       } else if (activeChip === 'YAPACAK') {
         if (S.normalizeStage(l) !== 'YAPACAK') return false;
       } else if (activeChip === 'YAPABILIR') {
@@ -64,7 +66,7 @@ window.ROYAL_MOBILE = (() => {
             <div class="m-badges">
               <span class="badge ${S.miceBadgeClass(l.micePillar)}">${esc(l.micePillar || 'Meetings')}</span>
               <span class="badge ${stgCls}">${stg}</span>
-              ${l.segment === 'P0-ARAP' ? '<span class="badge badge-brass">P0</span>' : ''}
+              ${l.workedVenueMatch ? '<span class="badge badge-brass">★ Worked</span>' : (l.segment === 'P0-ARAP' ? '<span class="badge badge-brass">P0</span>' : '')}
             </div>
             <span class="m-score-badge">${Number(l.score) || 0}</span>
           </div>
@@ -177,6 +179,7 @@ window.ROYAL_MOBILE = (() => {
         <div><span>HQ Addresses Verified</span><strong>%${hqPct}</strong></div>
         <div><span>2+ HTTP Proof Sources</span><strong>%${srcPct}</strong></div>
         <div><span>Direct WhatsApp Numbers</span><strong>${waCnt}</strong></div>
+        <div><span>Worked Royal MICE Halls</span><strong>${allLeads.filter((l) => l.isWorkedVenue).length}</strong></div>
         <div><span>MENA / Arab Desk (P0)</span><strong>${allLeads.filter((l) => l.segment === 'P0-ARAP').length}</strong></div>
       </div>
     `;
@@ -223,6 +226,7 @@ window.ROYAL_MOBILE = (() => {
     $('#mSheetBadges').innerHTML = `
       <span class="badge ${S.miceBadgeClass(lead.micePillar)}">${esc(lead.micePillar || 'MICE')}</span>
       <span class="badge badge-will">${S.normalizeStage(lead)} · ${lead.score || 0}</span>
+      ${lead.workedVenueMatch ? `<span class="badge badge-brass">★ ${esc(lead.workedVenueMatch)}</span>` : ''}
     `;
     $('#mSheetTitle').textContent = lead.company;
 

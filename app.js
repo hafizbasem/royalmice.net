@@ -95,6 +95,7 @@
       if (activeView === 'YAPACAK' && stage !== 'YAPACAK') return false;
       if (activeView === 'YAPABILIR' && stage !== 'YAPABİLİR') return false;
       if (activeView === 'YAPTI' && stage !== 'YAPTI') return false;
+      if (activeView === 'WORKED_VENUES' && !l.isWorkedVenue) return false;
       if (activeView === 'ARAB_P0' && l.segment !== 'P0-ARAP') return false;
       if (activeView === 'FOREIGN' && l.segment === 'P2-TR' && !l.isForeign5Y) return false;
       if (activeView === 'PERSONAL_WA' && !(l.personalEmail || S.cleanPhone(l.whatsapp).length >= 7)) return false;
@@ -111,7 +112,7 @@
 
       if (q) {
         const hay = [
-          l.company, l.country, l.language, l.vertical, l.micePillar, l.miceCategory, l.paxTier, l.roomSetup, l.budgetTier,
+          l.company, l.country, l.language, l.vertical, l.micePillar, l.miceCategory, l.paxTier, l.roomSetup, l.budgetTier, l.workedVenueMatch,
           l.hqAddress, l.pastVenue, l.targetVenue, l.venue, l.eventTitle, l.eventDate, l.whyTurkey,
           l.contactName, l.contactTitle, l.corpEmail, l.email, l.personalEmail, l.whatsapp, l.altPhone,
           l.instagram, l.tiktok, l.facebook, l.linkedin, l.youtube, l.xAccount, l.socialSignals,
@@ -260,7 +261,7 @@
       <div class="intel-card">
         <div>
           <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
-            <span class="badge badge-brass">${S.esc(v.cluster)}</span><span class="badge badge-will">${S.esc(v.verify)}</span>
+            <span class="badge ${v.worked ? 'badge-brass' : 'badge-slate'}">${S.esc(v.cluster)}</span><span class="badge ${v.worked ? 'badge-will' : 'badge-blue'}">${S.esc(v.verify)}</span>
           </div>
           <h4>${S.esc(v.name)}</h4><p>${S.esc(v.capacity)}</p>
         </div>
