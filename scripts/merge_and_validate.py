@@ -34,22 +34,50 @@ SPECIFIC_VENUE_KEYWORDS = (
     "haliç", "halic", "fairmont", "raffles", "shangri", "çırağan", "ciragan", "marriott",
     "sheraton", "polat", "crowne", "wow ", "kempinski", "conrad", "pullman", "radisson",
     "titanic", "divan", "intercontinental", "four seasons", "mandarin", "peninsula",
-    "jw ", "zorlu", "tersane", "bomonti", "icec", "cnr", "yenikapı", "yenikapi",
-    "tekno", "üniversite", "university", "palace", "kongre", "expo center", "fuar merkezi"
+    "jw ", "zorlu", "tersane", "rixos", "mövenpick", "movenpick", "lazzoni", "akm",
+    "taşkışla", "taskisla", "ifc", "financial center", "bomonti", "icec", "cnr",
+    "yenikapı", "yenikapi", "tekno", "üniversite", "university", "palace", "kongre",
+    "expo center", "fuar merkezi", "case", "cultural center", "kültür merkezi"
 )
 
 def is_blank(val) -> bool:
     s = str(val or "").strip()
     return not s or s in ("—", "-", "N/A", "Yok")
 
+def _norm_tr(val) -> str:
+    return str(val or "").strip().replace("\u0130", "i").replace("I", "i").lower().replace("i\u0307", "i")
+
 def is_vague_venue(val) -> bool:
-    s = str(val or "").strip().lower()
+    s = _norm_tr(val)
     if not s or len(s) < 6 or s in ("—", "-"):
         return True
+    has_kw = any(h in s for h in SPECIFIC_VENUE_KEYWORDS)
     if s in VAGUE_VENUES:
         return True
-    if any(k in s for k in ("belirlenecek", "/ istanbul", "hedef", "çeşitli", "various")):
-        return not any(h in s for h in SPECIFIC_VENUE_KEYWORDS)
+    if not has_kw and re.match(r"^istanbul(\s|$|,|\(|/)", s):
+        return True
+    if any(k in s for k in ("belirlenecek", "/ istanbul", "hedef", "çeşitli", "various", "not disclosed", "not published", "venue tba")):
+        return not has_kw
+    return False
+
+def is_vague_date(val) -> bool:
+    s = str(val or "").strip().lower()
+    if is_blank(s):
+        return True
+    if s in ("tbd", "tba", "annual", "yearly", "2026", "2027", "2026-2027", "2026–2027", "ongoing"):
+        return True
+    if re.fullmatch(r"20\d\d(-\d{2})?", s):
+        return True
+    if "dönemi" in s or re.fullmatch(r"[a-zığüşöç]+\s+20\d\d", s):
+        return True
+    return False
+
+def is_weak_hq(val) -> bool:
+    s = str(val or "").strip()
+    if is_blank(s) or len(s) < 16:
+        return True
+    if not re.search(r"\d|cad|sk\.|sok|mah|st\.|street|ave|road|rd|blvd|tower|plaza|box|krs|cr:|district|square|meydan", s.lower()):
+        return True
     return False
 
 def compute_completeness(r: dict) -> int:
@@ -609,25 +637,32 @@ def main():
             if not row:
                 continue
             changed = False
-            # Standard text/contact/social enrichment (fill if blank or weak)
+            # Standard text/contact/social enrichment (fill if blank or upgrade weak fields)
             for k in ("hqAddress", "estimatedScale", "whyTurkey", "productionNeed", "notes", "eventDate", "eventTitle", "contactName", "contactTitle", "corpEmail", "personalEmail", "altPhone"):
                 val = str(p.get(k) or "").strip()
                 if not val or val in ("—", "-"):
                     continue
                 cur = str(row.get(k) or "").strip()
-                replace_weak_hq = (k == "hqAddress" and len(cur) < 12 and len(val) > len(cur))
+                replace_weak_hq = (k == "hqAddress" and is_weak_hq(cur) and len(val) > len(cur) + 4)
+                replace_single_day_date = (k == "eventDate" and re.fullmatch(r"20\d\d-\d{2}-\d{2}", cur) and ("to" in val or "/" in val or len(val) > len(cur) + 4))
+                replace_richer_date = (k == "eventDate" and ("to" in val or "next:" in val or "(15th" in val) and len(val) > len(cur) + 6 and not cur.startswith(val[:10]))
+                replace_vague_date = (k == "eventDate" and (is_vague_date(cur) or replace_single_day_date or replace_richer_date) and not is_vague_date(val) and len(val) >= len(cur))
+                replace_richer_scale = (k == "estimatedScale" and len(val) > len(cur) + 12 and bool(re.search(r"\d", val)))
+                replace_staging_mail = (k in ("corpEmail", "personalEmail") and "hostingersite.com" in cur.lower())
                 replace_placeholder_contact = (k == "contactName" and ("Desk" in cur or "Lead" in cur or cur == "-") and len(val) >= 4)
-                if is_blank(cur) or replace_weak_hq or replace_placeholder_contact:
+                if is_blank(cur) or replace_weak_hq or replace_vague_date or replace_richer_scale or replace_staging_mail or replace_placeholder_contact:
                     row[k] = val
                     changed = True
                     patched_fields += 1
-                    if k in ("corpEmail", "personalEmail") and is_blank(row.get("email")):
+                    if k in ("corpEmail", "personalEmail") and (is_blank(row.get("email")) or "hostingersite.com" in str(row.get("email") or "").lower()):
                         row["email"] = val
 
-            # Specific venue upgrades: replace empty OR vague city-only venue strings
+            # Specific venue upgrades: replace empty OR vague city-only venue strings OR upgrade generic Teknokent/slush'd labels to named waterfront hotels
             for vk in ("pastVenue", "targetVenue"):
                 v_val = str(p.get(vk) or "").strip()
-                if v_val and not is_vague_venue(v_val) and is_vague_venue(row.get(vk)):
+                cur_v = str(row.get(vk) or "").strip()
+                upgrade_slushd = ("slush" in cur_v.lower() and ("rixos" in v_val.lower() or "sait halim" in v_val.lower()))
+                if v_val and not is_vague_venue(v_val) and (is_vague_venue(cur_v) or upgrade_slushd):
                     row[vk] = v_val
                     changed = True
                     patched_fields += 1
@@ -635,8 +670,14 @@ def main():
                 row["venue"] = row["targetVenue"]
 
             wa = sanitize_whatsapp(p.get("whatsapp"))
-            if wa and is_blank(row.get("whatsapp")):
-                row["whatsapp"] = wa
+            digits_only = re.sub(r"[^\d]", "", wa)
+            if wa and len(digits_only) >= 10 and not digits_only.startswith(("971800", "9200")):
+                if is_blank(row.get("whatsapp")):
+                    row["whatsapp"] = wa
+                    changed = True
+                    patched_fields += 1
+            elif wa and is_blank(row.get("altPhone")):
+                row["altPhone"] = wa
                 changed = True
                 patched_fields += 1
 
