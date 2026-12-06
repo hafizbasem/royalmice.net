@@ -55,6 +55,7 @@
 *, *::before, *::after {
   box-sizing: border-box;
 }
+[hidden] { display: none !important; }
 
 html, body {
   margin: 0;
@@ -2793,14 +2794,18 @@ html, body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
   background: var(--sapphire-bg);
   border: 1px solid var(--sapphire-border);
   color: var(--sapphire);
   padding: 7px 10px;
   border-radius: 10px;
-  font-size: 12px;
+  font-size: 11.5px;
   margin-bottom: 8px;
+  max-width: 100%;
 }
+.m-vnu-banner .badge { white-space: normal; text-align: left; }
 @media print {
   body > *:not(#proposalModal), .no-print { display: none !important; }
   #proposalModal { position: static; background: none; padding: 0; }
@@ -2884,31 +2889,32 @@ html, body {
 .command-toolbar-pro {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-wrap: wrap;
   background: var(--glass-bg-strong);
   backdrop-filter: blur(18px);
   border: 1px solid var(--glass-border);
   border-radius: 14px;
-  padding: 7px 10px;
+  padding: 6px 8px;
   margin-bottom: 8px;
   box-shadow: var(--shadow-card);
 }
 .command-toolbar-pro select,
 .command-toolbar-pro .recipe-select {
-  height: 31px;
-  border-radius: 9px;
+  height: 30px;
+  border-radius: 8px;
   border: 1px solid var(--hairline-strong);
   background: #fff;
   color: var(--ink);
   font-size: 11.5px;
   font-weight: 500;
-  padding: 0 8px;
-  max-width: 225px;
+  padding: 0 7px;
+  max-width: 185px;
+  text-overflow: ellipsis;
 }
 .search-wrap-pro {
-  flex: 1 1 220px;
-  min-width: 190px;
+  flex: 1 1 180px;
+  min-width: 150px;
   position: relative;
 }
 .search-wrap-pro input {

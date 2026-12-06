@@ -237,7 +237,7 @@ window.ROYAL_STORE = (() => {
         }
       },
       {
-        id: 'entityIds', label: 'Org, Event & Hotel IDs', sortKey: 'orgId', defaultWidth: 144, group: 'Core', noRowClick: true,
+        id: 'entityIds', label: 'Org · Event · Hotel ID', sortKey: 'orgId', defaultWidth: 162, group: 'Core', noRowClick: true,
         render: (l) => {
           const oid = l.orgId || l.id || 'ORG-0000';
           const eid = l.eventId || 'EVT-26-0000';
@@ -246,7 +246,7 @@ window.ROYAL_STORE = (() => {
         }
       },
       {
-        id: 'venueFormat', label: 'Venue Format & Target Priority', sortKey: 'venueFormat', defaultWidth: 215, group: 'MICE & RFP Specs',
+        id: 'venueFormat', label: 'Venue Format & Tier', sortKey: 'venueFormat', defaultWidth: 215, group: 'MICE & RFP Specs',
         render: (l) => {
           const fmt = l.venueFormat || '5★ Hotel & Ballroom Events';
           const pri = l.targetPriority || 'Türkiye Enterprise';
@@ -256,7 +256,7 @@ window.ROYAL_STORE = (() => {
         }
       },
       {
-        id: 'miceCategory', label: 'MICE Category & Sub-Segment', sortKey: 'micePillar', defaultWidth: 205, group: 'MICE & RFP Specs',
+        id: 'miceCategory', label: 'MICE & Sub-Segment', sortKey: 'micePillar', defaultWidth: 205, group: 'MICE & RFP Specs',
         render: (l) => `<span class="badge ${miceBadgeClass(l.micePillar)}">${esc(l.micePillar || 'Meetings')}</span><span class="cell-sub clamp-2">${esc(l.miceCategory || '-')}</span><span class="cell-sub" style="color:var(--sapphire);font-weight:600;">${esc(l.subSegment || '')}</span>`
       },
       {
@@ -264,7 +264,7 @@ window.ROYAL_STORE = (() => {
         render: (l) => `<span class="cell-title">${esc(l.paxTier || 'Mid · 150–400 PAX')}</span><span class="cell-sub clamp-2">${esc(l.roomSetup || 'Plenary + Breakouts')}</span><span class="cell-sub" style="color:var(--brass);font-weight:600;">${esc(l.buyerPersona || 'Corporate Events Desk')} · ${esc(l.serviceDemand || '')}</span>`
       },
       {
-        id: 'rfpScope', label: 'RFP Scope & Est. Value', sortKey: 'budgetEstimateUsd', defaultWidth: 215, group: 'MICE & RFP Specs',
+        id: 'rfpScope', label: 'RFP Scope & Est. USD', sortKey: 'budgetEstimateUsd', defaultWidth: 215, group: 'MICE & RFP Specs',
         render: (l) => {
           const tags = (l.rfpScope || []).slice(0, 3).map((t) => `<span class="scope-tag">${esc(t)}</span>`).join('');
           const money = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.formatCurrency(l.budgetEstimateUsd || 45000) : `$${Math.round((l.budgetEstimateUsd || 45000) / 1000)}K`;

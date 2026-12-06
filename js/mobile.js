@@ -377,11 +377,11 @@ window.ROYAL_MOBILE = (() => {
       <div class="m-sheet-section">
         <span class="m-sheet-eyebrow">BOOLEAN QUERY (INCLUDE / EXCLUDE) &amp; GROUP BY</span>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
-          <select id="mRuleOp" style="padding:7px;border-radius:8px;border:1px solid var(--hairline-strong);font-size:12px;">
-            <option value="IN">✓ INCLUDE (Dahil Et)</option>
-            <option value="NOT_IN">✕ EXCLUDE (Hariç Tut)</option>
+          <select id="mRuleOp" style="height:36px;padding:0 8px;border-radius:8px;border:1px solid var(--hairline-strong);font-size:12px;">
+            <option value="IN">✓ INCLUDE</option>
+            <option value="NOT_IN">✕ EXCLUDE</option>
           </select>
-          <select id="mRuleStage" style="padding:7px;border-radius:8px;border:1px solid var(--hairline-strong);font-size:12px;">
+          <select id="mRuleStage" style="height:36px;padding:0 8px;border-radius:8px;border:1px solid var(--hairline-strong);font-size:12px;">
             <option value="">+ Stage Rule...</option>
             <option value="YAPACAK">YAPACAK</option>
             <option value="YAPTI">YAPTI</option>
