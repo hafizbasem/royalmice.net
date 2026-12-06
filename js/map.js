@@ -22,11 +22,17 @@ window.ROYAL_MAP = (() => {
       return false;
     }
     if (!map) {
-      map = window.L.map(container, { zoomControl: true, preferCanvas: true }).setView([41.038, 28.94], 11);
-      window.L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-        maxZoom: 18,
-        attribution: '&copy; OpenStreetMap &copy; CARTO'
-      }).addTo(map);
+      map = window.L.map(container, { zoomControl: true, preferCanvas: true }).setView([41.038, 28.96], 11);
+      const osmLight = window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap'
+      });
+      const esriLight = window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 16,
+        attribution: '&copy; Esri'
+      });
+      osmLight.addTo(map);
+      window.L.control.layers({ 'İstanbul Sokak (OSM)': osmLight, 'Sade Gri Atlas (Esri)': esriLight }, null, { position: 'topright' }).addTo(map);
       layerGroup = window.L.layerGroup().addTo(map);
     }
     setTimeout(() => map && map.invalidateSize(), 60);
@@ -112,8 +118,12 @@ window.ROYAL_MAP = (() => {
     layerGroup.clearLayers();
 
     if (mode === 'istanbul') {
-      if (!activeClusterKey) map.setView([41.036, 28.94], 11);
-      else if (filtered.length > 0 && filtered[0].mapLat) map.setView([filtered[0].mapLat, filtered[0].mapLng], 13);
+      if (!activeClusterKey) {
+        map.setView([41.038, 28.96], 11, { animate: false });
+      } else if (filtered.length > 0) {
+        const pts = filtered.map((x) => [Number(x.mapLat) || 41.045, Number(x.mapLng) || 28.985]);
+        map.fitBounds(window.L.latLngBounds(pts), { maxZoom: 14, padding: [36, 36], animate: false });
+      }
 
       for (const l of filtered) {
         const lat = Number(l.mapLat) || 41.045;
@@ -151,7 +161,7 @@ window.ROYAL_MAP = (() => {
         marker.addTo(layerGroup);
       }
     } else {
-      map.setView([32.0, 34.0], 3);
+      map.setView([32.0, 34.0], 3, { animate: false });
       const istPoint = [41.0082, 28.9784];
       const byHub = new Map();
       for (const l of filtered) {

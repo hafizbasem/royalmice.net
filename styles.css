@@ -1452,6 +1452,10 @@ html, body {
   background: #F8FAFC;
 }
 
+.leaflet-tile-pane {
+  filter: saturate(0.72) contrast(0.96) brightness(1.03);
+}
+
 /* Kanban Board */
 .kanban-board {
   display: flex;
