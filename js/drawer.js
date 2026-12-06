@@ -37,11 +37,13 @@ window.ROYAL_DRAWER = (() => {
     const comp = S.getCompleteness(lead);
 
     $('#drawerBadges').innerHTML = `
+      <span class="badge badge-slate mono">${S.esc(lead.orgId || lead.id)}</span>
+      <span class="badge badge-blue mono">${S.esc(lead.primaryVenueId || 'VNU-IST-CTY')}</span>
       <span class="badge ${stgCls}">${stg}</span>
       <span class="badge ${S.miceBadgeClass(lead.micePillar)}">${S.esc(lead.micePillar || 'MICE')}</span>
       ${lead.workedVenueMatch ? `<span class="badge badge-brass">★ ${S.esc(lead.workedVenueMatch)}</span>` : ''}
       <span class="badge ${segCls}">${S.esc(lead.segment || 'Global')} · Score ${Number(lead.score) || 0}</span>
-      <span class="badge badge-slate">${S.esc(lead.geoRegion || '')}</span>
+      <span class="badge badge-slate">${S.esc(lead.targetPriority || lead.geoRegion || '')}</span>
       <span class="badge ${comp.pct >= 88 ? 'badge-will' : 'badge-brass'}">Readiness %${comp.pct}</span>
     `;
     $('#drawerCompany').textContent = lead.company;
@@ -109,11 +111,12 @@ window.ROYAL_DRAWER = (() => {
           <label><input type="checkbox" class="calc-item" value="35" data-per-pax="1" data-name="VIP Transfers & Protocol" /> VIP Transfers</label>
         </div>
         <button class="btn btn-glass btn-sm" id="btnApplyCalcToPitch" style="margin-top:6px;">Insert Estimate into Pitch ↓</button>
+        <button class="btn btn-primary btn-sm" id="btnPrintProposal" style="margin-top:6px;margin-left:6px;">Executive Proposal / PDF Sheet</button>
       </div>
 
       <div class="drawer-section">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-          <h4 style="margin:0;">Venues &amp; HQ Address</h4>
+          <h4 style="margin:0;">Venues, Corridor Alternates &amp; PCO Cluster</h4>
           <button class="btn btn-glass btn-sm" id="btnFocusOnMap">${S.SVG_ICONS.pin} Locate on Map</button>
         </div>
         <div class="drawer-venue-compare">
@@ -122,14 +125,29 @@ window.ROYAL_DRAWER = (() => {
             <strong>${S.esc(lead.pastVenue || lead.venue || 'Belirtilmemiş')}</strong>
           </div>
           <div class="venue-box target">
-            <span>TARGET VENUE (NEREDE YAPACAK?)</span>
+            <span>TARGET VENUE (${S.esc(lead.primaryVenueId || 'VNU-IST-CTY')})</span>
             <strong>${S.esc(lead.targetVenue || lead.venue || 'Venue Sourcing')}</strong>
           </div>
         </div>
+        ${(() => {
+          const vList = Array.isArray(window.ROYAL_VENUES) ? window.ROYAL_VENUES : [];
+          const curV = vList.find((x) => x.venueId === lead.primaryVenueId);
+          const alts = (curV && curV.altVenueIds ? curV.altVenueIds : ['VNU-HIL-BOM', 'VNU-SWI-BSP', 'VNU-CIR-PAL'])
+            .map((id) => vList.find((x) => x.venueId === id)).filter(Boolean);
+          if (!alts.length) return '';
+          return `<div style="margin-top:9px;">
+            <span class="cell-sub" style="font-weight:700;">CORRIDOR 5★ ALTERNATIVES (1-CLICK ASSIGN OR FILTER):</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;">
+              ${alts.map((av) => `<button type="button" class="mini-btn" data-assign-vnu="${S.esc(av.venueId)}" title="${S.esc(av.capacity)}">Assign ${S.esc(av.venueId)} · ${S.esc(av.name.slice(0, 22))}</button>`).join('')}
+              ${lead.primaryVenueId ? `<button type="button" class="mini-btn" onclick="window.filterByVenueId && window.filterByVenueId('${S.esc(lead.primaryVenueId)}')">All at ${S.esc(lead.primaryVenueId)} (${curV ? curV.leadCount : ''})</button>` : ''}
+            </div>
+          </div>`;
+        })()}
         <div class="kv" style="margin-top:10px;">
           <span>HQ Address</span><strong>${S.esc(lead.hqAddress || 'Resmi sokak adresi taranıyor')}</strong>
           <span>Origin Hub</span><strong>${S.esc(lead.country)} (${S.esc(lead.originHub || '-')}) · ${S.esc(lead.language)}</strong>
           <span>Event &amp; Dates</span><strong>${S.esc(lead.eventTitle || '-')} (${S.esc(lead.eventDate || '-')})</strong>
+          <span>PCO / Ecosystem</span><strong>${S.esc(lead.pcoGroup || 'Independent Brand / Organizers')}</strong>
           <span>Scale Notes</span><strong>${S.esc(lead.estimatedScale || '—')}</strong>
           <span>Why Istanbul?</span><strong>${S.esc(lead.whyTurkey || S.inferWhyTurkey(lead))}</strong>
         </div>
@@ -188,9 +206,14 @@ window.ROYAL_DRAWER = (() => {
         <div class="source-chips" style="margin-bottom:10px;">
           ${srcs.map((s) => `<a class="source-chip" href="${S.esc(s.url)}" target="_blank" rel="noopener" title="${S.esc(s.url)}">${S.esc(s.label)} ↗</a>`).join('') || '<span class="cell-sub">Link bulunmuyor</span>'}
         </div>
-        <textarea id="drawerNoteInput" rows="2" style="width:100%; border:1px solid var(--hairline-strong); border-radius:8px; padding:8px; font-family:var(--font-sans); font-size:12px;">${S.esc(lead.notes || '')}</textarea>
+        <div style="display:grid;grid-template-columns:1fr 140px;gap:8px;align-items:end;">
+          <textarea id="drawerNoteInput" rows="2" style="width:100%; border:1px solid var(--hairline-strong); border-radius:8px; padding:8px; font-family:var(--font-sans); font-size:12px;" placeholder="Görüşme notu...">${S.esc(lead.notes || '')}</textarea>
+          <label style="font-size:11px;font-weight:600;color:var(--ink-secondary);display:flex;flex-direction:column;gap:4px;">Next Follow-Up Date
+            <input type="date" id="drawerFollowUpDate" value="${S.esc(lead.followUpDate || '')}" style="padding:6px 8px;border:1px solid var(--hairline-strong);border-radius:8px;font-size:12px;background:#fff;" />
+          </label>
+        </div>
         <div class="action-row" style="margin-top:8px;">
-          <button class="btn btn-primary btn-sm" id="btnSaveDrawerNote">Save Notes</button>
+          <button class="btn btn-primary btn-sm" id="btnSaveDrawerNote">Save Notes &amp; Follow-Up</button>
         </div>
       </div>
     `;
@@ -259,7 +282,18 @@ window.ROYAL_DRAWER = (() => {
     refreshStudio();
 
     $('#btnFocusOnMap').addEventListener('click', () => callbacks.onFocusMap(lead));
-    $('#btnSaveDrawerNote').addEventListener('click', () => callbacks.onSaveNote(lead, $('#drawerNoteInput').value));
+    $('#btnSaveDrawerNote').addEventListener('click', () => {
+      lead.followUpDate = $('#drawerFollowUpDate')?.value || '';
+      callbacks.onSaveNote(lead, $('#drawerNoteInput').value);
+    });
+    $$('[data-assign-vnu]').forEach((b) => b.addEventListener('click', () => {
+      const vObj = (window.ROYAL_VENUES || []).find((x) => x.venueId === b.dataset.assignVnu);
+      if (vObj && callbacks.onAssignVenue) callbacks.onAssignVenue(lead, vObj);
+    }));
+    $('#btnPrintProposal')?.addEventListener('click', () => {
+      const q = recomputeQuote();
+      if (window.openProposalPreview) window.openProposalPreview(lead, q, $('#studioMsgOutput')?.value || '');
+    });
 
     $('#detailDrawer').classList.add('open');
     $('#detailDrawer').setAttribute('aria-hidden', 'false');

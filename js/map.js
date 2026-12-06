@@ -165,6 +165,28 @@ window.ROYAL_MAP = (() => {
         marker.addTo(layerGroup);
         markerIndex.set(l.id, marker);
       }
+
+      // Overlay Canonical Hotel Entity Hub pins (VNU-*) from data/venues.json
+      const vCatalog = Array.isArray(window.ROYAL_VENUES) ? window.ROYAL_VENUES : [];
+      for (const v of vCatalog) {
+        if (!v.lat || !v.lng || v.venueId === 'VNU-IST-CTY' || (v.leadCount || 0) === 0) continue;
+        const vPin = window.L.divIcon({
+          className: 'vnu-map-pin',
+          html: `<div class="vnu-pin-badge ${v.worked ? 'worked' : ''}">${v.venueId.replace('VNU-', '')} · ${v.leadCount}</div>`,
+          iconSize: [96, 22]
+        });
+        const vm = window.L.marker([v.lat, v.lng], { icon: vPin, zIndexOffset: 500 });
+        const esc = window.esc || ((s) => s);
+        vm.bindPopup(`
+          <div style="min-width:210px;font-family:-apple-system,Inter,sans-serif;font-size:12px;">
+            <span style="font-size:10px;font-weight:700;color:#1D4ED8;">${esc(v.venueId)} · ${v.worked ? '★ Worked Hall' : esc(v.corridor)}</span>
+            <strong style="display:block;margin:3px 0;font-size:13px;">${esc(v.name)}</strong>
+            <div style="color:#475569;font-size:11px;margin-bottom:6px;">${v.leadCount} Accounts (${v.arabCount} Arab · ${v.intlCount} Int'l)</div>
+            <button onclick="window.filterByVenueId && window.filterByVenueId('${esc(v.venueId)}')" style="border:none;background:#0F172A;color:#fff;padding:5px 10px;border-radius:7px;font-size:11px;font-weight:600;cursor:pointer;">Filter Grid (${v.leadCount})</button>
+          </div>
+        `);
+        vm.addTo(layerGroup);
+      }
     } else {
       map.setView([32.0, 34.0], 3, { animate: false });
       const istPoint = [41.0082, 28.9784];
@@ -179,15 +201,28 @@ window.ROYAL_MAP = (() => {
         radius: 10, fillColor: '#9A7414', color: '#0F172A', weight: 2.5, fillOpacity: 0.95
       }).bindPopup('<strong>İstanbul Royal MICE Üssü</strong><br/>Tüm uluslararası ve bölgesel akışların hedef noktası.').addTo(layerGroup);
 
+      const arcPoints = (p1, p2) => {
+        const pts = [];
+        const midLat = (p1[0] + p2[0]) / 2 + Math.abs(p1[1] - p2[1]) * 0.14;
+        const midLng = (p1[1] + p2[1]) / 2;
+        for (let i = 0; i <= 14; i++) {
+          const t = i / 14;
+          const lat = (1 - t) * (1 - t) * p1[0] + 2 * (1 - t) * t * midLat + t * t * p2[0];
+          const lng = (1 - t) * (1 - t) * p1[1] + 2 * (1 - t) * t * midLng + t * t * p2[1];
+          pts.push([lat, lng]);
+        }
+        return pts;
+      };
+
       for (const [hub, info] of byHub.entries()) {
         if (hub.includes('Türkiye')) continue;
-        // Flow line into Istanbul
+        // Curved Flight Arc into Istanbul
         const hasMena = info.items.some((x) => (window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.isMenaOrGcc(x) : (x.geoRegion === 'GCC & Gulf' || x.geoRegion === 'MENA & Levant')));
-        window.L.polyline([[info.lat, info.lng], istPoint], {
+        window.L.polyline(arcPoints([info.lat, info.lng], istPoint), {
           color: hasMena ? '#9A7414' : '#1D4ED8',
-          weight: Math.min(4.5, 1.2 + info.items.length * 0.14),
-          opacity: 0.45,
-          dashArray: '5, 5'
+          weight: Math.min(4.5, 1.3 + info.items.length * 0.14),
+          opacity: 0.55,
+          dashArray: '6, 5'
         }).addTo(layerGroup);
 
         const bubble = window.L.circleMarker([info.lat, info.lng], {

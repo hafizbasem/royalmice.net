@@ -2639,3 +2639,167 @@ html, body {
 
 
 
+
+/* === v15 Entity IDs, Pro Pagination, Ordered Column Studio & Venue Metrics === */
+.entity-id-stack { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; }
+.id-pill-btn {
+  border: 1px solid var(--hairline-strong);
+  background: #F8FAFC;
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.id-pill-btn.vnu { background: var(--sapphire-bg); color: var(--sapphire); border-color: var(--sapphire-border); }
+.id-pill-btn:hover { filter: brightness(0.95); }
+.col-order-btns { display: inline-flex; gap: 2px; margin-left: 6px; }
+.jump-page-wrap { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; }
+.jump-page-wrap input {
+  width: 48px;
+  padding: 3px 6px;
+  border-radius: 7px;
+  border: 1px solid var(--hairline-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: center;
+}
+.crm-card-deck { padding: 14px; }
+.deck-lead-card { cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; }
+.venue-metrics-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--hairline);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+.venue-metrics-bar span { background: #F8FAFC; border: 1px solid var(--hairline); padding: 2px 7px; border-radius: 6px; }
+
+/* === v15 PRO: Split View, Calendar Matrix, Map Pins, Hotel Compare & PDF Proposal === */
+.split-master-detail {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 14px;
+  padding: 12px;
+  min-height: 540px;
+}
+.split-master-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 640px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.split-list-item {
+  text-align: left;
+  background: rgba(255,255,255,0.75);
+  border: 1px solid var(--hairline);
+  border-radius: 11px;
+  padding: 9px 11px;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.split-list-item.active {
+  background: #FFFFFF;
+  border-color: var(--brass-border);
+  box-shadow: 0 4px 14px rgba(154,116,20,0.12);
+}
+.split-detail-pane {
+  background: rgba(255,255,255,0.92);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 18px;
+}
+.country-score-grid, .calendar-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.cal-country-card, .cal-month-card {
+  text-align: left;
+  cursor: pointer;
+  background: rgba(255,255,255,0.82);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.cal-month-card strong { font-size: 16px; color: var(--ink); }
+.cal-m-label { font-size: 11px; font-weight: 700; color: var(--sapphire); }
+.cal-month-card:hover, .cal-country-card:hover { border-color: var(--brass-border); transform: translateY(-1px); }
+.vnu-map-pin { background: none; border: none; }
+.vnu-pin-badge {
+  background: #0F172A;
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 99px;
+  border: 1.5px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(15,23,42,0.28);
+  white-space: nowrap;
+  text-align: center;
+}
+.vnu-pin-badge.worked { background: #9A7414; }
+.layout-profiles-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--hairline);
+}
+.hotel-compare-bar {
+  background: rgba(255,255,255,0.9);
+  border: 1px solid var(--brass-border);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.hotel-compare-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.hotel-compare-table th, .hotel-compare-table td {
+  border: 1px solid var(--hairline);
+  padding: 7px 10px;
+  text-align: left;
+}
+.hotel-compare-table th { background: #F8FAFC; font-weight: 700; }
+.proposal-sheet {
+  background: #FFFFFF;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  padding: 20px;
+}
+.prop-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--brass-border);
+}
+.m-vnu-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--sapphire-bg);
+  border: 1px solid var(--sapphire-border);
+  color: var(--sapphire);
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+@media print {
+  body > *:not(#proposalModal), .no-print { display: none !important; }
+  #proposalModal { position: static; background: none; padding: 0; }
+}

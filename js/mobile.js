@@ -20,6 +20,8 @@ window.ROYAL_MOBILE = (() => {
     return allLeads.filter((l) => {
       if (activeChip === 'Meetings' || activeChip === 'Incentives' || activeChip === 'Conferences' || activeChip === 'Exhibitions') {
         if (l.micePillar !== activeChip) return false;
+      } else if (activeChip === 'ARAB_INTL') {
+        if (l.targetPriority === 'Türkiye Enterprise' && l.geoRegion === 'Türkiye') return false;
       } else if (activeChip === 'HOTEL_CORE') {
         if (l.isFairgroundMegaExpo || l.venueFormat === 'Fairground Mega-Expo (TÜYAP / İFM)') return false;
       } else if (activeChip === 'HOTEL_EXPO') {
@@ -37,7 +39,7 @@ window.ROYAL_MOBILE = (() => {
       }
 
       if (q) {
-        const hay = `${l.company} ${l.country} ${l.segment || ''} ${l.venueFormat || ''} ${l.geoRegion || ''} ${l.buyerPersona || ''} ${l.serviceDemand || ''} ${l.subSegment || ''} ${l.micePillar} ${l.miceCategory} ${l.targetVenue} ${l.pastVenue} ${l.hqAddress} ${l.whatsapp} ${l.corpEmail} ${l.workedVenueMatch || ''}`.toLowerCase();
+        const hay = `${l.orgId || ''} ${l.primaryVenueId || ''} ${l.company} ${l.country} ${l.segment || ''} ${l.venueFormat || ''} ${l.geoRegion || ''} ${l.buyerPersona || ''} ${l.serviceDemand || ''} ${l.subSegment || ''} ${l.micePillar} ${l.miceCategory} ${l.targetVenue} ${l.pastVenue} ${l.hqAddress} ${l.whatsapp} ${l.corpEmail} ${l.workedVenueMatch || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       if (window.ROYAL_SETTINGS && !window.ROYAL_SETTINGS.matchesFacets(l, S)) return false;
@@ -59,7 +61,10 @@ window.ROYAL_MOBILE = (() => {
       return;
     }
 
-    listEl.innerHTML = slice.map((l) => {
+    const activeVids = window.ROYAL_SETTINGS ? Array.from(window.ROYAL_SETTINGS.getFacets().venueIds || []) : [];
+    const vnuBanner = activeVids.length ? `<div class="m-vnu-banner"><span>Hotel Filter: <strong class="mono">${esc(activeVids.join(', '))}</strong></span><button type="button" class="mini-btn" id="mBtnClearVnu">Clear ✕</button></div>` : '';
+
+    listEl.innerHTML = vnuBanner + slice.map((l) => {
       const stg = S.normalizeStage(l);
       const stgCls = stg === 'YAPACAK' ? 'badge-will' : stg === 'YAPABİLİR' ? 'badge-can' : 'badge-did';
       const waNum = S.cleanPhone(l.whatsapp);
@@ -85,7 +90,7 @@ window.ROYAL_MOBILE = (() => {
 
           <div class="m-card-venue">
             ${S.SVG_ICONS.pin}
-            <span>${esc(l.targetVenue || l.pastVenue || 'İstanbul')}</span>
+            <span><strong class="mono">${esc(l.primaryVenueId || 'VNU-IST-CTY')}</strong> · ${esc(l.targetVenue || l.pastVenue || 'İstanbul')}</span>
           </div>
 
           <div class="m-planner-line">
@@ -116,6 +121,10 @@ window.ROYAL_MOBILE = (() => {
     });
     const moreBtn = $('#mBtnLoadMore');
     if (moreBtn) moreBtn.addEventListener('click', () => { limitCount += 25; renderLeadsScreen(allLeads); });
+    $('#mBtnClearVnu')?.addEventListener('click', () => {
+      if (window.ROYAL_SETTINGS) window.ROYAL_SETTINGS.getFacets().venueIds = new Set();
+      renderLeadsScreen(allLeads);
+    });
   }
 
   function renderPipelineScreen(allLeads, onMoveStatus) {
@@ -203,21 +212,34 @@ window.ROYAL_MOBILE = (() => {
 
   function renderVenuesMobile() {
     const el = $('#mVenuesFeed');
-    if (!el || !window.ROYAL_REF) return;
     const S = window.ROYAL_STORE;
-    el.innerHTML = window.ROYAL_REF.ISTANBUL_VENUES.map((v) => `
-      <div class="m-lead-card">
+    const list = (Array.isArray(window.ROYAL_VENUES) && window.ROYAL_VENUES.length) ? window.ROYAL_VENUES : (window.ROYAL_REF?.ISTANBUL_VENUES || []);
+    if (!el || !list.length) return;
+    el.innerHTML = list.map((v) => {
+      const vid = v.venueId || '';
+      return `<div class="m-lead-card">
         <div class="m-card-top">
-          <span class="badge badge-brass">${S.esc(v.cluster)}</span>
-          <span class="badge badge-will">${S.esc(v.verify)}</span>
+          ${vid ? `<span class="badge badge-blue mono">${S.esc(vid)}</span>` : ''}
+          <span class="badge ${v.worked ? 'badge-brass' : 'badge-slate'}">${S.esc(v.worked ? '★ Worked Hall' : (v.corridor || v.cluster || 'Istanbul'))}</span>
         </div>
         <h3 class="m-card-title">${S.esc(v.name)}</h3>
-        <div class="m-card-sub">${S.esc(v.capacity)}</div>
+        <div class="m-card-sub">${S.esc(v.capacity)}${typeof v.leadCount === 'number' ? ` · <b>${v.leadCount} accounts</b> (${v.arabCount} Arab, ${v.intlCount} Int'l)` : ''}</div>
         <div class="m-card-actions">
-          <a class="m-act-btn detail" href="${S.esc(v.url)}" target="_blank" rel="noopener">Official Site ↗</a>
+          ${vid ? `<button type="button" class="m-act-btn wa m-jump-vnu" data-mvid="${S.esc(vid)}">View ${v.leadCount ?? 0} Leads →</button>` : ''}
+          <a class="m-act-btn detail" href="${S.esc(v.url)}" target="_blank" rel="noopener">Site ↗</a>
         </div>
-      </div>
-    `).join('');
+      </div>`;
+    }).join('');
+    el.querySelectorAll('.m-jump-vnu').forEach((btn) => btn.addEventListener('click', () => {
+      if (window.ROYAL_SETTINGS) {
+        const f = window.ROYAL_SETTINGS.getFacets();
+        f.venueIds = new Set([btn.dataset.mvid]);
+      }
+      activeChip = 'ALL';
+      $$('.m-chip').forEach((c) => c.classList.toggle('active', c.dataset.mchip === 'ALL'));
+      limitCount = 20;
+      switchScreen('leads', window.ROYAL_MOBILE_ALL_LEADS || []);
+    }));
   }
 
   function openSheet(lead, allLeads, onMoveStatus, onFocusMap) {
@@ -234,6 +256,8 @@ window.ROYAL_MOBILE = (() => {
     const pitch = window.ROYAL_DRAWER ? window.ROYAL_DRAWER.composeStudioMessage(lead, pitchLang, 'wa', lead.rfpScope || []) : (lead.hookAr || lead.hookTr || '');
 
     $('#mSheetBadges').innerHTML = `
+      <span class="badge badge-slate mono">${esc(lead.orgId || lead.id)}</span>
+      <span class="badge badge-blue mono">${esc(lead.primaryVenueId || 'VNU-IST-CTY')}</span>
       <span class="badge ${S.miceBadgeClass(lead.micePillar)}">${esc(lead.micePillar || 'MICE')}</span>
       <span class="badge badge-will">${S.normalizeStage(lead)} · ${lead.score || 0}</span>
       ${lead.workedVenueMatch ? `<span class="badge badge-brass">★ ${esc(lead.workedVenueMatch)}</span>` : ''}
@@ -376,8 +400,15 @@ window.ROYAL_MOBILE = (() => {
         </div>
       </div>
       <div class="m-sheet-section">
+        <span class="m-sheet-eyebrow">TARGET PRIORITY (ARAB &amp; GLOBAL)</span>
+        <div class="facet-pill-list">
+          ${(ST.TARGET_PRIORITIES || []).map((tp) => pill('targetPriorities', tp, tp)).join('')}
+        </div>
+      </div>
+      <div class="m-sheet-section">
         <span class="m-sheet-eyebrow">READINESS &amp; CORE FIT</span>
         <div class="facet-checks">
+          <label><input type="checkbox" class="m-fchk" data-mrf="arabIntlOnly" ${f.readiness.arabIntlOnly ? 'checked' : ''} /> ★ Arab &amp; International Only</label>
           <label><input type="checkbox" class="m-fchk" data-mrf="hotelCoreOnly" ${f.readiness.hotelCoreOnly ? 'checked' : ''} /> ★ 5★ Hotel Core Only (Exclude TÜYAP/İFM)</label>
           <label><input type="checkbox" class="m-fchk" data-mrf="workedOnly" ${f.readiness.workedOnly ? 'checked' : ''} /> ★ Worked Royal MICE Halls Only</label>
           <label><input type="checkbox" class="m-fchk" data-mrf="waOnly" ${f.readiness.waOnly ? 'checked' : ''} /> Active WhatsApp Only</label>
@@ -468,6 +499,16 @@ window.ROYAL_MOBILE = (() => {
       timer = setTimeout(() => { limitCount = 20; renderLeadsScreen(getLeads()); }, 110);
     });
     $('#mBtnCloseSheet')?.addEventListener('click', closeSheet);
+    $('#mBtnPrevSheet')?.addEventListener('click', () => {
+      const list = getMobileLeads(window.ROYAL_MOBILE_ALL_LEADS || getLeads());
+      const idx = list.findIndex((x) => x.id === sheetLeadId);
+      if (idx > 0) openSheet(list[idx - 1], window.ROYAL_MOBILE_ALL_LEADS || getLeads(), onMoveStatus);
+    });
+    $('#mBtnNextSheet')?.addEventListener('click', () => {
+      const list = getMobileLeads(window.ROYAL_MOBILE_ALL_LEADS || getLeads());
+      const idx = list.findIndex((x) => x.id === sheetLeadId);
+      if (idx >= 0 && idx < list.length - 1) openSheet(list[idx + 1], window.ROYAL_MOBILE_ALL_LEADS || getLeads(), onMoveStatus);
+    });
     $('#mSheetBackdrop')?.addEventListener('click', closeSheet);
     $('#mBtnAdd')?.addEventListener('click', onOpenAddModal);
     window.addEventListener('resize', () => {
@@ -477,6 +518,7 @@ window.ROYAL_MOBILE = (() => {
   }
 
   function renderAll(allLeads, onMoveStatus) {
+    window.ROYAL_MOBILE_ALL_LEADS = allLeads;
     renderLeadsScreen(allLeads);
     if (activeScreen === 'pipeline') renderPipelineScreen(allLeads, onMoveStatus);
     if (activeScreen === 'mice') renderMiceOverview(allLeads);

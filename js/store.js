@@ -4,7 +4,7 @@
 window.ROYAL_STORE = (() => {
   const STORAGE_KEY = 'royal_mice_v8_leads_cache';
   const LEGACY_KEYS = ['royal_mice_v7_leads_cache', 'royal_mice_v6_leads_cache'];
-  const COLS_STORAGE_KEY = 'royal_mice_v12_visible_cols';
+  const COLS_STORAGE_KEY = 'royal_mice_v15_visible_cols';
   const DENSITY_STORAGE_KEY = 'royal_mice_v8_density';
 
   const STATUSES = [
@@ -230,8 +230,27 @@ window.ROYAL_STORE = (() => {
         }
       },
       {
+        id: 'entityIds', label: 'Org, Event & Hotel IDs', sortKey: 'orgId', group: 'Core', noRowClick: true,
+        render: (l) => {
+          const oid = l.orgId || l.id || 'ORG-0000';
+          const eid = l.eventId || 'EVT-26-0000';
+          const vid = l.primaryVenueId || 'VNU-IST-CTY';
+          return `<div class="entity-id-stack"><button type="button" class="id-pill-btn mono" title="Click to copy Org ID" onclick="copyText('${esc(oid)}','Org ID copied')">${esc(oid)}</button><button type="button" class="id-pill-btn vnu mono" title="Filter grid by ${esc(vid)}" onclick="window.filterByVenueId && window.filterByVenueId('${esc(vid)}')">${esc(vid)}</button><span class="cell-sub mono" style="font-size:9.5px;">${esc(eid)}</span></div>`;
+        }
+      },
+      {
         id: 'company', label: 'Organization & Sector', sortKey: 'company', sticky: 'sticky-col-4', locked: true, group: 'Core',
         render: (l) => `<span class="cell-title">${esc(l.company)}</span><span class="cell-sub">${esc(l.subSegment || l.companySize || 'Mid-Size')} · ${esc(l.vertical || '-')}</span>${l.workedVenueMatch ? `<span class="badge badge-brass" style="margin-top:3px;font-size:10px;">★ ${esc(l.workedVenueMatch)}</span>` : ''}`
+      },
+      {
+        id: 'venueFormat', label: 'Venue Format & Target Priority', sortKey: 'venueFormat', group: 'MICE & RFP Specs',
+        render: (l) => {
+          const fmt = l.venueFormat || '5★ Hotel & Ballroom Events';
+          const pri = l.targetPriority || 'Türkiye Enterprise';
+          const fmtCls = l.isFairgroundMegaExpo ? 'badge-did' : (fmt.includes('Boutique') ? 'badge-brass' : 'badge-will');
+          const priCls = pri.includes('Arab') ? 'badge-brass' : (pri.includes('International') ? 'badge-blue' : 'badge-slate');
+          return `<span class="badge ${fmtCls}" style="font-size:10px;">${esc(fmt)}</span><span class="badge ${priCls}" style="margin-top:4px;font-size:10px;">${esc(pri)}</span>`;
+        }
       },
       {
         id: 'miceCategory', label: 'MICE Category & Sub-Segment', sortKey: 'micePillar', group: 'MICE & RFP Specs',
@@ -357,6 +376,7 @@ window.ROYAL_STORE = (() => {
 
   function buildCsvRows(list) {
     const headers = [
+      'Org ID', 'Event ID', 'Primary Venue ID', 'Target Priority', 'Venue Format',
       'Stage', 'MICE Pillar', 'MICE Category', 'Lead Score', 'Readiness %', 'Segment', 'Organization', 'Origin Country', 'Language',
       'PAX Tier', 'Room Setup', 'Budget Tier', 'Lead Time', 'RFP Scope',
       'HQ Address', 'Past Venue', 'Target Venue', 'Event Title', 'Event Dates', 'Frequency', 'Why Istanbul',
@@ -365,6 +385,7 @@ window.ROYAL_STORE = (() => {
     ];
     const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const rows = list.map((l) => [
+      l.orgId || l.id, l.eventId || '', l.primaryVenueId || '', l.targetPriority || '', l.venueFormat || '',
       normalizeStage(l), l.micePillar || '', l.miceCategory || '', l.score, getCompleteness(l).pct, l.segment, l.company, l.country, l.language,
       l.paxTier || '', l.roomSetup || '', l.budgetTier || '', l.leadTime || '', (l.rfpScope || []).join(' | '),
       l.hqAddress || '', l.pastVenue || l.venue || '', l.targetVenue || '', l.eventTitle, l.eventDate, l.frequency,

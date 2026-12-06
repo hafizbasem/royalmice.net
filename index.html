@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="styles.css?v=v14_0" />
+  <link rel="stylesheet" href="styles.css?v=v15_0" />
 </head>
 <body>
   <div class="ambient-light" aria-hidden="true"></div>
@@ -42,6 +42,7 @@
           </div>
           <div class="m-chip-rail">
             <button class="m-chip active" data-mchip="ALL">All</button>
+            <button class="m-chip" data-mchip="ARAB_INTL">★ Arab &amp; Int'l</button>
             <button class="m-chip" data-mchip="HOTEL_CORE">★ 5★ Hotel Fit</button>
             <button class="m-chip" data-mchip="HOTEL_EXPO">Boutique Expos</button>
             <button class="m-chip" data-mchip="WORKED_VENUES">★ Worked Venues</button>
@@ -109,10 +110,14 @@
       <div class="m-sheet-grab"><span></span></div>
       <div class="m-sheet-head">
         <div>
-          <div id="mSheetBadges" style="display:flex;gap:5px;margin-bottom:4px;"></div>
+          <div id="mSheetBadges" style="display:flex;gap:5px;margin-bottom:4px;flex-wrap:wrap;"></div>
           <h3 id="mSheetTitle">Organization</h3>
         </div>
-        <button class="btn btn-glass btn-sm" id="mBtnCloseSheet">Close</button>
+        <div style="display:flex;gap:5px;align-items:center;">
+          <button class="btn btn-glass btn-sm" id="mBtnPrevSheet" title="Previous Lead">‹</button>
+          <button class="btn btn-glass btn-sm" id="mBtnNextSheet" title="Next Lead">›</button>
+          <button class="btn btn-glass btn-sm" id="mBtnCloseSheet">Close</button>
+        </div>
       </div>
       <div class="m-sheet-body" id="mSheetBody"></div>
     </aside>
@@ -142,7 +147,7 @@
         <div class="brand-text">
           <div class="brand-title-row">
             <h1>Royal MICE</h1>
-            <span class="brand-edition">royalmice.net · v14</span>
+            <span class="brand-edition">royalmice.net · v15</span>
           </div>
           <p class="subtitle">MICE Pipeline, Venue Sourcing &amp; Client Outreach · Istanbul</p>
         </div>
@@ -150,6 +155,7 @@
 
       <nav class="glass-segmented-nav" role="tablist" aria-label="Main Views">
         <button class="nav-tab active" data-tab="crm" role="tab" aria-selected="true">Lead Grid (MICE)</button>
+        <button class="nav-tab" data-tab="calendar" role="tab" aria-selected="false">Calendar &amp; Markets</button>
         <button class="nav-tab" data-tab="map" role="tab" aria-selected="false">Venue Map</button>
         <button class="nav-tab" data-tab="kanban" role="tab" aria-selected="false">Pipeline</button>
         <button class="nav-tab" data-tab="osint" role="tab" aria-selected="false">Lead Finder</button>
@@ -272,6 +278,7 @@
       <div class="smart-views-row">
         <section class="smart-views-bar" id="smartViewsBar" aria-label="Quick Filters">
           <button class="smart-pill active" data-view="ALL">All</button>
+          <button class="smart-pill" data-view="ARAB_INTL">★ Arab &amp; Int'l Target</button>
           <button class="smart-pill" data-view="HOTEL_CORE">★ 5★ Hotel Core Fit (No TÜYAP/İFM)</button>
           <button class="smart-pill" data-view="HOTEL_EXPO">Boutique Hotel Expos</button>
           <button class="smart-pill" data-view="WORKED_VENUES">★ Worked Venues &amp; Portfolio</button>
@@ -366,6 +373,21 @@
           <button class="density-btn" data-density="expanded">Expanded</button>
         </div>
 
+        <select id="gridSortSelect" title="Sort Accounts">
+          <option value="score:desc">Sort: Priority Score ↓</option>
+          <option value="targetPriority:desc">Sort: Arab &amp; Int'l Target ↓</option>
+          <option value="budgetEstimateUsd:desc">Sort: Est. Budget ↓</option>
+          <option value="completeness:desc">Sort: Readiness % ↓</option>
+          <option value="eventDate:asc">Sort: Event Date ↑</option>
+          <option value="company:asc">Sort: Organization A–Z</option>
+        </select>
+
+        <div class="density-switch viewmode-switch" role="group" aria-label="Grid Layout Mode">
+          <button type="button" class="viewmode-btn active" data-viewmode="table" title="Spreadsheet Grid View">Table</button>
+          <button type="button" class="viewmode-btn" data-viewmode="cards" title="Executive Card Deck View">Cards</button>
+          <button type="button" class="viewmode-btn" data-viewmode="split" title="Master-Detail Split Command">Split</button>
+        </div>
+
         <button id="btnResetFilters" class="btn btn-glass btn-sm">Reset</button>
       </div>
 
@@ -377,18 +399,22 @@
       <div class="column-studio" id="columnStudio" hidden>
         <div class="column-studio-head">
           <div>
-            <strong>Column Manager (31 Fields · Grouped)</strong>
-            <span>Event Planner paketini veya özel sütun gruplarını seçin.</span>
+            <strong>Column &amp; Layout Manager (33 Fields)</strong>
+            <span>Sütunları aç/kapat veya oklarla sırasını özelleştir.</span>
           </div>
-          <button class="btn btn-glass btn-sm" id="btnCloseColumnStudio">Close</button>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-glass btn-sm" id="btnResetColOrder">Reset Order</button>
+            <button class="btn btn-glass btn-sm" id="btnCloseColumnStudio">Close</button>
+          </div>
         </div>
         <div class="preset-row">
-          <button class="preset-btn active" data-preset="all">All Columns (31)</button>
-          <button class="preset-btn" data-preset="planner_rfp">Event Planner Core (MICE · PAX · RFP)</button>
-          <button class="preset-btn" data-preset="venues_focus">HQ Address, Venues &amp; Proof</button>
+          <button class="preset-btn active" data-preset="all">All Columns (33)</button>
+          <button class="preset-btn" data-preset="planner_rfp">Event Planner Core (IDs · MICE · PAX)</button>
+          <button class="preset-btn" data-preset="venues_focus">HQ Address, Hotel IDs &amp; Proof</button>
           <button class="preset-btn" data-preset="outreach">Outreach &amp; Direct WA</button>
           <button class="preset-btn" data-preset="social">Social Channels Stack</button>
         </div>
+        <div class="layout-profiles-bar" id="layoutProfilesBar"></div>
         <div class="column-groups-wrap" id="columnCheckboxes"></div>
       </div>
 
@@ -398,12 +424,37 @@
           <thead id="crmHead"></thead>
           <tbody id="crmBody"></tbody>
         </table>
+        <div class="cards-grid crm-card-deck" id="crmCardDeck" hidden></div>
+        <div class="split-master-detail" id="splitViewContainer" hidden>
+          <div class="split-master-list" id="splitMasterList"></div>
+          <div class="split-detail-pane" id="splitDetailPane"></div>
+        </div>
       </div>
 
       <div class="grid-footer">
         <span id="visibleCountInfo">0 kayıt gösteriliyor</span>
         <div class="grid-pagination" id="gridPagination"></div>
       </div>
+    </main>
+
+    <!-- TAB 1B: 12-MONTH EVENT CALENDAR, COUNTRY SCORECARD & DAILY CALL QUEUE -->
+    <main class="tab-panel" id="tab-calendar">
+      <div class="panel-hero">
+        <div>
+          <span class="info-eyebrow">ARAB &amp; GLOBAL TARGET CALENDAR COMMAND</span>
+          <h2>Monthly MICE Schedule, Country Scorecard &amp; Priority Queue</h2>
+          <p>Ülke kartlarına veya aylık takvime tıklayarak o ay İstanbul 5★ otellerinde etkinliği olan Arap &amp; Yabancı kurumları doğrudan Lead Grid içinde açabilirsiniz.</p>
+        </div>
+      </div>
+
+      <h3 class="subhead">Priority Target Markets (Arab &amp; International vs Domestic)</h3>
+      <div class="country-score-grid" id="countryScoreGrid"></div>
+
+      <h3 class="subhead">12-Month Istanbul Event Calendar Matrix (2026–2027)</h3>
+      <div class="calendar-matrix-grid" id="calendarMatrixGrid"></div>
+
+      <h3 class="subhead">Priority Arab &amp; International Call Queue (5★ Hotel Core Fit)</h3>
+      <div class="cards-grid" id="dailyCallQueueGrid"></div>
     </main>
 
     <!-- TAB 2: INTERACTIVE ISTANBUL & GLOBAL ORIGIN MAP -->
@@ -468,14 +519,21 @@
     <main class="tab-panel" id="tab-venues">
       <div class="panel-hero">
         <div>
-          <span class="info-eyebrow">ISTANBUL VENUES DIRECTORY</span>
-          <h2>Key Congress Centers, Expo Halls &amp; 5★ Event Hotels</h2>
-          <p>Herhangi bir mekânın altındaki <strong>Find Host Events</strong> butonuyla o salonda yapılmış veya planlanan organizasyonları doğrudan sorgulayabilirsiniz.</p>
+          <span class="info-eyebrow">RELATIONAL VENUE ID REGISTRY (VNU-*)</span>
+          <h2>5★ Event Hotels, Palaces &amp; Convention Halls</h2>
+          <p>Her otel benzersiz bir <strong>VNU-* ID</strong> taşır. <strong>View Hotel Leads</strong> ile o otele bağlı tüm Arap &amp; Yabancı kurumları doğrudan Lead Grid içinde açabilirsiniz.</p>
         </div>
-        <div class="dork-inputs">
-          <input type="text" id="venueSearchInput" placeholder="Search venue, cluster or PAX capacity..." />
+        <div class="dork-inputs" style="flex-direction:column;align-items:flex-end;gap:8px;">
+          <input type="text" id="venueSearchInput" placeholder="Search VNU-* ID, hotel name, district or corridor..." />
+          <div style="display:flex;gap:6px;flex-wrap:wrap;" id="venueFilterPills">
+            <button type="button" class="smart-pill active" data-vf="ALL">All Venues</button>
+            <button type="button" class="smart-pill" data-vf="WORKED">★ Worked Venues</button>
+            <button type="button" class="smart-pill" data-vf="HOTEL">5★ Hotels Only</button>
+            <button type="button" class="smart-pill" data-vf="FAIR">Fairgrounds (TÜYAP/İFM)</button>
+          </div>
         </div>
       </div>
+      <div class="hotel-compare-bar" id="hotelCompareBar" hidden></div>
       <div class="cards-grid" id="venuesGrid"></div>
     </main>
 
@@ -676,18 +734,36 @@
     </div>
   </div>
 
+  <!-- Executive Branded Proposal / PDF Print Preview Modal -->
+  <div class="modal" id="proposalModal" aria-hidden="true">
+    <div class="modal-card settings-modal-card" style="max-width:780px;">
+      <div class="modal-head no-print">
+        <div>
+          <span class="info-eyebrow">ROYAL MICE EXECUTIVE RFP PROPOSAL</span>
+          <h3 id="proposalModalTitle">Proposal Preview</h3>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-emerald btn-sm" id="btnTriggerPrint">Print / Save PDF</button>
+          <button class="btn btn-primary btn-sm" id="btnCopyProposalText">Copy Brief</button>
+          <button class="btn btn-glass btn-sm" id="btnCloseProposal">Close</button>
+        </div>
+      </div>
+      <div class="proposal-sheet" id="proposalSheetBody"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="data/reference.js?v=v14_0"></script>
-  <script src="js/settings.js?v=v14_0"></script>
-  <script src="js/store.js?v=v14_0"></script>
-  <script src="js/charts.js?v=v14_0"></script>
-  <script src="js/grid.js?v=v14_0"></script>
-  <script src="js/drawer.js?v=v14_0"></script>
-  <script src="js/map.js?v=v14_0"></script>
-  <script src="js/pipeline.js?v=v14_0"></script>
-  <script src="js/mobile.js?v=v14_0"></script>
-  <script src="app.js?v=v14_0"></script>
+  <script src="data/reference.js?v=v15_0"></script>
+  <script src="js/settings.js?v=v15_0"></script>
+  <script src="js/store.js?v=v15_0"></script>
+  <script src="js/charts.js?v=v15_0"></script>
+  <script src="js/grid.js?v=v15_0"></script>
+  <script src="js/drawer.js?v=v15_0"></script>
+  <script src="js/map.js?v=v15_0"></script>
+  <script src="js/pipeline.js?v=v15_0"></script>
+  <script src="js/mobile.js?v=v15_0"></script>
+  <script src="app.js?v=v15_0"></script>
 </body>
 </html>

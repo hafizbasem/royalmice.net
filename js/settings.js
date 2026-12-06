@@ -2,9 +2,49 @@
    Royal MICE v13 — Executive Segmentation, Multi-Facet Engine & Config Studio
    ========================================================================== */
 window.ROYAL_SETTINGS = (() => {
-  const CFG_KEY = 'royal_mice_v14_config';
-  const VIEWS_KEY = 'royal_mice_v14_saved_views';
+  const CFG_KEY = 'royal_mice_v15_config';
+  const VIEWS_KEY = 'royal_mice_v15_saved_views';
+  const LAYOUT_KEY = 'royal_mice_v15_layouts';
   const CURRENCY_RATES = { USD: { sym: '$', rate: 1 }, EUR: { sym: '€', rate: 0.92 }, TRY: { sym: '₺', rate: 35.0 } };
+
+  const DEFAULT_LAYOUTS = [
+    {
+      id: 'ly-arab-desk',
+      name: '★ Arab & GCC Calling Desk',
+      builtin: true,
+      visibleCols: ['select', 'num', 'entityIds', 'eventStage', 'company', 'venueFormat', 'score', 'country', 'targetVenue', 'eventDate', 'contactName', 'personalEmail', 'whatsapp', 'status', 'hook'],
+      columnOrder: [],
+      pageSize: 25,
+      viewMode: 'table',
+      density: 'compact'
+    },
+    {
+      id: 'ly-split-exec',
+      name: 'Executive Split Command',
+      builtin: true,
+      visibleCols: ['select', 'num', 'entityIds', 'eventStage', 'company', 'score', 'status'],
+      columnOrder: [],
+      pageSize: 25,
+      viewMode: 'split',
+      density: 'standard'
+    },
+    {
+      id: 'ly-hotel-sourcing',
+      name: '5★ Hotel & Card Sourcing',
+      builtin: true,
+      visibleCols: ['select', 'num', 'entityIds', 'eventStage', 'company', 'venueFormat', 'paxSetup', 'hqAddress', 'pastVenue', 'targetVenue', 'eventDate', 'productionNeed', 'sources', 'status'],
+      columnOrder: [],
+      pageSize: 50,
+      viewMode: 'cards',
+      density: 'standard'
+    }
+  ];
+
+  const TARGET_PRIORITIES = [
+    'Arab & GCC Priority',
+    'International Priority',
+    'Türkiye Enterprise'
+  ];
 
   const VENUE_FORMATS = [
     '5★ Hotel & Ballroom Events',
@@ -53,8 +93,9 @@ window.ROYAL_SETTINGS = (() => {
       'YAPTI': { label: 'YAPTI · Past Venue Proof', shortLabel: 'YAPTI', cls: 'badge-did' }
     },
     weights: {
-      gccMenaBonus: 14,
-      intGeoBonus: 8,
+      gccMenaBonus: 20,
+      intGeoBonus: 14,
+      trBaseBonus: 2,
       yapacakBonus: 12,
       yapabilirBonus: 7,
       workedHallBonus: 8,
@@ -62,21 +103,30 @@ window.ROYAL_SETTINGS = (() => {
       directMailBonus: 7,
       mxVerifiedBonus: 5,
       enterpriseBudgetBonus: 6,
-      hotelEventBonus: 12,
-      fairgroundPenalty: 16,
+      hotelEventBonus: 14,
+      fairgroundPenalty: 20,
       socialBonusMax: 6
     },
     useDynamicScoring: true,
     currency: 'USD',
     marginPct: 22,
     defaultPitchLang: 'AUTO',
-    defaultPageSize: 50,
+    defaultPageSize: 25,
+    gridViewMode: 'table',
+    columnOrder: [],
     showKpis: true,
     showCharts: true,
     hiddenCategories: []
   };
 
   const DEFAULT_SAVED_VIEWS = [
+    {
+      id: 'sv-arab-intl-hotel',
+      name: "★ Arab & Int'l · 5★ Hotel Core",
+      builtin: true,
+      facets: { targetPriorities: ['Arab & GCC Priority', 'International Priority'], readiness: { hotelCoreOnly: true } },
+      preset: 'planner_rfp'
+    },
     {
       id: 'sv-hotel-core-only',
       name: '★ 5★ Hotel Core Fit (No TÜYAP/İFM)',
@@ -169,8 +219,10 @@ window.ROYAL_SETTINGS = (() => {
   function computeLeadScore(lead) {
     const S = window.ROYAL_STORE;
     const w = config.weights;
-    const base = 42;
-    const segPts = isMenaOrGcc(lead) ? w.gccMenaBonus : (lead.geoRegion === 'Türkiye' ? 3 : w.intGeoBonus);
+    const base = 40;
+    const isArab = isMenaOrGcc(lead) || lead.targetPriority === 'Arab & GCC Priority';
+    const isIntl = !isArab && (lead.targetPriority === 'International Priority' || (lead.geoRegion && lead.geoRegion !== 'Türkiye'));
+    const segPts = isArab ? Number(w.gccMenaBonus ?? 20) : (isIntl ? Number(w.intGeoBonus ?? 14) : Number(w.trBaseBonus ?? 2));
     const stg = S ? S.normalizeStage(lead) : (lead.eventStage || 'YAPTI');
     const stgPts = stg === 'YAPACAK' ? w.yapacakBonus : (stg === 'YAPABİLİR' ? w.yapabilirBonus : 2);
     const hallPts = lead.isWorkedVenue ? w.workedHallBonus : 0;
@@ -218,9 +270,14 @@ window.ROYAL_SETTINGS = (() => {
       venueCorridors: new Set(),
       bookingWindows: new Set(),
       venueFormats: new Set(),
+      targetPriorities: new Set(),
+      venueIds: new Set(),
+      eventMonths: new Set(),
+      pcoGroups: new Set(),
       workedMatches: new Set(),
       subSegment: 'ALL',
       readiness: {
+        arabIntlOnly: false,
         hotelCoreOnly: false,
         workedOnly: false,
         waOnly: false,
@@ -237,7 +294,8 @@ window.ROYAL_SETTINGS = (() => {
   const SET_KEYS = [
     'segments', 'geoRegions', 'stages', 'statuses', 'pillars', 'categories',
     'budgetBands', 'paxBands', 'buyerPersonas', 'serviceDemands',
-    'venueCorridors', 'bookingWindows', 'venueFormats', 'workedMatches'
+    'venueCorridors', 'bookingWindows', 'venueFormats', 'targetPriorities',
+    'venueIds', 'eventMonths', 'pcoGroups', 'workedMatches'
   ];
 
   function getFacets() { return facets; }
@@ -291,10 +349,21 @@ window.ROYAL_SETTINGS = (() => {
     if (facets.venueCorridors.size && !facets.venueCorridors.has(l.venueCorridor)) return false;
     if (facets.bookingWindows.size && !facets.bookingWindows.has(l.bookingWindow)) return false;
     if (facets.venueFormats.size && !facets.venueFormats.has(l.venueFormat || '5★ Hotel & Ballroom Events')) return false;
+    if (facets.targetPriorities.size && !facets.targetPriorities.has(l.targetPriority || 'Türkiye Enterprise')) return false;
+    if (facets.venueIds.size) {
+      const vids = Array.isArray(l.venueIds) && l.venueIds.length ? l.venueIds : [l.primaryVenueId || 'VNU-IST-CTY'];
+      if (!vids.some((id) => facets.venueIds.has(id))) return false;
+    }
+    if (facets.eventMonths.size) {
+      const em = Array.isArray(l.eventMonths) && l.eventMonths.length ? l.eventMonths : ['RECURRING'];
+      if (!em.some((m) => facets.eventMonths.has(m))) return false;
+    }
+    if (facets.pcoGroups.size && !facets.pcoGroups.has(l.pcoGroup || 'Independent Brand / Organizers')) return false;
     if (facets.workedMatches.size && !facets.workedMatches.has(l.workedVenueMatch)) return false;
     if (facets.subSegment !== 'ALL' && l.subSegment !== facets.subSegment) return false;
 
     const rd = facets.readiness;
+    if (rd.arabIntlOnly && l.geoRegion === 'Türkiye' && l.targetPriority === 'Türkiye Enterprise') return false;
     if (rd.hotelCoreOnly && (l.isFairgroundMegaExpo || l.venueFormat === 'Fairground Mega-Expo (TÜYAP / İFM)')) return false;
     if (rd.workedOnly && !l.isWorkedVenue) return false;
     if (rd.waOnly && S.cleanPhone(l.whatsapp).length < 7) return false;
@@ -325,7 +394,7 @@ window.ROYAL_SETTINGS = (() => {
       });
     });
     if (facets.subSegment !== 'ALL') chips.push({ group: 'subSegment', value: facets.subSegment, label: facets.subSegment });
-    const rdLabels = { hotelCoreOnly: '★ 5★ Hotel Core Only (No TÜYAP/İFM)', workedOnly: '★ Worked Hall', waOnly: 'WhatsApp Active', mxOnly: 'DNS MX ✓', personalOnly: 'Direct Decision Maker', hqOnly: 'Full HQ Address', src2Only: '2+ Sources', socialOnly: 'Social Active' };
+    const rdLabels = { arabIntlOnly: "Arab & Int'l Priority", hotelCoreOnly: '★ 5★ Hotel Core Only (No TÜYAP/İFM)', workedOnly: '★ Worked Hall', waOnly: 'WhatsApp Active', mxOnly: 'DNS MX ✓', personalOnly: 'Direct Decision Maker', hqOnly: 'Full HQ Address', src2Only: '2+ Sources', socialOnly: 'Social Active' };
     Object.entries(facets.readiness).forEach(([k, v]) => { if (v) chips.push({ group: 'readiness', value: k, label: rdLabels[k] || k }); });
     return chips;
   }
@@ -358,6 +427,37 @@ window.ROYAL_SETTINGS = (() => {
     return list;
   }
 
+  function getLayouts() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LAYOUT_KEY) || 'null');
+      return Array.isArray(raw) && raw.length ? raw : DEFAULT_LAYOUTS;
+    } catch (_) {
+      return DEFAULT_LAYOUTS;
+    }
+  }
+
+  function saveLayout(layoutObj) {
+    const custom = getLayouts().filter((x) => x.name !== layoutObj.name);
+    custom.push({
+      id: 'ly-custom-' + Date.now(),
+      name: String(layoutObj.name || 'Custom Layout').trim().slice(0, 34),
+      builtin: false,
+      visibleCols: layoutObj.visibleCols || [],
+      columnOrder: layoutObj.columnOrder || [],
+      pageSize: Number(layoutObj.pageSize ?? 25),
+      viewMode: layoutObj.viewMode || 'table',
+      density: layoutObj.density || 'standard'
+    });
+    localStorage.setItem(LAYOUT_KEY, JSON.stringify(custom));
+    return custom;
+  }
+
+  function deleteLayout(id) {
+    const list = getLayouts().filter((x) => x.id !== id || x.builtin);
+    localStorage.setItem(LAYOUT_KEY, JSON.stringify(list));
+    return list;
+  }
+
   return {
     MARKET_SEGMENTS,
     GEO_REGIONS,
@@ -366,6 +466,7 @@ window.ROYAL_SETTINGS = (() => {
     BOOKING_WINDOWS,
     VENUE_CORRIDORS,
     VENUE_FORMATS,
+    TARGET_PRIORITIES,
     CURRENCY_RATES,
     getConfig,
     saveConfig,
@@ -386,6 +487,9 @@ window.ROYAL_SETTINGS = (() => {
     getActiveFacetChips,
     getSavedViews,
     saveCustomView,
-    deleteSavedView
+    deleteSavedView,
+    getLayouts,
+    saveLayout,
+    deleteLayout
   };
 })();

@@ -35,8 +35,16 @@ jobs:
             assert row.get('subSegment') and row.get('geoRegion') and row.get('buyerPersona') and row.get('serviceDemand') and row.get('venueCorridor') and row.get('bookingWindow'), f'Missing v13 taxonomy fields on {row[\"id\"]}'
             assert row.get('venueFormat') in ('5★ Hotel & Ballroom Events', '5★ Hotel Boutique Expo & Showcase', 'Fairground Mega-Expo (TÜYAP / İFM)'), f'Missing/invalid venueFormat on {row[\"id\"]}'
             assert isinstance(row.get('isFairgroundMegaExpo'), bool), f'Missing isFairgroundMegaExpo bool on {row[\"id\"]}'
+            assert str(row.get('orgId', '')).startswith('ORG-') and str(row.get('eventId', '')).startswith('EVT-') and str(row.get('primaryVenueId', '')).startswith('VNU-') and isinstance(row.get('venueIds'), list) and len(row['venueIds']) >= 1, f'Missing v15 entity IDs on {row[\"id\"]}'
+            assert isinstance(row.get('eventMonths'), list) and len(row['eventMonths']) >= 1 and row.get('pcoGroup'), f'Missing calendar/PCO metadata on {row[\"id\"]}'
+            assert row.get('targetPriority') in ('Arab & GCC Priority', 'International Priority', 'Türkiye Enterprise'), f'Missing targetPriority on {row[\"id\"]}'
             assert not str(row.get('segment', '')).startswith(('P0', 'P1', 'P2')), f'Legacy shorthand segment on {row[\"id\"]}'
             wa = str(row.get('whatsapp') or '')
             assert 'http' not in wa and 'channel' not in wa, f'Bad WA: {wa}'
-          print(f'Verified {len(data)} unique geocoded Royal MICE leads successfully.')
+          venues = json.load(open('data/venues.json', encoding='utf-8'))
+          vids = {v['venueId'] for v in venues}
+          assert len(venues) >= 25 and len(vids) == len(venues), 'Duplicate/insufficient canonical venues'
+          for row in data:
+            assert row['primaryVenueId'] in vids, f'Dangling foreign key primaryVenueId on {row[\"id\"]}: {row[\"primaryVenueId\"]}'
+          print(f'Verified {len(data)} unique geocoded Royal MICE leads + {len(venues)} canonical VNU venues cleanly.')
           "

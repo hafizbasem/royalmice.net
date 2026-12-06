@@ -21,6 +21,7 @@ from collections import Counter
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE_LEADS = os.path.join(ROOT_DIR, "data", "leads.json")
 OUT_LEADS = os.path.join(ROOT_DIR, "data", "leads.json")
+OUT_VENUES = os.path.join(ROOT_DIR, "data", "venues.json")
 SCRATCH_DIR = r"C:\Users\progr\.gemini\antigravity\brain\e8f1d064-b7de-4e54-b65f-35c7d2db02f1\scratch"
 
 VAGUE_VENUES = {
@@ -418,6 +419,168 @@ def classify_mice_and_planner(r: dict) -> None:
         else:
             r["whyTurkey"] = "İstanbul merkezli aktif bayi/sektör buluşmaları ve uluslararası katılımcı erişimi."
 
+# Canonical Istanbul Venues Registry (Relational Entity Catalog -> data/venues.json)
+VENUE_CATALOG = [
+    {"venueId": "VNU-EWG-BSN", "keys": ["elite world grand istanbul basin", "elite world grand istanbul bas\u0131n", "elite world europe", "elite world basin"], "name": "Elite World Grand \u0130stanbul Bas\u0131n Ekspres", "category": "5\u2605 Conference Hotel", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": True, "corridor": "Bas\u0131n Ekspres & Airport Corridor", "district": "Halkal\u0131 / K\u00fc\u00e7\u00fck\u00e7ekmece", "address": "Bas\u0131n Ekspres Cad. No:4, Halkal\u0131, \u0130stanbul", "capacity": "2,000+ PAX Grand Ballroom \u00b7 ICSO 2026 Worked Hall", "lat": 41.0315, "lng": 28.8068, "url": "https://www.eliteworldhotels.com.tr/oteller/elite-world-grand-istanbul-basin-ekspres"},
+    {"venueId": "VNU-HIL-BOM", "keys": ["hilton bomonti", "hilton istanbul bomonti"], "name": "Hilton Istanbul Bomonti Hotel & Conference Center", "category": "5\u2605 Conference Hotel", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": True, "corridor": "Congress Valley \u00b7 Bomonti & ICC", "district": "\u015ei\u015fli / Bomonti", "address": "Silah\u015f\u00f6r Cad. No:42, Bomonti, \u015ei\u015fli, \u0130stanbul", "capacity": "34 Event Spaces \u00b7 11,830 m\u00b2 \u00b7 Up to 6,350 PAX", "lat": 41.0604, "lng": 28.9802, "url": "https://www.hilton.com/en/hotels/istbhhi-hilton-istanbul-bomonti-hotel-and-conference-center/"},
+    {"venueId": "VNU-HIL-BSP", "keys": ["hilton istanbul bosphorus", "hilton bosphorus", "hilton harbiye"], "name": "Hilton Istanbul Bosphorus (Harbiye)", "category": "5\u2605 Conference Hotel", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": True, "corridor": "Congress Valley \u00b7 Bomonti & ICC", "district": "Harbiye / \u015ei\u015fli", "address": "Cumhuriyet Cad. No:50, Harbiye, \u0130stanbul", "capacity": "27 Meeting Rooms \u00b7 3,000 PAX Grand Ballroom", "lat": 41.0453, "lng": 28.9904, "url": "https://www.hilton.com/en/hotels/isthitw-hilton-istanbul-bosphorus/"},
+    {"venueId": "VNU-SWI-BSP", "keys": ["swissotel", "swiss\u00f4tel"], "name": "Swiss\u00f4tel The Bosphorus, Istanbul", "category": "5\u2605 Luxury Conference Hotel", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Bosphorus, Taksim & Anatolia", "district": "Ma\u00e7ka / Be\u015fikta\u015f", "address": "Visnezade Mah. Ac\u0131su Sok. No:19, Be\u015fikta\u015f, \u0130stanbul", "capacity": "29 Halls \u00b7 1,200 PAX Fuji Ballroom + Sultanpark", "lat": 41.0419, "lng": 28.9982, "url": "https://www.swissotel.com/hotels/istanbul/"},
+    {"venueId": "VNU-CIR-PAL", "keys": ["\u00e7\u0131ra\u011fan", "ciragan"], "name": "\u00c7\u0131ra\u011fan Palace Kempinski Istanbul", "category": "Bosphorus Heritage Palace", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Bosphorus, Taksim & Anatolia", "district": "Y\u0131ld\u0131z / Be\u015fikta\u015f", "address": "\u00c7\u0131ra\u011fan Cad. No:32, Be\u015fikta\u015f, \u0130stanbul", "capacity": "20 Salons \u00b7 1,100 PAX Imperial Ballroom & Seafront Terrace", "lat": 41.0434, "lng": 29.0156, "url": "https://www.kempinski.com/en/ciragan-palace"},
+    {"venueId": "VNU-FSB-BSP", "keys": ["four seasons bosphorus", "four seasons hotel bosphorus", "four seasons"], "name": "Four Seasons Hotel Istanbul at the Bosphorus", "category": "Bosphorus Heritage Palace", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Bosphorus, Taksim & Anatolia", "district": "Be\u015fikta\u015f", "address": "\u00c7\u0131ra\u011fan Cad. No:28, Be\u015fikta\u015f, \u0130stanbul", "capacity": "Bosphorus Ballroom (600+ PAX) & Atik Pasha Gardens", "lat": 41.0427, "lng": 29.0089, "url": "https://www.fourseasons.com/bosphorus/"},
+    {"venueId": "VNU-WYN-LEV", "keys": ["wyndham grand"], "name": "Wyndham Grand \u0130stanbul Levent", "category": "5\u2605 Conference Hotel", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": True, "corridor": "Levent & Maslak Business Hub", "district": "Levent / \u015ei\u015fli", "address": "B\u00fcy\u00fckdere Cad. No:177-183, \u015ei\u015fli, \u0130stanbul", "capacity": "22 Meeting Rooms \u00b7 1,250 PAX Grand Ballroom", "lat": 41.0789, "lng": 29.0108, "url": "https://www.wyndhamgrandlevent.com/"},
+    {"venueId": "VNU-RIX-TRS", "keys": ["rixos tersane", "tersane istanbul", "tersane \u0130stanbul"], "name": "Rixos Tersane Istanbul & Waterfront Complex", "category": "5\u2605 Waterfront Conference Hotel", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Golden Horn & Waterfront", "district": "Beyo\u011flu / Hali\u00e7", "address": "Tersane Caddesi No:44, Ta\u015fk\u0131zak, Beyo\u011flu, \u0130stanbul", "capacity": "Historic Shipyard Ballroom (1,500+ PAX) & Foyer Showcase", "lat": 41.0342, "lng": 28.9608, "url": "https://www.rixos.com/en/hotel-resort/rixos-tersane-istanbul"},
+    {"venueId": "VNU-PUL-IST", "keys": ["pullman"], "name": "Pullman Istanbul Hotel & Convention Center", "category": "5\u2605 Conference Hotel", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": True, "corridor": "Bas\u0131n Ekspres & Airport Corridor", "district": "Yenibosna / Bah\u00e7elievler", "address": "15 Temmuz Mah. Ko\u00e7man Cad. No:52, Ba\u011fc\u0131lar, \u0130stanbul", "capacity": "2,000+ PAX Ballroom & Expo Convention Hall", "lat": 41.0168, "lng": 28.8152, "url": "https://www.pullmanistanbul.com/"},
+    {"venueId": "VNU-CON-BSP", "keys": ["conrad"], "name": "Conrad Istanbul Bosphorus", "category": "5\u2605 Conference Hotel", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Bosphorus, Taksim & Anatolia", "district": "Be\u015fikta\u015f", "address": "Cihann\u00fcma Mah. Saray Cad. No:5, Be\u015fikta\u015f, \u0130stanbul", "capacity": "27 Meeting Spaces \u00b7 1,100 PAX Pillar-Free Ballroom", "lat": 41.0466, "lng": 29.0085, "url": "https://www.hilton.com/en/hotels/isthcci-conrad-istanbul-bosphorus/"},
+    {"venueId": "VNU-FAI-QSR", "keys": ["fairmont quasar", "fairmont"], "name": "Fairmont Quasar Istanbul", "category": "5\u2605 Conference Hotel", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Congress Valley \u00b7 Bomonti & ICC", "district": "Mecidiyek\u00f6y / \u015ei\u015fli", "address": "B\u00fcy\u00fckdere Cad. No:76, \u015ei\u015fli, \u0130stanbul", "capacity": "800 PAX Luna Ballroom & Executive Boardrooms", "lat": 41.0664, "lng": 29.0003, "url": "https://www.fairmont.com/istanbul/"},
+    {"venueId": "VNU-RAF-ZRL", "keys": ["raffles", "zorlu"], "name": "Raffles Istanbul (Zorlu Center)", "category": "5\u2605 Luxury Hotel", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Levent & Maslak Business Hub", "district": "Be\u015fikta\u015f / Zorlu", "address": "Levaz\u0131m Mah. Koru Sok. No:2, Be\u015fikta\u015f, \u0130stanbul", "capacity": "950 PAX Grand Ballroom & Galas", "lat": 41.0666, "lng": 29.0176, "url": "https://www.raffles.com/istanbul/"},
+    {"venueId": "VNU-MAN-BSP", "keys": ["mandarin oriental"], "name": "Mandarin Oriental Bosphorus, Istanbul", "category": "Bosphorus Ultra-Luxury Hotel", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Bosphorus, Taksim & Anatolia", "district": "Kuru\u00e7e\u015fme / Be\u015fikta\u015f", "address": "Muallim Naci Cad. No:62, Be\u015fikta\u015f, \u0130stanbul", "capacity": "Bosphorus Ballroom (700 PAX) & Private Terraces", "lat": 41.0598, "lng": 29.0352, "url": "https://www.mandarinoriental.com/istanbul"},
+    {"venueId": "VNU-INT-TAK", "keys": ["intercontinental"], "name": "InterContinental Istanbul", "category": "5\u2605 Conference Hotel", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Bosphorus, Taksim & Anatolia", "district": "Taksim / Beyo\u011flu", "address": "Asker Oca\u011f\u0131 Cad. No:1, Taksim, \u0130stanbul", "capacity": "12 Meeting Rooms \u00b7 800 PAX Dolmabah\u00e7e Ballroom", "lat": 41.0414, "lng": 28.9885, "url": "https://www.ihg.com/intercontinental/hotels/us/en/istanbul/isttr/hoteldetail"},
+    {"venueId": "VNU-MAR-SSL", "keys": ["marriott hotel \u015fi\u015fli", "marriott \u015fi\u015fli", "marriott sisli"], "name": "Istanbul Marriott Hotel \u015ei\u015fli", "category": "5\u2605 Conference Hotel", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Congress Valley \u00b7 Bomonti & ICC", "district": "\u015ei\u015fli", "address": "Abide-i H\u00fcrriyet Cad. No:142, \u015ei\u015fli, \u0130stanbul", "capacity": "650 PAX Pillar-Free Ballroom & 11 Breakouts", "lat": 41.0641, "lng": 28.9896, "url": "https://www.marriott.com/hotels/travel/istdt-istanbul-marriott-hotel-sisli/"},
+    {"venueId": "VNU-MAR-ASA", "keys": ["marriott asia", "marriott hotel asia", "marriott pendik"], "name": "Istanbul Marriott Hotel Asia / Pendik", "category": "5\u2605 Conference Hotel", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Bosphorus, Taksim & Anatolia", "district": "Ata\u015fehir", "address": "Kay\u0131\u015fda\u011f\u0131 Cad. No:3, Ata\u015fehir, \u0130stanbul", "capacity": "900 PAX Convention Hall & Garden Terrace", "lat": 40.9852, "lng": 29.1048, "url": "https://www.marriott.com/"},
+    {"venueId": "VNU-HIL-KOZ", "keys": ["hilton istanbul kozyata", "hilton kozyata"], "name": "Hilton Istanbul Kozyata\u011f\u0131", "category": "5\u2605 Conference Hotel", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Bosphorus, Taksim & Anatolia", "district": "Kad\u0131k\u00f6y / Kozyata\u011f\u0131", "address": "Sahray\u0131cedid Mah. Batman Sok. No:4, Kad\u0131k\u00f6y, \u0130stanbul", "capacity": "16 Meeting Rooms \u00b7 800 PAX Ballroom", "lat": 40.9781, "lng": 29.0928, "url": "https://www.hilton.com/en/hotels/istkohi-hilton-istanbul-kozyatagi/"},
+    {"venueId": "VNU-HIL-MSK", "keys": ["hilton maslak", "hilton \u0130stanbul maslak", "hilton istanbul maslak"], "name": "Hilton Istanbul Maslak", "category": "5\u2605 Conference Hotel", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Levent & Maslak Business Hub", "district": "Maslak / Sar\u0131yer", "address": "B\u00fcy\u00fckdere Cad. No:233, Maslak, \u0130stanbul", "capacity": "19 Event Rooms \u00b7 500+ PAX Ballroom", "lat": 41.1095, "lng": 29.0195, "url": "https://www.hilton.com/en/hotels/istmshi-hilton-istanbul-maslak/"},
+    {"venueId": "VNU-RAD-SSL", "keys": ["radisson blu"], "name": "Radisson Blu Hotel, Istanbul \u015ei\u015fli / Vadistanbul", "category": "5\u2605 Conference Hotel", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Congress Valley \u00b7 Bomonti & ICC", "district": "\u015ei\u015fli / Ayaza\u011fa", "address": "19 May\u0131s Cad. No:2, \u015ei\u015fli, \u0130stanbul", "capacity": "550 PAX Ballroom & Modular Medical Symposium Foyers", "lat": 41.0628, "lng": 28.9912, "url": "https://www.radissonhotels.com/"},
+    {"venueId": "VNU-EWG-KUC", "keys": ["elite world grand istanbul k\u00fc\u00e7\u00fckyal\u0131", "k\u00fc\u00e7\u00fckyal\u0131", "kucukyali"], "name": "Elite World Grand \u0130stanbul K\u00fc\u00e7\u00fckyal\u0131", "category": "5\u2605 Conference Hotel", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": True, "corridor": "Bosphorus, Taksim & Anatolia", "district": "Maltepe / K\u00fc\u00e7\u00fckyal\u0131", "address": "\u0130n\u00f6n\u00fc Cad. No:22, K\u00fc\u00e7\u00fckyal\u0131, Maltepe, \u0130stanbul", "capacity": "1,200 PAX Congress Ballroom + Sea-View Foyer", "lat": 40.9465, "lng": 29.1185, "url": "https://www.eliteworldhotels.com.tr/"},
+    {"venueId": "VNU-GCH-SSL", "keys": ["grand cevahir"], "name": "Grand Cevahir Hotel & Convention Center", "category": "5\u2605 Conference Hotel", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": True, "corridor": "Congress Valley \u00b7 Bomonti & ICC", "district": "\u015ei\u015fli", "address": "Dar\u00fclaceze Cad. No:9, \u015ei\u015fli, \u0130stanbul", "capacity": "1,013 PAX Auditorium + 2,500 m\u00b2 Ballroom + 22 Breakouts", "lat": 41.0616, "lng": 28.9756, "url": "https://www.gch.com.tr/"},
+    {"venueId": "VNU-SUR-KIZ", "keys": ["s\u00fcrmeli", "surmeli", "k\u0131z kulesi salon", "shangri"], "name": "S\u00fcrmeli Istanbul (K\u0131z Kulesi) & Shangri-La Bosphorus", "category": "5\u2605 Hotel Salons", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": True, "corridor": "Congress Valley \u00b7 Bomonti & ICC", "district": "Gayrettepe / Be\u015fikta\u015f", "address": "Prof. Dr. B\u00fclent Tarcan Sk. No:3, Gayrettepe, \u0130stanbul", "capacity": "Worked Salon Series (K\u0131z Kulesi) & Shangri-La Ballrooms", "lat": 41.0652, "lng": 29.0052, "url": "https://www.shangri-la.com/istanbul/shangrila/"},
+    {"venueId": "VNU-LAZ-HAL", "keys": ["lazzoni"], "name": "Lazzoni Hotel Istanbul", "category": "5\u2605 Waterfront Hotel", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Golden Horn & Waterfront", "district": "S\u00fct\u00fc\u00e7e / Beyo\u011flu", "address": "\u0130mrahor Cad. No:14, S\u00fctl\u00fcce, \u0130stanbul", "capacity": "550 PAX Ballroom & Golden Horn Gala Terrace", "lat": 41.0496, "lng": 28.9432, "url": "https://www.lazzonihotel.com/"},
+    {"venueId": "VNU-WOW-YSL", "keys": ["wow istanbul", "wow convention", "wow hotel"], "name": "WOW Istanbul Hotels & Convention Center", "category": "5\u2605 Convention Hotel", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": True, "corridor": "Bas\u0131n Ekspres & Airport Corridor", "district": "Ye\u015filk\u00f6y / Bak\u0131rk\u00f6y", "address": "Atat\u00fcrk Havaliman\u0131 Cad. No:15, Ye\u015filk\u00f6y, \u0130stanbul", "capacity": "4,000 PAX Convention Hall", "lat": 40.9852, "lng": 28.8214, "url": "https://www.wowhotelsistanbul.com/"},
+    {"venueId": "VNU-MOV-MRM", "keys": ["m\u00f6venpick", "movenpick"], "name": "M\u00f6venpick Istanbul Marmara Sea / Bosphorus", "category": "5\u2605 Hotel", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Bas\u0131n Ekspres & Airport Corridor", "district": "Zeytinburnu / Be\u015fikta\u015f", "address": "Kennedy Cad. Zeytinburnu / Barbaros Blv., \u0130stanbul", "capacity": "450 PAX Sea-View Meeting Hall", "lat": 40.9838, "lng": 28.8980, "url": "https://movenpick.accor.com/"},
+    {"venueId": "VNU-CVK-TAK", "keys": ["cvk park", "the marmara", "crowne plaza", "divan ", "titanic"], "name": "CVK Park Bosphorus / The Marmara / Crowne Plaza Group", "category": "5\u2605 Business Hotels", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Bosphorus, Taksim & Anatolia", "district": "Taksim / Kurtk\u00f6y", "address": "G\u00fcm\u00fc\u015fsuyu Mah. \u0130n\u00f6n\u00fc Cad. No:8, Beyo\u011flu, \u0130stanbul", "capacity": "750 PAX Taksim & Airport Business Salons", "lat": 41.0365, "lng": 28.9890, "url": "https://www.cvkhotelsandresorts.com/"},
+    {"venueId": "VNU-MER-ETL", "keys": ["le m\u00e9ridien", "le meridien", "address hotel", "lionel hotel"], "name": "Le M\u00e9ridien Etiler / Address Hotel / Lionel 5\u2605 Hotels", "category": "5\u2605 Boutique & Award Gala Hotels", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Levent & Maslak Business Hub", "district": "Etiler / \u00dcsk\u00fcdar / Bayrampa\u015fa", "address": "Cengiz Topel Cad. No:39, Etiler, Be\u015fikta\u015f, \u0130stanbul", "capacity": "400\u2013700 PAX VIP Awards & Roadshow Ballrooms", "lat": 41.0846, "lng": 29.0352, "url": "https://www.marriott.com/"},
+    {"venueId": "VNU-ICC-HAR", "keys": ["istanbul congress center", "i\u0307stanbul kongre merkezi", "(icc)", "l\u00fctfi k\u0131rdar", "lutfi kirdar", "icec"], "name": "Istanbul Congress Center (ICC) & L\u00fctfi K\u0131rdar (ICEC)", "category": "Congress Center", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": True, "corridor": "Congress Valley \u00b7 Bomonti & ICC", "district": "Harbiye / \u015ei\u015fli", "address": "Ta\u015fk\u0131\u015fla Cad. Harbiye, \u015ei\u015fli, \u0130stanbul", "capacity": "3,705 PAX Auditorium + 2,000 PAX Hall", "lat": 41.0468, "lng": 28.9885, "url": "https://www.iccistanbul.com/"},
+    {"venueId": "VNU-HAL-KNG", "keys": ["hali\u00e7 kongre", "halic congress", "ataturk kultur", "atat\u00fcrk k\u00fclt\u00fcr", "akm "], "name": "Hali\u00e7 Congress Center & AKM Taksim", "category": "Congress Center", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": True, "corridor": "Golden Horn & Waterfront", "district": "S\u00fctl\u00fcce / Taksim", "address": "Karaa\u011fa\u00e7 Cad. S\u00fctl\u00fcce, Beyo\u011flu, \u0130stanbul", "capacity": "3,008 PAX Congress Auditorium", "lat": 41.0504, "lng": 28.9408, "url": "https://www.halic.com/"},
+    {"venueId": "VNU-IFC-FIN", "keys": ["financial center", "finances", "tekno", "\u00fcniversite", "university", "ta\u015fk\u0131\u015fla", "turgut \u00f6zal"], "name": "Istanbul Financial Center (IFC) / Academic & Summit Halls", "category": "Institutional Summit Center", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Bosphorus, Taksim & Anatolia", "district": "\u00dcmraniye / Taksim", "address": "Finanskent Mah., \u00dcmraniye, \u0130stanbul", "capacity": "500\u20131,500 PAX Institutional Summit Venues", "lat": 40.9968, "lng": 29.1180, "url": "https://ifm.gov.tr/"},
+    {"venueId": "VNU-IST-CTY", "keys": [], "name": "Istanbul 5\u2605 Hotel & Congress Sourcing Hub (Unassigned Hall)", "category": "5\u2605 Hotel Pool", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Congress Valley \u00b7 Bomonti & ICC", "district": "\u0130stanbul Merkez", "address": "Kongre Vadisi & Bo\u011faz 5\u2605 Otel Portf\u00f6y\u00fc, \u0130stanbul", "capacity": "Sourcing Ready (100\u2013600 PAX Hotel Ballrooms)", "lat": 41.0450, "lng": 28.9850, "url": "https://royalmice.net/"},
+    {"venueId": "VNU-IFM-YSL", "keys": ["istanbul fuar merkezi", "istanbul expo center", "ifm ", "(ifm)", "(i\u0307fm)", "ye\u015filk\u00f6y", "cnr "], "name": "\u0130stanbul Fuar Merkezi (\u0130FM) — Mega Fairground", "category": "Fairground Expo Hall", "venueFormat": "Fairground Mega-Expo (T\u00dcYAP / \u0130FM)", "worked": True, "corridor": "Bas\u0131n Ekspres & Airport Corridor", "district": "Ye\u015filk\u00f6y / Bak\u0131rk\u00f6y", "address": "Atat\u00fcrk Cad., Ye\u015filk\u00f6y, Bak\u0131rk\u00f6y, \u0130stanbul", "capacity": "98,000 m\u00b2 Net Expo Area (11 Fairground Halls)", "lat": 40.9863, "lng": 28.8280, "url": "https://www.ifm.com.tr/"},
+    {"venueId": "VNU-TUY-BEY", "keys": ["t\u00fcyap", "tuyap", "beylikd\u00fcz\u00fc"], "name": "T\u00dcYAP Fair and Congress Center — Mega Fairground", "category": "Fairground Expo Hall", "venueFormat": "Fairground Mega-Expo (T\u00dcYAP / \u0130FM)", "worked": True, "corridor": "Beylikd\u00fcz\u00fc \u00b7 T\u00dcYAP Fair Complex", "district": "Beylikd\u00fcz\u00fc", "address": "Cumhuriyet Mah. Eski Had\u0131mk\u00f6y Yolu Cad. No:9, Beylikd\u00fcz\u00fc, \u0130stanbul", "capacity": "120,000 m\u00b2 Closed Exhibition Complex", "lat": 41.0253, "lng": 28.6256, "url": "https://www.tuyap.com.tr/"}
+]
+
+COUNTRY_ISO2 = [
+    (["saudi", "suudi", "riyad", "jeddah", "ksa", "madinah"], "SA"),
+    (["bae", "uae", "dubai", "emirates", "abu dhabi", "sharjah"], "AE"),
+    (["qatar", "katar", "doha"], "QA"),
+    (["kuwait", "kuveyt"], "KW"),
+    (["bahrain", "bahreyn"], "BH"),
+    (["oman", "umman"], "OM"),
+    (["egypt", "m\u0131s\u0131r", "misir", "cairo"], "EG"),
+    (["jordan", "\u00fcrd\u00fcn", "amman"], "JO"),
+    (["iraq", "\u0131rak", "erbil", "baghdad"], "IQ"),
+    (["lebanon", "l\u00fcbnan", "beirut"], "LB"),
+    (["libya", "tripoli"], "LY"),
+    (["palestine", "filistin"], "PS"),
+    (["syria", "suriye"], "SY"),
+    (["morocco", "fas"], "MA"),
+    (["tunisia", "tunus"], "TN"),
+    (["united kingdom", "uk", "ingiltere", "london"], "GB"),
+    (["germany", "almanya"], "DE"),
+    (["france", "fransa"], "FR"),
+    (["switzerland", "isvi\u00e7re"], "CH"),
+    (["belgium", "bel\u00e7ika"], "BE"),
+    (["austria", "avusturya"], "AT"),
+    (["poland", "polonya"], "PL"),
+    (["italy", "italya"], "IT"),
+    (["spain", "ispanya"], "ES"),
+    (["netherlands", "hollanda"], "NL"),
+    (["romania", "romanya"], "RO"),
+    (["united states", "usa", "abd"], "US"),
+    (["malaysia", "malezya"], "MY"),
+    (["indonesia", "endonezya"], "ID"),
+    (["india", "hindistan"], "IN"),
+    (["azerbaijan", "azerbaycan"], "AZ"),
+    (["pakistan"], "PK"),
+    (["turkey", "t\u00fcrkiye", "\u0130stanbul", "istanbul"], "TR"),
+]
+
+def assign_relational_ids(r: dict) -> list[str]:
+    """Attach canonical orgId, eventId, primaryVenueId, venueIds[] & targetPriority to each lead."""
+    ctry_txt = _norm_tr(f"{r.get('country', '')} {r.get('hqAddress', '')}")
+    iso2 = "GL"
+    for keys, code in COUNTRY_ISO2:
+        if any(k in ctry_txt for k in keys):
+            iso2 = code
+            break
+
+    m = re.search(r"(\d+)", str(r.get("id") or "0"))
+    seq = int(m.group(1)) if m else abs(hash(r.get("company", ""))) % 9000
+    r["orgId"] = f"ORG-{iso2}-{seq:04d}"
+
+    ed = str(r.get("eventDate") or "")
+    yr = "27" if "2027" in ed else ("25" if "2025" in ed else ("24" if "2024" in ed else "26"))
+    r["eventId"] = f"EVT-{yr}-{seq:04d}"
+
+    if r.get("geoRegion") in ("GCC & Gulf", "MENA & Levant") or r.get("segment") in ("GCC & Gulf Markets", "MENA & Levant"):
+        r["targetPriority"] = "Arab & GCC Priority"
+    elif r.get("geoRegion") in ("Europe & UK", "Americas & APAC") or r.get("segment") in ("Europe & UK", "Global & APAC"):
+        r["targetPriority"] = "International Priority"
+    else:
+        r["targetPriority"] = "T\u00fcrkiye Enterprise"
+
+    v_scan = _norm_tr(" ".join([
+        str(r.get("targetVenue") or ""), str(r.get("pastVenue") or ""),
+        str(r.get("venue") or ""), str(r.get("workedVenueMatch") or ""), str(r.get("eventTitle") or "")
+    ]))
+    matched_ids = []
+    for v in VENUE_CATALOG:
+        if v["keys"] and any(_norm_tr(k) in v_scan for k in v["keys"]):
+            matched_ids.append(v["venueId"])
+    if not matched_ids:
+        matched_ids = ["VNU-IST-CTY"]
+    elif r.get("isFairgroundMegaExpo") and "VNU-IFM-YSL" not in matched_ids and "VNU-TUY-BEY" not in matched_ids:
+        matched_ids.append("VNU-TUY-BEY" if "tuyap" in v_scan or "t\u00fcyap" in v_scan else "VNU-IFM-YSL")
+
+    # Deduplicate preserving priority order
+    seen_v = []
+    for vid in matched_ids:
+        if vid not in seen_v:
+            seen_v.append(vid)
+    r["venueIds"] = seen_v
+    r["primaryVenueId"] = seen_v[0]
+
+    # Parse structured eventMonths[] ('YYYY-MM' tokens) for 12-Month Calendar Matrix
+    MONTH_MAP = {
+        "jan": "01", "ocak": "01", "feb": "02", "şub": "02", "sub": "02",
+        "mar": "03", "mart": "03", "apr": "04", "nisan": "04",
+        "may": "05", "mayıs": "05", "mayis": "05", "jun": "06", "haz": "06",
+        "jul": "07", "tem": "07", "aug": "08", "ağu": "08", "agu": "08",
+        "sep": "09", "eyl": "09", "oct": "10", "ekim": "10",
+        "nov": "11", "kas": "11", "dec": "12", "ara": "12",
+    }
+    ed_raw = _norm_tr(r.get("eventDate") or "")
+    months_found = []
+    for ym in re.findall(r"(202[4-7])[-/](0[1-9]|1[0-2])", ed_raw):
+        tag = f"{ym[0]}-{ym[1]}"
+        if tag not in months_found:
+            months_found.append(tag)
+    if not months_found:
+        yr_hit = re.search(r"(202[4-7])", ed_raw)
+        yr_str = yr_hit.group(1) if yr_hit else "2027"
+        for mk, mv in MONTH_MAP.items():
+            if re.search(r"\b" + re.escape(mk), ed_raw):
+                tag = f"{yr_str}-{mv}"
+                if tag not in months_found:
+                    months_found.append(tag)
+    if not months_found:
+        months_found = ["RECURRING"]
+    r["eventMonths"] = months_found[:4]
+
+    # Link shared PCO / Training Academy / Trade Mission Clusters
+    comp_l = _norm_tr(f"{r.get('company', '')} {r.get('corpEmail', '')} {r.get('personalEmail', '')}")
+    if any(k in comp_l for k in ("meirc", "euromatech", "glomacs", "aztech", "petroknowledge", "anderson", "al-khobraa", "core concept", "gulf rowad", "elevora")):
+        r["pcoGroup"] = "GCC Executive Training Guild"
+    elif any(k in comp_l for k in ("dekon", "topkon", "opteamist", "kenes", "ventria", "motto", "zevent", "plazaevent", "bosphorusmice", "formice")):
+        r["pcoGroup"] = "Turkish Medical & Congress PCOs"
+    elif any(k in comp_l for k in ("huspy", "sobha", "remax", "aviva", "ellington", "eivan", "allegiance", "zhs", "object-1", "damac", "azizi", "danube", "binghatti", "london square", "astons", "berkeley")):
+        r["pcoGroup"] = "UAE & Global Luxury Roadshows"
+    elif any(k in comp_l for k in ("chamber", "ticaret", "musiad", "deik", "taba", "ahk", "dtr-ihk", "tr-ch")):
+        r["pcoGroup"] = "Chambers & Bilateral Councils"
+    elif r.get("isWorkedVenue"):
+        r["pcoGroup"] = "Royal MICE Portfolio Ecosystem"
+    else:
+        r["pcoGroup"] = "Independent Brand / Organizers"
+
+    return seen_v
+
 # Verified Istanbul venue/district coordinates
 ISTANBUL_COORDS = [
     (["tüyap", "tuyap", "beylikdüzü", "beylikduzu", "esenyurt", "büyükçekmece", "buyukcekmece"], 41.0253, 28.6256, "TÜYAP / Beylikdüzü"),
@@ -807,6 +970,7 @@ def main():
             r["emailVerified"] = bool(check_mx(r.get("corpEmail", "")) or check_mx(r.get("personalEmail", "")))
         classify_mice_and_planner(r)
         geocode_row(r)
+        assign_relational_ids(r)
         r["completeness"] = compute_completeness(r)
 
         if not r.get("hookAr"):
@@ -816,21 +980,61 @@ def main():
             else:
                 r["hookAr"] = f"Hello {r['company']} team — Royal MICE Istanbul can support your upcoming program with turnkey venue sourcing, AV staging, and VIP DMC logistics."
 
-        if not r.get("score"):
-            sc = 54
-            if r.get("geoRegion") in ("GCC & Gulf", "MENA & Levant"): sc += 14
-            elif r.get("geoRegion") in ("Europe & UK", "Americas & APAC"): sc += 8
+        if not r.get("score") or args.audit:
+            sc = 40
+            if r.get("geoRegion") in ("GCC & Gulf", "MENA & Levant"): sc += 20
+            elif r.get("geoRegion") in ("Europe & UK", "Americas & APAC"): sc += 14
+            else: sc += 2
             if r["eventStage"] == "YAPACAK": sc += 12
             elif r["eventStage"] == "YAPABİLİR": sc += 7
+            else: sc += 2
+            if r.get("isWorkedVenue"): sc += 8
             if r.get("whatsapp"): sc += 8
-            if r.get("personalEmail"): sc += 6
+            if r.get("personalEmail"): sc += 7
             elif r.get("corpEmail"): sc += 4
-            if r.get("hqAddress"): sc += 3
+            if r.get("emailVerified"): sc += 5
+            if r.get("isFairgroundMegaExpo"): sc -= 20
+            else: sc += 14
             soc_cnt = sum(1 for k in ["instagram", "tiktok", "facebook", "linkedin", "youtube", "xAccount"] if r.get(k))
             sc += min(6, soc_cnt * 2)
-            r["score"] = min(98, sc)
+            r["score"] = max(20, min(100, sc))
 
-    merged.sort(key=lambda x: (int(x.get("score") or 0), x["eventStage"] == "YAPACAK"), reverse=True)
+    merged.sort(key=lambda x: (int(x.get("score") or 0), x.get("targetPriority") == "Arab & GCC Priority", x["eventStage"] == "YAPACAK"), reverse=True)
+
+    # Build normalized relational Venues Registry (data/venues.json)
+    venues_out = []
+    for v in VENUE_CATALOG:
+        vid = v["venueId"]
+        linked = [r for r in merged if vid in (r.get("venueIds") or [])]
+        arab_c = sum(1 for r in linked if r.get("targetPriority") == "Arab & GCC Priority")
+        intl_c = sum(1 for r in linked if r.get("targetPriority") == "International Priority")
+        tr_c = sum(1 for r in linked if r.get("targetPriority") == "Türkiye Enterprise")
+        y_c = sum(1 for r in linked if r.get("eventStage") == "YAPACAK")
+        yp_c = sum(1 for r in linked if r.get("eventStage") == "YAPTI")
+        v_rec = {k: val for k, val in v.items() if k != "keys"}
+        # Top 3 same-corridor (or worked hotel) alternatives for Corridor Recommender
+        same_corr = [
+            o["venueId"] for o in VENUE_CATALOG
+            if o["venueId"] != vid
+            and o["venueFormat"] != "Fairground Mega-Expo (TÜYAP / İFM)"
+            and o["venueId"] != "VNU-IST-CTY"
+            and (o["corridor"] == v["corridor"] or o["worked"])
+        ]
+        v_rec.update({
+            "leadCount": len(linked),
+            "arabCount": arab_c,
+            "intlCount": intl_c,
+            "trCount": tr_c,
+            "yapacakCount": y_c,
+            "yaptiCount": yp_c,
+            "altVenueIds": same_corr[:3],
+            "sampleOrgs": [{"orgId": r["orgId"], "company": r["company"], "eventStage": r["eventStage"]} for r in linked[:4]]
+        })
+        venues_out.append(v_rec)
+    venues_out.sort(key=lambda x: (x["venueFormat"] != "Fairground Mega-Expo (TÜYAP / İFM)", x["worked"], x["arabCount"] + x["intlCount"], x["leadCount"]), reverse=True)
+
+    with open(OUT_VENUES, "w", encoding="utf-8") as vf:
+        json.dump(venues_out, vf, ensure_ascii=False, indent=2)
 
     with open(OUT_LEADS, "w", encoding="utf-8") as f:
         json.dump(merged, f, ensure_ascii=False, indent=2)
