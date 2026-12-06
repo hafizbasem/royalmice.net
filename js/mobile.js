@@ -20,6 +20,10 @@ window.ROYAL_MOBILE = (() => {
     return allLeads.filter((l) => {
       if (activeChip === 'Meetings' || activeChip === 'Incentives' || activeChip === 'Conferences' || activeChip === 'Exhibitions') {
         if (l.micePillar !== activeChip) return false;
+      } else if (activeChip === 'HOTEL_CORE') {
+        if (l.isFairgroundMegaExpo || l.venueFormat === 'Fairground Mega-Expo (TÜYAP / İFM)') return false;
+      } else if (activeChip === 'HOTEL_EXPO') {
+        if (l.venueFormat !== '5★ Hotel Boutique Expo & Showcase') return false;
       } else if (activeChip === 'WORKED_VENUES') {
         if (!l.isWorkedVenue) return false;
       } else if (activeChip === 'YAPACAK') {
@@ -33,7 +37,7 @@ window.ROYAL_MOBILE = (() => {
       }
 
       if (q) {
-        const hay = `${l.company} ${l.country} ${l.segment || ''} ${l.geoRegion || ''} ${l.buyerPersona || ''} ${l.serviceDemand || ''} ${l.subSegment || ''} ${l.micePillar} ${l.miceCategory} ${l.targetVenue} ${l.pastVenue} ${l.hqAddress} ${l.whatsapp} ${l.corpEmail} ${l.workedVenueMatch || ''}`.toLowerCase();
+        const hay = `${l.company} ${l.country} ${l.segment || ''} ${l.venueFormat || ''} ${l.geoRegion || ''} ${l.buyerPersona || ''} ${l.serviceDemand || ''} ${l.subSegment || ''} ${l.micePillar} ${l.miceCategory} ${l.targetVenue} ${l.pastVenue} ${l.hqAddress} ${l.whatsapp} ${l.corpEmail} ${l.workedVenueMatch || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       if (window.ROYAL_SETTINGS && !window.ROYAL_SETTINGS.matchesFacets(l, S)) return false;
@@ -366,8 +370,15 @@ window.ROYAL_MOBILE = (() => {
         </div>
       </div>
       <div class="m-sheet-section">
-        <span class="m-sheet-eyebrow">READINESS &amp; WORKED HALLS</span>
+        <span class="m-sheet-eyebrow">VENUE FORMAT (HOTEL vs FAIRGROUND)</span>
+        <div class="facet-pill-list">
+          ${(ST.VENUE_FORMATS || []).map((vf) => pill('venueFormats', vf, vf)).join('')}
+        </div>
+      </div>
+      <div class="m-sheet-section">
+        <span class="m-sheet-eyebrow">READINESS &amp; CORE FIT</span>
         <div class="facet-checks">
+          <label><input type="checkbox" class="m-fchk" data-mrf="hotelCoreOnly" ${f.readiness.hotelCoreOnly ? 'checked' : ''} /> ★ 5★ Hotel Core Only (Exclude TÜYAP/İFM)</label>
           <label><input type="checkbox" class="m-fchk" data-mrf="workedOnly" ${f.readiness.workedOnly ? 'checked' : ''} /> ★ Worked Royal MICE Halls Only</label>
           <label><input type="checkbox" class="m-fchk" data-mrf="waOnly" ${f.readiness.waOnly ? 'checked' : ''} /> Active WhatsApp Only</label>
           <label><input type="checkbox" class="m-fchk" data-mrf="mxOnly" ${f.readiness.mxOnly ? 'checked' : ''} /> DNS MX Verified Email</label>

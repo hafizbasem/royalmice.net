@@ -2,9 +2,15 @@
    Royal MICE v13 — Executive Segmentation, Multi-Facet Engine & Config Studio
    ========================================================================== */
 window.ROYAL_SETTINGS = (() => {
-  const CFG_KEY = 'royal_mice_v13_config';
-  const VIEWS_KEY = 'royal_mice_v13_saved_views';
+  const CFG_KEY = 'royal_mice_v14_config';
+  const VIEWS_KEY = 'royal_mice_v14_saved_views';
   const CURRENCY_RATES = { USD: { sym: '$', rate: 1 }, EUR: { sym: '€', rate: 0.92 }, TRY: { sym: '₺', rate: 35.0 } };
+
+  const VENUE_FORMATS = [
+    '5★ Hotel & Ballroom Events',
+    '5★ Hotel Boutique Expo & Showcase',
+    'Fairground Mega-Expo (TÜYAP / İFM)'
+  ];
 
   const MARKET_SEGMENTS = [
     'GCC & Gulf Markets',
@@ -56,6 +62,8 @@ window.ROYAL_SETTINGS = (() => {
       directMailBonus: 7,
       mxVerifiedBonus: 5,
       enterpriseBudgetBonus: 6,
+      hotelEventBonus: 12,
+      fairgroundPenalty: 16,
       socialBonusMax: 6
     },
     useDynamicScoring: true,
@@ -70,32 +78,39 @@ window.ROYAL_SETTINGS = (() => {
 
   const DEFAULT_SAVED_VIEWS = [
     {
+      id: 'sv-hotel-core-only',
+      name: '★ 5★ Hotel Core Fit (No TÜYAP/İFM)',
+      builtin: true,
+      facets: { readiness: { hotelCoreOnly: true } },
+      preset: 'planner_rfp'
+    },
+    {
+      id: 'sv-hotel-boutique-expo',
+      name: '5★ Hotel Boutique & Multi-Brand Expos',
+      builtin: true,
+      facets: { venueFormats: ['5★ Hotel Boutique Expo & Showcase'] },
+      preset: 'planner_rfp'
+    },
+    {
       id: 'sv-worked-ready',
       name: '★ Worked Venues · Direct WA Ready',
       builtin: true,
-      facets: { readiness: { workedOnly: true, waOnly: true } },
+      facets: { readiness: { workedOnly: true, waOnly: true, hotelCoreOnly: true } },
       preset: 'planner_rfp'
     },
     {
       id: 'sv-gcc-confirmed',
-      name: 'GCC & Gulf · Confirmed Schedule',
+      name: 'GCC & Gulf · 5★ Hotel Confirmed',
       builtin: true,
-      facets: { segments: ['GCC & Gulf Markets', 'Luxury & Real Estate VIP'], stages: ['YAPACAK'] },
+      facets: { segments: ['GCC & Gulf Markets', 'Luxury & Real Estate VIP'], stages: ['YAPACAK'], readiness: { hotelCoreOnly: true } },
       preset: 'outreach'
     },
     {
       id: 'sv-medical-enterprise',
       name: 'Enterprise Medical Congresses ($100K+)',
       builtin: true,
-      facets: { segments: ['Medical & Life Sciences'], budgetBands: ['enterprise'] },
+      facets: { segments: ['Medical & Life Sciences'], budgetBands: ['enterprise'], readiness: { hotelCoreOnly: true } },
       preset: 'planner_rfp'
-    },
-    {
-      id: 'sv-tuyap-booths',
-      name: 'TÜYAP & İFM Custom Booth Buyers',
-      builtin: true,
-      facets: { serviceDemands: ['Custom Expo Booth'], venueCorridors: ['Beylikdüzü · TÜYAP Fair Complex', 'Basın Ekspres & Airport Corridor'] },
-      preset: 'venues_focus'
     },
     {
       id: 'sv-diplomatic-ngo',
@@ -165,10 +180,14 @@ window.ROYAL_SETTINGS = (() => {
     const budgetPts = lead.budgetBand === 'enterprise' ? w.enterpriseBudgetBonus : (lead.budgetBand === 'turnkey' ? Math.round(w.enterpriseBudgetBonus / 2) : 1);
     const socCount = ['instagram', 'tiktok', 'facebook', 'linkedin', 'youtube', 'xAccount'].filter((k) => Boolean(lead[k])).length;
     const socPts = Math.min(w.socialBonusMax, socCount * 2);
+    const fmt = lead.venueFormat || (lead.isFairgroundMegaExpo ? 'Fairground Mega-Expo (TÜYAP / İFM)' : '5★ Hotel & Ballroom Events');
+    const formatPts = fmt === 'Fairground Mega-Expo (TÜYAP / İFM)'
+      ? -(Number(w.fairgroundPenalty) || 0)
+      : (Number(w.hotelEventBonus) || 0);
 
-    const total = Math.max(25, Math.min(100, Math.round(base + segPts + stgPts + hallPts + contactPts + trustPts + budgetPts + socPts)));
+    const total = Math.max(20, Math.min(100, Math.round(base + segPts + stgPts + hallPts + contactPts + trustPts + budgetPts + socPts + formatPts)));
     lead._baseScore = lead._baseScore ?? lead.score;
-    lead.scoreBreakdown = { base, segPts, stgPts, hallPts, contactPts, trustPts, budgetPts, socPts };
+    lead.scoreBreakdown = { base, segPts, stgPts, hallPts, contactPts, trustPts, budgetPts, socPts, formatPts };
     if (config.useDynamicScoring) lead.score = total;
     return lead.score;
   }
@@ -198,9 +217,11 @@ window.ROYAL_SETTINGS = (() => {
       serviceDemands: new Set(),
       venueCorridors: new Set(),
       bookingWindows: new Set(),
+      venueFormats: new Set(),
       workedMatches: new Set(),
       subSegment: 'ALL',
       readiness: {
+        hotelCoreOnly: false,
         workedOnly: false,
         waOnly: false,
         mxOnly: false,
@@ -216,7 +237,7 @@ window.ROYAL_SETTINGS = (() => {
   const SET_KEYS = [
     'segments', 'geoRegions', 'stages', 'statuses', 'pillars', 'categories',
     'budgetBands', 'paxBands', 'buyerPersonas', 'serviceDemands',
-    'venueCorridors', 'bookingWindows', 'workedMatches'
+    'venueCorridors', 'bookingWindows', 'venueFormats', 'workedMatches'
   ];
 
   function getFacets() { return facets; }
@@ -269,10 +290,12 @@ window.ROYAL_SETTINGS = (() => {
     if (facets.serviceDemands.size && !facets.serviceDemands.has(l.serviceDemand)) return false;
     if (facets.venueCorridors.size && !facets.venueCorridors.has(l.venueCorridor)) return false;
     if (facets.bookingWindows.size && !facets.bookingWindows.has(l.bookingWindow)) return false;
+    if (facets.venueFormats.size && !facets.venueFormats.has(l.venueFormat || '5★ Hotel & Ballroom Events')) return false;
     if (facets.workedMatches.size && !facets.workedMatches.has(l.workedVenueMatch)) return false;
     if (facets.subSegment !== 'ALL' && l.subSegment !== facets.subSegment) return false;
 
     const rd = facets.readiness;
+    if (rd.hotelCoreOnly && (l.isFairgroundMegaExpo || l.venueFormat === 'Fairground Mega-Expo (TÜYAP / İFM)')) return false;
     if (rd.workedOnly && !l.isWorkedVenue) return false;
     if (rd.waOnly && S.cleanPhone(l.whatsapp).length < 7) return false;
     if (rd.mxOnly && !l.emailVerified) return false;
@@ -302,7 +325,7 @@ window.ROYAL_SETTINGS = (() => {
       });
     });
     if (facets.subSegment !== 'ALL') chips.push({ group: 'subSegment', value: facets.subSegment, label: facets.subSegment });
-    const rdLabels = { workedOnly: '★ Worked Hall', waOnly: 'WhatsApp Active', mxOnly: 'DNS MX ✓', personalOnly: 'Direct Decision Maker', hqOnly: 'Full HQ Address', src2Only: '2+ Sources', socialOnly: 'Social Active' };
+    const rdLabels = { hotelCoreOnly: '★ 5★ Hotel Core Only (No TÜYAP/İFM)', workedOnly: '★ Worked Hall', waOnly: 'WhatsApp Active', mxOnly: 'DNS MX ✓', personalOnly: 'Direct Decision Maker', hqOnly: 'Full HQ Address', src2Only: '2+ Sources', socialOnly: 'Social Active' };
     Object.entries(facets.readiness).forEach(([k, v]) => { if (v) chips.push({ group: 'readiness', value: k, label: rdLabels[k] || k }); });
     return chips;
   }
@@ -342,6 +365,7 @@ window.ROYAL_SETTINGS = (() => {
     SERVICE_DEMANDS,
     BOOKING_WINDOWS,
     VENUE_CORRIDORS,
+    VENUE_FORMATS,
     CURRENCY_RATES,
     getConfig,
     saveConfig,

@@ -96,6 +96,8 @@
       if ((Number(l.score) || 0) < minScore) return false;
       if (window.ROYAL_SETTINGS && !window.ROYAL_SETTINGS.matchesFacets(l, S)) return false;
 
+      if (activeView === 'HOTEL_CORE' && (l.isFairgroundMegaExpo || l.venueFormat === 'Fairground Mega-Expo (TÜYAP / İFM)')) return false;
+      if (activeView === 'HOTEL_EXPO' && l.venueFormat !== '5★ Hotel Boutique Expo & Showcase') return false;
       if (activeView === 'YAPACAK' && stage !== 'YAPACAK') return false;
       if (activeView === 'YAPABILIR' && stage !== 'YAPABİLİR') return false;
       if (activeView === 'YAPTI' && stage !== 'YAPTI') return false;
@@ -116,7 +118,7 @@
 
       if (q) {
         const hay = [
-          l.company, l.country, l.language, l.segment, l.geoRegion, l.buyerPersona, l.serviceDemand,
+          l.company, l.country, l.language, l.segment, l.venueFormat, l.geoRegion, l.buyerPersona, l.serviceDemand,
           l.venueCorridor, l.bookingWindow, l.vertical, l.micePillar, l.miceCategory, l.paxTier, l.roomSetup, l.budgetTier, l.workedVenueMatch,
           l.hqAddress, l.pastVenue, l.targetVenue, l.venue, l.eventTitle, l.eventDate, l.whyTurkey,
           l.contactName, l.contactTitle, l.corpEmail, l.email, l.personalEmail, l.whatsapp, l.altPhone,
@@ -260,6 +262,7 @@
 
     panel.innerHTML = `
       <div class="facet-grid">
+        ${pillGroup('Venue Format (Hotel vs Fairground)', 'venueFormats', ST.VENUE_FORMATS || [])}
         ${pillGroup('Market Segments (8)', 'segments', (ST.MARKET_SEGMENTS || []).map((s) => ({ val: s, lbl: ST.getSegmentLabel(s) })))}
         ${pillGroup('Geographic Origin (5)', 'geoRegions', ST.GEO_REGIONS || [])}
         ${pillGroup('Event Stages (3)', 'stages', [
@@ -295,6 +298,7 @@
             ${subSegs.map((ss) => `<option value="${S.esc(ss)}" ${f.subSegment === ss ? 'selected' : ''}>${S.esc(ss)}</option>`).join('')}
           </select>
           <div class="facet-checks">
+            <label><input type="checkbox" class="facet-chk" data-rf="hotelCoreOnly" ${f.readiness.hotelCoreOnly ? 'checked' : ''} /> ★ 5★ Hotel Core Only (Exclude TÜYAP/İFM)</label>
             <label><input type="checkbox" class="facet-chk" data-rf="workedOnly" ${f.readiness.workedOnly ? 'checked' : ''} /> ★ Worked Halls / Royal Portfolio Only</label>
             <label><input type="checkbox" class="facet-chk" data-rf="waOnly" ${f.readiness.waOnly ? 'checked' : ''} /> Active WhatsApp (E.164)</label>
             <label><input type="checkbox" class="facet-chk" data-rf="mxOnly" ${f.readiness.mxOnly ? 'checked' : ''} /> DNS MX Verified Email</label>
@@ -372,15 +376,17 @@
     if (activeSettingsTab === 'weights') {
       const w = cfg.weights;
       const sliders = [
-        { k: 'gccMenaBonus', label: 'GCC & MENA Markets Weight', min: 0, max: 30 },
-        { k: 'intGeoBonus', label: 'International Origin Weight', min: 0, max: 25 },
-        { k: 'yapacakBonus', label: 'Confirmed (YAPACAK) Weight', min: 0, max: 25 },
-        { k: 'yapabilirBonus', label: 'Prospect (YAPABİLİR) Weight', min: 0, max: 20 },
-        { k: 'workedHallBonus', label: '★ Worked Royal Hall Bonus', min: 0, max: 25 },
-        { k: 'waBonus', label: 'Active WhatsApp Bonus', min: 0, max: 20 },
-        { k: 'directMailBonus', label: 'Direct Executive Mail Bonus', min: 0, max: 20 },
-        { k: 'mxVerifiedBonus', label: 'DNS MX Verified Bonus', min: 0, max: 15 },
-        { k: 'enterpriseBudgetBonus', label: 'Enterprise Budget / Mega PAX', min: 0, max: 20 }
+        { k: 'hotelEventBonus', label: '★ 5★ Hotel Event / Mini-Expo Bonus', min: 0, max: 25, prefix: '+' },
+        { k: 'fairgroundPenalty', label: 'TÜYAP / İFM Fairground Offset', min: 0, max: 35, prefix: '-' },
+        { k: 'gccMenaBonus', label: 'GCC & MENA Markets Weight', min: 0, max: 30, prefix: '+' },
+        { k: 'intGeoBonus', label: 'International Origin Weight', min: 0, max: 25, prefix: '+' },
+        { k: 'yapacakBonus', label: 'Confirmed (YAPACAK) Weight', min: 0, max: 25, prefix: '+' },
+        { k: 'yapabilirBonus', label: 'Prospect (YAPABİLİR) Weight', min: 0, max: 20, prefix: '+' },
+        { k: 'workedHallBonus', label: '★ Worked Royal Hall Bonus', min: 0, max: 25, prefix: '+' },
+        { k: 'waBonus', label: 'Active WhatsApp Bonus', min: 0, max: 20, prefix: '+' },
+        { k: 'directMailBonus', label: 'Direct Executive Mail Bonus', min: 0, max: 20, prefix: '+' },
+        { k: 'mxVerifiedBonus', label: 'DNS MX Verified Bonus', min: 0, max: 15, prefix: '+' },
+        { k: 'enterpriseBudgetBonus', label: 'Enterprise Budget / Mega PAX', min: 0, max: 20, prefix: '+' }
       ];
       body.innerHTML = `
         <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;">
@@ -390,8 +396,8 @@
         <div class="weight-grid">
           ${sliders.map((s) => `
             <div class="weight-card">
-              <div class="weight-card-head"><span>${s.label}</span><strong class="mono">+${w[s.k]}</strong></div>
-              <input type="range" class="cfg-weight-rng" data-wk="${s.k}" min="${s.min}" max="${s.max}" value="${w[s.k]}" />
+              <div class="weight-card-head"><span>${s.label}</span><strong class="mono">${s.prefix}${w[s.k] ?? 0}</strong></div>
+              <input type="range" class="cfg-weight-rng" data-wk="${s.k}" data-pfx="${s.prefix}" min="${s.min}" max="${s.max}" value="${w[s.k] ?? 0}" />
             </div>
           `).join('')}
         </div>
@@ -399,7 +405,7 @@
       $('#cfgUseDynamicScore')?.addEventListener('change', (e) => { ST.saveConfig({ useDynamicScoring: e.target.checked }); saveLeads(); });
       body.querySelectorAll('.cfg-weight-rng').forEach((rng) => {
         rng.addEventListener('input', (e) => {
-          rng.previousElementSibling.querySelector('strong').textContent = `+${e.target.value}`;
+          rng.previousElementSibling.querySelector('strong').textContent = `${rng.dataset.pfx || '+'}${e.target.value}`;
         });
         rng.addEventListener('change', (e) => {
           ST.saveConfig({ weights: { [e.target.dataset.wk]: Number(e.target.value) } });
@@ -840,6 +846,8 @@
       company: fd.get('company'), country: fd.get('country'), language: fd.get('language'), segment: seg, geoRegion,
       subSegment: fd.get('vertical') || seg, buyerPersona: 'Corporate Events Desk', serviceDemand: 'LED Stage & Full AV',
       venueCorridor: 'Congress Valley · Bomonti & ICC', bookingWindow,
+      venueFormat: pillar === 'Exhibitions' ? '5★ Hotel Boutique Expo & Showcase' : '5★ Hotel & Ballroom Events',
+      isFairgroundMegaExpo: false,
       vertical: fd.get('vertical'), hqAddress: fd.get('hqAddress'), pastVenue: fd.get('pastVenue'), targetVenue: fd.get('targetVenue'),
       venue: fd.get('targetVenue') || fd.get('pastVenue') || '', eventTitle: fd.get('eventTitle'), eventDate: fd.get('eventDate') || '2027',
       frequency: fd.get('frequency'), contactName: fd.get('contactName'), contactTitle: fd.get('contactTitle'),

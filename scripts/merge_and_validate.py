@@ -360,6 +360,28 @@ def classify_mice_and_planner(r: dict) -> None:
     else:
         r["bookingWindow"] = "Alumni · Past Proof"
 
+    # Venue Format & Business Model Alignment (v14): Hotel Conferences/Galas/Mini-Expos vs Fairground Mega-Expos
+    fmt_txt = _norm_tr(" ".join([
+        str(r.get("targetVenue") or ""), str(r.get("pastVenue") or ""), str(r.get("venue") or ""),
+        str(r.get("eventTitle") or ""), str(r.get("productionNeed") or ""), str(r.get("miceCategory") or "")
+    ]))
+    has_fairground = any(k in fmt_txt for k in ("tüyap", "tuyap", "ifm", "fuar merkezi", "expo center", "yeşilköy", "yesilkoy", "cnr"))
+    has_hotel = any(k in fmt_txt for k in (
+        "hilton", "wyndham", "swiss", "four seasons", "çırağan", "ciragan", "mandarin", "pullman",
+        "elite world", "conrad", "marriott", "sheraton", "fairmont", "raffles", "rixos", "lazzoni",
+        "mövenpick", "movenpick", "divan", "intercontinental", "cvk", "radisson", "crowne", "titanic",
+        "kempinski", "peninsula", "grand cevahir", "otel", "hotel"
+    ))
+    if has_fairground and not has_hotel:
+        r["venueFormat"] = "Fairground Mega-Expo (TÜYAP / İFM)"
+        r["isFairgroundMegaExpo"] = True
+    elif pillar == "Exhibitions" or category == "Expo Exhibitors & Brand Stands" or any(k in fmt_txt for k in ("tabletop", "boutique", "showroom", "fuaye", "foyer", "roadshow", "pop-up", "mini expo", "brand showcase")):
+        r["venueFormat"] = "5★ Hotel Boutique Expo & Showcase"
+        r["isFairgroundMegaExpo"] = False
+    else:
+        r["venueFormat"] = "5★ Hotel & Ballroom Events"
+        r["isFairgroundMegaExpo"] = False
+
     # 3. Clean Status + Eradicate AI Boilerplate in hookTr / whyTurkey
     old_st = str(r.get("status") or "").strip()
     if old_st in STATUS_MIGRATION:

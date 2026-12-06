@@ -33,6 +33,8 @@ jobs:
             assert row.get('budgetBand') in ('enterprise', 'turnkey', 'midscale', 'boutique'), f'Missing budgetBand on {row[\"id\"]}'
             assert row.get('paxBand') in ('mega', 'large', 'mid', 'vip', 'boutique', 'booth'), f'Missing paxBand on {row[\"id\"]}'
             assert row.get('subSegment') and row.get('geoRegion') and row.get('buyerPersona') and row.get('serviceDemand') and row.get('venueCorridor') and row.get('bookingWindow'), f'Missing v13 taxonomy fields on {row[\"id\"]}'
+            assert row.get('venueFormat') in ('5★ Hotel & Ballroom Events', '5★ Hotel Boutique Expo & Showcase', 'Fairground Mega-Expo (TÜYAP / İFM)'), f'Missing/invalid venueFormat on {row[\"id\"]}'
+            assert isinstance(row.get('isFairgroundMegaExpo'), bool), f'Missing isFairgroundMegaExpo bool on {row[\"id\"]}'
             assert not str(row.get('segment', '')).startswith(('P0', 'P1', 'P2')), f'Legacy shorthand segment on {row[\"id\"]}'
             wa = str(row.get('whatsapp') or '')
             assert 'http' not in wa and 'channel' not in wa, f'Bad WA: {wa}'
