@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="styles.css?v=v8_1" />
+  <link rel="stylesheet" href="styles.css?v=v9_0" />
 </head>
 <body>
   <div class="ambient-light" aria-hidden="true"></div>
@@ -124,9 +124,9 @@
         <div class="brand-text">
           <div class="brand-title-row">
             <h1>Royal MICE</h1>
-            <span class="brand-edition">royalmice.net · v8</span>
+            <span class="brand-edition">royalmice.net · v9</span>
           </div>
-          <p class="subtitle">MICE Event Pipeline, Venue Map &amp; Planner CRM · Istanbul</p>
+          <p class="subtitle">MICE Pipeline, Venue Sourcing &amp; Client Outreach · Istanbul</p>
         </div>
       </div>
 
@@ -195,10 +195,10 @@
       <section class="infographic-section" id="infographicSection">
         <div class="infographic-head">
           <div class="infographic-title-wrap">
-            <h2>Etkinlik Takvimi, İstanbul Mekan Kümesi &amp; İletişim Dağılımı</h2>
-            <span class="info-hint">Tarih, bölge veya kanala tıklayarak listeyi süzebilirsiniz.</span>
+            <h2>Event Timeline, Istanbul Clusters &amp; Channel Coverage</h2>
+            <span class="info-hint">Grafiklerdeki tarih, bölge veya kanala tıklayarak listeyi anında süzebilirsiniz.</span>
           </div>
-          <button class="btn btn-glass btn-sm" id="btnToggleInfographics">Paneli Daralt</button>
+          <button class="btn btn-glass btn-sm" id="btnToggleInfographics">Collapse</button>
         </div>
 
         <div class="infographic-grid" id="infographicDeck">
@@ -248,28 +248,28 @@
       </div>
 
       <div class="smart-views-row">
-        <section class="smart-views-bar" id="smartViewsBar" aria-label="Akıllı Görünümler">
-          <button class="smart-pill active" data-view="ALL">Tümü</button>
-          <button class="smart-pill" data-view="YAPACAK">Yaklaşan (YAPACAK)</button>
-          <button class="smart-pill" data-view="YAPABILIR">Yüksek Potansiyel (YAPABİLİR)</button>
-          <button class="smart-pill" data-view="YAPTI">Son 5 Yıl (YAPTI)</button>
-          <button class="smart-pill" data-view="ARAB_P0">Arap &amp; Körfez (P0)</button>
-          <button class="smart-pill" data-view="FOREIGN">Yurt Dışı Kurumlar</button>
-          <button class="smart-pill" data-view="PERSONAL_WA">Direkt Mail / WA</button>
-          <button class="smart-pill" data-view="SOCIAL_IG_TT">IG / TikTok Aktif</button>
-          <button class="smart-pill warn-pill" data-view="GAP_ADDR_VENUE">Eksik Adres / Mekan</button>
-          <button class="smart-pill warn-pill" data-view="GAP_SCALE_SRC">Eksik Ölçek / Tek Kaynak</button>
+        <section class="smart-views-bar" id="smartViewsBar" aria-label="Quick Filters">
+          <button class="smart-pill active" data-view="ALL">All</button>
+          <button class="smart-pill" data-view="YAPACAK">YAPACAK · Confirmed</button>
+          <button class="smart-pill" data-view="YAPABILIR">YAPABİLİR · Prospect</button>
+          <button class="smart-pill" data-view="YAPTI">YAPTI · 5Y Proof</button>
+          <button class="smart-pill" data-view="ARAB_P0">MENA Desk (P0)</button>
+          <button class="smart-pill" data-view="FOREIGN">International</button>
+          <button class="smart-pill" data-view="PERSONAL_WA">Direct Mail / WA</button>
+          <button class="smart-pill" data-view="SOCIAL_IG_TT">IG / TikTok Active</button>
+          <button class="smart-pill warn-pill" data-view="GAP_ADDR_VENUE">Missing HQ / Venue</button>
+          <button class="smart-pill warn-pill" data-view="GAP_SCALE_SRC">Missing PAX / 1 Source</button>
         </section>
 
         <div class="crm-data-actions">
-          <button id="btnColumnStudio" class="btn btn-glass btn-sm" title="Sütun görünürlüğünü ve paketlerini yönet">
-            Sütunlar <span class="pill-count" id="visibleColBadge">28</span>
+          <button id="btnColumnStudio" class="btn btn-glass btn-sm" title="Manage columns & presets">
+            Columns <span class="pill-count" id="visibleColBadge">31</span>
           </button>
-          <label class="btn btn-glass btn-sm file-btn" title="CSV veya JSON içe aktar">
-            İçe Aktar
+          <label class="btn btn-glass btn-sm file-btn" title="Import CSV or JSON">
+            Import
             <input type="file" id="fileImport" accept=".json,.csv" hidden />
           </label>
-          <button id="btnExportCsv" class="btn btn-emerald btn-sm">Excel CSV</button>
+          <button id="btnExportCsv" class="btn btn-emerald btn-sm">Export CSV</button>
           <button id="btnExportJson" class="btn btn-glass btn-sm">JSON</button>
         </div>
       </div>
@@ -277,7 +277,7 @@
       <div class="toolbar-glass">
         <div class="search-wrap">
           <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-          <input type="text" id="searchInput" placeholder="Firma, adres, kişi, bireysel mail, @instagram, @tiktok, mekan veya kaynak ara..." />
+          <input type="text" id="searchInput" placeholder="Search account, venue, PAX, @handle, email or source..." />
         </div>
 
         <select id="filterMiceCat" title="MICE Sub-category">
@@ -319,18 +319,18 @@
           <option value="Archived">Archived</option>
         </select>
 
-        <label class="range-wrap" title="Minimum Fırsat Skoru">
-          <span>Min Skor <strong id="minScoreVal">0</strong></span>
+        <label class="range-wrap" title="Minimum Lead Score">
+          <span>Min Score <strong id="minScoreVal">0</strong></span>
           <input type="range" id="filterMinScore" min="0" max="95" step="5" value="0" />
         </label>
 
-        <div class="density-switch" role="group" aria-label="Satır Yoğunluğu">
-          <button class="density-btn" data-density="compact">Kompakt</button>
-          <button class="density-btn active" data-density="standard">Standart</button>
-          <button class="density-btn" data-density="expanded">Geniş</button>
+        <div class="density-switch" role="group" aria-label="Row Density">
+          <button class="density-btn" data-density="compact">Compact</button>
+          <button class="density-btn active" data-density="standard">Standard</button>
+          <button class="density-btn" data-density="expanded">Expanded</button>
         </div>
 
-        <button id="btnResetFilters" class="btn btn-glass btn-sm">Filtreleri Sıfırla</button>
+        <button id="btnResetFilters" class="btn btn-glass btn-sm">Reset</button>
       </div>
 
       <!-- Column Studio Floating Popover -->
@@ -370,21 +370,21 @@
     <main class="tab-panel" id="tab-map">
       <div class="map-toolbar-glass">
         <div class="map-mode-group">
-          <button class="smart-pill map-mode-btn active" data-map-mode="istanbul">İstanbul Mekan &amp; Müşteri Haritası</button>
-          <button class="smart-pill map-mode-btn" data-map-mode="global">Küresel Kaynak &amp; Roadshow Akışı</button>
+          <button class="smart-pill map-mode-btn active" data-map-mode="istanbul">Istanbul Venue Clusters</button>
+          <button class="smart-pill map-mode-btn" data-map-mode="global">Global Origin Hubs</button>
         </div>
         <div class="map-mode-group">
-          <button class="smart-pill map-stage-btn active" data-map-stage="ALL">Tümü</button>
+          <button class="smart-pill map-stage-btn active" data-map-stage="ALL">All</button>
           <button class="smart-pill map-stage-btn" data-map-stage="YAPACAK">YAPACAK</button>
           <button class="smart-pill map-stage-btn" data-map-stage="YAPABİLİR">YAPABİLİR</button>
           <button class="smart-pill map-stage-btn" data-map-stage="YAPTI">YAPTI</button>
-          <button class="smart-pill map-stage-btn" data-map-stage="P0-ARAP">Arap &amp; Körfez (P0)</button>
+          <button class="smart-pill map-stage-btn" data-map-stage="P0-ARAP">MENA Desk (P0)</button>
         </div>
         <div class="map-legend">
           <span><i style="background:#047857;"></i>YAPACAK</span>
           <span><i style="background:#1D4ED8;"></i>YAPABİLİR</span>
           <span><i style="background:#475569;"></i>YAPTI</span>
-          <span><i style="background:#FEF9E7;border:2px solid #9A7414;"></i>Arap P0</span>
+          <span><i style="background:#FEF9E7;border:2px solid #9A7414;"></i>MENA P0</span>
         </div>
       </div>
 
@@ -400,9 +400,9 @@
     <main class="tab-panel" id="tab-kanban">
       <div class="panel-hero">
         <div>
-          <span class="info-eyebrow">SATIŞ OPERASYON HATTI</span>
-          <h2>Sürükle-Bırak CRM Kanban Panosu</h2>
-          <p>Kartları sütunlar arasında sürükleyerek veya açılır listeden ilerleterek ekip durumunu güncelleyin; yapılan her değişiklik ana tablo ve dışa aktarım ile anında senkronlanır.</p>
+          <span class="info-eyebrow">SALES PIPELINE</span>
+          <h2>Interactive MICE Deal Board</h2>
+          <p>Kartları aşamalar arasında sürükleyip bırakın ya da menüden taşıyın; tüm güncellemeler ana grid ve dışa aktarımla anında eşleşir.</p>
         </div>
       </div>
       <div class="kanban-board" id="kanbanBoard"></div>
@@ -412,13 +412,13 @@
     <main class="tab-panel" id="tab-osint">
       <div class="panel-hero">
         <div>
-          <span class="info-eyebrow">SOCMINT &amp; ÇAPRAZ DORK MOTORU</span>
-          <h2>Instagram, TikTok, Facebook &amp; 22 Yeraltı İstihbarat Yöntemi</h2>
-          <p>Aşağıya hedef firma, domain veya otel adı yazın; Instagram bio/konum etiketleri, TikTok reels aramaları, Meta Ad Library ve teknik arkeoloji sorguları tek tıkla açılsın.</p>
+          <span class="info-eyebrow">SOCMINT &amp; OSINT LAB</span>
+          <h2>Instagram, TikTok, LinkedIn &amp; 22 Discovery Queries</h2>
+          <p>Hedef marka, domain veya otel adını girin; sosyal medya biyografilerini, Meta reklamlarını, PDF broşürleri ve subdomain kayıtlarını tek tıkla tarayın.</p>
         </div>
         <div class="dork-inputs">
-          <input type="text" id="dorkTargetInput" placeholder="Örn: Hilton Bomonti, firma.com, Marka Adı" value="Hilton Bomonti" />
-          <input type="text" id="dorkCityInput" placeholder="Şehir" value="Istanbul" />
+          <input type="text" id="dorkTargetInput" placeholder="e.g. Hilton Bomonti, company.com, Brand Name" value="Hilton Bomonti" />
+          <input type="text" id="dorkCityInput" placeholder="City" value="Istanbul" />
         </div>
       </div>
       <div class="cards-grid" id="osintMethodsGrid"></div>
@@ -428,63 +428,66 @@
     <main class="tab-panel" id="tab-venues">
       <div class="panel-hero">
         <div>
-          <span class="info-eyebrow">ICVB &amp; RESMİ MEKAN VERİTABANI</span>
-          <h2>İstanbul Doğrulanmış Konferans, Fuar, Otel &amp; Gala Mekanları</h2>
-          <p>Herhangi bir mekanda <strong>"Dork Motorunda Ara"</strong> diyerek o mekanı son 5 yılda kullanan veya yaklaşan organizasyonları tarayabilirsiniz.</p>
+          <span class="info-eyebrow">ISTANBUL VENUES DIRECTORY</span>
+          <h2>Key Congress Centers, Expo Halls &amp; 5★ Event Hotels</h2>
+          <p>Herhangi bir mekânın altındaki <strong>Search OSINT</strong> butonuyla o salonda yapılmış veya planlanan organizasyonları doğrudan sorgulayabilirsiniz.</p>
         </div>
         <div class="dork-inputs">
-          <input type="text" id="venueSearchInput" placeholder="Mekan, semt veya kapasite ara..." />
+          <input type="text" id="venueSearchInput" placeholder="Search venue, cluster or PAX capacity..." />
         </div>
       </div>
       <div class="cards-grid" id="venuesGrid"></div>
     </main>
 
-    <!-- TAB 6: INFRASTRUCTURE, TELEMETRY, 4-AGENT ARCHITECTURE & GITHUB TOOLS -->
+    <!-- TAB 6: INFRASTRUCTURE, TELEMETRY & DATA HEALTH -->
     <main class="tab-panel" id="tab-github">
       <div class="panel-hero">
         <div>
-          <span class="info-eyebrow">ALTYAPI, TELEMETRİ &amp; VERİ HATTI</span>
-          <h2>Royal MICE İstihbarat Altyapısı &amp; Canlı Kalite Metrikleri</h2>
-          <p>Uçtan uca paralel tarayıcı ajanları, DNS MX sunucu kontrolü, otomatik coğrafi kodlama (İstanbul &amp; Küresel Hub) ve statik GitHub Pages CDN altyapısı.</p>
+          <span class="info-eyebrow">SYSTEM &amp; DATA HEALTH</span>
+          <h2>Platform Architecture &amp; Live Readiness Metrics</h2>
+          <p>Otomatik domain MX kontrolü, MICE taksonomi doğrulaması, İstanbul mekan kümelemesi ve GitHub Pages statik altyapısı.</p>
         </div>
       </div>
 
       <!-- Architecture Pipeline Flow -->
       <div class="infra-pipeline-flow">
-        <div class="infra-step"><span>01 · Kaynak Katmanı</span><strong>Meta Reklamları · IG · TikTok · Fuar PDF · Zawya</strong></div>
+        <div class="infra-step"><span>01 · Sourcing</span><strong>Meta Ads · IG · TikTok · Exhibitor PDFs · Zawya</strong></div>
         <div class="infra-arrow">→</div>
-        <div class="infra-step"><span>02 · Çoklu Ajan Motoru</span><strong>4 Eş Zamanlı Tarayıcı Ajanı (Sıfır Tahmin)</strong></div>
+        <div class="infra-step"><span>02 · Parallel Agents</span><strong>4 OSINT Discovery Agents (Verified Only)</strong></div>
         <div class="infra-arrow">→</div>
-        <div class="infra-step"><span>03 · Doğrulama &amp; Tekilleştirme</span><strong>DNS MX Kontrolü + E-posta / URL Hijyeni</strong></div>
+        <div class="infra-step"><span>03 · Data Hygiene</span><strong>DNS MX Check + URL &amp; E.164 Sanitization</strong></div>
         <div class="infra-arrow">→</div>
-        <div class="infra-step"><span>04 · Coğrafi Kodlama</span><strong>İstanbul Mekan Kümeleri &amp; 40+ Ülke Koordinatı</strong></div>
+        <div class="infra-step"><span>04 · MICE &amp; Geo</span><strong>4 Pillars × 8 Categories + Istanbul Clusters</strong></div>
         <div class="infra-arrow">→</div>
-        <div class="infra-step"><span>05 · Yayın &amp; CRM Senkron</span><strong>GitHub Pages CDN + Tarayıcı LocalStorage</strong></div>
+        <div class="infra-step"><span>05 · Live Sync</span><strong>GitHub Actions CI + Browser LocalStorage</strong></div>
       </div>
 
-      <h3 class="subhead">Canlı Veri Altyapısı Kalite Telemetrisi</h3>
+      <h3 class="subhead">Data Readiness Metrics</h3>
       <div class="infra-telemetry-grid" id="infraTelemetryGrid"></div>
 
-      <h3 class="subhead">Evre Bazlı Tamamlık Matrisi (YAPACAK · YAPABİLİR · YAPTI)</h3>
+      <h3 class="subhead">Stage Readiness Matrix (YAPACAK · YAPABİLİR · YAPTI)</h3>
       <div class="stage-matrix-grid" id="stageMatrixGrid"></div>
 
-      <h3 class="subhead">Canlı Eksik Veri Radarı (Tamamlanacak Öncelikli Kurumlar)</h3>
+      <h3 class="subhead">M · I · C · E Breakdown</h3>
+      <div class="infra-telemetry-grid" id="micePillarMatrixGrid"></div>
+
+      <h3 class="subhead">Priority Missing Fields</h3>
       <div class="gap-radar-list" id="dataGapRadarList"></div>
 
-      <h3 class="subhead">Eş Zamanlı Paralel Ajan Mimarisi</h3>
+      <h3 class="subhead">OSINT &amp; Discovery Agents</h3>
       <div class="agents-pipeline" id="agentsPipeline"></div>
 
-      <h3 class="subhead">Antigravity Yerleşik Otomasyon Özellikleri</h3>
+      <h3 class="subhead">Platform Capabilities</h3>
       <div class="cards-grid" id="antigravityGrid"></div>
 
-      <h3 class="subhead">Doğrulanmış GitHub OSINT &amp; Sosyal Kazıma Repoları</h3>
+      <h3 class="subhead">Open-Source OSINT Stack</h3>
       <div class="cards-grid" id="githubToolsGrid"></div>
     </main>
   </div>
 
   <!-- Floating Bulk Action Liquid Glass Bar -->
   <div class="bulk-bar" id="bulkActionBar" hidden>
-    <span class="bulk-count"><strong id="bulkCountNum">0</strong> kurum seçildi</span>
+    <span class="bulk-count"><strong id="bulkCountNum">0</strong> selected</span>
     <select id="bulkStatusSelect" title="Bulk Pipeline Stage">
       <option value="">Move Pipeline Stage...</option>
       <option value="Verified">Verified</option>
@@ -495,9 +498,9 @@
       <option value="Proposal Sent">Proposal Sent</option>
       <option value="Confirmed (Won)">Confirmed (Won)</option>
     </select>
-    <button class="btn btn-glass btn-sm" id="btnBulkCopyEmails">E-postaları Kopyala</button>
-    <button class="btn btn-emerald btn-sm" id="btnBulkExportCsv">Seçilenleri CSV İndir</button>
-    <button class="btn btn-glass btn-sm" id="btnClearSelection">Seçimi Temizle</button>
+    <button class="btn btn-glass btn-sm" id="btnBulkCopyEmails">Copy Emails</button>
+    <button class="btn btn-emerald btn-sm" id="btnBulkExportCsv">Export Selected CSV</button>
+    <button class="btn btn-glass btn-sm" id="btnClearSelection">Clear</button>
   </div>
 
   <!-- Spotlight Command Palette (Ctrl+K) -->
@@ -505,21 +508,21 @@
     <div class="cmd-card">
       <div class="cmd-input-row">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-        <input type="text" id="cmdPaletteInput" placeholder="Kurum, ülke, Instagram (@), e-posta, mekan veya sekme yazın..." autocomplete="off" />
+        <input type="text" id="cmdPaletteInput" placeholder="Search account, MICE category, venue, email or tab..." autocomplete="off" />
         <button class="btn btn-glass btn-sm" id="btnCloseCmdPalette">ESC</button>
       </div>
       <div class="cmd-results" id="cmdPaletteResults"></div>
     </div>
   </div>
 
-  <!-- 360° Liquid Glass Right Intelligence Drawer -->
+  <!-- 360° Liquid Glass Right Dossier Drawer -->
   <aside class="glass-drawer" id="detailDrawer" aria-hidden="true">
     <div class="drawer-header">
       <div class="drawer-head-left">
         <div class="drawer-badges" id="drawerBadges"></div>
-        <h2 id="drawerCompany">Kurum Adı</h2>
+        <h2 id="drawerCompany">Organization</h2>
       </div>
-      <button class="btn btn-glass btn-sm" id="btnCloseDrawer">Kapat</button>
+      <button class="btn btn-glass btn-sm" id="btnCloseDrawer">Close</button>
     </div>
     <div class="drawer-body" id="drawerBody"></div>
   </aside>
@@ -530,58 +533,73 @@
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <span class="info-eyebrow">MANUEL KURUM EKLEME</span>
-          <h3>Yeni Hedef Firma / Karar Verici &amp; Sosyal Kart</h3>
+          <span class="info-eyebrow">NEW MICE ACCOUNT</span>
+          <h3>Add Event Organizer, Specs &amp; Direct Contacts</h3>
         </div>
-        <button class="btn btn-glass btn-sm" id="btnCloseModal">Kapat</button>
+        <button class="btn btn-glass btn-sm" id="btnCloseModal">Close</button>
       </div>
       <form id="leadForm" class="modal-form">
         <div class="form-grid">
-          <label>Firma / Kurum Adı * <input required name="company" placeholder="Örn: Gulf Summit Group" /></label>
-          <label>Etkinlik Evresi
-            <select name="eventStage">
-              <option value="YAPACAK">YAPACAK (Kesin Yaklaşan)</option>
-              <option value="YAPABİLİR">YAPABİLİR (Yüksek Potansiyel)</option>
-              <option value="YAPTI">YAPTI (Son 5 Yıl Referansı)</option>
+          <label>Organization Name * <input required name="company" placeholder="e.g. Gulf Summit Group" /></label>
+          <label>MICE Pillar
+            <select name="micePillar">
+              <option value="Conferences">Conferences</option>
+              <option value="Exhibitions">Exhibitions</option>
+              <option value="Meetings">Meetings</option>
+              <option value="Incentives">Incentives</option>
             </select>
           </label>
-          <label>Ülke / Şehir * <input required name="country" placeholder="Örn: BAE (Dubai)" /></label>
-          <label>Dil <input name="language" value="Arapça / İngilizce" /></label>
+          <label>MICE Category
+            <select name="miceCategory">
+              <option value="Executive Summits & Business Forums">Executive Summits &amp; Forums</option>
+              <option value="Medical & Scientific Congresses">Medical &amp; Scientific Congresses</option>
+              <option value="Trade Exhibitions & Organizers">Trade Exhibitions &amp; Organizers</option>
+              <option value="Expo Exhibitors & Brand Stands">Expo Exhibitors &amp; Stands</option>
+              <option value="Chambers, Trade Councils & B2B Missions">Chambers &amp; B2B Missions</option>
+              <option value="Executive Training & Clinic Academies">Executive Training &amp; Clinics</option>
+              <option value="Luxury VIP Galas & Brand Launches">Luxury VIP Galas &amp; Launches</option>
+              <option value="Incentive Trips & Dealer Reward Programs">Incentive &amp; Dealer Trips</option>
+            </select>
+          </label>
+          <label>Event Stage
+            <select name="eventStage">
+              <option value="YAPACAK">YAPACAK (Confirmed)</option>
+              <option value="YAPABİLİR">YAPABİLİR (Prospect)</option>
+              <option value="YAPTI">YAPTI (5Y Proof)</option>
+            </select>
+          </label>
+          <label>PAX Tier <input name="paxTier" placeholder="e.g. Large · 500–1,500 PAX" value="Mid · 150–400 PAX" /></label>
+          <label>Room Setup <input name="roomSetup" placeholder="e.g. Plenary + 4 Breakouts" value="Plenary + Breakouts" /></label>
+          <label>Budget Tier <input name="budgetTier" placeholder="e.g. Tier 2 · $45K–$100K" value="Tier 2 · $45K–$100K Turnkey" /></label>
+          <label>Origin Country / City * <input required name="country" placeholder="e.g. UAE (Dubai)" /></label>
           <label>Segment
             <select name="segment">
-              <option value="P0-ARAP">P0 — Arap &amp; Körfez</option>
-              <option value="P1-YABANCI">P1 — Yabancı Bölgesel</option>
-              <option value="P2-TR">P2 — Türkiye Orta Ölçek</option>
+              <option value="P0-ARAP">P0 — MENA &amp; Gulf</option>
+              <option value="P1-YABANCI">P1 — Global International</option>
+              <option value="P2-TR">P2 — Türkiye Corporate</option>
             </select>
           </label>
-          <label>Dikey / Sektör <input name="vertical" placeholder="Örn: Gayrimenkul / Sağlık / Eğitim" /></label>
-          <label>Firma Açık Adresi <input name="hqAddress" placeholder="Tam cadde, semt, şehir, ülke" /></label>
-          <label>Nerede Yaptı? <input name="pastVenue" placeholder="Örn: Hilton Bomonti" /></label>
-          <label>Nerede Yapacak / Yapabilir? <input name="targetVenue" placeholder="Örn: Pullman Istanbul / Çırağan" /></label>
-          <label>Etkinlik Adı * <input required name="eventTitle" placeholder="Örn: Istanbul Investors Forum" /></label>
-          <label>Etkinlik Tarihi <input name="eventDate" placeholder="Örn: 2027-02-15" /></label>
-          <label>Tekrar Sıklığı <input name="frequency" value="Yılda 1-2x" /></label>
-          <label>Karar Verici Adı * <input required name="contactName" placeholder="Örn: Tariq Al-Mansoor" /></label>
-          <label>Görev Unvanı <input name="contactTitle" placeholder="Örn: Head of Events" /></label>
-          <label>Kurumsal E-posta <input type="email" name="corpEmail" placeholder="events@company.com" /></label>
-          <label>Bireysel / Doğrudan E-posta <input type="email" name="personalEmail" placeholder="name@gmail.com" /></label>
+          <label>HQ Address <input name="hqAddress" placeholder="Street, district, city, country" /></label>
+          <label>Past Venue (Nerede Yaptı?) <input name="pastVenue" placeholder="e.g. Hilton Bomonti" /></label>
+          <label>Target Venue (Nerede Yapacak?) <input name="targetVenue" placeholder="e.g. Pullman Istanbul / Çırağan" /></label>
+          <label>Event Title * <input required name="eventTitle" placeholder="e.g. Istanbul Investors Forum" /></label>
+          <label>Event Dates <input name="eventDate" placeholder="e.g. 2027-02-15" /></label>
+          <label>Decision Maker * <input required name="contactName" placeholder="e.g. Tariq Al-Mansoor" /></label>
+          <label>Role / Title <input name="contactTitle" placeholder="e.g. Head of Events" /></label>
+          <label>Corporate Email <input type="email" name="corpEmail" placeholder="events@company.com" /></label>
+          <label>Direct Email <input type="email" name="personalEmail" placeholder="name@gmail.com" /></label>
           <label>WhatsApp (E.164) <input name="whatsapp" placeholder="+971501234567" /></label>
-          <label>Alternatif / Sabit Telefon <input name="altPhone" placeholder="+90212..." /></label>
           <label>Instagram <input name="instagram" placeholder="https://instagram.com/..." /></label>
-          <label>TikTok <input name="tiktok" placeholder="https://tiktok.com/@..." /></label>
-          <label>Facebook <input name="facebook" placeholder="https://facebook.com/..." /></label>
           <label>LinkedIn <input name="linkedin" placeholder="https://linkedin.com/company/..." /></label>
-          <label>YouTube <input name="youtube" placeholder="https://youtube.com/@..." /></label>
-          <label>Fırsat Skoru (0–100) <input type="number" name="score" min="0" max="100" value="82" /></label>
-          <label>Kanıt Kaynak Etiketi <input name="sourceLabel" placeholder="Örn: Resmi Site + IG Bio" /></label>
-          <label>Kanıt URL <input name="sourceUrl" placeholder="https://..." /></label>
+          <label>Lead Score (0–100) <input type="number" name="score" min="0" max="100" value="85" /></label>
+          <label>Proof Label <input name="sourceLabel" placeholder="e.g. Official Site" /></label>
+          <label>Proof URL <input name="sourceUrl" placeholder="https://..." /></label>
         </div>
-        <label class="full">Nasıl &amp; Neden Türkiye? <input name="whyTurkey" placeholder="Stratejik Türkiye gerekçesi" /></label>
-        <label class="full">Teknik Prodüksiyon İhtiyacı <input name="productionNeed" placeholder="P2.6 LED sahne, AR-TR simultane, otel blokajı" /></label>
-        <label class="full">Satış Açılış Kancası <textarea name="hookTr" rows="2" placeholder="Kişiselleştirilmiş ilk temas mesajı..."></textarea></label>
+        <label class="full">Production Scope &amp; AV Notes <input name="productionNeed" placeholder="Venue sourcing, AV & LED stage, Simultaneous (AR/EN/TR), 5★ Room Block" /></label>
+        <label class="full">First Pitch Note <textarea name="hookTr" rows="2" placeholder="Kısa ilk temas mesajı veya RFP notu..."></textarea></label>
         <div class="modal-actions">
-          <button type="button" class="btn btn-glass" id="btnCancelModal">İptal</button>
-          <button type="submit" class="btn btn-primary">CRM Tablosuna Kaydet</button>
+          <button type="button" class="btn btn-glass" id="btnCancelModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Account</button>
         </div>
       </form>
     </div>
@@ -590,14 +608,14 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="data/reference.js?v=v8_0"></script>
-  <script src="js/store.js?v=v8_0"></script>
-  <script src="js/charts.js?v=v8_0"></script>
-  <script src="js/grid.js?v=v8_0"></script>
-  <script src="js/drawer.js?v=v8_0"></script>
-  <script src="js/map.js?v=v8_0"></script>
-  <script src="js/pipeline.js?v=v8_0"></script>
-  <script src="js/mobile.js?v=v8_1"></script>
-  <script src="app.js?v=v8_0"></script>
+  <script src="data/reference.js?v=v9_0"></script>
+  <script src="js/store.js?v=v9_0"></script>
+  <script src="js/charts.js?v=v9_0"></script>
+  <script src="js/grid.js?v=v9_0"></script>
+  <script src="js/drawer.js?v=v9_0"></script>
+  <script src="js/map.js?v=v9_0"></script>
+  <script src="js/pipeline.js?v=v9_0"></script>
+  <script src="js/mobile.js?v=v9_0"></script>
+  <script src="app.js?v=v9_0"></script>
 </body>
 </html>

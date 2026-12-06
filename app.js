@@ -387,7 +387,7 @@
     const deck = $('#infographicDeck');
     const hidden = deck.style.display === 'none';
     deck.style.display = hidden ? 'grid' : 'none';
-    $('#btnToggleInfographics').textContent = hidden ? 'Paneli Daralt' : 'Grafikleri Aç';
+    $('#btnToggleInfographics').textContent = hidden ? 'Collapse' : 'Show Charts';
   });
 
   $('#btnColumnStudio').addEventListener('click', () => { $('#columnStudio').hidden = !$('#columnStudio').hidden; });

@@ -37,13 +37,13 @@ window.ROYAL_GRID = (() => {
     const safePage = Math.min(page, totalPages);
     el.innerHTML = `
       <div class="page-size-group">
-        <span>Sayfa Boyutu:</span>
-        ${[50, 100, 0].map((sz) => `<button class="mini-btn ${pageSize === sz ? 'active-page-btn' : ''}" data-ps="${sz}">${sz === 0 ? 'Tümü' : sz}</button>`).join('')}
+        <span>Page Size:</span>
+        ${[50, 100, 0].map((sz) => `<button class="mini-btn ${pageSize === sz ? 'active-page-btn' : ''}" data-ps="${sz}">${sz === 0 ? 'All' : sz}</button>`).join('')}
       </div>
       <div class="page-nav-group">
-        <button class="mini-btn" id="btnPrevPage" ${safePage <= 1 ? 'disabled' : ''}>‹ Önceki</button>
-        <span class="mono" style="font-size:11.5px;color:var(--ink);">Sayfa ${safePage} / ${totalPages}</span>
-        <button class="mini-btn" id="btnNextPage" ${safePage >= totalPages ? 'disabled' : ''}>Sonraki ›</button>
+        <button class="mini-btn" id="btnPrevPage" ${safePage <= 1 ? 'disabled' : ''}>‹ Prev</button>
+        <span class="mono" style="font-size:11.5px;color:var(--ink);">Page ${safePage} / ${totalPages}</span>
+        <button class="mini-btn" id="btnNextPage" ${safePage >= totalPages ? 'disabled' : ''}>Next ›</button>
       </div>
     `;
     el.querySelectorAll('[data-ps]').forEach((b) => b.addEventListener('click', () => onPageSizeChange(Number(b.dataset.ps))));
@@ -63,14 +63,14 @@ window.ROYAL_GRID = (() => {
     renderTableHeader(activeCols, pageList, selectedIds, sortState, handlers.onSort, handlers.onTogglePageSelect);
     $('#visibleColBadge').textContent = activeCols.length;
     $('#visibleCountInfo').textContent = list.length === pageList.length
-      ? `${list.length} / ${totalCount} kurum gösteriliyor (${activeCols.length} aktif sütun)`
-      : `${startIdx + 1}–${startIdx + pageList.length} / ${list.length} eşleşen (${totalCount} toplam · ${activeCols.length} sütun)`;
+      ? `${list.length} / ${totalCount} accounts (${activeCols.length} columns)`
+      : `${startIdx + 1}–${startIdx + pageList.length} / ${list.length} matched (${totalCount} total · ${activeCols.length} cols)`;
 
     renderPagination(list.length, curPage, pageSize, handlers.onPageChange, handlers.onPageSizeChange);
 
     const tbody = $('#crmBody');
     if (pageList.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="${activeCols.length}" style="text-align:center; padding:36px; color:var(--ink-muted);">Eşleşen kayıt yok. Filtreleri sıfırlayın.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="${activeCols.length}" style="text-align:center; padding:36px; color:var(--ink-muted);">Sonuç bulunamadı. Filtreleri temizleyin.</td></tr>`;
       updateBulkBar(selectedIds);
       return;
     }

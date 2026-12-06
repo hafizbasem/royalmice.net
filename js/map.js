@@ -82,10 +82,10 @@ window.ROYAL_MAP = (() => {
 
     el.innerHTML = `
       <div class="map-side-head">
-        <strong>${mode === 'istanbul' ? 'İstanbul Mekan Kümeleri' : 'Küresel Kaynak Merkezleri'}</strong>
-        <span>${filtered.length} kurum haritada</span>
+        <strong>${mode === 'istanbul' ? 'Istanbul Clusters' : 'Global Origin Hubs'}</strong>
+        <span>${filtered.length} accounts on map</span>
       </div>
-      ${activeClusterKey ? `<button class="btn btn-glass btn-sm" id="btnResetMapCluster" style="width:100%;justify-content:center;margin-bottom:8px;">Tüm Bölgeleri Göster</button>` : ''}
+      ${activeClusterKey ? `<button class="btn btn-glass btn-sm" id="btnResetMapCluster" style="width:100%;justify-content:center;margin-bottom:8px;">Show All Regions</button>` : ''}
       <div class="map-side-list">
         ${sorted.map(([k, arr]) => {
           const isAct = activeClusterKey === k;
@@ -93,7 +93,7 @@ window.ROYAL_MAP = (() => {
           return `<button class="map-cluster-btn ${isAct ? 'active' : ''}" data-key="${window.esc ? window.esc(k) : k}">
             <div>
               <strong>${window.esc ? window.esc(k) : k}</strong>
-              <span>${willCnt} yaklaşan · ${arr.filter((x) => x.segment === 'P0-ARAP').length} Arap P0</span>
+              <span>${willCnt} confirmed · ${arr.filter((x) => x.segment === 'P0-ARAP').length} MENA P0</span>
             </div>
             <span class="pill-count">${arr.length}</span>
           </button>`;
@@ -148,13 +148,13 @@ window.ROYAL_MAP = (() => {
           <div style="min-width:225px;font-family:-apple-system,Inter,sans-serif;font-size:12px;line-height:1.45;">
             <div style="display:flex;gap:5px;margin-bottom:4px;align-items:center;">
               <span style="font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px;background:${fill}18;color:${fill};border:1px solid ${fill}44;">${esc(stg)}</span>
-              <span style="font-size:10px;font-weight:700;color:#64748B;">SKOR ${l.score || 0}</span>
+              <span style="font-size:10px;font-weight:700;color:#64748B;">SCORE ${l.score || 0}</span>
             </div>
             <strong style="display:block;font-size:13px;color:#0F172A;margin-bottom:3px;">${esc(l.company)}</strong>
             <div style="color:#475569;font-size:11px;margin-bottom:4px;">${esc(l.targetVenue || l.pastVenue || l.mapCluster || 'İstanbul')}</div>
             ${l.hqAddress ? `<div style="color:#64748B;font-size:10.5px;margin-bottom:6px;">${esc(l.hqAddress.slice(0, 90))}${l.hqAddress.length > 90 ? '…' : ''}</div>` : ''}
             <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;">
-              <button onclick="openDrawer('${esc(l.id)}')" style="border:none;background:#0F172A;color:#fff;padding:4px 9px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;">360° Aç</button>
+              <button onclick="openDrawer('${esc(l.id)}')" style="border:none;background:#0F172A;color:#fff;padding:4px 9px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;">Open Dossier</button>
               ${waClean ? `<a href="https://wa.me/${waClean}" target="_blank" rel="noopener" style="background:#ECFDF5;color:#047857;border:1px solid #A7F3D0;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:600;text-decoration:none;">WhatsApp</a>` : ''}
               ${l.instagram ? `<a href="${esc(l.instagram)}" target="_blank" rel="noopener" style="background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:600;text-decoration:none;">IG</a>` : ''}
             </div>

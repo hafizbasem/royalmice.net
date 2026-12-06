@@ -133,6 +133,24 @@ window.ROYAL_PIPELINE = (() => {
       }).join('');
     }
 
+    const miceEl = document.getElementById('micePillarMatrixGrid');
+    if (miceEl) {
+      miceEl.innerHTML = S.MICE_PILLARS.map((p) => {
+        const sub = allLeads.filter((l) => l.micePillar === p);
+        const will = sub.filter((l) => S.normalizeStage(l) === 'YAPACAK').length;
+        const t12 = sub.filter((l) => /Tier 1|Tier 2/.test(String(l.budgetTier || ''))).length;
+        const pct = Math.round((sub.length / total) * 100);
+        return `<div class="infra-card">
+          <div class="infra-top">
+            <span class="badge ${S.miceBadgeClass(p)}">${p}</span>
+            <span class="mono" style="font-weight:700;color:var(--ink);">${sub.length} (${pct}%)</span>
+          </div>
+          <div class="cluster-track" style="margin:6px 0;"><div class="cluster-fill" style="width:${pct}%;background:#1D4ED8;"></div></div>
+          <span class="cell-sub">${will} YAPACAK · ${t12} Tier 1/2 Budget</span>
+        </div>`;
+      }).join('');
+    }
+
     const gapEl = document.getElementById('dataGapRadarList');
     if (gapEl) {
       const esc = S.esc;

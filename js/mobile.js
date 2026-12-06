@@ -91,7 +91,7 @@ window.ROYAL_MOBILE = (() => {
         </article>
       `;
     }).join('') + (filtered.length > slice.length
-      ? `<button class="btn btn-glass m-load-more" id="mBtnLoadMore">Daha Fazla Yükle (${slice.length} / ${filtered.length})</button>`
+      ? `<button class="btn btn-glass m-load-more" id="mBtnLoadMore">Load More (${slice.length} / ${filtered.length})</button>`
       : '');
 
     listEl.querySelectorAll('.m-lead-card').forEach((card) => {
@@ -245,7 +245,7 @@ window.ROYAL_MOBILE = (() => {
           <div><span>HQ Address</span><strong>${esc(lead.hqAddress || '—')}</strong></div>
           <div><span>Event &amp; Dates</span><strong>${esc(lead.eventTitle || '-')} (${esc(lead.eventDate || '-')})</strong></div>
         </div>
-        <button class="btn btn-glass btn-sm" id="mSheetMapBtn" style="margin-top:8px;width:100%;justify-content:center;">${S.SVG_ICONS.pin} Haritada Göster</button>
+        <button class="btn btn-glass btn-sm" id="mSheetMapBtn" style="margin-top:8px;width:100%;justify-content:center;">${S.SVG_ICONS.pin} Locate on Map</button>
       </div>
 
       <div class="m-sheet-section">
