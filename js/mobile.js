@@ -280,10 +280,13 @@ window.ROYAL_MOBILE = (() => {
     $('#mSheetStageSel')?.addEventListener('change', (e) => {
       if (window._royalMobileMoveStatus) window._royalMobileMoveStatus(lead.id, e.target.value);
     });
+    // Mobile Map focus (after switchScreen renders Leaflet container)
     $('#mSheetMapBtn')?.addEventListener('click', () => {
       closeSheet();
-      switchScreen('map', allLeads);
-      if (window.ROYAL_MAP && window.ROYAL_MAP.focusLead) window.ROYAL_MAP.focusLead(allLeads, lead);
+      switchScreen('map', allLeads, undefined, true);
+      setTimeout(() => {
+        if (window.ROYAL_MAP && window.ROYAL_MAP.focusLead) window.ROYAL_MAP.focusLead(allLeads, lead);
+      }, 90);
     });
 
     $('#mLeadSheet').classList.add('open');
@@ -298,7 +301,7 @@ window.ROYAL_MOBILE = (() => {
     sheetLeadId = null;
   }
 
-  function switchScreen(screen, allLeads, onMoveStatus) {
+  function switchScreen(screen, allLeads, onMoveStatus, skipMapRender = false) {
     activeScreen = screen;
     const titles = { leads: 'Royal MICE · Leads', map: 'Istanbul Venue Map', pipeline: 'Sales Pipeline', mice: 'MICE Overview', venues: 'Istanbul Venues' };
     if ($('#mHeaderTitle')) $('#mHeaderTitle').textContent = titles[screen] || 'Royal MICE';
@@ -306,14 +309,18 @@ window.ROYAL_MOBILE = (() => {
     $$('.m-nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.mscreen === screen));
     $$('.m-screen').forEach((s) => s.classList.toggle('active', s.id === `m-screen-${screen}`));
 
+    const screensWrap = $('.m-screens');
+    if (screensWrap) screensWrap.style.display = (isMobileViewport() && screen === 'map') ? 'none' : '';
+
     // When switching to Mobile Map, toggle desktop #tab-map into fullscreen mobile mode cleanly
     const tabMap = $('#tab-map');
     if (tabMap) {
       tabMap.classList.toggle('mobile-map-active', isMobileViewport() && screen === 'map');
-      if (screen === 'map' && window.ROYAL_MAP) {
-        setTimeout(() => window.ROYAL_MAP.render(allLeads), 60);
+      if (screen === 'map' && !skipMapRender && window.ROYAL_MAP) {
+        setTimeout(() => window.ROYAL_MAP.render(allLeads), 70);
       }
     }
+    if (screen === 'leads') renderLeadsScreen(allLeads);
     if (screen === 'pipeline' && onMoveStatus) renderPipelineScreen(allLeads, onMoveStatus);
     if (screen === 'mice') renderMiceOverview(allLeads);
     if (screen === 'venues') renderVenuesMobile();

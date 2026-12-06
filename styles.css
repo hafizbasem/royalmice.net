@@ -1976,6 +1976,11 @@ html, body {
   }
 
   /* Hide desktop website chrome completely on Mobile */
+  .app-shell {
+    position: static;
+    z-index: auto;
+    padding: 0;
+  }
   .app-shell > #topBar,
   .app-shell > #kpiStrip,
   #tab-crm,
@@ -1999,7 +2004,6 @@ html, body {
     min-height: 100dvh;
     width: 100%;
     position: relative;
-    z-index: 20;
   }
 
   .m-header {
