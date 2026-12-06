@@ -1114,6 +1114,9 @@ html, body {
   right: 12px;
   bottom: 12px;
   width: min(560px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+  overflow: hidden;
   z-index: 65;
   border-radius: var(--r-outer);
   background: rgba(255, 255, 255, 0.90);
@@ -1138,6 +1141,15 @@ html, body {
   border-bottom: 1px solid var(--hairline);
 }
 
+.drawer-head-left {
+  flex: 1;
+  min-width: 0;
+}
+
+#btnCloseDrawer {
+  flex-shrink: 0;
+}
+
 .drawer-badges {
   display: flex;
   flex-wrap: wrap;
@@ -1149,11 +1161,14 @@ html, body {
   margin: 0;
   font-size: 16px;
   letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
 }
 
 .drawer-body {
   padding: 16px 18px;
   overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -1164,6 +1179,8 @@ html, body {
   border: 1px solid var(--hairline);
   border-radius: var(--r-card);
   padding: 12px 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .drawer-section h4 {

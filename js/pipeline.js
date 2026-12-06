@@ -54,6 +54,7 @@ window.ROYAL_PIPELINE = (() => {
                     ${waNum ? '<span class="badge badge-will">WA</span>' : ''}
                     ${l.instagram ? '<span class="badge badge-blue">IG</span>' : ''}
                     ${l.personalEmail ? '<span class="badge badge-brass">Direct Mail</span>' : ''}
+                    ${l.recurrenceTier === '5Y Annual Veteran (3+ Yrs)' ? '<span class="badge badge-will">5Y Veteran</span>' : l.recurrenceTier === 'Multi-Year Repeat (2+ Yrs)' ? '<span class="badge badge-can">2Y+ Repeat</span>' : ''}
                     <span class="badge badge-slate">${esc(l.paxTier || 'PAX')}</span>
                   </div>
                   <div class="k-card-actions">
@@ -98,7 +99,8 @@ window.ROYAL_PIPELINE = (() => {
       { label: 'Direct / Personal Mail', count: allLeads.filter((l) => l.personalEmail).length, desc: 'Doğrudan karar verici e-postası' },
       { label: 'Social Channels', count: allLeads.filter((l) => l.instagram || l.tiktok || l.facebook || l.linkedin).length, desc: 'Instagram / TikTok / FB / LinkedIn' },
       { label: 'PAX & RFP Scale', count: allLeads.filter((l) => !S.isBlank(l.estimatedScale)).length, desc: 'Katılımcı, salon & bütçe bandı hazır' },
-      { label: 'Proof Sources (2+)', count: allLeads.filter((l) => S.getSources(l).length >= 2).length, desc: 'En az 2 tıklanabilir HTTP kanıtı' }
+      { label: 'Proof Sources (2+)', count: allLeads.filter((l) => S.getSources(l).length >= 2).length, desc: 'En az 2 tıklanabilir HTTP kanıtı' },
+      { label: '5Y Annual Veterans (3+ Yrs)', count: allLeads.filter((l) => l.recurrenceTier === '5Y Annual Veteran (3+ Yrs)').length, desc: 'Son 5 yılda düzenli etkinlik yapan yüksek olasılıklı kurumlar' }
     ];
 
     el.innerHTML = metrics.map((m) => {
