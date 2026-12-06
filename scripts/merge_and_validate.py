@@ -1025,6 +1025,26 @@ def main():
             r["recurrenceTier"] = "2026-2027 Confirmed Pipeline"
         else:
             r["recurrenceTier"] = "Strategic 5★ Hotel Fit"
+
+        # Classify Türkiye Proven Proof (prior Türkiye event / operational hub / confirmed Istanbul schedule)
+        pv_yh_lower = f"{r.get('pastVenue') or ''} {'' if str(r.get('yearlyHistory') or '').startswith('Documented Editions') else (r.get('yearlyHistory') or '')}".lower()
+        tr_proof_tokens = (
+            "istanbul", "i̇stanbul", "ankara", "antalya", "izmir", "sapanca", "bodrum", "türkiye", "turkiye", "turkey",
+            "çırağan", "ciragan", "swissôtel", "swissotel", "four seasons", "hilton", "wyndham", "raffles", "mandarin oriental",
+            "rixos", "peninsula", "grand cevahir", "pullman", "elite world", "wow istanbul", "conrad", "divan", "haliç", "lütfi",
+            "tüyap", "ifm", "yenikapı", "esma sultan", "sait halim", "deik", "إسطنبول", "تركيا"
+        )
+        has_past_tr_hist = any(tok in pv_yh_lower for tok in tr_proof_tokens)
+        c_hq_tr = any(k in f"{r.get('country') or ''} {r.get('hqAddress') or ''}".lower() for k in ("türkiye", "turkiye", "turkey", "istanbul", "i̇stanbul", "ankara", "izmir"))
+        r["turkeyProven"] = bool(has_past_tr_hist or c_hq_tr or r["eventStage"] == "YAPACAK")
+        if r["eventStage"] == "YAPACAK" and has_past_tr_hist:
+            r["turkeyProofTier"] = "Past + Confirmed Türkiye"
+        elif has_past_tr_hist:
+            r["turkeyProofTier"] = "Past Türkiye Event Proof"
+        elif r["eventStage"] == "YAPACAK":
+            r["turkeyProofTier"] = "Confirmed 2026–2027 Türkiye"
+        else:
+            r["turkeyProofTier"] = "Active Türkiye Presence"
         if not r.get("yearlyHistory"):
             pv_str = r.get("pastVenue") or r.get("venue") or "Istanbul / Regional Hotels"
             ed_str = r.get("eventDate") or "Annual Series"
@@ -1130,7 +1150,8 @@ def export_normalized_backend(merged: list[dict], venues_out: list[dict]) -> Non
         "paxTier", "paxBand", "roomSetup", "budgetTier", "budgetBand", "budgetEstimateUsd",
         "leadTime", "bookingWindow", "buyerPersona", "serviceDemand", "venueCorridor",
         "rfpScope", "productionNeed", "estimatedScale", "yearlyHistory", "potentialReason",
-        "activeYears", "recurrenceTier", "score", "status", "completeness",
+        "activeYears", "activeYearsCount", "recurrenceTier", "turkeyProven", "turkeyProofTier",
+        "score", "status", "completeness",
         "mapLat", "mapLng", "mapCluster", "hookTr", "hookAr", "sources", "notes", "followUpDate"
     )
 
@@ -1234,6 +1255,8 @@ def export_normalized_backend(merged: list[dict], venues_out: list[dict]) -> Non
             targetVenue TEXT,
             recurrenceTier TEXT,
             activeYearsCount INTEGER,
+            turkeyProven INTEGER,
+            turkeyProofTier TEXT,
             yearlyHistory TEXT,
             potentialReason TEXT
         );
@@ -1275,13 +1298,14 @@ def export_normalized_backend(merged: list[dict], venues_out: list[dict]) -> Non
         )
     for e in events_out:
         cur.execute(
-            "INSERT INTO events VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            "INSERT INTO events VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (e["id"], e.get("eventId"), e["orgId"], e.get("primaryVenueId"), e.get("eventStage"),
              e.get("eventTitle"), e.get("eventDate"), e.get("micePillar"), e.get("miceCategory"),
              e.get("venueFormat"), int(bool(e.get("isFairgroundMegaExpo"))), e.get("venueMatchType"),
              int(e.get("budgetEstimateUsd") or 35000), int(e.get("score") or 50), e.get("status"),
              int(e.get("completeness") or 0), e.get("pastVenue"), e.get("targetVenue"),
              e.get("recurrenceTier"), int(e.get("activeYearsCount") or 0),
+             int(bool(e.get("turkeyProven"))), e.get("turkeyProofTier") or "",
              e.get("yearlyHistory") or "", e.get("potentialReason") or "")
         )
         for vid in (e.get("targetVenueIds") or []):

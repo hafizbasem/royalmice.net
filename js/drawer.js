@@ -66,9 +66,12 @@ window.ROYAL_DRAWER = (() => {
 
     $('#drawerBody').innerHTML = `
       <div class="drawer-section" style="background:#F8FAFC;border-radius:12px;padding:12px;border:1px solid var(--hairline);">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
           <h4 style="margin:0;">5-Year Track Record &amp; Potential (Why / How)</h4>
-          <span class="badge badge-blue">${S.esc(lead.recurrenceTier || 'Recurring Fit')}</span>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+            ${lead.turkeyProofTier ? `<span class="badge badge-will">✓ ${S.esc(lead.turkeyProofTier)}</span>` : ''}
+            <span class="badge badge-blue">${S.esc(lead.recurrenceTier || 'Recurring Fit')}</span>
+          </div>
         </div>
         ${Array.isArray(lead.activeYears) && lead.activeYears.length ? `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px;">${lead.activeYears.map((y) => `<span class="badge badge-slate mono">${S.esc(y)}</span>`).join('')}</div>` : ''}
         <p style="margin:0 0 6px;font-size:12px;color:var(--ink);"><strong>2022–2026 Track Record:</strong> ${S.esc(lead.yearlyHistory || 'Verified conference/gala series')}</p>

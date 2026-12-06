@@ -75,6 +75,10 @@ window.ROYAL_QUERY = (() => {
       label: '5Y Recurrence & Potential',
       getValues: (l) => [l.recurrenceTier || 'Strategic 5★ Hotel Fit']
     },
+    turkeyProofTier: {
+      label: 'Türkiye Activity Proof',
+      getValues: (l) => [l.turkeyProofTier || 'Past Türkiye Event Proof']
+    },
     pcoGroup: {
       label: 'PCO / Ecosystem Cluster',
       getValues: (l) => [l.pcoGroup || 'Independent Brand / Organizers']

@@ -100,7 +100,8 @@ window.ROYAL_PIPELINE = (() => {
       { label: 'Social Channels', count: allLeads.filter((l) => l.instagram || l.tiktok || l.facebook || l.linkedin).length, desc: 'Instagram / TikTok / FB / LinkedIn' },
       { label: 'PAX & RFP Scale', count: allLeads.filter((l) => !S.isBlank(l.estimatedScale)).length, desc: 'Katılımcı, salon & bütçe bandı hazır' },
       { label: 'Proof Sources (2+)', count: allLeads.filter((l) => S.getSources(l).length >= 2).length, desc: 'En az 2 tıklanabilir HTTP kanıtı' },
-      { label: '5Y Annual Veterans (3+ Yrs)', count: allLeads.filter((l) => l.recurrenceTier === '5Y Annual Veteran (3+ Yrs)').length, desc: 'Son 5 yılda düzenli etkinlik yapan yüksek olasılıklı kurumlar' }
+      { label: '5Y Annual Veterans (3+ Yrs)', count: allLeads.filter((l) => l.recurrenceTier === '5Y Annual Veteran (3+ Yrs)').length, desc: 'Son 5 yılda düzenli etkinlik yapan yüksek olasılıklı kurumlar' },
+      { label: 'Türkiye Proven Activity', count: allLeads.filter((l) => l.turkeyProven !== false).length, desc: 'Türkiye geçmiş etkinliği veya operasyonu kanıtlanmış temiz portföy' }
     ];
 
     el.innerHTML = metrics.map((m) => {

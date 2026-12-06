@@ -1,52 +1,5 @@
 [
   {
-    "venueId": "VNU-HIL-BOM",
-    "name": "Hilton Istanbul Bomonti Hotel & Conference Center",
-    "category": "5★ Conference Hotel",
-    "venueFormat": "5★ Hotel & Ballroom Events",
-    "worked": true,
-    "corridor": "Congress Valley · Bomonti & ICC",
-    "district": "Şişli / Bomonti",
-    "address": "Silahşör Cad. No:42, Bomonti, Şişli, İstanbul",
-    "capacity": "34 Event Spaces · 11,830 m² · Up to 6,350 PAX",
-    "lat": 41.0604,
-    "lng": 28.9802,
-    "url": "https://www.hilton.com/en/hotels/istbhhi-hilton-istanbul-bomonti-hotel-and-conference-center/",
-    "leadCount": 76,
-    "arabCount": 24,
-    "intlCount": 40,
-    "trCount": 12,
-    "yapacakCount": 25,
-    "yaptiCount": 17,
-    "altVenueIds": [
-      "VNU-EWG-BSN",
-      "VNU-HIL-BSP",
-      "VNU-WYN-LEV"
-    ],
-    "sampleOrgs": [
-      {
-        "orgId": "ORG-SA-0455",
-        "company": "EuroMaTech Training & Consultancy",
-        "eventStage": "YAPACAK"
-      },
-      {
-        "orgId": "ORG-SA-0457",
-        "company": "AZTech Training & Consultancy",
-        "eventStage": "YAPACAK"
-      },
-      {
-        "orgId": "ORG-EG-0241",
-        "company": "Cairo Chamber of Commerce (الغرفة التجارية للقاهرة)",
-        "eventStage": "YAPACAK"
-      },
-      {
-        "orgId": "ORG-TR-0402",
-        "company": "UIP — Boğaziçi Zirvesi (Bosphorus Summit)",
-        "eventStage": "YAPACAK"
-      }
-    ]
-  },
-  {
     "venueId": "VNU-PUL-IST",
     "name": "Pullman Istanbul Hotel & Convention Center",
     "category": "5★ Conference Hotel",
@@ -59,9 +12,9 @@
     "lat": 41.0168,
     "lng": 28.8152,
     "url": "https://www.pullmanistanbul.com/",
-    "leadCount": 103,
-    "arabCount": 36,
-    "intlCount": 26,
+    "leadCount": 95,
+    "arabCount": 31,
+    "intlCount": 23,
     "trCount": 41,
     "yapacakCount": 75,
     "yaptiCount": 11,
@@ -94,6 +47,53 @@
     ]
   },
   {
+    "venueId": "VNU-HIL-BOM",
+    "name": "Hilton Istanbul Bomonti Hotel & Conference Center",
+    "category": "5★ Conference Hotel",
+    "venueFormat": "5★ Hotel & Ballroom Events",
+    "worked": true,
+    "corridor": "Congress Valley · Bomonti & ICC",
+    "district": "Şişli / Bomonti",
+    "address": "Silahşör Cad. No:42, Bomonti, Şişli, İstanbul",
+    "capacity": "34 Event Spaces · 11,830 m² · Up to 6,350 PAX",
+    "lat": 41.0604,
+    "lng": 28.9802,
+    "url": "https://www.hilton.com/en/hotels/istbhhi-hilton-istanbul-bomonti-hotel-and-conference-center/",
+    "leadCount": 57,
+    "arabCount": 17,
+    "intlCount": 28,
+    "trCount": 12,
+    "yapacakCount": 25,
+    "yaptiCount": 17,
+    "altVenueIds": [
+      "VNU-EWG-BSN",
+      "VNU-HIL-BSP",
+      "VNU-WYN-LEV"
+    ],
+    "sampleOrgs": [
+      {
+        "orgId": "ORG-SA-0455",
+        "company": "EuroMaTech Training & Consultancy",
+        "eventStage": "YAPACAK"
+      },
+      {
+        "orgId": "ORG-SA-0457",
+        "company": "AZTech Training & Consultancy",
+        "eventStage": "YAPACAK"
+      },
+      {
+        "orgId": "ORG-EG-0241",
+        "company": "Cairo Chamber of Commerce (الغرفة التجارية للقاهرة)",
+        "eventStage": "YAPACAK"
+      },
+      {
+        "orgId": "ORG-TR-0402",
+        "company": "UIP — Boğaziçi Zirvesi (Bosphorus Summit)",
+        "eventStage": "YAPACAK"
+      }
+    ]
+  },
+  {
     "venueId": "VNU-GCH-SSL",
     "name": "Grand Cevahir Hotel & Convention Center",
     "category": "5★ Conference Hotel",
@@ -106,11 +106,11 @@
     "lat": 41.0616,
     "lng": 28.9756,
     "url": "https://www.gch.com.tr/",
-    "leadCount": 73,
-    "arabCount": 23,
-    "intlCount": 18,
-    "trCount": 32,
-    "yapacakCount": 45,
+    "leadCount": 71,
+    "arabCount": 20,
+    "intlCount": 17,
+    "trCount": 34,
+    "yapacakCount": 48,
     "yaptiCount": 14,
     "altVenueIds": [
       "VNU-EWG-BSN",
@@ -153,9 +153,9 @@
     "lat": 41.0453,
     "lng": 28.9904,
     "url": "https://www.hilton.com/en/hotels/isthitw-hilton-istanbul-bosphorus/",
-    "leadCount": 48,
-    "arabCount": 18,
-    "intlCount": 18,
+    "leadCount": 42,
+    "arabCount": 16,
+    "intlCount": 14,
     "trCount": 12,
     "yapacakCount": 26,
     "yaptiCount": 10,
@@ -200,9 +200,9 @@
     "lat": 41.0789,
     "lng": 29.0108,
     "url": "https://www.wyndhamgrandlevent.com/",
-    "leadCount": 66,
-    "arabCount": 16,
-    "intlCount": 19,
+    "leadCount": 57,
+    "arabCount": 13,
+    "intlCount": 13,
     "trCount": 31,
     "yapacakCount": 36,
     "yaptiCount": 13,
@@ -247,11 +247,11 @@
     "lat": 41.0468,
     "lng": 28.9885,
     "url": "https://www.iccistanbul.com/",
-    "leadCount": 25,
+    "leadCount": 24,
     "arabCount": 2,
-    "intlCount": 15,
+    "intlCount": 14,
     "trCount": 8,
-    "yapacakCount": 9,
+    "yapacakCount": 10,
     "yaptiCount": 9,
     "altVenueIds": [
       "VNU-EWG-BSN",
@@ -294,8 +294,8 @@
     "lat": 41.0652,
     "lng": 29.0052,
     "url": "https://www.shangri-la.com/istanbul/shangrila/",
-    "leadCount": 11,
-    "arabCount": 6,
+    "leadCount": 10,
+    "arabCount": 5,
     "intlCount": 3,
     "trCount": 2,
     "yapacakCount": 5,
@@ -529,11 +529,11 @@
     "lat": 41.045,
     "lng": 28.985,
     "url": "https://royalmice.net/",
-    "leadCount": 152,
-    "arabCount": 79,
-    "intlCount": 36,
+    "leadCount": 123,
+    "arabCount": 52,
+    "intlCount": 34,
     "trCount": 37,
-    "yapacakCount": 55,
+    "yapacakCount": 49,
     "yaptiCount": 20,
     "altVenueIds": [
       "VNU-EWG-BSN",
@@ -552,13 +552,13 @@
         "eventStage": "YAPACAK"
       },
       {
-        "orgId": "ORG-SA-0246",
-        "company": "SC-2030 (Supply Chain & Logistics Conference)",
+        "orgId": "ORG-AE-0328",
+        "company": "Mercury Training Center (مركز ميركوري للتدريب والاستشارات)",
         "eventStage": "YAPACAK"
       },
       {
-        "orgId": "ORG-OM-0247",
-        "company": "OITE Global (LOGISTEX)",
+        "orgId": "ORG-LY-0394",
+        "company": "DISC Professional Training Center (DISC Integrated Solution Company LTD)",
         "eventStage": "YAPACAK"
       }
     ]
@@ -576,11 +576,11 @@
     "lat": 41.0419,
     "lng": 28.9982,
     "url": "https://www.swissotel.com/hotels/istanbul/",
-    "leadCount": 108,
-    "arabCount": 30,
-    "intlCount": 57,
+    "leadCount": 91,
+    "arabCount": 23,
+    "intlCount": 47,
     "trCount": 21,
-    "yapacakCount": 58,
+    "yapacakCount": 57,
     "yaptiCount": 23,
     "altVenueIds": [
       "VNU-EWG-BSN",
@@ -623,11 +623,11 @@
     "lat": 41.0434,
     "lng": 29.0156,
     "url": "https://www.kempinski.com/en/ciragan-palace",
-    "leadCount": 87,
-    "arabCount": 33,
-    "intlCount": 33,
+    "leadCount": 71,
+    "arabCount": 22,
+    "intlCount": 28,
     "trCount": 21,
-    "yapacakCount": 46,
+    "yapacakCount": 45,
     "yaptiCount": 17,
     "altVenueIds": [
       "VNU-EWG-BSN",
@@ -658,53 +658,6 @@
     ]
   },
   {
-    "venueId": "VNU-FSB-BSP",
-    "name": "Four Seasons Hotel Istanbul at the Bosphorus",
-    "category": "Bosphorus Heritage Palace",
-    "venueFormat": "5★ Hotel & Ballroom Events",
-    "worked": false,
-    "corridor": "Bosphorus, Taksim & Anatolia",
-    "district": "Beşiktaş",
-    "address": "Çırağan Cad. No:28, Beşiktaş, İstanbul",
-    "capacity": "Bosphorus Ballroom (600+ PAX) & Atik Pasha Gardens",
-    "lat": 41.0427,
-    "lng": 29.0089,
-    "url": "https://www.fourseasons.com/bosphorus/",
-    "leadCount": 57,
-    "arabCount": 27,
-    "intlCount": 17,
-    "trCount": 13,
-    "yapacakCount": 33,
-    "yaptiCount": 10,
-    "altVenueIds": [
-      "VNU-EWG-BSN",
-      "VNU-HIL-BOM",
-      "VNU-HIL-BSP"
-    ],
-    "sampleOrgs": [
-      {
-        "orgId": "ORG-TR-0402",
-        "company": "UIP — Boğaziçi Zirvesi (Bosphorus Summit)",
-        "eventStage": "YAPACAK"
-      },
-      {
-        "orgId": "ORG-OM-0549",
-        "company": "OMANLUXURY",
-        "eventStage": "YAPACAK"
-      },
-      {
-        "orgId": "ORG-AE-0564",
-        "company": "Emaar Türkiye (Emaar Properties Gayrimenkul Geliştirme A.Ş.)",
-        "eventStage": "YAPACAK"
-      },
-      {
-        "orgId": "ORG-AE-0687",
-        "company": "DMCC (Dubai Multi Commodities Centre)",
-        "eventStage": "YAPACAK"
-      }
-    ]
-  },
-  {
     "venueId": "VNU-MAN-BSP",
     "name": "Mandarin Oriental Bosphorus, Istanbul",
     "category": "Bosphorus Ultra-Luxury Hotel",
@@ -717,8 +670,8 @@
     "lat": 41.0598,
     "lng": 29.0352,
     "url": "https://www.mandarinoriental.com/istanbul",
-    "leadCount": 55,
-    "arabCount": 21,
+    "leadCount": 51,
+    "arabCount": 17,
     "intlCount": 22,
     "trCount": 12,
     "yapacakCount": 27,
@@ -752,6 +705,53 @@
     ]
   },
   {
+    "venueId": "VNU-FSB-BSP",
+    "name": "Four Seasons Hotel Istanbul at the Bosphorus",
+    "category": "Bosphorus Heritage Palace",
+    "venueFormat": "5★ Hotel & Ballroom Events",
+    "worked": false,
+    "corridor": "Bosphorus, Taksim & Anatolia",
+    "district": "Beşiktaş",
+    "address": "Çırağan Cad. No:28, Beşiktaş, İstanbul",
+    "capacity": "Bosphorus Ballroom (600+ PAX) & Atik Pasha Gardens",
+    "lat": 41.0427,
+    "lng": 29.0089,
+    "url": "https://www.fourseasons.com/bosphorus/",
+    "leadCount": 49,
+    "arabCount": 20,
+    "intlCount": 16,
+    "trCount": 13,
+    "yapacakCount": 30,
+    "yaptiCount": 10,
+    "altVenueIds": [
+      "VNU-EWG-BSN",
+      "VNU-HIL-BOM",
+      "VNU-HIL-BSP"
+    ],
+    "sampleOrgs": [
+      {
+        "orgId": "ORG-TR-0402",
+        "company": "UIP — Boğaziçi Zirvesi (Bosphorus Summit)",
+        "eventStage": "YAPACAK"
+      },
+      {
+        "orgId": "ORG-AE-0564",
+        "company": "Emaar Türkiye (Emaar Properties Gayrimenkul Geliştirme A.Ş.)",
+        "eventStage": "YAPACAK"
+      },
+      {
+        "orgId": "ORG-AE-0687",
+        "company": "DMCC (Dubai Multi Commodities Centre)",
+        "eventStage": "YAPACAK"
+      },
+      {
+        "orgId": "ORG-SA-0689",
+        "company": "Red Sea Global (RSG)",
+        "eventStage": "YAPACAK"
+      }
+    ]
+  },
+  {
     "venueId": "VNU-CON-BSP",
     "name": "Conrad Istanbul Bosphorus",
     "category": "5★ Conference Hotel",
@@ -764,9 +764,9 @@
     "lat": 41.0466,
     "lng": 29.0085,
     "url": "https://www.hilton.com/en/hotels/isthcci-conrad-istanbul-bosphorus/",
-    "leadCount": 42,
-    "arabCount": 21,
-    "intlCount": 18,
+    "leadCount": 38,
+    "arabCount": 20,
+    "intlCount": 15,
     "trCount": 3,
     "yapacakCount": 19,
     "yaptiCount": 10,
@@ -799,6 +799,53 @@
     ]
   },
   {
+    "venueId": "VNU-RIX-TRS",
+    "name": "Rixos Tersane Istanbul & Waterfront Complex",
+    "category": "5★ Waterfront Conference Hotel",
+    "venueFormat": "5★ Hotel & Ballroom Events",
+    "worked": false,
+    "corridor": "Golden Horn & Waterfront",
+    "district": "Beyoğlu / Haliç",
+    "address": "Tersane Caddesi No:44, Taşkızak, Beyoğlu, İstanbul",
+    "capacity": "Historic Shipyard Ballroom (1,500+ PAX) & Foyer Showcase",
+    "lat": 41.0342,
+    "lng": 28.9608,
+    "url": "https://www.rixos.com/en/hotel-resort/rixos-tersane-istanbul",
+    "leadCount": 39,
+    "arabCount": 10,
+    "intlCount": 14,
+    "trCount": 15,
+    "yapacakCount": 22,
+    "yaptiCount": 13,
+    "altVenueIds": [
+      "VNU-EWG-BSN",
+      "VNU-HIL-BOM",
+      "VNU-HIL-BSP"
+    ],
+    "sampleOrgs": [
+      {
+        "orgId": "ORG-KW-0613",
+        "company": "Alshaya Group Avrasya (Shaya Mağazacılık A.Ş. / Victoria's Secret Türkiye)",
+        "eventStage": "YAPACAK"
+      },
+      {
+        "orgId": "ORG-AE-0629",
+        "company": "Arab Training Institute (arabian-institute-gcc.com)",
+        "eventStage": "YAPACAK"
+      },
+      {
+        "orgId": "ORG-KW-0646",
+        "company": "Architecht Bilişim Sistemleri ve Pazarlama Ticaret A.Ş.",
+        "eventStage": "YAPACAK"
+      },
+      {
+        "orgId": "ORG-KW-0696",
+        "company": "Jazeera Airways",
+        "eventStage": "YAPACAK"
+      }
+    ]
+  },
+  {
     "venueId": "VNU-FAI-QSR",
     "name": "Fairmont Quasar Istanbul",
     "category": "5★ Conference Hotel",
@@ -811,9 +858,9 @@
     "lat": 41.0664,
     "lng": 29.0003,
     "url": "https://www.fairmont.com/istanbul/",
-    "leadCount": 38,
-    "arabCount": 18,
-    "intlCount": 12,
+    "leadCount": 32,
+    "arabCount": 14,
+    "intlCount": 10,
     "trCount": 8,
     "yapacakCount": 14,
     "yaptiCount": 8,
@@ -858,11 +905,11 @@
     "lat": 41.0666,
     "lng": 29.0176,
     "url": "https://www.raffles.com/istanbul/",
-    "leadCount": 34,
-    "arabCount": 13,
+    "leadCount": 30,
+    "arabCount": 9,
     "intlCount": 15,
     "trCount": 6,
-    "yapacakCount": 16,
+    "yapacakCount": 15,
     "yaptiCount": 5,
     "altVenueIds": [
       "VNU-EWG-BSN",
@@ -870,11 +917,6 @@
       "VNU-HIL-BSP"
     ],
     "sampleOrgs": [
-      {
-        "orgId": "ORG-AE-0551",
-        "company": "Mohamed Hilal Group (Hind Al Oud / Anfasic Dokhoon)",
-        "eventStage": "YAPACAK"
-      },
       {
         "orgId": "ORG-AE-0283",
         "company": "DAMAC Properties",
@@ -889,53 +931,11 @@
         "orgId": "ORG-AE-0222",
         "company": "DEİK / Türkiye - Birleşik Arap Emirlikleri İş Konseyi",
         "eventStage": "YAPABİLİR"
-      }
-    ]
-  },
-  {
-    "venueId": "VNU-RIX-TRS",
-    "name": "Rixos Tersane Istanbul & Waterfront Complex",
-    "category": "5★ Waterfront Conference Hotel",
-    "venueFormat": "5★ Hotel & Ballroom Events",
-    "worked": false,
-    "corridor": "Golden Horn & Waterfront",
-    "district": "Beyoğlu / Haliç",
-    "address": "Tersane Caddesi No:44, Taşkızak, Beyoğlu, İstanbul",
-    "capacity": "Historic Shipyard Ballroom (1,500+ PAX) & Foyer Showcase",
-    "lat": 41.0342,
-    "lng": 28.9608,
-    "url": "https://www.rixos.com/en/hotel-resort/rixos-tersane-istanbul",
-    "leadCount": 42,
-    "arabCount": 11,
-    "intlCount": 16,
-    "trCount": 15,
-    "yapacakCount": 22,
-    "yaptiCount": 13,
-    "altVenueIds": [
-      "VNU-EWG-BSN",
-      "VNU-HIL-BOM",
-      "VNU-HIL-BSP"
-    ],
-    "sampleOrgs": [
-      {
-        "orgId": "ORG-KW-0613",
-        "company": "Alshaya Group Avrasya (Shaya Mağazacılık A.Ş. / Victoria's Secret Türkiye)",
-        "eventStage": "YAPACAK"
       },
       {
-        "orgId": "ORG-AE-0629",
-        "company": "Arab Training Institute (arabian-institute-gcc.com)",
-        "eventStage": "YAPACAK"
-      },
-      {
-        "orgId": "ORG-KW-0646",
-        "company": "Architecht Bilişim Sistemleri ve Pazarlama Ticaret A.Ş.",
-        "eventStage": "YAPACAK"
-      },
-      {
-        "orgId": "ORG-KW-0696",
-        "company": "Jazeera Airways",
-        "eventStage": "YAPACAK"
+        "orgId": "ORG-TR-0591",
+        "company": "Kansersiz Yaşam Derneği (KAYD)",
+        "eventStage": "YAPABİLİR"
       }
     ]
   },
@@ -987,100 +987,6 @@
     ]
   },
   {
-    "venueId": "VNU-INT-TAK",
-    "name": "InterContinental Istanbul",
-    "category": "5★ Conference Hotel",
-    "venueFormat": "5★ Hotel & Ballroom Events",
-    "worked": false,
-    "corridor": "Bosphorus, Taksim & Anatolia",
-    "district": "Taksim / Beyoğlu",
-    "address": "Asker Ocağı Cad. No:1, Taksim, İstanbul",
-    "capacity": "12 Meeting Rooms · 800 PAX Dolmabahçe Ballroom",
-    "lat": 41.0414,
-    "lng": 28.9885,
-    "url": "https://www.ihg.com/intercontinental/hotels/us/en/istanbul/isttr/hoteldetail",
-    "leadCount": 22,
-    "arabCount": 4,
-    "intlCount": 14,
-    "trCount": 4,
-    "yapacakCount": 14,
-    "yaptiCount": 3,
-    "altVenueIds": [
-      "VNU-EWG-BSN",
-      "VNU-HIL-BOM",
-      "VNU-HIL-BSP"
-    ],
-    "sampleOrgs": [
-      {
-        "orgId": "ORG-AE-0284",
-        "company": "Azizi Developments",
-        "eventStage": "YAPTI"
-      },
-      {
-        "orgId": "ORG-TR-0030",
-        "company": "UNITED EXPO (United Property Expo)",
-        "eventStage": "YAPACAK"
-      },
-      {
-        "orgId": "ORG-GB-0527",
-        "company": "London Training for Excellence (LondonTFE)",
-        "eventStage": "YAPACAK"
-      },
-      {
-        "orgId": "ORG-AE-0452",
-        "company": "Object One Real Estate Development (Object 1)",
-        "eventStage": "YAPTI"
-      }
-    ]
-  },
-  {
-    "venueId": "VNU-REG-NIS",
-    "name": "The St. Regis Istanbul & The Ritz-Carlton, Istanbul",
-    "category": "5★ Ultra-Luxury City Hotels",
-    "venueFormat": "5★ Hotel & Ballroom Events",
-    "worked": false,
-    "corridor": "Congress Valley · Bomonti & ICC",
-    "district": "Nişantaşı / Dolmabahçe, Şişli",
-    "address": "Mim Kemal Öke Cad. No:35, Nişantaşı, Şişli, İstanbul",
-    "capacity": "Boutique Collector Salons & Bosphorus Summit Halls",
-    "lat": 41.0492,
-    "lng": 28.9935,
-    "url": "https://www.marriott.com/",
-    "leadCount": 19,
-    "arabCount": 11,
-    "intlCount": 7,
-    "trCount": 1,
-    "yapacakCount": 11,
-    "yaptiCount": 4,
-    "altVenueIds": [
-      "VNU-EWG-BSN",
-      "VNU-HIL-BOM",
-      "VNU-HIL-BSP"
-    ],
-    "sampleOrgs": [
-      {
-        "orgId": "ORG-SA-0242",
-        "company": "Al Awsat Expo (Jeddah Fintech Week 2027)",
-        "eventStage": "YAPACAK"
-      },
-      {
-        "orgId": "ORG-AE-0625",
-        "company": "Gate Istanbul Real Estate / Dubai Evleri (بوابة إسطنبول للعقارات — دبي إيفليري)",
-        "eventStage": "YAPACAK"
-      },
-      {
-        "orgId": "ORG-LY-0046",
-        "company": "Libya Tech Forum (منتدى ليبيا للتكنولوجيا)",
-        "eventStage": "YAPTI"
-      },
-      {
-        "orgId": "ORG-QA-0559",
-        "company": "Alfardan Properties",
-        "eventStage": "YAPACAK"
-      }
-    ]
-  },
-  {
     "venueId": "VNU-CVK-TAK",
     "name": "CVK Park Bosphorus / The Marmara / Crowne Plaza Group",
     "category": "5★ Business Hotels",
@@ -1093,9 +999,9 @@
     "lat": 41.0365,
     "lng": 28.989,
     "url": "https://www.cvkhotelsandresorts.com/",
-    "leadCount": 29,
+    "leadCount": 28,
     "arabCount": 9,
-    "intlCount": 8,
+    "intlCount": 7,
     "trCount": 12,
     "yapacakCount": 22,
     "yaptiCount": 2,
@@ -1128,6 +1034,53 @@
     ]
   },
   {
+    "venueId": "VNU-INT-TAK",
+    "name": "InterContinental Istanbul",
+    "category": "5★ Conference Hotel",
+    "venueFormat": "5★ Hotel & Ballroom Events",
+    "worked": false,
+    "corridor": "Bosphorus, Taksim & Anatolia",
+    "district": "Taksim / Beyoğlu",
+    "address": "Asker Ocağı Cad. No:1, Taksim, İstanbul",
+    "capacity": "12 Meeting Rooms · 800 PAX Dolmabahçe Ballroom",
+    "lat": 41.0414,
+    "lng": 28.9885,
+    "url": "https://www.ihg.com/intercontinental/hotels/us/en/istanbul/isttr/hoteldetail",
+    "leadCount": 20,
+    "arabCount": 4,
+    "intlCount": 12,
+    "trCount": 4,
+    "yapacakCount": 14,
+    "yaptiCount": 3,
+    "altVenueIds": [
+      "VNU-EWG-BSN",
+      "VNU-HIL-BOM",
+      "VNU-HIL-BSP"
+    ],
+    "sampleOrgs": [
+      {
+        "orgId": "ORG-AE-0284",
+        "company": "Azizi Developments",
+        "eventStage": "YAPTI"
+      },
+      {
+        "orgId": "ORG-TR-0030",
+        "company": "UNITED EXPO (United Property Expo)",
+        "eventStage": "YAPACAK"
+      },
+      {
+        "orgId": "ORG-GB-0527",
+        "company": "London Training for Excellence (LondonTFE)",
+        "eventStage": "YAPACAK"
+      },
+      {
+        "orgId": "ORG-AE-0452",
+        "company": "Object One Real Estate Development (Object 1)",
+        "eventStage": "YAPTI"
+      }
+    ]
+  },
+  {
     "venueId": "VNU-PEN-KRY",
     "name": "The Peninsula Istanbul",
     "category": "Bosphorus Ultra-Luxury Hotel",
@@ -1140,11 +1093,11 @@
     "lat": 41.0238,
     "lng": 28.9788,
     "url": "https://www.peninsula.com/en/istanbul",
-    "leadCount": 17,
-    "arabCount": 4,
+    "leadCount": 15,
+    "arabCount": 2,
     "intlCount": 12,
     "trCount": 1,
-    "yapacakCount": 12,
+    "yapacakCount": 11,
     "yaptiCount": 2,
     "altVenueIds": [
       "VNU-EWG-BSN",
@@ -1153,46 +1106,46 @@
     ],
     "sampleOrgs": [
       {
-        "orgId": "ORG-AE-0552",
-        "company": "The Spirit of Dubai (Nabeel Perfumes Group)",
-        "eventStage": "YAPACAK"
-      },
-      {
         "orgId": "ORG-AE-0629",
         "company": "Arab Training Institute (arabian-institute-gcc.com)",
         "eventStage": "YAPACAK"
       },
       {
-        "orgId": "ORG-AE-0678",
-        "company": "Arqaam Capital",
+        "orgId": "ORG-SA-0490",
+        "company": "Union of Arab Banks (UAB)",
         "eventStage": "YAPABİLİR"
       },
       {
         "orgId": "ORG-US-0608",
         "company": "Genesys Türkiye (Genesys Telecommunications Laboratories)",
         "eventStage": "YAPACAK"
+      },
+      {
+        "orgId": "ORG-FR-0737",
+        "company": "L'Oréal Türkiye (L'Oréal Türkiye Kozmetik Sanayi ve Ticaret A.Ş. / L'Oréal Luxe)",
+        "eventStage": "YAPACAK"
       }
     ]
   },
   {
-    "venueId": "VNU-HYT-TAK",
-    "name": "Grand Hyatt Istanbul",
-    "category": "5★ Luxury Conference Hotel",
+    "venueId": "VNU-REG-NIS",
+    "name": "The St. Regis Istanbul & The Ritz-Carlton, Istanbul",
+    "category": "5★ Ultra-Luxury City Hotels",
     "venueFormat": "5★ Hotel & Ballroom Events",
     "worked": false,
     "corridor": "Congress Valley · Bomonti & ICC",
-    "district": "Harbiye / Taksim",
-    "address": "Harbiye Mah. Taşkışla Cad. No:1, Şişli, İstanbul",
-    "capacity": "18 Meeting Rooms · 600 PAX Grand Ballroom",
-    "lat": 41.0431,
-    "lng": 28.9896,
-    "url": "https://www.hyatt.com/",
-    "leadCount": 8,
-    "arabCount": 1,
-    "intlCount": 7,
-    "trCount": 0,
-    "yapacakCount": 2,
-    "yaptiCount": 1,
+    "district": "Nişantaşı / Dolmabahçe, Şişli",
+    "address": "Mim Kemal Öke Cad. No:35, Nişantaşı, Şişli, İstanbul",
+    "capacity": "Boutique Collector Salons & Bosphorus Summit Halls",
+    "lat": 41.0492,
+    "lng": 28.9935,
+    "url": "https://www.marriott.com/",
+    "leadCount": 12,
+    "arabCount": 5,
+    "intlCount": 6,
+    "trCount": 1,
+    "yapacakCount": 8,
+    "yaptiCount": 4,
     "altVenueIds": [
       "VNU-EWG-BSN",
       "VNU-HIL-BOM",
@@ -1200,23 +1153,23 @@
     ],
     "sampleOrgs": [
       {
-        "orgId": "ORG-FR-0504",
-        "company": "EuroMediCom / IM-Aesthetics (Informa Medical Aesthetics — AMWC EMEA)",
+        "orgId": "ORG-AE-0625",
+        "company": "Gate Istanbul Real Estate / Dubai Evleri (بوابة إسطنبول للعقارات — دبي إيفليري)",
         "eventStage": "YAPACAK"
       },
       {
-        "orgId": "ORG-GB-0729",
-        "company": "EuCornea (European Society of Cornea & Ocular Surface Disease Specialists)",
-        "eventStage": "YAPABİLİR"
+        "orgId": "ORG-LY-0046",
+        "company": "Libya Tech Forum (منتدى ليبيا للتكنولوجيا)",
+        "eventStage": "YAPTI"
       },
       {
-        "orgId": "ORG-US-0734",
-        "company": "Flight Safety Foundation (FSF)",
-        "eventStage": "YAPABİLİR"
+        "orgId": "ORG-QA-0559",
+        "company": "Alfardan Properties",
+        "eventStage": "YAPACAK"
       },
       {
-        "orgId": "ORG-QA-0692",
-        "company": "Qatar Airways",
+        "orgId": "ORG-US-0738",
+        "company": "ELCA Kozmetik Limited Şirketi (The Estée Lauder Companies Türkiye)",
         "eventStage": "YAPACAK"
       }
     ]
@@ -1234,8 +1187,8 @@
     "lat": 41.0846,
     "lng": 29.0352,
     "url": "https://www.marriott.com/",
-    "leadCount": 7,
-    "arabCount": 4,
+    "leadCount": 6,
+    "arabCount": 3,
     "intlCount": 2,
     "trCount": 1,
     "yapacakCount": 4,
@@ -1252,11 +1205,6 @@
         "eventStage": "YAPACAK"
       },
       {
-        "orgId": "ORG-AE-0118",
-        "company": "MIS Academy (Minimally Invasive Surgery Academy — ENDO Dubai)",
-        "eventStage": "YAPABİLİR"
-      },
-      {
         "orgId": "ORG-GB-0441",
         "company": "Luna Medya & Ratel Medya (Uluslararası Elmas Ödülleri)",
         "eventStage": "YAPACAK"
@@ -1265,53 +1213,11 @@
         "orgId": "ORG-SA-0673",
         "company": "Abdul Samad Al Qurashi (ASQ / عبد الصمد القرشي)",
         "eventStage": "YAPABİLİR"
-      }
-    ]
-  },
-  {
-    "venueId": "VNU-MAR-SSL",
-    "name": "Istanbul Marriott Hotel Şişli",
-    "category": "5★ Conference Hotel",
-    "venueFormat": "5★ Hotel & Ballroom Events",
-    "worked": false,
-    "corridor": "Congress Valley · Bomonti & ICC",
-    "district": "Şişli",
-    "address": "Abide-i Hürriyet Cad. No:142, Şişli, İstanbul",
-    "capacity": "650 PAX Pillar-Free Ballroom & 11 Breakouts",
-    "lat": 41.0641,
-    "lng": 28.9896,
-    "url": "https://www.marriott.com/hotels/travel/istdt-istanbul-marriott-hotel-sisli/",
-    "leadCount": 6,
-    "arabCount": 2,
-    "intlCount": 3,
-    "trCount": 1,
-    "yapacakCount": 1,
-    "yaptiCount": 2,
-    "altVenueIds": [
-      "VNU-EWG-BSN",
-      "VNU-HIL-BOM",
-      "VNU-HIL-BSP"
-    ],
-    "sampleOrgs": [
+      },
       {
-        "orgId": "ORG-AE-0628",
-        "company": "ACAD International Business Training Academy (معهد أكاد لتدريب الأعمال)",
+        "orgId": "ORG-CH-0721",
+        "company": "Investment Migration Council (IMC)",
         "eventStage": "YAPACAK"
-      },
-      {
-        "orgId": "ORG-OM-0423",
-        "company": "SHARE Architects",
-        "eventStage": "YAPTI"
-      },
-      {
-        "orgId": "ORG-AT-0727",
-        "company": "ESVO (European Society of Veterinary Ophthalmology)",
-        "eventStage": "YAPABİLİR"
-      },
-      {
-        "orgId": "ORG-GB-0729",
-        "company": "EuCornea (European Society of Cornea & Ocular Surface Disease Specialists)",
-        "eventStage": "YAPABİLİR"
       }
     ]
   },
@@ -1410,6 +1316,53 @@
     ]
   },
   {
+    "venueId": "VNU-HYT-TAK",
+    "name": "Grand Hyatt Istanbul",
+    "category": "5★ Luxury Conference Hotel",
+    "venueFormat": "5★ Hotel & Ballroom Events",
+    "worked": false,
+    "corridor": "Congress Valley · Bomonti & ICC",
+    "district": "Harbiye / Taksim",
+    "address": "Harbiye Mah. Taşkışla Cad. No:1, Şişli, İstanbul",
+    "capacity": "18 Meeting Rooms · 600 PAX Grand Ballroom",
+    "lat": 41.0431,
+    "lng": 28.9896,
+    "url": "https://www.hyatt.com/",
+    "leadCount": 4,
+    "arabCount": 1,
+    "intlCount": 3,
+    "trCount": 0,
+    "yapacakCount": 2,
+    "yaptiCount": 1,
+    "altVenueIds": [
+      "VNU-EWG-BSN",
+      "VNU-HIL-BOM",
+      "VNU-HIL-BSP"
+    ],
+    "sampleOrgs": [
+      {
+        "orgId": "ORG-FR-0504",
+        "company": "EuroMediCom / IM-Aesthetics (Informa Medical Aesthetics — AMWC EMEA)",
+        "eventStage": "YAPACAK"
+      },
+      {
+        "orgId": "ORG-QA-0692",
+        "company": "Qatar Airways",
+        "eventStage": "YAPACAK"
+      },
+      {
+        "orgId": "ORG-US-0581",
+        "company": "Currency Research (CR)",
+        "eventStage": "YAPABİLİR"
+      },
+      {
+        "orgId": "ORG-IT-0278",
+        "company": "Legor Group S.p.A.",
+        "eventStage": "YAPTI"
+      }
+    ]
+  },
+  {
     "venueId": "VNU-HIL-KOZ",
     "name": "Hilton Istanbul Kozyatağı",
     "category": "5★ Conference Hotel",
@@ -1500,6 +1453,53 @@
         "orgId": "ORG-GB-0723",
         "company": "IGGS Group (Istanbul Maritime Forum)",
         "eventStage": "YAPACAK"
+      }
+    ]
+  },
+  {
+    "venueId": "VNU-MAR-SSL",
+    "name": "Istanbul Marriott Hotel Şişli",
+    "category": "5★ Conference Hotel",
+    "venueFormat": "5★ Hotel & Ballroom Events",
+    "worked": false,
+    "corridor": "Congress Valley · Bomonti & ICC",
+    "district": "Şişli",
+    "address": "Abide-i Hürriyet Cad. No:142, Şişli, İstanbul",
+    "capacity": "650 PAX Pillar-Free Ballroom & 11 Breakouts",
+    "lat": 41.0641,
+    "lng": 28.9896,
+    "url": "https://www.marriott.com/hotels/travel/istdt-istanbul-marriott-hotel-sisli/",
+    "leadCount": 4,
+    "arabCount": 2,
+    "intlCount": 1,
+    "trCount": 1,
+    "yapacakCount": 1,
+    "yaptiCount": 2,
+    "altVenueIds": [
+      "VNU-EWG-BSN",
+      "VNU-HIL-BOM",
+      "VNU-HIL-BSP"
+    ],
+    "sampleOrgs": [
+      {
+        "orgId": "ORG-AE-0628",
+        "company": "ACAD International Business Training Academy (معهد أكاد لتدريب الأعمال)",
+        "eventStage": "YAPACAK"
+      },
+      {
+        "orgId": "ORG-OM-0423",
+        "company": "SHARE Architects",
+        "eventStage": "YAPTI"
+      },
+      {
+        "orgId": "ORG-TR-0167",
+        "company": "Bind Pharma Academy",
+        "eventStage": "YAPABİLİR"
+      },
+      {
+        "orgId": "ORG-GB-0414",
+        "company": "IPAF (International Powered Access Federation)",
+        "eventStage": "YAPTI"
       }
     ]
   },
@@ -1689,11 +1689,11 @@
     "lat": 40.9863,
     "lng": 28.828,
     "url": "https://www.ifm.com.tr/",
-    "leadCount": 91,
-    "arabCount": 31,
-    "intlCount": 29,
-    "trCount": 31,
-    "yapacakCount": 61,
+    "leadCount": 92,
+    "arabCount": 27,
+    "intlCount": 27,
+    "trCount": 38,
+    "yapacakCount": 69,
     "yaptiCount": 11,
     "altVenueIds": [
       "VNU-EWG-BSN",
