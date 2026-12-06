@@ -90,7 +90,7 @@
     const ast = Q.getAst();
     const recipes = Q.getRecipes();
     sel.innerHTML = [
-      `<option value="ALL">${ast.activeRecipeId ? 'All Accounts (Reset Recipe)' : 'All Accounts · Saved Queries (▾)'}</option>`,
+      `<option value="ALL">${ast.activeRecipeId ? 'All (Reset Recipe)' : 'All · Saved Queries (▾)'}</option>`,
       ...recipes.map((r) => `<option value="${S.esc(r.id)}" ${ast.activeRecipeId === r.id ? 'selected' : ''}>${S.esc(r.name)}</option>`)
     ].join('');
   }
