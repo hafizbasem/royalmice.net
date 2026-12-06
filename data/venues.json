@@ -524,8 +524,8 @@
     "lat": 41.045,
     "lng": 28.985,
     "url": "https://royalmice.net/",
-    "leadCount": 155,
-    "arabCount": 80,
+    "leadCount": 156,
+    "arabCount": 81,
     "intlCount": 38,
     "trCount": 37,
     "yapacakCount": 58,
@@ -1436,8 +1436,8 @@
     "lat": 41.0253,
     "lng": 28.6256,
     "url": "https://www.tuyap.com.tr/",
-    "leadCount": 39,
-    "arabCount": 7,
+    "leadCount": 38,
+    "arabCount": 6,
     "intlCount": 15,
     "trCount": 17,
     "yapacakCount": 21,
@@ -1449,23 +1449,23 @@
     ],
     "sampleOrgs": [
       {
-        "orgId": "ORG-AE-0186",
-        "company": "Khadlaj Perfumes LLC",
-        "eventStage": "YAPACAK"
-      },
-      {
-        "orgId": "ORG-SA-0188",
-        "company": "Assaf Perfume",
-        "eventStage": "YAPACAK"
-      },
-      {
-        "orgId": "ORG-AE-0190",
-        "company": "Hemani Herbals",
-        "eventStage": "YAPACAK"
+        "orgId": "ORG-TR-0367",
+        "company": "Çeksan Makina (Çeksan Yol Süpürme Makinaları / Çeksan Sweepers)",
+        "eventStage": "YAPABİLİR"
       },
       {
         "orgId": "ORG-SA-0189",
         "company": "Reef Perfumes",
+        "eventStage": "YAPACAK"
+      },
+      {
+        "orgId": "ORG-AE-0187",
+        "company": "My Perfumes (Myperfumes Factory)",
+        "eventStage": "YAPACAK"
+      },
+      {
+        "orgId": "ORG-AE-0186",
+        "company": "Khadlaj Perfumes LLC",
         "eventStage": "YAPACAK"
       }
     ]

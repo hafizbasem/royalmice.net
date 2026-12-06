@@ -5,37 +5,49 @@ window.ROYAL_CHARTS = (() => {
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => Array.from(document.querySelectorAll(s));
 
-  function renderKPIs(leads, activeView, onSelectView, filteredLeads) {
+  function renderKPIs(leads, filteredLeads) {
     const S = window.ROYAL_STORE;
     const ST = window.ROYAL_SETTINGS;
+    const Q = window.ROYAL_QUERY;
     const pool = filteredLeads || leads;
     const totalUsd = pool.reduce((sum, x) => sum + (Number(x.budgetEstimateUsd) || 35000), 0);
-    $('#kpiTotal').textContent = leads.length;
+    const totalEl = $('#kpiTotal');
+    if (totalEl) totalEl.textContent = leads.length;
     const valSub = $('#kpiPortfolioValue');
     if (valSub) {
       valSub.textContent = ST
-        ? `Est. Pipeline: ${ST.formatCurrency(totalUsd)} (${pool.length} visible)`
-        : `Est. Pipeline: $${Math.round(totalUsd / 1000000)}M`;
+        ? `${pool.length} visible · ${ST.formatCurrency(totalUsd)}`
+        : `${pool.length} visible`;
     }
-    $('#kpiWillDo').textContent = leads.filter((l) => S.normalizeStage(l) === 'YAPACAK').length;
-    $('#kpiCanDo').textContent = leads.filter((l) => S.normalizeStage(l) === 'YAPABİLİR').length;
-    $('#kpiDidDo').textContent = leads.filter((l) => S.normalizeStage(l) === 'YAPTI').length;
-    $('#kpiArab').textContent = leads.filter((l) => (ST ? ST.isMenaOrGcc(l) : (l.geoRegion === 'GCC & Gulf' || l.geoRegion === 'MENA & Levant'))).length;
-    const pMails = leads.filter((l) => Boolean(l.personalEmail)).length;
-    const wa = leads.filter((l) => S.cleanPhone(l.whatsapp).length >= 7).length;
-    $('#kpiDirectReach').textContent = `${pMails} / ${wa}`;
-    $('#kpiSocial').textContent = leads.filter((l) => l.instagram || l.tiktok || l.facebook || l.linkedin || l.youtube || l.xAccount).length;
+    const willEl = $('#kpiWillDo');
+    if (willEl) willEl.textContent = leads.filter((l) => S.normalizeStage(l) === 'YAPACAK').length;
+    const canDidEl = $('#kpiCanDid');
+    if (canDidEl) {
+      const can = leads.filter((l) => S.normalizeStage(l) === 'YAPABİLİR').length;
+      const did = leads.filter((l) => S.normalizeStage(l) === 'YAPTI').length;
+      canDidEl.textContent = `${can} / ${did}`;
+    }
+    const arabEl = $('#kpiArab');
+    if (arabEl) arabEl.textContent = leads.filter((l) => (ST ? ST.isMenaOrGcc(l) : (l.geoRegion === 'GCC & Gulf' || l.geoRegion === 'MENA & Levant'))).length;
+    const reachEl = $('#kpiDirectReach');
+    if (reachEl) {
+      const pMails = leads.filter((l) => Boolean(l.personalEmail)).length;
+      const wa = leads.filter((l) => S.cleanPhone(l.whatsapp).length >= 7).length;
+      reachEl.textContent = `${pMails} / ${wa}`;
+    }
 
-    $$('.kpi-card[data-kpi-view]').forEach((card) => {
-      const targetView = card.getAttribute('data-kpi-view');
-      card.classList.toggle('active-kpi', activeView === targetView && targetView !== 'ALL');
-      card.dataset.curView = activeView;
-      if (!card._bound) {
-        card._bound = true;
-        card.addEventListener('click', () => {
-          onSelectView(card.dataset.curView === targetView ? 'ALL' : targetView);
-        });
-      }
+    $$('.kpi-card[data-kpi-rule]').forEach((card) => {
+      if (card._bound) return;
+      card._bound = true;
+      card.addEventListener('click', () => {
+        if (!Q) return;
+        const kind = card.dataset.kpiRule;
+        if (kind === 'ALL') Q.reset();
+        else if (kind === 'YAPACAK') Q.addOrMergeRule({ field: 'eventStage', op: 'IN', values: ['YAPACAK'] });
+        else if (kind === 'YAPTI') Q.addOrMergeRule({ field: 'eventStage', op: 'IN', values: ['YAPTI'] });
+        else if (kind === 'GCC_MENA') Q.addOrMergeRule({ field: 'targetPriority', op: 'IN', values: ['Arab & GCC Priority'] });
+        else if (kind === 'WA_MAIL') Q.addOrMergeRule({ field: 'readiness', op: 'IN', values: ['has_wa', 'has_personal_mail'] });
+      });
     });
   }
 

@@ -361,27 +361,35 @@ def classify_mice_and_planner(r: dict) -> None:
     else:
         r["bookingWindow"] = "Alumni · Past Proof"
 
-    # Venue Format & Business Model Alignment (v14): Hotel Conferences/Galas/Mini-Expos vs Fairground Mega-Expos
+    # Venue Format & Business Model Alignment (v16): Canonical VNU-* driven (zero TÜYAP/hotel leakage)
     fmt_txt = _norm_tr(" ".join([
         str(r.get("targetVenue") or ""), str(r.get("pastVenue") or ""), str(r.get("venue") or ""),
         str(r.get("eventTitle") or ""), str(r.get("productionNeed") or ""), str(r.get("miceCategory") or "")
     ]))
-    has_fairground = any(k in fmt_txt for k in ("tüyap", "tuyap", "ifm", "fuar merkezi", "expo center", "yeşilköy", "yesilkoy", "cnr"))
-    has_hotel = any(k in fmt_txt for k in (
-        "hilton", "wyndham", "swiss", "four seasons", "çırağan", "ciragan", "mandarin", "pullman",
-        "elite world", "conrad", "marriott", "sheraton", "fairmont", "raffles", "rixos", "lazzoni",
-        "mövenpick", "movenpick", "divan", "intercontinental", "cvk", "radisson", "crowne", "titanic",
-        "kempinski", "peninsula", "grand cevahir", "otel", "hotel"
-    ))
-    if has_fairground and not has_hotel:
+    fairground_ids = {"VNU-TUY-BEY", "VNU-IFM-YSL"}
+    congress_ids = {"VNU-ICC-HAR", "VNU-HAL-KNG", "VNU-IFC-FIN"}
+    named_hotel_ids = [vid for vid in (r.get("venueIds") or []) if vid not in fairground_ids and vid != "VNU-IST-CTY"]
+    has_named_hotel = len(named_hotel_ids) > 0
+    has_fairground_id = (r.get("primaryVenueId") in fairground_ids) or any(vid in fairground_ids for vid in (r.get("targetVenueIds") or []))
+    has_fairground_kw = any(k in fmt_txt for k in ("tüyap", "tuyap", "ifm ", "(ifm)", "(i̇fm)", "istanbul fuar merkezi", "istanbul expo center", "cnr "))
+
+    if (has_fairground_id or has_fairground_kw) and not has_named_hotel:
         r["venueFormat"] = "Fairground Mega-Expo (TÜYAP / İFM)"
         r["isFairgroundMegaExpo"] = True
+        r["venueMatchType"] = "fairground_mega_expo"
     elif pillar == "Exhibitions" or category == "Expo Exhibitors & Brand Stands" or any(k in fmt_txt for k in ("tabletop", "boutique", "showroom", "fuaye", "foyer", "roadshow", "pop-up", "mini expo", "brand showcase")):
         r["venueFormat"] = "5★ Hotel Boutique Expo & Showcase"
         r["isFairgroundMegaExpo"] = False
+        r["venueMatchType"] = "hotel_boutique_expo"
     else:
         r["venueFormat"] = "5★ Hotel & Ballroom Events"
         r["isFairgroundMegaExpo"] = False
+        if r.get("primaryVenueId") in congress_ids:
+            r["venueMatchType"] = "congress_hall"
+        elif has_named_hotel:
+            r["venueMatchType"] = "exact_5star_hotel"
+        else:
+            r["venueMatchType"] = "unassigned_pool"
 
     # 3. Clean Status + Eradicate AI Boilerplate in hookTr / whyTurkey
     old_st = str(r.get("status") or "").strip()
@@ -452,8 +460,8 @@ VENUE_CATALOG = [
     {"venueId": "VNU-HAL-KNG", "keys": ["hali\u00e7 kongre", "halic congress", "ataturk kultur", "atat\u00fcrk k\u00fclt\u00fcr", "akm "], "name": "Hali\u00e7 Congress Center & AKM Taksim", "category": "Congress Center", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": True, "corridor": "Golden Horn & Waterfront", "district": "S\u00fctl\u00fcce / Taksim", "address": "Karaa\u011fa\u00e7 Cad. S\u00fctl\u00fcce, Beyo\u011flu, \u0130stanbul", "capacity": "3,008 PAX Congress Auditorium", "lat": 41.0504, "lng": 28.9408, "url": "https://www.halic.com/"},
     {"venueId": "VNU-IFC-FIN", "keys": ["financial center", "finances", "tekno", "\u00fcniversite", "university", "ta\u015fk\u0131\u015fla", "turgut \u00f6zal"], "name": "Istanbul Financial Center (IFC) / Academic & Summit Halls", "category": "Institutional Summit Center", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Bosphorus, Taksim & Anatolia", "district": "\u00dcmraniye / Taksim", "address": "Finanskent Mah., \u00dcmraniye, \u0130stanbul", "capacity": "500\u20131,500 PAX Institutional Summit Venues", "lat": 40.9968, "lng": 29.1180, "url": "https://ifm.gov.tr/"},
     {"venueId": "VNU-IST-CTY", "keys": [], "name": "Istanbul 5\u2605 Hotel & Congress Sourcing Hub (Unassigned Hall)", "category": "5\u2605 Hotel Pool", "venueFormat": "5\u2605 Hotel & Ballroom Events", "worked": False, "corridor": "Congress Valley \u00b7 Bomonti & ICC", "district": "\u0130stanbul Merkez", "address": "Kongre Vadisi & Bo\u011faz 5\u2605 Otel Portf\u00f6y\u00fc, \u0130stanbul", "capacity": "Sourcing Ready (100\u2013600 PAX Hotel Ballrooms)", "lat": 41.0450, "lng": 28.9850, "url": "https://royalmice.net/"},
-    {"venueId": "VNU-IFM-YSL", "keys": ["istanbul fuar merkezi", "istanbul expo center", "ifm ", "(ifm)", "(i\u0307fm)", "ye\u015filk\u00f6y", "cnr "], "name": "\u0130stanbul Fuar Merkezi (\u0130FM) — Mega Fairground", "category": "Fairground Expo Hall", "venueFormat": "Fairground Mega-Expo (T\u00dcYAP / \u0130FM)", "worked": True, "corridor": "Bas\u0131n Ekspres & Airport Corridor", "district": "Ye\u015filk\u00f6y / Bak\u0131rk\u00f6y", "address": "Atat\u00fcrk Cad., Ye\u015filk\u00f6y, Bak\u0131rk\u00f6y, \u0130stanbul", "capacity": "98,000 m\u00b2 Net Expo Area (11 Fairground Halls)", "lat": 40.9863, "lng": 28.8280, "url": "https://www.ifm.com.tr/"},
-    {"venueId": "VNU-TUY-BEY", "keys": ["t\u00fcyap", "tuyap", "beylikd\u00fcz\u00fc"], "name": "T\u00dcYAP Fair and Congress Center — Mega Fairground", "category": "Fairground Expo Hall", "venueFormat": "Fairground Mega-Expo (T\u00dcYAP / \u0130FM)", "worked": True, "corridor": "Beylikd\u00fcz\u00fc \u00b7 T\u00dcYAP Fair Complex", "district": "Beylikd\u00fcz\u00fc", "address": "Cumhuriyet Mah. Eski Had\u0131mk\u00f6y Yolu Cad. No:9, Beylikd\u00fcz\u00fc, \u0130stanbul", "capacity": "120,000 m\u00b2 Closed Exhibition Complex", "lat": 41.0253, "lng": 28.6256, "url": "https://www.tuyap.com.tr/"}
+    {"venueId": "VNU-IFM-YSL", "keys": ["istanbul fuar merkezi", "istanbul expo center", "ifm ", "(ifm)", "(i\u0307fm)", "cnr "], "name": "\u0130stanbul Fuar Merkezi (\u0130FM) — Mega Fairground", "category": "Fairground Expo Hall", "venueFormat": "Fairground Mega-Expo (T\u00dcYAP / \u0130FM)", "worked": True, "corridor": "Bas\u0131n Ekspres & Airport Corridor", "district": "Ye\u015filk\u00f6y / Bak\u0131rk\u00f6y", "address": "Atat\u00fcrk Cad., Ye\u015filk\u00f6y, Bak\u0131rk\u00f6y, \u0130stanbul", "capacity": "98,000 m\u00b2 Net Expo Area (11 Fairground Halls)", "lat": 40.9863, "lng": 28.8280, "url": "https://www.ifm.com.tr/"},
+    {"venueId": "VNU-TUY-BEY", "keys": ["t\u00fcyap", "tuyap", "t\u00fcyap palas", "tuyap palas"], "name": "T\u00dcYAP Fair and Congress Center — Mega Fairground", "category": "Fairground Expo Hall", "venueFormat": "Fairground Mega-Expo (T\u00dcYAP / \u0130FM)", "worked": True, "corridor": "Beylikd\u00fcz\u00fc \u00b7 T\u00dcYAP Fair Complex", "district": "Beylikd\u00fcz\u00fc", "address": "Cumhuriyet Mah. Eski Had\u0131mk\u00f6y Yolu Cad. No:9, Beylikd\u00fcz\u00fc, \u0130stanbul", "capacity": "120,000 m\u00b2 Closed Exhibition Complex", "lat": 41.0253, "lng": 28.6256, "url": "https://www.tuyap.com.tr/"}
 ]
 
 COUNTRY_ISO2 = [
@@ -492,8 +500,18 @@ COUNTRY_ISO2 = [
     (["turkey", "t\u00fcrkiye", "\u0130stanbul", "istanbul"], "TR"),
 ]
 
+def _match_venue_ids_in_text(txt: str) -> list[str]:
+    norm = _norm_tr(txt or "")
+    out = []
+    for v in VENUE_CATALOG:
+        if v["keys"] and any(_norm_tr(k) in norm for k in v["keys"]):
+            if v["venueId"] not in out:
+                out.append(v["venueId"])
+    return out
+
+
 def assign_relational_ids(r: dict) -> list[str]:
-    """Attach canonical orgId, eventId, primaryVenueId, venueIds[] & targetPriority to each lead."""
+    """Attach canonical orgId, eventId, pastVenueIds[], targetVenueIds[], primaryVenueId & targetPriority."""
     ctry_txt = _norm_tr(f"{r.get('country', '')} {r.get('hqAddress', '')}")
     iso2 = "GL"
     for keys, code in COUNTRY_ISO2:
@@ -516,24 +534,23 @@ def assign_relational_ids(r: dict) -> list[str]:
     else:
         r["targetPriority"] = "T\u00fcrkiye Enterprise"
 
-    v_scan = _norm_tr(" ".join([
-        str(r.get("targetVenue") or ""), str(r.get("pastVenue") or ""),
-        str(r.get("venue") or ""), str(r.get("workedVenueMatch") or ""), str(r.get("eventTitle") or "")
-    ]))
-    matched_ids = []
-    for v in VENUE_CATALOG:
-        if v["keys"] and any(_norm_tr(k) in v_scan for k in v["keys"]):
-            matched_ids.append(v["venueId"])
-    if not matched_ids:
-        matched_ids = ["VNU-IST-CTY"]
-    elif r.get("isFairgroundMegaExpo") and "VNU-IFM-YSL" not in matched_ids and "VNU-TUY-BEY" not in matched_ids:
-        matched_ids.append("VNU-TUY-BEY" if "tuyap" in v_scan or "t\u00fcyap" in v_scan else "VNU-IFM-YSL")
+    stg = r.get("eventStage", "YAPTI")
+    past_src = " ".join([str(r.get("pastVenue") or ""), str(r.get("venue") or "") if stg == "YAPTI" else ""])
+    target_src = " ".join([
+        str(r.get("targetVenue") or ""), str(r.get("workedVenueMatch") or ""),
+        str(r.get("eventTitle") or ""), str(r.get("venue") or "") if stg != "YAPTI" else ""
+    ])
+    past_ids = _match_venue_ids_in_text(past_src)
+    target_ids = _match_venue_ids_in_text(target_src)
 
-    # Deduplicate preserving priority order
     seen_v = []
-    for vid in matched_ids:
+    for vid in target_ids + past_ids:
         if vid not in seen_v:
             seen_v.append(vid)
+    if not seen_v:
+        seen_v = ["VNU-IST-CTY"]
+    r["pastVenueIds"] = past_ids
+    r["targetVenueIds"] = target_ids if target_ids else ([seen_v[0]] if stg != "YAPTI" else [])
     r["venueIds"] = seen_v
     r["primaryVenueId"] = seen_v[0]
 
@@ -968,9 +985,10 @@ def main():
         r["sources"] = clean_sources(r.get("sources"))
         if not args.skip_mx:
             r["emailVerified"] = bool(check_mx(r.get("corpEmail", "")) or check_mx(r.get("personalEmail", "")))
+        assign_relational_ids(r)
         classify_mice_and_planner(r)
         geocode_row(r)
-        assign_relational_ids(r)
+        # Keep priority & fairground score deterministic after venueMatchType resolution
         r["completeness"] = compute_completeness(r)
 
         if not r.get("hookAr"):

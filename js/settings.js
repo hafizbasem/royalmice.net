@@ -2,9 +2,9 @@
    Royal MICE v13 — Executive Segmentation, Multi-Facet Engine & Config Studio
    ========================================================================== */
 window.ROYAL_SETTINGS = (() => {
-  const CFG_KEY = 'royal_mice_v15_config';
-  const VIEWS_KEY = 'royal_mice_v15_saved_views';
-  const LAYOUT_KEY = 'royal_mice_v15_layouts';
+  const CFG_KEY = 'royal_mice_v16_config';
+  const VIEWS_KEY = 'royal_mice_v16_saved_views';
+  const LAYOUT_KEY = 'royal_mice_v16_layouts';
   const CURRENCY_RATES = { USD: { sym: '$', rate: 1 }, EUR: { sym: '€', rate: 0.92 }, TRY: { sym: '₺', rate: 35.0 } };
 
   const DEFAULT_LAYOUTS = [
@@ -12,8 +12,9 @@ window.ROYAL_SETTINGS = (() => {
       id: 'ly-arab-desk',
       name: '★ Arab & GCC Calling Desk',
       builtin: true,
-      visibleCols: ['select', 'num', 'entityIds', 'eventStage', 'company', 'venueFormat', 'score', 'country', 'targetVenue', 'eventDate', 'contactName', 'personalEmail', 'whatsapp', 'status', 'hook'],
-      columnOrder: [],
+      visibleCols: ['select', 'num', 'eventStage', 'company', 'entityIds', 'venueFormat', 'score', 'country', 'targetVenue', 'eventDate', 'contactName', 'personalEmail', 'whatsapp', 'status', 'followUpDate', 'hook'],
+      columnOrder: ['select', 'num', 'eventStage', 'company', 'entityIds', 'venueFormat', 'score', 'country', 'targetVenue', 'eventDate', 'contactName', 'personalEmail', 'whatsapp', 'status', 'followUpDate', 'hook'],
+      pinnedCols: ['select', 'num', 'eventStage', 'company'],
       pageSize: 25,
       viewMode: 'table',
       density: 'compact'
@@ -22,8 +23,9 @@ window.ROYAL_SETTINGS = (() => {
       id: 'ly-split-exec',
       name: 'Executive Split Command',
       builtin: true,
-      visibleCols: ['select', 'num', 'entityIds', 'eventStage', 'company', 'score', 'status'],
+      visibleCols: ['select', 'num', 'eventStage', 'company', 'entityIds', 'score', 'status'],
       columnOrder: [],
+      pinnedCols: ['select', 'num', 'eventStage', 'company'],
       pageSize: 25,
       viewMode: 'split',
       density: 'standard'
@@ -32,8 +34,9 @@ window.ROYAL_SETTINGS = (() => {
       id: 'ly-hotel-sourcing',
       name: '5★ Hotel & Card Sourcing',
       builtin: true,
-      visibleCols: ['select', 'num', 'entityIds', 'eventStage', 'company', 'venueFormat', 'paxSetup', 'hqAddress', 'pastVenue', 'targetVenue', 'eventDate', 'productionNeed', 'sources', 'status'],
+      visibleCols: ['select', 'num', 'eventStage', 'company', 'entityIds', 'venueFormat', 'paxSetup', 'hqAddress', 'pastVenue', 'targetVenue', 'eventDate', 'productionNeed', 'sources', 'status'],
       columnOrder: [],
+      pinnedCols: ['select', 'num', 'eventStage', 'company'],
       pageSize: 50,
       viewMode: 'cards',
       density: 'standard'
@@ -114,6 +117,9 @@ window.ROYAL_SETTINGS = (() => {
     defaultPageSize: 25,
     gridViewMode: 'table',
     columnOrder: [],
+    pinnedCols: ['select', 'num', 'eventStage', 'company'],
+    colWidths: {},
+    analyticsExpanded: false,
     showKpis: true,
     showCharts: true,
     hiddenCategories: []
@@ -444,6 +450,7 @@ window.ROYAL_SETTINGS = (() => {
       builtin: false,
       visibleCols: layoutObj.visibleCols || [],
       columnOrder: layoutObj.columnOrder || [],
+      pinnedCols: layoutObj.pinnedCols || config.pinnedCols || ['select', 'num', 'eventStage', 'company'],
       pageSize: Number(layoutObj.pageSize ?? 25),
       viewMode: layoutObj.viewMode || 'table',
       density: layoutObj.density || 'standard'

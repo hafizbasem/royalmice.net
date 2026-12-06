@@ -50,7 +50,8 @@ window.ROYAL_MAP = (() => {
   }
 
   function getFilteredMapLeads(allLeads) {
-    return allLeads.filter((l) => {
+    const queryFiltered = window.ROYAL_QUERY ? window.ROYAL_QUERY.filterAndSort(allLeads) : allLeads;
+    return queryFiltered.filter((l) => {
       const stg = window.normalizeStage ? window.normalizeStage(l) : (l.eventStage || 'YAPTI');
       const isMena = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.isMenaOrGcc(l) : (l.geoRegion === 'GCC & Gulf' || l.geoRegion === 'MENA & Levant');
       if (stageFilter === 'GCC_MENA' && !isMena) return false;
@@ -166,23 +167,32 @@ window.ROYAL_MAP = (() => {
         markerIndex.set(l.id, marker);
       }
 
-      // Overlay Canonical Hotel Entity Hub pins (VNU-*) from data/venues.json
+      // Overlay Canonical Hotel Entity Hub pins (VNU-*) using live ROYAL_GRAPH counts
       const vCatalog = Array.isArray(window.ROYAL_VENUES) ? window.ROYAL_VENUES : [];
+      const activeCounts = new Map();
+      for (const fl of filtered) {
+        const vid = fl.primaryVenueId || 'VNU-IST-CTY';
+        activeCounts.set(vid, (activeCounts.get(vid) || 0) + 1);
+      }
       for (const v of vCatalog) {
-        if (!v.lat || !v.lng || v.venueId === 'VNU-IST-CTY' || (v.leadCount || 0) === 0) continue;
+        const cnt = activeCounts.get(v.venueId) ?? (v.liveLeadCount ?? v.leadCount ?? 0);
+        if (!v.lat || !v.lng || v.venueId === 'VNU-IST-CTY' || cnt === 0) continue;
         const vPin = window.L.divIcon({
           className: 'vnu-map-pin',
-          html: `<div class="vnu-pin-badge ${v.worked ? 'worked' : ''}">${v.venueId.replace('VNU-', '')} · ${v.leadCount}</div>`,
+          html: `<div class="vnu-pin-badge ${v.worked ? 'worked' : ''}">${v.venueId.replace('VNU-', '')} · ${cnt}</div>`,
           iconSize: [96, 22]
         });
         const vm = window.L.marker([v.lat, v.lng], { icon: vPin, zIndexOffset: 500 });
         const esc = window.esc || ((s) => s);
         vm.bindPopup(`
-          <div style="min-width:210px;font-family:-apple-system,Inter,sans-serif;font-size:12px;">
+          <div style="min-width:225px;font-family:-apple-system,Inter,sans-serif;font-size:12px;">
             <span style="font-size:10px;font-weight:700;color:#1D4ED8;">${esc(v.venueId)} · ${v.worked ? '★ Worked Hall' : esc(v.corridor)}</span>
             <strong style="display:block;margin:3px 0;font-size:13px;">${esc(v.name)}</strong>
-            <div style="color:#475569;font-size:11px;margin-bottom:6px;">${v.leadCount} Accounts (${v.arabCount} Arab · ${v.intlCount} Int'l)</div>
-            <button onclick="window.filterByVenueId && window.filterByVenueId('${esc(v.venueId)}')" style="border:none;background:#0F172A;color:#fff;padding:5px 10px;border-radius:7px;font-size:11px;font-weight:600;cursor:pointer;">Filter Grid (${v.leadCount})</button>
+            <div style="color:#475569;font-size:11px;margin-bottom:8px;">${cnt} Matching (${v.arabCount} Arab · ${v.intlCount} Int'l)</div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button onclick="window.filterByVenueId && window.filterByVenueId('${esc(v.venueId)}')" style="border:none;background:#047857;color:#fff;padding:5px 9px;border-radius:7px;font-size:11px;font-weight:600;cursor:pointer;">✓ Include</button>
+              <button onclick="window.excludeVenueById && window.excludeVenueById('${esc(v.venueId)}')" style="border:none;background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA;padding:5px 9px;border-radius:7px;font-size:11px;font-weight:600;cursor:pointer;">✕ Exclude</button>
+            </div>
           </div>
         `);
         vm.addTo(layerGroup);

@@ -17,16 +17,23 @@ window.ROYAL_PIPELINE = (() => {
     const board = document.getElementById('kanbanBoard');
     if (!board) return;
     const S = window.ROYAL_STORE;
+    const ST = window.ROYAL_SETTINGS;
     const esc = S.esc;
+    const scopedLeads = window.ROYAL_QUERY ? window.ROYAL_QUERY.filterAndSort(leadsList) : leadsList;
 
     board.innerHTML = LANES.map((lane) => {
-      const items = leadsList.filter((l) => S.normalizeStatus(l.status) === lane.id);
+      const items = scopedLeads.filter((l) => S.normalizeStatus(l.status) === lane.id);
+      const laneUsd = items.reduce((sum, x) => sum + (Number(x.budgetEstimateUsd) || 35000), 0);
+      const moneyStr = ST ? ST.formatCurrency(laneUsd) : `$${Math.round(laneUsd / 1000)}K`;
       const preview = items.slice(0, 35);
       return `
         <div class="kanban-col" data-lane="${esc(lane.id)}">
           <div class="kanban-col-head">
             <span class="kanban-dot" style="background:${lane.color};"></span>
-            <strong>${esc(lane.title)}</strong>
+            <div style="flex:1;min-width:0;">
+              <strong style="display:block;">${esc(lane.title)}</strong>
+              <span class="mono" style="font-size:10px;color:var(--emerald);">${esc(moneyStr)}</span>
+            </div>
             <span class="pill-count">${items.length}</span>
           </div>
           <div class="kanban-cards">

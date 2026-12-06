@@ -16,8 +16,9 @@ window.ROYAL_MOBILE = (() => {
 
   function getMobileLeads(allLeads) {
     const S = window.ROYAL_STORE;
+    const base = window.ROYAL_QUERY ? window.ROYAL_QUERY.filterAndSort(allLeads) : allLeads;
     const q = ($('#mSearchInput')?.value || '').trim().toLowerCase();
-    return allLeads.filter((l) => {
+    return base.filter((l) => {
       if (activeChip === 'Meetings' || activeChip === 'Incentives' || activeChip === 'Conferences' || activeChip === 'Exhibitions') {
         if (l.micePillar !== activeChip) return false;
       } else if (activeChip === 'ARAB_INTL') {
@@ -42,7 +43,6 @@ window.ROYAL_MOBILE = (() => {
         const hay = `${l.orgId || ''} ${l.primaryVenueId || ''} ${l.company} ${l.country} ${l.segment || ''} ${l.venueFormat || ''} ${l.geoRegion || ''} ${l.buyerPersona || ''} ${l.serviceDemand || ''} ${l.subSegment || ''} ${l.micePillar} ${l.miceCategory} ${l.targetVenue} ${l.pastVenue} ${l.hqAddress} ${l.whatsapp} ${l.corpEmail} ${l.workedVenueMatch || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
-      if (window.ROYAL_SETTINGS && !window.ROYAL_SETTINGS.matchesFacets(l, S)) return false;
       return true;
     });
   }
@@ -62,9 +62,18 @@ window.ROYAL_MOBILE = (() => {
     }
 
     const activeVids = window.ROYAL_SETTINGS ? Array.from(window.ROYAL_SETTINGS.getFacets().venueIds || []) : [];
-    const vnuBanner = activeVids.length ? `<div class="m-vnu-banner"><span>Hotel Filter: <strong class="mono">${esc(activeVids.join(', '))}</strong></span><button type="button" class="mini-btn" id="mBtnClearVnu">Clear ✕</button></div>` : '';
+    const activeChips = window.ROYAL_QUERY ? window.ROYAL_QUERY.getActiveChips() : [];
+    const curGroupBy = window.ROYAL_QUERY ? window.ROYAL_QUERY.getAst().groupBy : 'none';
+    const vnuBanner = (activeVids.length || activeChips.length)
+      ? `<div class="m-vnu-banner">
+          <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+            ${activeChips.map((c) => `<span class="badge ${c.op === 'NOT_IN' ? 'badge-warn' : 'badge-will'}">${c.op === 'NOT_IN' ? '✕' : '✓'} ${esc(c.label)}</span>`).join('')}
+          </div>
+          <button type="button" class="mini-btn" id="mBtnClearVnu">Clear ✕</button>
+        </div>`
+      : '';
 
-    listEl.innerHTML = vnuBanner + slice.map((l) => {
+    const renderCard = (l) => {
       const stg = S.normalizeStage(l);
       const stgCls = stg === 'YAPACAK' ? 'badge-will' : stg === 'YAPABİLİR' ? 'badge-can' : 'badge-did';
       const waNum = S.cleanPhone(l.whatsapp);
@@ -106,7 +115,17 @@ window.ROYAL_MOBILE = (() => {
           </div>
         </article>
       `;
-    }).join('') + (filtered.length > slice.length
+    };
+
+    let bodyHtml = '';
+    if (curGroupBy && curGroupBy !== 'none' && window.ROYAL_GRAPH) {
+      const groups = window.ROYAL_GRAPH.groupLeads(slice, curGroupBy);
+      bodyHtml = groups.map((g) => `<div class="m-group-head"><strong>${esc(g.label)}</strong><span class="pill-count">${g.leads.length}</span></div>` + g.leads.map(renderCard).join('')).join('');
+    } else {
+      bodyHtml = slice.map(renderCard).join('');
+    }
+
+    listEl.innerHTML = vnuBanner + bodyHtml + (filtered.length > slice.length
       ? `<button class="btn btn-glass m-load-more" id="mBtnLoadMore">Load More (${slice.length} / ${filtered.length})</button>`
       : '');
 
@@ -123,6 +142,7 @@ window.ROYAL_MOBILE = (() => {
     if (moreBtn) moreBtn.addEventListener('click', () => { limitCount += 25; renderLeadsScreen(allLeads); });
     $('#mBtnClearVnu')?.addEventListener('click', () => {
       if (window.ROYAL_SETTINGS) window.ROYAL_SETTINGS.getFacets().venueIds = new Set();
+      if (window.ROYAL_QUERY) window.ROYAL_QUERY.reset();
       renderLeadsScreen(allLeads);
     });
   }
@@ -349,7 +369,42 @@ window.ROYAL_MOBILE = (() => {
       const on = f[grp] && f[grp].has(val);
       return `<button type="button" class="facet-pill ${on ? 'selected' : ''}" data-mfg="${grp}" data-mfv="${window.ROYAL_STORE.esc(val)}">${window.ROYAL_STORE.esc(lbl)}</button>`;
     };
+    const Q = window.ROYAL_QUERY;
+    const ast = Q ? Q.getAst() : { groupBy: 'none', globalExcludes: [] };
+    const venuesOpts = window.ROYAL_GRAPH ? window.ROYAL_GRAPH.getVenueOptionsSorted() : [];
+    const curChips = Q ? Q.getActiveChips() : [];
     body.innerHTML = `
+      <div class="m-sheet-section">
+        <span class="m-sheet-eyebrow">BOOLEAN QUERY (INCLUDE / EXCLUDE) &amp; GROUP BY</span>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
+          <select id="mRuleOp" style="padding:7px;border-radius:8px;border:1px solid var(--hairline-strong);font-size:12px;">
+            <option value="IN">✓ INCLUDE (Dahil Et)</option>
+            <option value="NOT_IN">✕ EXCLUDE (Hariç Tut)</option>
+          </select>
+          <select id="mRuleStage" style="padding:7px;border-radius:8px;border:1px solid var(--hairline-strong);font-size:12px;">
+            <option value="">+ Stage Rule...</option>
+            <option value="YAPACAK">YAPACAK</option>
+            <option value="YAPTI">YAPTI</option>
+            <option value="YAPABİLİR">YAPABİLİR</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:8px;">
+          <select id="mRuleVenue" style="flex:1;padding:7px;border-radius:8px;border:1px solid var(--hairline-strong);font-size:12px;">
+            <option value="">Select Hotel / Fairground (VNU-*)...</option>
+            ${venuesOpts.map((v) => `<option value="${window.ROYAL_STORE.esc(v.venueId)}">${window.ROYAL_STORE.esc(v.venueId)} · ${window.ROYAL_STORE.esc(v.name.slice(0, 26))} (${v.totalCount})</option>`).join('')}
+          </select>
+          <button type="button" class="btn btn-primary btn-sm" id="mBtnApplyRule">Add</button>
+        </div>
+        <select id="mGroupBySelect" style="width:100%;padding:7px 9px;border-radius:8px;border:1px solid var(--hairline-strong);font-size:12px;margin-bottom:8px;">
+          <option value="none" ${ast.groupBy === 'none' ? 'selected' : ''}>Group By: None (Flat Cards)</option>
+          <option value="venue" ${ast.groupBy === 'venue' ? 'selected' : ''}>Group By: Hotel / Venue (VNU-*)</option>
+          <option value="stage" ${ast.groupBy === 'stage' ? 'selected' : ''}>Group By: Event Stage</option>
+          <option value="country" ${ast.groupBy === 'country' ? 'selected' : ''}>Group By: Country</option>
+          <option value="segment" ${ast.groupBy === 'segment' ? 'selected' : ''}>Group By: Segment</option>
+          <option value="month" ${ast.groupBy === 'month' ? 'selected' : ''}>Group By: Month</option>
+        </select>
+        ${curChips.length ? `<div style="display:flex;gap:5px;flex-wrap:wrap;">${curChips.map((c, idx) => `<button type="button" class="mini-btn" data-m-rmchip="${idx}">${c.op === 'NOT_IN' ? '✕' : '✓'} ${window.ROYAL_STORE.esc(c.label)} ×</button>`).join('')}</div>` : ''}
+      </div>
       <div class="m-sheet-section">
         <span class="m-sheet-eyebrow">MARKET SEGMENTS (8 EXECUTIVE)</span>
         <div class="facet-pill-list">
@@ -436,8 +491,33 @@ window.ROYAL_MOBILE = (() => {
       renderLeadsScreen(getLeads());
       onRefresh?.();
     });
+    $('#mBtnApplyRule')?.addEventListener('click', () => {
+      if (!Q) return;
+      const op = $('#mRuleOp')?.value || 'IN';
+      const vnu = $('#mRuleVenue')?.value;
+      const stg = $('#mRuleStage')?.value;
+      if (vnu) Q.addOrMergeRule({ field: 'venueId', op, values: [vnu] });
+      if (stg) Q.addOrMergeRule({ field: 'eventStage', op, values: [stg] });
+      renderMobileFilterSheet(getLeads, onRefresh);
+      renderLeadsScreen(getLeads());
+      onRefresh?.();
+    });
+    $('#mGroupBySelect')?.addEventListener('change', (e) => {
+      if (Q) Q.setGroupBy(e.target.value);
+      renderLeadsScreen(getLeads());
+      onRefresh?.();
+    });
+    body.querySelectorAll('[data-m-rmchip]').forEach((b) => b.addEventListener('click', () => {
+      const idx = Number(b.dataset.mRmchip);
+      const chips = Q ? Q.getActiveChips() : [];
+      chips[idx]?.clear();
+      renderMobileFilterSheet(getLeads, onRefresh);
+      renderLeadsScreen(getLeads());
+      onRefresh?.();
+    }));
     $('#mBtnResetAllFacets')?.addEventListener('click', () => {
       ST.resetFacets();
+      if (Q) Q.reset();
       limitCount = 20;
       renderMobileFilterSheet(getLeads, onRefresh);
       renderLeadsScreen(getLeads());
