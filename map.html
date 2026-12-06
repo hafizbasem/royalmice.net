@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal MICE — Interactive Istanbul &amp; Global Venue Map</title>
+  <link rel="icon" type="image/png" href="assets/logo-raw.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css?v=v17_0" />
+</head>
+<body data-page="map">
+  <div class="ambient-light" aria-hidden="true"></div>
+  <div class="app-shell">
+    <div id="sharedTopBarHost"></div>
+    <main class="page-standalone-main">
+      <div class="map-toolbar-glass">
+        <div class="map-mode-group">
+          <button type="button" class="smart-pill map-mode-btn active" data-map-mode="istanbul">Istanbul Venue Clusters</button>
+          <button type="button" class="smart-pill map-mode-btn" data-map-mode="global">Global Origin Hubs</button>
+        </div>
+        <div class="map-mode-group">
+          <button type="button" class="smart-pill map-stage-btn active" data-map-stage="ALL">All</button>
+          <button type="button" class="smart-pill map-stage-btn" data-map-stage="YAPACAK">YAPACAK</button>
+          <button type="button" class="smart-pill map-stage-btn" data-map-stage="YAPABİLİR">YAPABİLİR</button>
+          <button type="button" class="smart-pill map-stage-btn" data-map-stage="YAPTI">YAPTI</button>
+          <button type="button" class="smart-pill map-stage-btn" data-map-stage="GCC_MENA">GCC &amp; MENA</button>
+        </div>
+        <div class="map-legend">
+          <span><i style="background:#047857;"></i>YAPACAK</span>
+          <span><i style="background:#1D4ED8;"></i>YAPABİLİR</span>
+          <span><i style="background:#475569;"></i>YAPTI</span>
+          <span><i style="background:#FEF9E7;border:2px solid #9A7414;"></i>GCC &amp; MENA</span>
+        </div>
+      </div>
+
+      <div class="map-layout">
+        <aside class="map-sidebar" id="mapClusterSidebar"></aside>
+        <div class="map-canvas-wrap">
+          <div id="leafletMapCanvas" class="leaflet-map-box"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div id="sharedModalsHost"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="data/reference.js?v=v17_0"></script>
+  <script src="js/db.js?v=v17_0"></script>
+  <script src="js/settings.js?v=v17_0"></script>
+  <script src="js/state.js?v=v17_0"></script>
+  <script src="js/graph.js?v=v17_0"></script>
+  <script src="js/store.js?v=v17_0"></script>
+  <script src="js/query.js?v=v17_0"></script>
+  <script src="js/grid.js?v=v17_0"></script>
+  <script src="js/drawer.js?v=v17_0"></script>
+  <script src="js/map.js?v=v17_0"></script>
+  <script src="js/chrome.js?v=v17_0"></script>
+  <script src="app.js?v=v17_0"></script>
+</body>
+</html>

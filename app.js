@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Royal MICE v16 — Unified Reactive Workspace Controller
-   Connects ROYAL_STATE + ROYAL_GRAPH + ROYAL_QUERY + ROYAL_GRID + UI Chrome
+   Royal MICE v17 — Multi-Page Reactive Application Orchestrator
+   Supports: index.html (crm), calendar.html, map.html, pipeline.html,
+             venues.html, system.html with IndexedDB + Normalized Backend DB
    ========================================================================== */
 (() => {
   const S = window.ROYAL_STORE;
@@ -10,7 +11,22 @@
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => Array.from(document.querySelectorAll(s));
 
-  let venuesCatalog = [];
+  const CURRENT_PAGE = document.body?.dataset?.page || 'crm';
+
+  // Init Shared Multi-Page Header & Modals before querying modal DOM hooks
+  if (window.ROYAL_CHROME) window.ROYAL_CHROME.initChrome();
+
+  // Redirect legacy hash bookmarks (#tab=venues -> venues.html) cleanly
+  try {
+    const initParams = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
+    const legacyTab = initParams.get('tab');
+    const pageMap = { calendar: 'calendar.html', map: 'map.html', kanban: 'pipeline.html', osint: 'pipeline.html', venues: 'venues.html', github: 'system.html' };
+    if (CURRENT_PAGE === 'crm' && legacyTab && pageMap[legacyTab]) {
+      window.location.replace(pageMap[legacyTab]);
+      return;
+    }
+  } catch (_) {}
+
   let activeVenueFilter = 'ALL';
   let compareHotelIds = new Set();
   let selectedIds = new Set();
@@ -18,9 +34,9 @@
 
   const COLUMN_PRESETS = {
     all: COLUMNS.map((c) => c.id),
-    planner_rfp: ['select', 'num', 'eventStage', 'company', 'entityIds', 'venueFormat', 'miceCategory', 'paxSetup', 'rfpScope', 'score', 'hqAddress', 'pastVenue', 'targetVenue', 'eventDate', 'corpEmail', 'whatsapp', 'sources', 'status', 'followUpDate', 'hook'],
-    venues_focus: ['select', 'num', 'eventStage', 'company', 'entityIds', 'venueFormat', 'miceCategory', 'completeness', 'score', 'hqAddress', 'pastVenue', 'targetVenue', 'eventDate', 'productionNeed', 'sources', 'status'],
-    outreach: ['select', 'num', 'eventStage', 'company', 'entityIds', 'miceCategory', 'score', 'country', 'hqAddress', 'targetVenue', 'contactName', 'corpEmail', 'personalEmail', 'whatsapp', 'altPhone', 'instagram', 'status', 'followUpDate', 'hook'],
+    planner_rfp: ['select', 'num', 'eventStage', 'company', 'venueFormat', 'miceCategory', 'paxSetup', 'rfpScope', 'score', 'hqAddress', 'pastVenue', 'targetVenue', 'eventDate', 'corpEmail', 'whatsapp', 'sources', 'status', 'followUpDate', 'hook'],
+    venues_focus: ['select', 'num', 'eventStage', 'company', 'venueFormat', 'miceCategory', 'completeness', 'score', 'hqAddress', 'pastVenue', 'targetVenue', 'eventDate', 'productionNeed', 'sources', 'status'],
+    outreach: ['select', 'num', 'eventStage', 'company', 'miceCategory', 'score', 'country', 'hqAddress', 'targetVenue', 'contactName', 'corpEmail', 'personalEmail', 'whatsapp', 'altPhone', 'instagram', 'status', 'followUpDate', 'hook'],
     social: ['select', 'num', 'eventStage', 'company', 'country', 'contactName', 'instagram', 'tiktok', 'facebook', 'linkedin', 'youtubeX', 'socialSignals', 'whatsapp', 'status', 'hook']
   };
 
@@ -29,7 +45,6 @@
   let page = 1;
   let pageSize = ST ? Number(ST.getConfig().defaultPageSize || 25) : 25;
 
-  // Query Builder local draft state
   let qbField = 'venueId';
   let qbOp = 'IN';
   let qbGroupId = 'g1';
@@ -51,35 +66,22 @@
   };
 
   function getLeads() { return R ? R.getLeads() : []; }
+  function getVenues() {
+    const v = R ? R.getVenues() : [];
+    if (Array.isArray(v) && v.length) { window.ROYAL_VENUES = v; return v; }
+    return Array.isArray(window.ROYAL_VENUES) ? window.ROYAL_VENUES : [];
+  }
   function getFilteredLeads() { return Q ? Q.filterAndSort(getLeads()) : getLeads(); }
 
-  async function initLeads() {
-    let fileLeads = [];
-    try {
-      const [res, vRes] = await Promise.all([
-        fetch('data/leads.json?t=' + Date.now()),
-        fetch('data/venues.json?t=' + Date.now()).catch(() => null)
-      ]);
-      if (res.ok) fileLeads = await res.json();
-      if (vRes && vRes.ok) {
-        venuesCatalog = await vRes.json();
-        window.ROYAL_VENUES = venuesCatalog;
-      }
-    } catch (_) { /* ignore */ }
-
-    const legacyRaw = localStorage.getItem(S.STORAGE_KEY) || S.LEGACY_KEYS.map((k) => localStorage.getItem(k)).find(Boolean);
-    R.hydrate(fileLeads, venuesCatalog, legacyRaw);
+  function navigateToGridWithCurrentQuery() {
+    const qPayload = Q ? Q.serializeSharePayload() : '';
+    window.location.href = qPayload ? `index.html#q=${qPayload}` : 'index.html';
   }
 
-  function applyLocalization() {
-    if (!R) return;
-    const lang = R.getLang();
-    $$('.lang-btn').forEach((b) => b.classList.toggle('active', b.dataset.langUi === lang));
-    $$('[data-i18n]').forEach((el) => {
-      const key = el.dataset.i18n;
-      const val = R.t(key);
-      if (val) el.textContent = val;
-    });
+  async function initLeads() {
+    const legacyRaw = localStorage.getItem(S.STORAGE_KEY) || S.LEGACY_KEYS.map((k) => localStorage.getItem(k)).find(Boolean);
+    await R.hydrateFromBackend(legacyRaw);
+    getVenues();
   }
 
   function renderRecipeSelect() {
@@ -88,7 +90,7 @@
     const ast = Q.getAst();
     const recipes = Q.getRecipes();
     sel.innerHTML = [
-      `<option value="ALL">${ast.activeRecipeId ? 'All Accounts (Reset Recipe)' : 'All Accounts · Saved Recipes (▾)'}</option>`,
+      `<option value="ALL">${ast.activeRecipeId ? 'All Accounts (Reset Recipe)' : 'All Accounts · Saved Queries (▾)'}</option>`,
       ...recipes.map((r) => `<option value="${S.esc(r.id)}" ${ast.activeRecipeId === r.id ? 'selected' : ''}>${S.esc(r.name)}</option>`)
     ].join('');
   }
@@ -114,7 +116,7 @@
       const { clauses } = Q.parseSearchDsl(ast.search);
       pieces.push(`<button type="button" class="filter-chip inc" data-chip-act="clear-search">🔍 "${S.esc(ast.search)}" ✕</button>`);
       if (clauses.length) {
-        pieces.push(`<button type="button" class="mini-btn" id="btnPromoteDsl" title="Convert search commands into structured Include/Exclude pills">⚡ Convert to Pills</button>`);
+        pieces.push(`<button type="button" class="mini-btn" id="btnPromoteDsl" title="Convert search commands into structured pills">⚡ Convert to Pills</button>`);
       }
     }
     if (ast.minScore > 0) {
@@ -170,7 +172,7 @@
       const list = window.ROYAL_GRAPH ? window.ROYAL_GRAPH.getVenueOptionsSorted() : [];
       return list.map((v) => ({
         val: v.venueId,
-        label: `${v.venueId} · ${v.name}`,
+        label: v.name,
         badge: v.venueFormat === 'Fairground Mega-Expo (TÜYAP / İFM)' ? 'Fairground' : (v.worked ? '★ Worked' : '5★ Hotel'),
         count: v.totalCount
       }));
@@ -185,9 +187,7 @@
       const vals = def ? def.getValues(l, scope) : [];
       vals.forEach((v) => counts.set(v, (counts.get(v) || 0) + 1));
     }
-    return Array.from(counts.entries())
-      .sort((a, b) => b[1] - a[1])
-      .map(([val, count]) => ({ val, label: val, count }));
+    return Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).map(([val, count]) => ({ val, label: val, count }));
   }
 
   function renderQueryBuilder() {
@@ -200,7 +200,6 @@
       ? valuesCatalog.filter((x) => `${x.val} ${x.label} ${x.badge || ''}`.toLowerCase().includes(qbFilterText.toLowerCase()))
       : valuesCatalog;
 
-    // Determine currently selected values for (qbGroupId, qbField, qbOp)
     const activeVals = new Set();
     if (qbOp === 'NOT_IN') {
       const ex = ast.globalExcludes.find((r) => r.field === qbField);
@@ -217,10 +216,10 @@
       <div class="qb-head">
         <div>
           <strong>Visual Boolean Query Builder (INCLUDE / EXCLUDE · AND / OR)</strong>
-          <span class="cell-sub">Choose hotels, stages, or segments to include or globally exclude. Live match: <strong style="color:var(--emerald);">${previewCount} accounts</strong></span>
+          <span class="cell-sub">Select hotels, stages, or segments to include or globally exclude. Live match: <strong style="color:var(--emerald);">${previewCount} accounts</strong></span>
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-          <select id="qbVenueScopeSel" class="qb-mini-sel" title="How Hotel ID rules match records">
+          <select id="qbVenueScopeSel" class="qb-mini-sel">
             <option value="any" ${ast.venueScope === 'any' ? 'selected' : ''}>Hotels: Past OR Target (All)</option>
             <option value="target_only" ${ast.venueScope === 'target_only' ? 'selected' : ''}>Hotels: Target Hotel Only</option>
             <option value="past_only" ${ast.venueScope === 'past_only' ? 'selected' : ''}>Hotels: Past Event Only</option>
@@ -235,7 +234,7 @@
           <span class="cell-sub" style="font-weight:700;">OR GROUPS:</span>
           ${ast.groups.map((g, i) => `
             <button type="button" class="mini-btn ${qbGroupId === g.id ? 'active-page-btn' : ''}" data-qb-grp="${S.esc(g.id)}">Group ${i + 1} (${g.rules.length})</button>
-            ${i > 0 ? `<button type="button" class="mini-btn danger" data-qb-delgrp="${S.esc(g.id)}" title="Remove Group">✕</button>` : ''}
+            ${i > 0 ? `<button type="button" class="mini-btn danger" data-qb-delgrp="${S.esc(g.id)}">✕</button>` : ''}
           `).join('<span class="cell-sub" style="font-weight:700;">OR</span>')}
         </div>
       ` : ''}
@@ -246,7 +245,6 @@
             <button type="button" class="qb-field-btn ${qbField === fk ? 'active' : ''}" data-qb-field="${S.esc(fk)}">${S.esc(fdef.label)}</button>
           `).join('')}
         </div>
-
         <div class="qb-values-col">
           <div class="qb-mode-bar">
             <div class="polarity-switch">
@@ -255,7 +253,6 @@
             </div>
             <input type="text" id="qbValSearch" class="qb-val-search" placeholder="Search ${S.esc(Q.FIELD_DEFS[qbField]?.label || '')}..." value="${S.esc(qbFilterText)}" />
           </div>
-
           <div class="qb-check-list">
             ${filteredVals.map((item) => {
               const checked = activeVals.has(item.val);
@@ -283,7 +280,7 @@
     `;
 
     $('#qbBtnClose')?.addEventListener('click', () => { pop.hidden = true; });
-    $('#qbVenueScopeSel')?.addEventListener('change', (e) => { Q.setVenueScope(e.target.value); });
+    $('#qbVenueScopeSel')?.addEventListener('change', (e) => Q.setVenueScope(e.target.value));
     $('#qbBtnAddOrGroup')?.addEventListener('click', () => { Q.addOrGroup(); const gs = Q.getAst().groups; qbGroupId = gs[gs.length - 1].id; renderQueryBuilder(); });
     pop.querySelectorAll('[data-qb-grp]').forEach((b) => b.addEventListener('click', () => { qbGroupId = b.dataset.qbGrp; qbOp = 'IN'; renderQueryBuilder(); }));
     pop.querySelectorAll('[data-qb-delgrp]').forEach((b) => b.addEventListener('click', () => { Q.removeOrGroup(b.dataset.qbDelgrp); renderQueryBuilder(); }));
@@ -312,10 +309,7 @@
       page = 1;
     }));
     $('#qbMinScoreRng')?.addEventListener('input', (e) => { Q.setMinScore(Number(e.target.value)); page = 1; });
-    $('#qbBtnReset')?.addEventListener('click', () => {
-      if ($('#searchInput')) $('#searchInput').value = '';
-      Q.reset();
-    });
+    $('#qbBtnReset')?.addEventListener('click', () => { if ($('#searchInput')) $('#searchInput').value = ''; Q.reset(); });
     $('#qbBtnSaveRecipe')?.addEventListener('click', () => {
       const name = prompt('Save this Query Recipe as:');
       if (!name) return;
@@ -326,6 +320,7 @@
   }
 
   function renderTableOnly() {
+    if (CURRENT_PAGE !== 'crm' || !$('#crmTable')) return;
     const filtered = getFilteredLeads();
     const ast = Q.getAst();
     window.ROYAL_GRID.renderTable({
@@ -370,44 +365,50 @@
     if (rBtn) rBtn.disabled = !meta.canRedo;
   }
 
-  function renderAll(forceSecondaryTabs = true) {
+  function renderAll() {
     const all = getLeads();
     const filtered = getFilteredLeads();
     const ast = Q.getAst();
     const cfg = ST ? ST.getConfig() : {};
 
-    if ($('#kpiStrip')) $('#kpiStrip').style.display = cfg.showKpis !== false ? '' : 'none';
-    if ($('#analyticsDeckWrap')) $('#analyticsDeckWrap').hidden = !cfg.analyticsExpanded;
-    if ($('#btnToggleAnalytics')) {
-      $('#btnToggleAnalytics').textContent = cfg.analyticsExpanded ? R.t('btn_analytics_hide') : R.t('btn_analytics_show');
-    }
-    if ($('#filterMicePillar')) $('#filterMicePillar').value = ast.activePillar || 'ALL';
-    if ($('#groupBySelect')) $('#groupBySelect').value = ast.groupBy || 'none';
-    const isGrouped = ast.groupBy && ast.groupBy !== 'none';
-    if ($('#groupCollapseControls')) $('#groupCollapseControls').hidden = !isGrouped;
-
-    renderRecipeSelect();
-    renderActiveChipsBar();
-    renderQueryBuilder();
     updateUndoRedoButtons();
 
-    window.ROYAL_CHARTS.renderKPIs(all, filtered);
-    if (cfg.analyticsExpanded) {
-      window.ROYAL_CHARTS.renderTimelineChart(all, ast.activeTimeBucket, (b) => { page = 1; Q.setTimeBucket(b); });
-      window.ROYAL_CHARTS.renderClusterChart(all, ast.activeCluster, (c) => { page = 1; Q.setCluster(c); });
-      window.ROYAL_CHARTS.renderChannelChart(all, ast.activeChannel, (ch) => { page = 1; Q.setChannel(ch); });
-    }
-    renderTableOnly();
+    if (CURRENT_PAGE === 'crm') {
+      const expanded = cfg.analyticsExpanded !== false;
+      if ($('#kpiStrip')) $('#kpiStrip').style.display = cfg.showKpis !== false ? '' : 'none';
+      if ($('#analyticsDeckWrap')) $('#analyticsDeckWrap').hidden = !expanded;
+      if ($('#btnToggleAnalytics')) $('#btnToggleAnalytics').textContent = expanded ? 'Hide Analytics ▴' : 'Analytics & Timeline ▾';
+      if ($('#filterMicePillar')) $('#filterMicePillar').value = ast.activePillar || 'ALL';
+      if ($('#groupBySelect')) $('#groupBySelect').value = ast.groupBy || 'none';
+      const isGrouped = ast.groupBy && ast.groupBy !== 'none';
+      if ($('#groupCollapseControls')) $('#groupCollapseControls').hidden = !isGrouped;
 
-    if (forceSecondaryTabs) {
-      const activeTab = document.querySelector('.nav-tab.active')?.dataset.tab;
-      if (activeTab === 'calendar') renderCalendarTab();
-      if (activeTab === 'map' && window.ROYAL_MAP) window.ROYAL_MAP.render(all);
-      if (activeTab === 'kanban' && window.ROYAL_PIPELINE) window.ROYAL_PIPELINE.renderKanban(all, moveLeadStatus);
-      if (activeTab === 'venues') renderVenuesTab();
-      if (activeTab === 'github' && window.ROYAL_PIPELINE) window.ROYAL_PIPELINE.renderInfraTelemetry(all);
-      if (window.ROYAL_MOBILE) window.ROYAL_MOBILE.renderAll(all, moveLeadStatus);
+      renderRecipeSelect();
+      renderActiveChipsBar();
+      renderQueryBuilder();
+      window.ROYAL_CHARTS.renderKPIs(all, filtered);
+      if (expanded) {
+        window.ROYAL_CHARTS.renderTimelineChart(all, ast.activeTimeBucket, (b) => { page = 1; Q.setTimeBucket(b); });
+        window.ROYAL_CHARTS.renderClusterChart(all, ast.activeCluster, (c) => { page = 1; Q.setCluster(c); });
+        window.ROYAL_CHARTS.renderTopHotelsChart(all);
+        window.ROYAL_CHARTS.renderFormatPriorityChart(all);
+        window.ROYAL_CHARTS.renderChannelChart(all, ast.activeChannel, (ch) => { page = 1; Q.setChannel(ch); });
+      }
+      renderTableOnly();
+    } else if (CURRENT_PAGE === 'calendar') {
+      renderCalendarTab();
+    } else if (CURRENT_PAGE === 'map') {
+      if (window.ROYAL_MAP) window.ROYAL_MAP.render(all);
+    } else if (CURRENT_PAGE === 'pipeline') {
+      if (window.ROYAL_PIPELINE) window.ROYAL_PIPELINE.renderKanban(all, moveLeadStatus);
+      renderOsintTab();
+    } else if (CURRENT_PAGE === 'venues') {
+      renderVenuesTab();
+    } else if (CURRENT_PAGE === 'system') {
+      renderSystemPage(all);
     }
+
+    if (window.ROYAL_MOBILE) window.ROYAL_MOBILE.renderAll(all, moveLeadStatus);
   }
 
   function moveLeadStatus(id, newStatus) {
@@ -440,14 +441,18 @@
           targetVenue: vObj.name,
           venue: vObj.name,
           isFairgroundMegaExpo: isFair
-        }, `Assign ${vObj.venueId}`);
+        }, `Assign ${vObj.name}`);
         window.openDrawer(item.id);
-        showToast(`${item.company} → ${vObj.venueId}`);
+        showToast(`${item.company} → ${vObj.name}`);
       },
       onFocusMap: (item) => {
         window.ROYAL_DRAWER.close();
-        switchTab('map');
-        if (window.ROYAL_MAP?.focusLead) window.ROYAL_MAP.focusLead(getLeads(), item);
+        if (CURRENT_PAGE !== 'map') {
+          localStorage.setItem('royal_mice_focus_lead', item.id);
+          window.location.href = 'map.html';
+        } else if (window.ROYAL_MAP?.focusLead) {
+          window.ROYAL_MAP.focusLead(getLeads(), item);
+        }
       }
     });
   };
@@ -455,46 +460,25 @@
   window.filterByVenueId = (venueId) => {
     if (!venueId || !Q) return;
     Q.addOrMergeRule({ groupId: 'g1', field: 'venueId', op: 'IN', values: [venueId] });
+    const vName = window.ROYAL_GRAPH?.getVenue(venueId)?.name || 'Selected Hotel';
+    if (CURRENT_PAGE !== 'crm') { navigateToGridWithCurrentQuery(); return; }
     page = 1;
-    switchTab('crm');
-    showToast(`✓ Included Hotel: ${venueId}`);
+    showToast(`✓ Included: ${vName}`);
   };
 
   window.excludeVenueById = (venueId) => {
     if (!venueId || !Q) return;
     Q.addOrMergeRule({ field: 'venueId', op: 'NOT_IN', values: [venueId] });
+    const vName = window.ROYAL_GRAPH?.getVenue(venueId)?.name || 'Selected Hotel';
+    if (CURRENT_PAGE !== 'crm') { navigateToGridWithCurrentQuery(); return; }
     page = 1;
-    switchTab('crm');
-    showToast(`✕ Excluded Hotel: ${venueId}`);
+    showToast(`✕ Excluded: ${vName}`);
   };
 
   window.launchVenueDork = (venueName) => {
-    $('#dorkTargetInput').value = venueName.split(',')[0].replace(/\s*\(.*?\)\s*/g, '').trim();
-    renderOsintTab();
-    switchTab('osint');
+    localStorage.setItem('royal_mice_dork_target', venueName.split(',')[0].replace(/\s*\(.*?\)\s*/g, '').trim());
+    window.location.href = 'pipeline.html';
   };
-
-  function switchTab(tabId) {
-    $$('.nav-tab').forEach((b) => {
-      const on = b.dataset.tab === tabId;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    $$('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${tabId}`));
-    try {
-      const params = new URLSearchParams(location.hash.replace(/^#/, ''));
-      if (tabId === 'crm') params.delete('tab'); else params.set('tab', tabId);
-      const next = params.toString() ? `#${params.toString()}` : location.pathname + location.search;
-      history.replaceState(null, '', next);
-    } catch (_) {}
-
-    const all = getLeads();
-    if (tabId === 'calendar') renderCalendarTab();
-    if (tabId === 'map' && window.ROYAL_MAP) window.ROYAL_MAP.render(all);
-    if (tabId === 'kanban' && window.ROYAL_PIPELINE) window.ROYAL_PIPELINE.renderKanban(all, moveLeadStatus);
-    if (tabId === 'venues') renderVenuesTab();
-    if (tabId === 'github' && window.ROYAL_PIPELINE) window.ROYAL_PIPELINE.renderInfraTelemetry(all);
-  }
 
   function renderCalendarTab() {
     const all = getLeads();
@@ -524,8 +508,7 @@
     cg.querySelectorAll('[data-country-jump]').forEach((b) => b.addEventListener('click', () => {
       Q.reset();
       Q.addOrMergeRule({ field: 'country', op: 'IN', values: [b.dataset.countryJump] });
-      page = 1;
-      switchTab('crm');
+      navigateToGridWithCurrentQuery();
     }));
 
     const monthsList = [
@@ -547,8 +530,7 @@
       Q.reset();
       Q.addOrMergeRule({ field: 'eventMonth', op: 'IN', values: [b.dataset.monthJump] });
       Q.addOrMergeRule({ field: 'venueFormat', op: 'NOT_IN', values: ['Fairground Mega-Expo (TÜYAP / İFM)'] });
-      page = 1;
-      switchTab('crm');
+      navigateToGridWithCurrentQuery();
     }));
 
     const queue = all
@@ -564,7 +546,7 @@
             <span class="score-pill score-high">${Number(l.score) || 0}</span>
           </div>
           <h4>${S.esc(l.company)}</h4>
-          <p class="cell-sub">${S.esc(l.country)} · <strong class="mono">${S.esc(l.primaryVenueId || 'VNU-IST-CTY')}</strong> · ${S.esc(l.eventDate || '2027')}</p>
+          <p class="cell-sub">${S.esc(l.country)} · ${S.esc(l.eventDate || '2027')}</p>
           <p>${S.esc(l.targetVenue || l.pastVenue || 'İstanbul 5★ Hotel')}</p>
         </div>
         <div class="action-row">
@@ -576,13 +558,15 @@
   }
 
   function renderVenuesTab() {
+    if (!$('#venuesGrid')) return;
     const q = ($('#venueSearchInput')?.value || '').trim().toLowerCase();
-    const srcList = (Array.isArray(venuesCatalog) && venuesCatalog.length) ? venuesCatalog : (window.ROYAL_REF?.ISTANBUL_VENUES || []);
+    const venuesCatalog = getVenues();
+    const srcList = venuesCatalog.length ? venuesCatalog : (window.ROYAL_REF?.ISTANBUL_VENUES || []);
     const list = srcList.filter((v) => {
       if (activeVenueFilter === 'WORKED' && !v.worked) return false;
       if (activeVenueFilter === 'HOTEL' && v.venueFormat === 'Fairground Mega-Expo (TÜYAP / İFM)') return false;
       if (activeVenueFilter === 'FAIR' && v.venueFormat !== 'Fairground Mega-Expo (TÜYAP / İFM)') return false;
-      return !q || `${v.venueId || ''} ${v.corridor || v.cluster || ''} ${v.district || ''} ${v.name} ${v.capacity}`.toLowerCase().includes(q);
+      return !q || `${v.corridor || v.cluster || ''} ${v.district || ''} ${v.name} ${v.capacity}`.toLowerCase().includes(q);
     });
     $('#venuesGrid').innerHTML = list.map((v) => {
       const vid = v.venueId || '';
@@ -595,7 +579,6 @@
       return `<div class="intel-card">
         <div>
           <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
-            ${vid ? `<span class="badge badge-blue mono">${S.esc(vid)}</span>` : ''}
             <span class="badge ${v.worked ? 'badge-brass' : 'badge-slate'}">${S.esc(v.worked ? '★ Worked Portfolio' : (v.corridor || 'Istanbul'))}</span>
             ${v.venueFormat === 'Fairground Mega-Expo (TÜYAP / İFM)' ? '<span class="badge badge-did">Fairground</span>' : '<span class="badge badge-will">5★ Hotel / Core</span>'}
           </div>
@@ -611,7 +594,7 @@
         </div>
         <div class="action-row" style="justify-content:space-between;align-items:center;">
           <div style="display:flex;gap:5px;flex-wrap:wrap;">
-            ${vid ? `<button type="button" class="btn btn-primary btn-sm" onclick="filterByVenueId('${S.esc(vid)}')">✓ Include (${totCnt})</button>` : ''}
+            ${vid ? `<button type="button" class="btn btn-primary btn-sm" onclick="filterByVenueId('${S.esc(vid)}')">View Leads (${totCnt})</button>` : ''}
             ${vid ? `<button type="button" class="btn btn-glass btn-sm" style="color:var(--danger);" onclick="excludeVenueById('${S.esc(vid)}')">✕ Exclude</button>` : ''}
             <a class="btn btn-glass btn-sm" href="${S.esc(v.url)}" target="_blank" rel="noopener">Site</a>
           </div>
@@ -621,7 +604,7 @@
     }).join('');
     $('#venuesGrid').querySelectorAll('.cmp-vnu-chk').forEach((chk) => chk.addEventListener('change', () => {
       if (chk.checked) {
-        if (compareHotelIds.size >= 3) { chk.checked = false; showToast('Select up to 3 hotels to compare'); return; }
+        if (compareHotelIds.size >= 3) { chk.checked = false; showToast('Select up to 3 hotels'); return; }
         compareHotelIds.add(chk.value);
       } else compareHotelIds.delete(chk.value);
       renderHotelCompareBar();
@@ -632,9 +615,10 @@
   function renderHotelCompareBar() {
     const bar = $('#hotelCompareBar');
     if (!bar) return;
+    const venuesCatalog = getVenues();
     if (!compareHotelIds.size) { bar.hidden = true; bar.innerHTML = ''; return; }
     bar.hidden = false;
-    const vList = Array.from(compareHotelIds).map((id) => (venuesCatalog || []).find((v) => v.venueId === id)).filter(Boolean);
+    const vList = Array.from(compareHotelIds).map((id) => venuesCatalog.find((v) => v.venueId === id)).filter(Boolean);
     bar.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
         <strong>5★ Hotel Side-by-Side Comparison (${vList.length}/3)</strong>
@@ -642,7 +626,7 @@
       </div>
       <div style="overflow-x:auto;">
         <table class="hotel-compare-table">
-          <thead><tr><th>Spec</th>${vList.map((v) => `<th>${S.esc(v.venueId)} · ${S.esc(v.name)}</th>`).join('')}</tr></thead>
+          <thead><tr><th>Spec</th>${vList.map((v) => `<th>${S.esc(v.name)}</th>`).join('')}</tr></thead>
           <tbody>
             <tr><td>Corridor &amp; District</td>${vList.map((v) => `<td>${S.esc(v.corridor)} (${S.esc(v.district)})</td>`).join('')}</tr>
             <tr><td>Ballroom / Scale</td>${vList.map((v) => `<td>${S.esc(v.capacity)}</td>`).join('')}</tr>
@@ -653,6 +637,35 @@
       </div>
     `;
     $('#btnClearHotelCompare')?.addEventListener('click', () => { compareHotelIds.clear(); renderVenuesTab(); });
+  }
+
+  function renderSystemPage(all) {
+    const dbGrid = $('#backendDbSummaryGrid');
+    const meta = R.getDbMeta();
+    const hMeta = R.getHistoryMeta();
+    if (dbGrid) {
+      const tbl = meta.tables || {};
+      dbGrid.innerHTML = `
+        <div class="infra-card"><div class="infra-top"><strong>Storage Mode</strong><span class="badge badge-will">${S.esc(meta.mode || 'normalized')}</span></div><span class="cell-sub">Normalized REST JSON Tables + IndexedDB Mutation Ledger + SQLite</span></div>
+        <div class="infra-card"><div class="infra-top"><strong>Organizations Table</strong><strong class="mono">${tbl.orgs || all.length} rows</strong></div><span class="cell-sub">data/db/orgs.json (PK: orgId)</span></div>
+        <div class="infra-card"><div class="infra-top"><strong>Events &amp; RFP Table</strong><strong class="mono">${tbl.events || all.length} rows</strong></div><span class="cell-sub">data/db/events.json (FK: orgId, venueIds[])</span></div>
+        <div class="infra-card"><div class="infra-top"><strong>Canonical Venues &amp; Contacts</strong><strong class="mono">${tbl.venues || 33} / ${tbl.contacts || all.length}</strong></div><span class="cell-sub">SQLite DB: data/royalmice.db · Local Edits: ${hMeta.editedCount}</span></div>
+      `;
+    }
+    if (window.ROYAL_PIPELINE) window.ROYAL_PIPELINE.renderInfraTelemetry(all);
+    if ($('#apiIntegrationsGrid') && window.ROYAL_REF?.API_STACK) {
+      $('#apiIntegrationsGrid').innerHTML = window.ROYAL_REF.API_STACK.map((s) => `<div class="intel-card"><div><span class="badge badge-blue">${S.esc(s.tag)}</span><h4>${S.esc(s.title)}</h4><p>${S.esc(s.desc)}</p></div></div>`).join('');
+    }
+    if ($('#agentsPipeline') && window.ROYAL_REF?.AGENTS) $('#agentsPipeline').innerHTML = window.ROYAL_REF.AGENTS.map((a) => `<div class="agent-box"><strong>${S.esc(a.name)}</strong><span>${S.esc(a.desc)}</span></div>`).join('');
+    if ($('#antigravityGrid') && window.ROYAL_REF?.ANTIGRAVITY_FEATURES) $('#antigravityGrid').innerHTML = window.ROYAL_REF.ANTIGRAVITY_FEATURES.map((f) => `<div class="intel-card"><div><span class="badge badge-brass">${S.esc(f.tag)}</span><h4>${S.esc(f.name)}</h4><p>${S.esc(f.desc)}</p></div></div>`).join('');
+    if ($('#githubToolsGrid') && window.ROYAL_REF?.GITHUB_TOOLS) {
+      $('#githubToolsGrid').innerHTML = window.ROYAL_REF.GITHUB_TOOLS.map((g) => `
+        <div class="intel-card">
+          <div><div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:4px;"><span class="badge badge-blue">${S.esc(g.role)}</span><span class="badge badge-slate">${S.esc(g.lang)}</span></div><h4>${S.esc(g.repo)}</h4><p>${S.esc(g.desc)}</p></div>
+          <div class="action-row"><a class="btn btn-emerald btn-sm" href="${S.esc(g.url)}" target="_blank" rel="noopener">GitHub Repo</a><button type="button" class="btn btn-glass btn-sm" onclick="copyText('git clone ${S.esc(g.url)}.git', 'git clone copied')">git clone</button></div>
+        </div>
+      `).join('');
+    }
   }
 
   function renderSettingsModal() {
@@ -738,7 +751,7 @@
             </select>
           </div>
           <div class="weight-card">
-            <div class="weight-card-head"><span>Local Mutation Ledger</span><strong class="mono">${hMeta.editedCount} edited · ${hMeta.customCount} custom</strong></div>
+            <div class="weight-card-head"><span>IndexedDB Mutation Ledger</span><strong class="mono">${hMeta.editedCount} edited · ${hMeta.customCount} custom</strong></div>
             <button type="button" class="btn btn-glass btn-sm" id="btnResetMutationLedger" style="color:var(--danger);">Revert All Local Edits</button>
           </div>
         </div>
@@ -746,8 +759,8 @@
           <button type="button" class="btn btn-glass btn-sm" id="btnResetWorkspaceCfg">Reset Workspace Defaults</button>
         </div>
       `;
-      $('#cfgCurrencySel')?.addEventListener('change', (e) => { ST.saveConfig({ currency: e.target.value }); renderAll(false); showToast(`Currency → ${e.target.value}`); });
-      $('#btnResetMutationLedger')?.addEventListener('click', () => { if (confirm('Revert all local edits to base leads.json?')) { R.resetAllEdits(); renderSettingsModal(); showToast('Local edits reverted'); } });
+      $('#cfgCurrencySel')?.addEventListener('change', (e) => { ST.saveConfig({ currency: e.target.value }); renderAll(); showToast(`Currency → ${e.target.value}`); });
+      $('#btnResetMutationLedger')?.addEventListener('click', () => { if (confirm('Revert all local edits to base backend database?')) { R.resetAllEdits(); renderSettingsModal(); showToast('Local edits reverted'); } });
       $('#btnResetWorkspaceCfg')?.addEventListener('click', () => { ST.resetConfig(); pageSize = 25; R.refreshScores(); renderSettingsModal(); showToast('Settings restored'); });
     }
   }
@@ -757,13 +770,13 @@
     const body = $('#proposalSheetBody');
     const title = $('#proposalModalTitle');
     if (!modal || !body) return;
-    title.textContent = `${lead.orgId || lead.id} — ${lead.company}`;
+    title.textContent = lead.company;
     body.innerHTML = `
       <div class="prop-header">
         <div>
           <span class="info-eyebrow">ROYAL MICE ISTANBUL · TURNKEY RFP PROPOSAL</span>
           <h2 style="margin:4px 0;">${S.esc(lead.company)}</h2>
-          <div class="mono" style="font-size:12px;color:var(--ink-secondary);">${S.esc(lead.orgId || lead.id)} · ${S.esc(lead.eventId || 'EVT-27')} · Venue: ${S.esc(lead.primaryVenueId || 'VNU-IST-CTY')}</div>
+          <div style="font-size:12px;color:var(--ink-secondary);">${S.esc(lead.eventTitle || lead.company)} · ${S.esc(lead.eventDate || '2027')}</div>
         </div>
         <div style="text-align:right;">
           <div class="mono" style="font-size:24px;font-weight:700;color:var(--emerald);">${S.esc(quote.formatted)}</div>
@@ -788,13 +801,15 @@
     modal.setAttribute('aria-hidden', 'false');
     $('#btnCloseProposal').onclick = () => { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); };
     $('#btnTriggerPrint').onclick = () => window.print();
-    $('#btnCopyProposalText').onclick = () => window.copyText(`${lead.company} (${lead.orgId})\nVenue: ${lead.targetVenue}\nEstimate: ${quote.formatted}\n\n${pitchText}`, 'Proposal summary copied');
+    $('#btnCopyProposalText').onclick = () => window.copyText(`${lead.company}\nVenue: ${lead.targetVenue}\nEstimate: ${quote.formatted}\n\n${pitchText}`, 'Proposal copied');
   };
 
   function renderOsintTab() {
+    if (!$('#osintMethodsGrid')) return;
+    const savedT = localStorage.getItem('royal_mice_dork_target');
+    if (savedT && $('#dorkTargetInput')) { $('#dorkTargetInput').value = savedT; localStorage.removeItem('royal_mice_dork_target'); }
     const target = $('#dorkTargetInput')?.value.trim() || 'Hilton Bomonti';
     const city = $('#dorkCityInput')?.value.trim() || 'Istanbul';
-    if (!$('#osintMethodsGrid')) return;
     $('#osintMethodsGrid').innerHTML = window.ROYAL_REF.OSINT_METHODS.map((m) => {
       const query = m.template.replaceAll('{target}', target).replaceAll('{city}', city);
       const url = m.engine === 'direct' ? query : `https://www.google.com/search?q=${encodeURIComponent(query)}`;
@@ -806,36 +821,22 @@
     }).join('');
   }
 
-  function renderGithubTab() {
-    if ($('#apiIntegrationsGrid') && window.ROYAL_REF.API_STACK) {
-      $('#apiIntegrationsGrid').innerHTML = window.ROYAL_REF.API_STACK.map((s) => `<div class="intel-card"><div><span class="badge badge-blue">${S.esc(s.tag)}</span><h4>${S.esc(s.title)}</h4><p>${S.esc(s.desc)}</p></div></div>`).join('');
-    }
-    if ($('#agentsPipeline')) $('#agentsPipeline').innerHTML = window.ROYAL_REF.AGENTS.map((a) => `<div class="agent-box"><strong>${S.esc(a.name)}</strong><span>${S.esc(a.desc)}</span></div>`).join('');
-    if ($('#antigravityGrid')) $('#antigravityGrid').innerHTML = window.ROYAL_REF.ANTIGRAVITY_FEATURES.map((f) => `<div class="intel-card"><div><span class="badge badge-brass">${S.esc(f.tag)}</span><h4>${S.esc(f.name)}</h4><p>${S.esc(f.desc)}</p></div></div>`).join('');
-    if ($('#githubToolsGrid')) {
-      $('#githubToolsGrid').innerHTML = window.ROYAL_REF.GITHUB_TOOLS.map((g) => `
-        <div class="intel-card">
-          <div><div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:4px;"><span class="badge badge-blue">${S.esc(g.role)}</span><span class="badge badge-slate">${S.esc(g.lang)}</span></div><h4>${S.esc(g.repo)}</h4><p>${S.esc(g.desc)}</p></div>
-          <div class="action-row"><a class="btn btn-emerald btn-sm" href="${S.esc(g.url)}" target="_blank" rel="noopener">GitHub Repo</a><button type="button" class="btn btn-glass btn-sm" onclick="copyText('git clone ${S.esc(g.url)}.git', 'git clone copied')">git clone</button></div>
-        </div>
-      `).join('');
-    }
-  }
-
   function renderCmdResults(q) {
     const term = (q || '').trim().toLowerCase();
     const quickActions = [
-      { title: 'Include Hilton Bomonti + Çırağan (YAPTI & YAPACAK)', sub: 'Query Recipe', action: () => { Q.applyRecipe('rcp-hilton-ciragan-events'); switchTab('crm'); } },
-      { title: '5★ Hotel Core Only (Exclude TÜYAP / İFM)', sub: 'Query Recipe', action: () => { Q.applyRecipe('rcp-hotel-core-all'); switchTab('crm'); } },
-      { title: 'Venue Map', sub: 'Switch view', action: () => switchTab('map') },
-      { title: 'Sales Pipeline (Kanban)', sub: 'Switch view', action: () => switchTab('kanban') }
+      { title: 'Include Hilton Bomonti + Çırağan (YAPTI & YAPACAK)', sub: 'Query Recipe', action: () => { Q.applyRecipe('rcp-hilton-ciragan-events'); if (CURRENT_PAGE !== 'crm') navigateToGridWithCurrentQuery(); } },
+      { title: 'Open Calendar & Target Markets', sub: 'Switch Page', action: () => { window.location.href = 'calendar.html'; } },
+      { title: 'Open Istanbul Venue Map', sub: 'Switch Page', action: () => { window.location.href = 'map.html'; } },
+      { title: 'Open 5★ Hotels & Venues', sub: 'Switch Page', action: () => { window.location.href = 'venues.html'; } },
+      { title: 'Open Sales Pipeline & Lead Finder', sub: 'Switch Page', action: () => { window.location.href = 'pipeline.html'; } },
+      { title: 'Open Backend Database & API Console', sub: 'Switch Page', action: () => { window.location.href = 'system.html'; } }
     ].filter((a) => !term || a.title.toLowerCase().includes(term));
 
-    const matches = getLeads().filter((l) => !term || `${l.orgId || ''} ${l.primaryVenueId || ''} ${l.company} ${l.country} ${l.targetVenue}`.toLowerCase().includes(term)).slice(0, 12);
+    const matches = getLeads().filter((l) => !term || `${l.company} ${l.country} ${l.targetVenue} ${l.pastVenue}`.toLowerCase().includes(term)).slice(0, 12);
     const el = $('#cmdPaletteResults');
     el.innerHTML = [
-      ...quickActions.map((a, i) => `<button type="button" class="cmd-item" data-cmd-action="${i}"><div><strong>${S.esc(a.title)}</strong><span>${a.sub}</span></div><span class="badge badge-slate">Action</span></button>`),
-      ...matches.map((l) => `<button type="button" class="cmd-item" data-cmd-lead="${S.esc(l.id)}"><div><strong>${S.esc(l.company)}</strong><span>${S.esc(l.primaryVenueId || 'VNU')} · ${S.esc(l.country)} · ${S.esc(l.targetVenue || l.pastVenue || '')}</span></div><span class="badge badge-will">${S.normalizeStage(l)}</span></button>`)
+      ...quickActions.map((a, i) => `<button type="button" class="cmd-item" data-cmd-action="${i}"><div><strong>${S.esc(a.title)}</strong><span>${a.sub}</span></div><span class="badge badge-slate">Go</span></button>`),
+      ...matches.map((l) => `<button type="button" class="cmd-item" data-cmd-lead="${S.esc(l.id)}"><div><strong>${S.esc(l.company)}</strong><span>${S.esc(l.country)} · ${S.esc(l.targetVenue || l.pastVenue || '')}</span></div><span class="badge badge-will">${S.normalizeStage(l)}</span></button>`)
     ].join('');
     el.querySelectorAll('[data-cmd-action]').forEach((b) => b.addEventListener('click', () => { quickActions[Number(b.dataset.cmdAction)].action(); closeCmdPalette(); }));
     el.querySelectorAll('[data-cmd-lead]').forEach((b) => b.addEventListener('click', () => { closeCmdPalette(); window.openDrawer(b.dataset.cmdLead); }));
@@ -863,6 +864,7 @@
   }
 
   function initSettings() {
+    if (CURRENT_PAGE !== 'crm') return;
     try {
       const savedCols = JSON.parse(localStorage.getItem(S.COLS_STORAGE_KEY) || 'null');
       if (Array.isArray(savedCols) && savedCols.length >= 4) visibleCols = new Set(savedCols);
@@ -918,22 +920,26 @@
     });
   }
 
-  // Subscribe to Reactive Store
-  R.subscribe(['leads:loaded', 'leads:mutated'], () => renderAll(true));
-  R.subscribe(['query:changed'], () => { page = 1; renderAll(true); });
+  // Reactive Store Hooks
+  R.subscribe(['leads:loaded', 'leads:mutated'], () => {
+    renderAll();
+    const pendingFocus = CURRENT_PAGE === 'map' && localStorage.getItem('royal_mice_focus_lead');
+    if (pendingFocus) {
+      localStorage.removeItem('royal_mice_focus_lead');
+      const targetLead = R.getLeadById(pendingFocus);
+      if (targetLead && window.ROYAL_MAP?.focusLead) window.ROYAL_MAP.focusLead(getLeads(), targetLead);
+    }
+  });
+  R.subscribe(['query:changed'], () => { page = 1; renderAll(); });
   R.subscribe(['layout:changed'], () => { initSettings(); renderTableOnly(); });
-  R.subscribe(['lang:changed'], () => { applyLocalization(); renderAll(false); });
 
-  // Wire Command Toolbar & Top Actions
-  $$('.nav-tab').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
-  $$('.lang-btn').forEach((btn) => btn.addEventListener('click', () => R.setLang(btn.dataset.langUi)));
   $('#btnUndoAction')?.addEventListener('click', () => { const lbl = R.undo(); if (lbl) showToast(`Undid: ${lbl}`); });
   $('#btnRedoAction')?.addEventListener('click', () => { const lbl = R.redo(); if (lbl) showToast(`Redid: ${lbl}`); });
 
   $('#btnToggleAnalytics')?.addEventListener('click', () => {
-    const next = !(ST?.getConfig().analyticsExpanded);
-    ST?.saveConfig({ analyticsExpanded: next });
-    renderAll(false);
+    const cur = ST?.getConfig().analyticsExpanded !== false;
+    ST?.saveConfig({ analyticsExpanded: !cur });
+    renderAll();
   });
 
   $('#recipeSelect')?.addEventListener('change', (e) => {
@@ -993,7 +999,6 @@
     renderTableOnly();
   }));
 
-  // Export Popover Menu
   $('#btnExportMenu')?.addEventListener('click', (e) => {
     e.stopPropagation();
     const m = $('#exportMenuPopover');
@@ -1021,11 +1026,10 @@
     showToast('JSON backup downloaded');
   });
   $('#btnShareQueryLink')?.addEventListener('click', () => {
-    window.copyText(window.location.href, 'Shareable Boolean Query link copied!');
+    window.copyText(window.location.href, 'Shareable Query Link copied!');
     $('#exportMenuPopover').hidden = true;
   });
 
-  // Bulk Action Bar
   $('#bulkStatusSelect')?.addEventListener('change', (e) => {
     const val = e.target.value; if (!val) return;
     const count = R.mutateMany(selectedIds, { status: val }, `Bulk → ${val}`);
@@ -1034,7 +1038,7 @@
   });
   $('#btnBulkCopyEmails')?.addEventListener('click', () => {
     const mails = getLeads().filter((l) => selectedIds.has(l.id)).map((l) => l.personalEmail || l.corpEmail || l.email).filter(Boolean);
-    if (!mails.length) { showToast('No emails in selected rows'); return; }
+    if (!mails.length) { showToast('No emails selected'); return; }
     window.copyText(mails.join(', '), `${mails.length} emails copied`);
   });
   $('#btnBulkExportCsv')?.addEventListener('click', () => {
@@ -1044,7 +1048,6 @@
   });
   $('#btnClearSelection')?.addEventListener('click', () => { selectedIds.clear(); renderTableOnly(); });
 
-  // Settings Modal & Command Palette
   const openSettings = () => { renderSettingsModal(); $('#settingsModal').classList.add('open'); $('#settingsModal').setAttribute('aria-hidden', 'false'); };
   const closeSettings = () => { $('#settingsModal').classList.remove('open'); $('#settingsModal').setAttribute('aria-hidden', 'true'); };
   $('#btnOpenSettings')?.addEventListener('click', openSettings);
@@ -1063,23 +1066,13 @@
     const tag = (document.activeElement?.tagName || '').toLowerCase();
     const typing = tag === 'input' || tag === 'textarea' || tag === 'select';
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmdPalette(); return; }
-    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z') {
-      if (!typing) { e.preventDefault(); const lbl = R.undo(); if (lbl) showToast(`Undid: ${lbl}`); }
-      return;
-    }
-    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'z') {
-      if (!typing) { e.preventDefault(); const lbl = R.redo(); if (lbl) showToast(`Redid: ${lbl}`); }
-      return;
-    }
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); const lbl = R.undo(); if (lbl) showToast(`Undid: ${lbl}`); return; }
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); const lbl = R.redo(); if (lbl) showToast(`Redid: ${lbl}`); return; }
     if (!typing && e.key === '/') { e.preventDefault(); $('#searchInput')?.focus(); }
-    if (!typing && (e.key === 'j' || e.key === 'ArrowDown')) { if (window.ROYAL_GRID.stepRowFocus(1)) e.preventDefault(); }
-    if (!typing && (e.key === 'k' || e.key === 'ArrowUp')) { if (window.ROYAL_GRID.stepRowFocus(-1)) e.preventDefault(); }
-    if (!typing && e.key === 'Enter') { window.ROYAL_GRID.openFocusedRow(); }
-    if (!typing && e.key.toLowerCase() === 'x') { window.ROYAL_GRID.toggleFocusedSelection(); }
-    if (!typing && /^[1-7]$/.test(e.key)) {
-      const tabs = ['crm', 'calendar', 'map', 'kanban', 'osint', 'venues', 'github'];
-      if (tabs[Number(e.key) - 1]) switchTab(tabs[Number(e.key) - 1]);
-    }
+    if (!typing && CURRENT_PAGE === 'crm' && (e.key === 'j' || e.key === 'ArrowDown')) { if (window.ROYAL_GRID.stepRowFocus(1)) e.preventDefault(); }
+    if (!typing && CURRENT_PAGE === 'crm' && (e.key === 'k' || e.key === 'ArrowUp')) { if (window.ROYAL_GRID.stepRowFocus(-1)) e.preventDefault(); }
+    if (!typing && CURRENT_PAGE === 'crm' && e.key === 'Enter') window.ROYAL_GRID.openFocusedRow();
+    if (!typing && CURRENT_PAGE === 'crm' && e.key.toLowerCase() === 'x') window.ROYAL_GRID.toggleFocusedSelection();
     if (e.key === 'Escape') {
       closeCmdPalette(); closeSettings();
       if ($('#queryBuilderPopover')) $('#queryBuilderPopover').hidden = true;
@@ -1130,21 +1123,12 @@
       id: `lead-${Date.now()}`,
       orgId: `ORG-${isArab ? 'AE' : isIntl ? 'GL' : 'TR'}-${seqNum}`,
       eventId: `EVT-27-${seqNum}`,
-      primaryVenueId: 'VNU-IST-CTY',
-      venueIds: ['VNU-IST-CTY'],
-      targetVenueIds: ['VNU-IST-CTY'],
-      pastVenueIds: [],
+      primaryVenueId: 'VNU-IST-CTY', venueIds: ['VNU-IST-CTY'], targetVenueIds: ['VNU-IST-CTY'], pastVenueIds: [],
       targetPriority: isArab ? 'Arab & GCC Priority' : (isIntl ? 'International Priority' : 'Türkiye Enterprise'),
-      score: Number(fd.get('score')) || 82,
-      eventStage: stageVal,
-      micePillar: pillar,
+      score: Number(fd.get('score')) || 82, eventStage: stageVal, micePillar: pillar,
       miceCategory: fd.get('miceCategory') || 'Executive Summits & Business Forums',
-      paxTier: fd.get('paxTier') || 'Mid · 150–400 PAX',
-      roomSetup: fd.get('roomSetup') || 'Plenary + Breakouts',
-      budgetTier: budgetTierStr,
-      budgetBand,
-      paxBand: 'mid',
-      budgetEstimateUsd: budgetBand === 'enterprise' ? 120000 : 65000,
+      paxTier: fd.get('paxTier') || 'Mid · 150–400 PAX', roomSetup: fd.get('roomSetup') || 'Plenary + Breakouts',
+      budgetTier: budgetTierStr, budgetBand, paxBand: 'mid', budgetEstimateUsd: budgetBand === 'enterprise' ? 120000 : 65000,
       bookingWindow: stageVal === 'YAPACAK' ? 'Immediate · Q4 2026–Q1 2027' : 'Strategic Prospect',
       rfpScope: ['Venue Sourcing', 'AV & LED Stage', 'Simultaneous'],
       company: fd.get('company'), country: fd.get('country'), language: fd.get('language'), segment: seg, geoRegion,
@@ -1165,7 +1149,7 @@
     });
     e.target.reset();
     closeModal();
-    showToast('New account added to pipeline');
+    showToast('New account added');
   });
 
   $('#dorkTargetInput')?.addEventListener('input', renderOsintTab);
@@ -1180,19 +1164,10 @@
   window.addEventListener('resize', () => window.ROYAL_GRID.applyDynamicStickyOffsets(), { passive: true });
 
   // Bootstrap
-  if (window.ROYAL_MAP) window.ROYAL_MAP.bindControls(getLeads);
-  if (window.ROYAL_MOBILE) window.ROYAL_MOBILE.bind({ getLeads, onMoveStatus: moveLeadStatus, onOpenAddModal: openModal, onConfigChange: () => renderAll(true) });
-  applyLocalization();
+  if (window.ROYAL_MAP && CURRENT_PAGE === 'map') window.ROYAL_MAP.bindControls(getLeads);
+  if (window.ROYAL_MOBILE) window.ROYAL_MOBILE.bind({ getLeads, onMoveStatus: moveLeadStatus, onOpenAddModal: openModal, onConfigChange: () => renderAll() });
   Q.loadFromHash(window.location.hash);
   if ($('#searchInput') && Q.getAst().search) $('#searchInput').value = Q.getAst().search;
   initSettings();
-  renderOsintTab();
-  renderVenuesTab();
-  renderGithubTab();
-  try {
-    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
-    const tabParam = hashParams.get('tab');
-    if (tabParam && document.querySelector(`.nav-tab[data-tab="${tabParam}"]`)) switchTab(tabParam);
-  } catch (_) {}
   initLeads();
 })();

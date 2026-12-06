@@ -99,7 +99,7 @@ window.ROYAL_MOBILE = (() => {
 
           <div class="m-card-venue">
             ${S.SVG_ICONS.pin}
-            <span><strong class="mono">${esc(l.primaryVenueId || 'VNU-IST-CTY')}</strong> · ${esc(l.targetVenue || l.pastVenue || 'İstanbul')}</span>
+            <span>${esc(l.targetVenue || l.pastVenue || 'İstanbul 5★ Hotel')}</span>
           </div>
 
           <div class="m-planner-line">
@@ -390,8 +390,8 @@ window.ROYAL_MOBILE = (() => {
         </div>
         <div style="display:flex;gap:6px;margin-bottom:8px;">
           <select id="mRuleVenue" style="flex:1;padding:7px;border-radius:8px;border:1px solid var(--hairline-strong);font-size:12px;">
-            <option value="">Select Hotel / Fairground (VNU-*)...</option>
-            ${venuesOpts.map((v) => `<option value="${window.ROYAL_STORE.esc(v.venueId)}">${window.ROYAL_STORE.esc(v.venueId)} · ${window.ROYAL_STORE.esc(v.name.slice(0, 26))} (${v.totalCount})</option>`).join('')}
+            <option value="">Select Hotel / Venue...</option>
+            ${venuesOpts.map((v) => `<option value="${window.ROYAL_STORE.esc(v.venueId)}">${window.ROYAL_STORE.esc(v.name.slice(0, 32))} (${v.totalCount})</option>`).join('')}
           </select>
           <button type="button" class="btn btn-primary btn-sm" id="mBtnApplyRule">Add</button>
         </div>

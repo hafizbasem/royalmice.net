@@ -204,6 +204,8 @@ window.ROYAL_GRID = (() => {
       const money = ST ? ST.formatCurrency(l.budgetEstimateUsd || 45000) : '$45K';
       const waNum = S.cleanPhone(l.whatsapp);
       const mail = l.personalEmail || l.corpEmail || l.email || '';
+      const vObj = window.ROYAL_GRAPH?.getVenue(l.primaryVenueId);
+      const venueLbl = vObj ? vObj.name : (l.targetVenue || l.pastVenue || 'İstanbul 5★ Hotel');
       return `
         <article class="intel-card deck-lead-card" data-id="${S.esc(l.id)}">
           <div>
@@ -211,20 +213,19 @@ window.ROYAL_GRID = (() => {
               <div style="display:flex;gap:4px;flex-wrap:wrap;">
                 <span class="badge ${stgCls}">${S.esc(stg)}</span>
                 <span class="badge ${priCls}">${S.esc(pri)}</span>
-                <span class="badge badge-slate mono">${S.esc(l.orgId || l.id)}</span>
               </div>
               <span class="score-pill ${Number(l.score) >= 80 ? 'score-high' : 'score-mid'}">${Number(l.score) || 0}</span>
             </div>
             <h4 style="margin:0 0 4px;">${S.esc(l.company)}</h4>
-            <div class="cell-sub" style="margin-bottom:6px;">${S.esc(l.country)} · <strong class="mono">${S.esc(l.primaryVenueId || 'VNU-IST-CTY')}</strong> · ${S.esc(l.eventDate || '2026–2027')}</div>
-            <div class="cell-sub" style="color:var(--ink);font-weight:500;">${S.esc(l.targetVenue || l.pastVenue || 'İstanbul')}</div>
+            <div class="cell-sub" style="margin-bottom:6px;">${S.esc(l.country)} · ${S.esc(l.eventDate || '2026–2027')}</div>
+            <div class="cell-sub" style="color:var(--ink);font-weight:500;">${S.esc(venueLbl)}</div>
             <div class="cell-sub" style="margin-top:4px;">${S.esc(l.venueFormat || '')} · <strong style="color:var(--emerald);">${S.esc(money)}</strong></div>
           </div>
           <div class="action-row" style="margin-top:10px;" data-stop-row="1">
             <button type="button" class="btn btn-primary btn-sm" data-action="open-drawer" data-id="${S.esc(l.id)}">Dossier &amp; RFP</button>
             ${waNum ? `<a class="mini-btn wa" data-stop-row="1" href="https://wa.me/${waNum}" target="_blank" rel="noopener">WA</a>` : ''}
             ${mail ? `<button type="button" class="mini-btn" data-action="copy-text" data-val="${S.esc(mail)}" data-msg="Email copied">Mail</button>` : ''}
-            <button type="button" class="mini-btn" data-action="filter-vnu" data-vnu="${S.esc(l.primaryVenueId || 'VNU-IST-CTY')}">${S.esc(l.primaryVenueId || 'Hotel')}</button>
+            <button type="button" class="mini-btn" data-action="filter-vnu" data-vnu="${S.esc(l.primaryVenueId || 'VNU-IST-CTY')}">Hotel Filter</button>
           </div>
         </article>
       `;
@@ -250,9 +251,11 @@ window.ROYAL_GRID = (() => {
     listEl.innerHTML = pageList.map((l) => {
       const on = l.id === sel.id;
       const stg = S.normalizeStage(l);
+      const pv = window.ROYAL_GRAPH?.getVenue(l.primaryVenueId);
+      const vShort = pv ? pv.name.split(',')[0].slice(0, 28) : (l.venueCorridor || 'İstanbul 5★');
       return `<button type="button" class="split-list-item ${on ? 'active' : ''}" data-split-id="${S.esc(l.id)}">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-          <span class="mono" style="font-size:10px;color:var(--sapphire);font-weight:600;">${S.esc(l.orgId || l.id)} · ${S.esc(l.primaryVenueId || 'VNU-IST-CTY')}</span>
+          <span style="font-size:10px;color:var(--sapphire);font-weight:600;">${S.esc(vShort)}</span>
           <span class="score-pill ${Number(l.score) >= 80 ? 'score-high' : 'score-mid'}" style="transform:scale(.85);">${Number(l.score) || 0}</span>
         </div>
         <strong style="display:block;font-size:13px;color:var(--ink);margin:2px 0;">${S.esc(l.company)}</strong>
@@ -278,10 +281,9 @@ window.ROYAL_GRID = (() => {
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
         <div>
           <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">
-            <span class="badge badge-slate mono">${S.esc(sel.orgId || sel.id)}</span>
-            <span class="badge badge-blue mono">${S.esc(sel.primaryVenueId || 'VNU-IST-CTY')}</span>
             <span class="badge badge-brass">${S.esc(sel.targetPriority || 'Priority')}</span>
             <span class="badge badge-will">${S.esc(sel.venueFormat || '5★ Hotel Event')}</span>
+            <span class="badge badge-blue">${S.esc(S.normalizeStage(sel))}</span>
           </div>
           <h3 style="margin:0;font-size:18px;">${S.esc(sel.company)}</h3>
           <span class="cell-sub">${S.esc(sel.eventTitle || '-')} · <strong class="mono">${S.esc(sel.eventDate || '-')}</strong> · Est. <strong style="color:var(--emerald);">${S.esc(money)}</strong></span>
@@ -293,18 +295,18 @@ window.ROYAL_GRID = (() => {
         </div>
       </div>
       <div class="planner-spec-grid">
-        <div class="spec-pill-box"><span>TARGET VENUE (${S.esc(sel.primaryVenueId || 'VNU')})</span><strong>${S.esc(sel.targetVenue || 'İstanbul')}</strong></div>
+        <div class="spec-pill-box"><span>TARGET VENUE</span><strong>${S.esc(sel.targetVenue || 'İstanbul')}</strong></div>
         <div class="spec-pill-box"><span>PAST VENUE HISTORY</span><strong>${S.esc(sel.pastVenue || '—')}</strong></div>
         <div class="spec-pill-box"><span>DECISION MAKER &amp; MAIL</span><strong>${S.esc(sel.contactName || '-')} · ${S.esc(mail || '—')}</strong></div>
         <div class="spec-pill-box"><span>PCO / ECOSYSTEM CLUSTER</span><strong>${S.esc(sel.pcoGroup || 'Independent')} (+${relatedPcoCnt} related)</strong></div>
       </div>
       <div style="margin-top:12px;">
-        <span class="cell-sub" style="font-weight:700;">SAME-CORRIDOR 5★ ALTERNATIVE VENUES (INCLUDE OR ASSIGN):</span>
+        <span class="cell-sub" style="font-weight:700;">SAME-CORRIDOR 5★ ALTERNATIVE VENUES (CLICK TO INCLUDE OR FILTER):</span>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
           ${alts.map((av) => {
             const st = window.ROYAL_GRAPH?.getVenueStats(av.venueId);
             const cnt = st ? st.totalCount : av.leadCount;
-            return `<button type="button" class="mini-btn" data-action="filter-vnu" data-vnu="${S.esc(av.venueId)}" title="${S.esc(av.capacity)}">${S.esc(av.venueId)} · ${S.esc(av.name.slice(0, 26))} (${cnt})</button>`;
+            return `<button type="button" class="mini-btn" data-action="filter-vnu" data-vnu="${S.esc(av.venueId)}" title="${S.esc(av.capacity)}">${S.esc(av.name.slice(0, 32))} (${cnt})</button>`;
           }).join('')}
         </div>
       </div>
@@ -370,10 +372,12 @@ window.ROYAL_GRID = (() => {
       items.push(`<button type="button" class="ctx-item" data-ctx="width-col" data-col="${S.esc(thColId)}" data-w="310">Width: Wide (310px)</button>`);
     } else if (lead && Q) {
       const vid = lead.primaryVenueId || 'VNU-IST-CTY';
+      const vObj = window.ROYAL_GRAPH?.getVenue(vid);
+      const vShort = vObj ? vObj.name.split(',')[0].slice(0, 26) : (lead.targetVenue || 'Selected Hotel').slice(0, 26);
       const stg = S.normalizeStage(lead);
       const mail = lead.personalEmail || lead.corpEmail || lead.email || '';
-      items.push(`<button type="button" class="ctx-item inc" data-ctx="inc-vnu" data-vnu="${S.esc(vid)}">✓ Include Hotel: ${S.esc(vid)}</button>`);
-      items.push(`<button type="button" class="ctx-item exc" data-ctx="exc-vnu" data-vnu="${S.esc(vid)}">✕ Exclude Hotel: ${S.esc(vid)}</button>`);
+      items.push(`<button type="button" class="ctx-item inc" data-ctx="inc-vnu" data-vnu="${S.esc(vid)}">✓ Include Hotel: ${S.esc(vShort)}</button>`);
+      items.push(`<button type="button" class="ctx-item exc" data-ctx="exc-vnu" data-vnu="${S.esc(vid)}">✕ Exclude Hotel: ${S.esc(vShort)}</button>`);
       items.push(`<button type="button" class="ctx-item inc" data-ctx="inc-country" data-val="${S.esc(lead.country)}">✓ Include Country: ${S.esc(lead.country)}</button>`);
       items.push(`<button type="button" class="ctx-item exc" data-ctx="exc-country" data-val="${S.esc(lead.country)}">✕ Exclude Country: ${S.esc(lead.country)}</button>`);
       items.push(`<button type="button" class="ctx-item exc" data-ctx="exc-stage" data-val="${S.esc(stg)}">✕ Exclude Stage: ${S.esc(stg)}</button>`);
@@ -400,7 +404,7 @@ window.ROYAL_GRID = (() => {
       const curVid = lead.primaryVenueId || 'VNU-IST-CTY';
       cellEl.innerHTML = `<div class="inline-edit-box" data-stop-row="1">
         <select class="inline-vnu-sel">
-          ${venues.map((v) => `<option value="${S.esc(v.venueId)}" ${v.venueId === curVid ? 'selected' : ''}>${S.esc(v.venueId)} · ${S.esc(v.name.slice(0, 32))}</option>`).join('')}
+          ${venues.map((v) => `<option value="${S.esc(v.venueId)}" ${v.venueId === curVid ? 'selected' : ''}>${S.esc(v.name.slice(0, 38))}</option>`).join('')}
         </select>
         <div class="inline-edit-actions">
           <button type="button" class="mini-btn" data-ie-save="1">Save</button>

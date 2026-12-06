@@ -19,7 +19,7 @@ window.ROYAL_QUERY = (() => {
 
   const FIELD_DEFS = {
     venueId: {
-      label: 'Hotel / Venue (VNU-*)',
+      label: 'Hotel / Venue',
       getValues: (l, scope) => {
         if (scope === 'target_only') return Array.isArray(l.targetVenueIds) && l.targetVenueIds.length ? l.targetVenueIds : [l.primaryVenueId || 'VNU-IST-CTY'];
         if (scope === 'past_only') return Array.isArray(l.pastVenueIds) ? l.pastVenueIds : [];
@@ -439,6 +439,17 @@ window.ROYAL_QUERY = (() => {
     emitChange();
   }
 
+  function formatRuleValueText(field, values) {
+    if (field === 'readiness') return values.map((v) => READINESS_LABELS[v] || v).join(', ');
+    if (field === 'venueId' && window.ROYAL_GRAPH) {
+      return values.map((vid) => {
+        const v = window.ROYAL_GRAPH.getVenue(vid);
+        return v ? v.name.split(',')[0].replace(/\s*—.*$/, '') : vid;
+      }).join(', ');
+    }
+    return values.join(', ');
+  }
+
   function getActiveChips() {
     const chips = [];
     if (ast.activePillar && ast.activePillar !== 'ALL') {
@@ -457,9 +468,7 @@ window.ROYAL_QUERY = (() => {
       grp.rules.forEach((r, rIdx) => {
         if (!r.values?.length) return;
         const fLabel = FIELD_DEFS[r.field]?.label || r.field;
-        const valText = r.field === 'readiness'
-          ? r.values.map((v) => READINESS_LABELS[v] || v).join(', ')
-          : r.values.join(', ');
+        const valText = formatRuleValueText(r.field, r.values);
         chips.push({
           kind: 'group',
           groupId: grp.id,
@@ -477,9 +486,7 @@ window.ROYAL_QUERY = (() => {
     ast.globalExcludes.forEach((ex, idx) => {
       if (!ex.values?.length) return;
       const fLabel = FIELD_DEFS[ex.field]?.label || ex.field;
-      const valText = ex.field === 'readiness'
-        ? ex.values.map((v) => READINESS_LABELS[v] || v).join(', ')
-        : ex.values.join(', ');
+      const valText = formatRuleValueText(ex.field, ex.values);
       chips.push({
         kind: 'exclude',
         idx,

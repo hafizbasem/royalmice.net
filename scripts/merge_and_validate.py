@@ -15,13 +15,17 @@ import json
 import math
 import os
 import re
+import sqlite3
 import subprocess
 from collections import Counter
+from datetime import datetime, timezone
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE_LEADS = os.path.join(ROOT_DIR, "data", "leads.json")
 OUT_LEADS = os.path.join(ROOT_DIR, "data", "leads.json")
 OUT_VENUES = os.path.join(ROOT_DIR, "data", "venues.json")
+DB_JSON_DIR = os.path.join(ROOT_DIR, "data", "db")
+SQLITE_DB_PATH = os.path.join(ROOT_DIR, "data", "royalmice.db")
 SCRATCH_DIR = r"C:\Users\progr\.gemini\antigravity\brain\e8f1d064-b7de-4e54-b65f-35c7d2db02f1\scratch"
 
 VAGUE_VENUES = {
@@ -1057,8 +1061,187 @@ def main():
     with open(OUT_LEADS, "w", encoding="utf-8") as f:
         json.dump(merged, f, ensure_ascii=False, indent=2)
 
+    export_normalized_backend(merged, venues_out)
+
     avg_comp = round(sum(r["completeness"] for r in merged) / max(1, len(merged)), 1)
     print(f"V7_PIPELINE_OK total={len(merged)} added={added_count} patched_leads={patched_leads} patched_fields={patched_fields} avg_completeness={avg_comp}%")
+
+
+def export_normalized_backend(merged: list[dict], venues_out: list[dict]) -> None:
+    """Export normalized multi-table JSON backend (data/db/*) and SQLite database (data/royalmice.db)."""
+    os.makedirs(DB_JSON_DIR, exist_ok=True)
+    org_fields = (
+        "orgId", "company", "country", "language", "segment", "geoRegion",
+        "subSegment", "targetPriority", "vertical", "companySize", "hqAddress",
+        "pcoGroup", "originHub", "originLat", "originLng", "whyTurkey", "isForeign5Y"
+    )
+    contact_fields = (
+        "orgId", "contactName", "contactTitle", "corpEmail", "email", "personalEmail",
+        "emailVerified", "whatsapp", "waBusiness", "altPhone",
+        "instagram", "tiktok", "facebook", "linkedin", "youtube", "xAccount", "socialSignals"
+    )
+    event_fields = (
+        "id", "eventId", "orgId", "primaryVenueId", "venueIds", "pastVenueIds", "targetVenueIds",
+        "eventStage", "eventTitle", "eventDate", "eventMonths", "frequency",
+        "pastVenue", "targetVenue", "venue", "workedVenueMatch", "isWorkedVenue",
+        "micePillar", "miceCategory", "venueFormat", "isFairgroundMegaExpo", "venueMatchType",
+        "paxTier", "paxBand", "roomSetup", "budgetTier", "budgetBand", "budgetEstimateUsd",
+        "leadTime", "bookingWindow", "buyerPersona", "serviceDemand", "venueCorridor",
+        "rfpScope", "productionNeed", "estimatedScale", "score", "status", "completeness",
+        "mapLat", "mapLng", "mapCluster", "hookTr", "hookAr", "sources", "notes", "followUpDate"
+    )
+
+    orgs_out, contacts_out, events_out = [], [], []
+    seen_orgs = set()
+    for r in merged:
+        oid = r["orgId"]
+        if oid not in seen_orgs:
+            seen_orgs.add(oid)
+            orgs_out.append({k: r.get(k) for k in org_fields if k in r and r.get(k) is not None})
+            contacts_out.append({k: r.get(k) for k in contact_fields if k in r and r.get(k) is not None})
+        events_out.append({k: r.get(k) for k in event_fields if k in r and r.get(k) is not None})
+
+    manifest = {
+        "schemaVersion": "17.0-normalized",
+        "generatedAtUtc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "tables": {
+            "orgs": len(orgs_out),
+            "events": len(events_out),
+            "venues": len(venues_out),
+            "contacts": len(contacts_out)
+        },
+        "stages": dict(Counter(r.get("eventStage") for r in merged)),
+        "priorities": dict(Counter(r.get("targetPriority") for r in merged)),
+        "formats": dict(Counter(r.get("venueFormat") for r in merged)),
+        "totalPipelineUsd": sum(int(r.get("budgetEstimateUsd") or 35000) for r in merged)
+    }
+
+    for fname, obj in (
+        ("manifest.json", manifest),
+        ("orgs.json", orgs_out),
+        ("events.json", events_out),
+        ("venues.json", venues_out),
+        ("contacts.json", contacts_out),
+    ):
+        with open(os.path.join(DB_JSON_DIR, fname), "w", encoding="utf-8") as fh:
+            json.dump(obj, fh, ensure_ascii=False, indent=2)
+
+    if os.path.exists(SQLITE_DB_PATH):
+        os.remove(SQLITE_DB_PATH)
+    conn = sqlite3.connect(SQLITE_DB_PATH)
+    cur = conn.cursor()
+    cur.executescript("""
+        PRAGMA foreign_keys = ON;
+        CREATE TABLE venues (
+            venueId TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            category TEXT,
+            venueFormat TEXT,
+            worked INTEGER,
+            corridor TEXT,
+            district TEXT,
+            address TEXT,
+            capacity TEXT,
+            lat REAL,
+            lng REAL,
+            url TEXT,
+            leadCount INTEGER,
+            yapacakCount INTEGER,
+            yaptiCount INTEGER
+        );
+        CREATE TABLE orgs (
+            orgId TEXT PRIMARY KEY,
+            company TEXT NOT NULL,
+            country TEXT,
+            geoRegion TEXT,
+            segment TEXT,
+            targetPriority TEXT,
+            hqAddress TEXT,
+            pcoGroup TEXT
+        );
+        CREATE TABLE contacts (
+            orgId TEXT PRIMARY KEY REFERENCES orgs(orgId),
+            contactName TEXT,
+            contactTitle TEXT,
+            corpEmail TEXT,
+            personalEmail TEXT,
+            emailVerified INTEGER,
+            whatsapp TEXT,
+            instagram TEXT,
+            linkedin TEXT
+        );
+        CREATE TABLE events (
+            id TEXT PRIMARY KEY,
+            eventId TEXT,
+            orgId TEXT NOT NULL REFERENCES orgs(orgId),
+            primaryVenueId TEXT NOT NULL REFERENCES venues(venueId),
+            eventStage TEXT NOT NULL,
+            eventTitle TEXT,
+            eventDate TEXT,
+            micePillar TEXT,
+            miceCategory TEXT,
+            venueFormat TEXT,
+            isFairgroundMegaExpo INTEGER,
+            venueMatchType TEXT,
+            budgetEstimateUsd INTEGER,
+            score INTEGER,
+            status TEXT,
+            completeness INTEGER,
+            pastVenue TEXT,
+            targetVenue TEXT
+        );
+        CREATE TABLE event_venues (
+            eventRowId TEXT NOT NULL REFERENCES events(id),
+            venueId TEXT NOT NULL REFERENCES venues(venueId),
+            relationType TEXT NOT NULL,
+            PRIMARY KEY (eventRowId, venueId, relationType)
+        );
+        CREATE VIEW v_hotel_pipeline_summary AS
+        SELECT v.venueId, v.name, v.corridor, COUNT(DISTINCT e.id) AS total_events,
+               SUM(CASE WHEN e.eventStage='YAPACAK' THEN 1 ELSE 0 END) AS yapacak_count,
+               SUM(CASE WHEN e.eventStage='YAPTI' THEN 1 ELSE 0 END) AS yapti_count,
+               COALESCE(SUM(e.budgetEstimateUsd), 0) AS total_est_usd
+        FROM venues v
+        LEFT JOIN events e ON e.primaryVenueId = v.venueId
+        GROUP BY v.venueId
+        ORDER BY yapacak_count DESC, total_events DESC;
+    """)
+
+    for v in venues_out:
+        cur.execute(
+            "INSERT INTO venues VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (v["venueId"], v["name"], v.get("category"), v.get("venueFormat"), int(bool(v.get("worked"))),
+             v.get("corridor"), v.get("district"), v.get("address"), v.get("capacity"), v.get("lat"), v.get("lng"),
+             v.get("url"), v.get("leadCount", 0), v.get("yapacakCount", 0), v.get("yaptiCount", 0))
+        )
+    for o in orgs_out:
+        cur.execute(
+            "INSERT INTO orgs VALUES (?,?,?,?,?,?,?,?)",
+            (o["orgId"], o.get("company"), o.get("country"), o.get("geoRegion"), o.get("segment"),
+             o.get("targetPriority"), o.get("hqAddress"), o.get("pcoGroup"))
+        )
+    for c in contacts_out:
+        cur.execute(
+            "INSERT INTO contacts VALUES (?,?,?,?,?,?,?,?,?)",
+            (c["orgId"], c.get("contactName"), c.get("contactTitle"), c.get("corpEmail") or c.get("email"),
+             c.get("personalEmail"), int(bool(c.get("emailVerified"))), c.get("whatsapp"), c.get("instagram"), c.get("linkedin"))
+        )
+    for e in events_out:
+        cur.execute(
+            "INSERT INTO events VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (e["id"], e.get("eventId"), e["orgId"], e.get("primaryVenueId"), e.get("eventStage"),
+             e.get("eventTitle"), e.get("eventDate"), e.get("micePillar"), e.get("miceCategory"),
+             e.get("venueFormat"), int(bool(e.get("isFairgroundMegaExpo"))), e.get("venueMatchType"),
+             int(e.get("budgetEstimateUsd") or 35000), int(e.get("score") or 50), e.get("status"),
+             int(e.get("completeness") or 0), e.get("pastVenue"), e.get("targetVenue"))
+        )
+        for vid in (e.get("targetVenueIds") or []):
+            cur.execute("INSERT OR IGNORE INTO event_venues VALUES (?,?,?)", (e["id"], vid, "target"))
+        for vid in (e.get("pastVenueIds") or []):
+            cur.execute("INSERT OR IGNORE INTO event_venues VALUES (?,?,?)", (e["id"], vid, "past"))
+    conn.commit()
+    conn.close()
+    print(f"BACKEND_DB_EXPORTED db=data/db/ orgs={len(orgs_out)} events={len(events_out)} venues={len(venues_out)} sqlite=data/royalmice.db")
     for stg in ("YAPACAK", "YAPABİLİR", "YAPTI"):
         sub = [r for r in merged if r["eventStage"] == stg]
         hq_ok = sum(1 for r in sub if not is_blank(r.get("hqAddress")) and len(str(r.get("hqAddress", ""))) >= 12)

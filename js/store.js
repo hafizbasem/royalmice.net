@@ -237,15 +237,6 @@ window.ROYAL_STORE = (() => {
         }
       },
       {
-        id: 'entityIds', label: 'Org · Event · Hotel ID', sortKey: 'orgId', defaultWidth: 162, group: 'Core', noRowClick: true,
-        render: (l) => {
-          const oid = l.orgId || l.id || 'ORG-0000';
-          const eid = l.eventId || 'EVT-26-0000';
-          const vid = l.primaryVenueId || 'VNU-IST-CTY';
-          return `<div class="entity-id-stack"><button type="button" class="id-pill-btn mono" data-action="copy-text" data-val="${esc(oid)}" data-msg="Org ID copied" title="Copy Org ID">${esc(oid)}</button><button type="button" class="id-pill-btn vnu mono" data-action="filter-vnu" data-vnu="${esc(vid)}" title="Include ${esc(vid)} (Right-click for Exclude)">${esc(vid)}</button><span class="cell-sub mono" style="font-size:9.5px;">${esc(eid)}</span></div>`;
-        }
-      },
-      {
         id: 'venueFormat', label: 'Venue Format & Tier', sortKey: 'venueFormat', defaultWidth: 215, group: 'MICE & RFP Specs',
         render: (l) => {
           const fmt = l.venueFormat || '5★ Hotel & Ballroom Events';

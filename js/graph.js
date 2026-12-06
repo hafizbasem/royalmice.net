@@ -120,7 +120,7 @@ window.ROYAL_GRAPH = (() => {
     if (groupBy === 'venue') {
       const vid = lead.primaryVenueId || 'VNU-IST-CTY';
       const v = venuesById.get(vid);
-      return { key: vid, label: `${vid} · ${v ? v.name : (lead.targetVenue || 'Unassigned Hotel')}`, filterField: 'venueId', filterVal: vid };
+      return { key: vid, label: v ? v.name : (lead.targetVenue || 'Istanbul 5★ Hotel Pool'), filterField: 'venueId', filterVal: vid };
     }
     if (groupBy === 'stage') {
       const stg = S ? S.normalizeStage(lead) : (lead.eventStage || 'YAPTI');

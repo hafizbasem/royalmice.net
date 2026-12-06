@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Royal MICE — Istanbul MICE CRM, Venue Sourcing &amp; Event Operations</title>
-  <meta name="description" content="Royal MICE Istanbul event planner workspace: Meetings, Incentives, Conferences, Exhibitions (MICE) CRM, venue mapping, RFP scope & client outreach." />
+  <title>Royal MICE — Istanbul MICE CRM, Analytics &amp; Query Studio</title>
+  <meta name="description" content="Royal MICE Istanbul event planner workspace: Meetings, Incentives, Conferences, Exhibitions (MICE) CRM, venue sourcing & client outreach." />
   <link rel="icon" type="image/png" href="assets/logo-raw.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="styles.css?v=v16_1" />
+  <link rel="stylesheet" href="styles.css?v=v17_0" />
 </head>
-<body>
+<body data-page="crm">
   <div class="ambient-light" aria-hidden="true"></div>
 
-  <!-- INDEPENDENT NATIVE-STYLE MOBILE APP SHELL (Only visible <= 768px) -->
+  <!-- INDEPENDENT NATIVE-STYLE MOBILE APP SHELL (<= 768px) -->
   <div class="mobile-app-shell" id="mobileAppShell">
     <header class="m-header">
       <div class="m-brand">
@@ -26,19 +26,18 @@
         </div>
       </div>
       <div class="m-head-right">
-        <span class="pill-count" id="mLeadCountBadge">476</span>
-        <button class="m-filter-btn" id="mBtnFilters" title="Multi-Facet Filters &amp; Settings">⚙</button>
-        <button class="m-add-btn" id="mBtnAdd" title="Add New Lead">+</button>
+        <span class="pill-count" id="mLeadCountBadge">0</span>
+        <button class="m-filter-btn" id="mBtnFilters" title="Include / Exclude Rules &amp; Group By">⚙</button>
+        <button class="m-add-btn" id="mBtnAdd" title="Add New Account">+</button>
       </div>
     </header>
 
     <main class="m-screens">
-      <!-- Screen 1: Native Card Feed -->
       <section class="m-screen active" id="m-screen-leads">
         <div class="m-search-dock">
           <div class="search-wrap">
             <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-            <input type="text" id="mSearchInput" placeholder="Search brand, venue, WA, MICE..." />
+            <input type="text" id="mSearchInput" placeholder="Search brand, hotel, WA, MICE..." />
           </div>
           <div class="m-chip-rail">
             <button class="m-chip active" data-mchip="ALL">All</button>
@@ -46,10 +45,6 @@
             <button class="m-chip" data-mchip="HOTEL_CORE">★ 5★ Hotel Fit</button>
             <button class="m-chip" data-mchip="HOTEL_EXPO">Boutique Expos</button>
             <button class="m-chip" data-mchip="WORKED_VENUES">★ Worked Venues</button>
-            <button class="m-chip" data-mchip="Meetings">Meetings</button>
-            <button class="m-chip" data-mchip="Incentives">Incentives</button>
-            <button class="m-chip" data-mchip="Conferences">Conferences</button>
-            <button class="m-chip" data-mchip="Exhibitions">Exhibitions</button>
             <button class="m-chip" data-mchip="YAPACAK">YAPACAK</button>
             <button class="m-chip" data-mchip="GCC_MENA">GCC &amp; MENA</button>
             <button class="m-chip" data-mchip="WA">WhatsApp</button>
@@ -57,137 +52,60 @@
         </div>
         <div class="m-feed" id="mCardsFeed"></div>
       </section>
-
-      <!-- Screen 2: Fullscreen Map Placeholder (activates #tab-map fullscreen) -->
       <section class="m-screen" id="m-screen-map"></section>
-
-      <!-- Screen 3: Mobile Sales Pipeline -->
       <section class="m-screen" id="m-screen-pipeline">
-        <div class="m-search-dock">
-          <div class="m-chip-rail" id="mPipelineLanes"></div>
-        </div>
+        <div class="m-search-dock"><div class="m-chip-rail" id="mPipelineLanes"></div></div>
         <div class="m-feed" id="mPipelineFeed"></div>
       </section>
-
-      <!-- Screen 4: MICE Overview & Metrics -->
-      <section class="m-screen" id="m-screen-mice">
-        <div class="m-feed" id="mOverviewFeed"></div>
-      </section>
-
-      <!-- Screen 5: Istanbul Venues -->
-      <section class="m-screen" id="m-screen-venues">
-        <div class="m-feed" id="mVenuesFeed"></div>
-      </section>
+      <section class="m-screen" id="m-screen-mice"><div class="m-feed" id="mOverviewFeed"></div></section>
+      <section class="m-screen" id="m-screen-venues"><div class="m-feed" id="mVenuesFeed"></div></section>
     </main>
 
-    <!-- Native 5-Tab Bottom App Bar -->
     <nav class="m-bottom-nav" aria-label="Mobile Navigation">
-      <button class="m-nav-btn active" data-mscreen="leads">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg>
-        <span>Leads</span>
-      </button>
-      <button class="m-nav-btn" data-mscreen="map">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 21s-6-5.5-6-11a6 6 0 1 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>
-        <span>Venue Map</span>
-      </button>
-      <button class="m-nav-btn" data-mscreen="pipeline">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="14" rx="1.5"/></svg>
-        <span>Pipeline</span>
-      </button>
-      <button class="m-nav-btn" data-mscreen="mice">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg>
-        <span>MICE</span>
-      </button>
-      <button class="m-nav-btn" data-mscreen="venues">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4"/></svg>
-        <span>Venues</span>
-      </button>
+      <button class="m-nav-btn active" data-mscreen="leads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg><span>Leads</span></button>
+      <button class="m-nav-btn" data-mscreen="pipeline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="14" rx="1.5"/></svg><span>Pipeline</span></button>
+      <button class="m-nav-btn" data-mscreen="mice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg><span>MICE</span></button>
+      <button class="m-nav-btn" data-mscreen="venues"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4"/></svg><span>Hotels</span></button>
+      <a class="m-nav-btn" href="map.html" style="text-decoration:none;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 21s-6-5.5-6-11a6 6 0 1 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg><span>Map</span></a>
     </nav>
 
-    <!-- Mobile iOS Slide-Up Bottom Sheet -->
     <div class="m-sheet-backdrop" id="mSheetBackdrop"></div>
     <aside class="m-bottom-sheet" id="mLeadSheet" aria-hidden="true">
       <div class="m-sheet-grab"><span></span></div>
       <div class="m-sheet-head">
-        <div>
-          <div id="mSheetBadges" style="display:flex;gap:5px;margin-bottom:4px;flex-wrap:wrap;"></div>
-          <h3 id="mSheetTitle">Organization</h3>
-        </div>
+        <div><div id="mSheetBadges" style="display:flex;gap:5px;margin-bottom:4px;flex-wrap:wrap;"></div><h3 id="mSheetTitle">Organization</h3></div>
         <div style="display:flex;gap:5px;align-items:center;">
-          <button class="btn btn-glass btn-sm" id="mBtnPrevSheet" title="Previous Lead">‹</button>
-          <button class="btn btn-glass btn-sm" id="mBtnNextSheet" title="Next Lead">›</button>
+          <button class="btn btn-glass btn-sm" id="mBtnPrevSheet">‹</button>
+          <button class="btn btn-glass btn-sm" id="mBtnNextSheet">›</button>
           <button class="btn btn-glass btn-sm" id="mBtnCloseSheet">Close</button>
         </div>
       </div>
       <div class="m-sheet-body" id="mSheetBody"></div>
     </aside>
 
-    <!-- Mobile Multi-Facet Filter & Config Sheet -->
     <div class="m-sheet-backdrop" id="mFilterBackdrop"></div>
     <aside class="m-bottom-sheet" id="mFilterSheet" aria-hidden="true">
       <div class="m-sheet-grab"><span></span></div>
       <div class="m-sheet-head">
-        <div>
-          <span class="m-sheet-eyebrow">PLANNER CONFIG &amp; FILTERS</span>
-          <h3>Segments, Stages, Budget &amp; Scoring</h3>
-        </div>
+        <div><span class="m-sheet-eyebrow">BOOLEAN QUERY &amp; GROUPING</span><h3>Include / Exclude Rules &amp; Segments</h3></div>
         <button class="btn btn-glass btn-sm" id="mBtnCloseFilter">Done</button>
       </div>
       <div class="m-sheet-body" id="mFilterBody"></div>
     </aside>
   </div>
 
+  <!-- DESKTOP WORKSPACE -->
   <div class="app-shell">
-    <!-- TIER 1: Single-Line Apple Liquid Glass Header (Zero Wrapping) -->
-    <header class="glass-topbar glass-topbar-pro" id="topBar">
-      <div class="brand">
-        <div class="brand-squircle" title="Royal MICE Istanbul">
-          <img src="assets/logo-raw.png" alt="Royal MICE Logo" />
-        </div>
-        <div class="brand-text">
-          <div class="brand-title-row">
-            <h1>Royal MICE</h1>
-            <span class="brand-edition">v16 PRO</span>
-          </div>
-          <p class="subtitle">Istanbul MICE Pipeline &amp; Relational Sourcing</p>
-        </div>
-      </div>
+    <div id="sharedTopBarHost"></div>
 
-      <nav class="glass-segmented-nav" role="tablist" aria-label="Main Views">
-        <button class="nav-tab active" data-tab="crm" data-i18n="tab_crm" role="tab" aria-selected="true">Lead Grid</button>
-        <button class="nav-tab" data-tab="calendar" data-i18n="tab_calendar" role="tab" aria-selected="false">Calendar &amp; Markets</button>
-        <button class="nav-tab" data-tab="map" data-i18n="tab_map" role="tab" aria-selected="false">Venue Map</button>
-        <button class="nav-tab" data-tab="kanban" data-i18n="tab_kanban" role="tab" aria-selected="false">Pipeline</button>
-        <button class="nav-tab" data-tab="osint" data-i18n="tab_osint" role="tab" aria-selected="false">Lead Finder</button>
-        <button class="nav-tab" data-tab="venues" data-i18n="tab_venues" role="tab" aria-selected="false">Venues (VNU)</button>
-        <button class="nav-tab" data-tab="github" data-i18n="tab_github" role="tab" aria-selected="false">Stack &amp; APIs</button>
-      </nav>
-
-      <div class="top-actions top-actions-pro">
-        <div class="lang-switch" role="group" aria-label="Interface Language">
-          <button type="button" class="lang-btn" data-lang-ui="TR">TR</button>
-          <button type="button" class="lang-btn active" data-lang-ui="EN">EN</button>
-          <button type="button" class="lang-btn" data-lang-ui="AR">AR</button>
-        </div>
-        <button id="btnUndoAction" type="button" class="btn btn-glass btn-sm" title="Undo (Ctrl+Z)" disabled>↶</button>
-        <button id="btnRedoAction" type="button" class="btn btn-glass btn-sm" title="Redo (Ctrl+Shift+Z)" disabled>↷</button>
-        <button id="btnOpenSettings" type="button" class="btn btn-glass btn-sm" title="Scoring, Segments &amp; Ledger">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          <span data-i18n="btn_config">Configure</span>
-        </button>
-        <button id="btnCmdPalette" type="button" class="btn btn-glass btn-sm" title="Quick Search (Ctrl+K)">⌘K</button>
-        <button id="btnAddLead" type="button" class="btn btn-primary btn-sm">+ <span data-i18n="btn_new">New Account</span></button>
-      </div>
-    </header>
-
-    <!-- TIER 2: Compact 5-Card KPI Bar + Collapsible Analytics Drawer Trigger -->
+    <!-- 5 Compact KPI Pills + Analytics Deck Toggle (Auto-Open by Default) -->
     <section class="kpi-strip-pro" id="kpiStrip">
       <div class="kpi-card clickable" data-kpi-rule="ALL" title="Show entire portfolio">
         <span class="kpi-label">Portfolio &amp; Query Est.</span>
         <strong class="kpi-val" id="kpiTotal">0</strong>
         <span class="kpi-sub" id="kpiPortfolioValue">0 visible</span>
       </div>
-      <div class="kpi-card clickable kpi-emerald" data-kpi-rule="YAPACAK" title="Include YAPACAK (2026-2027 Confirmed)">
+      <div class="kpi-card clickable kpi-emerald" data-kpi-rule="YAPACAK" title="Include YAPACAK">
         <span class="kpi-label">YAPACAK · Confirmed</span>
         <strong class="kpi-val" id="kpiWillDo">0</strong>
         <span class="kpi-sub">2026–2027 takvimli</span>
@@ -197,31 +115,26 @@
         <strong class="kpi-val" id="kpiCanDid">0 / 0</strong>
         <span class="kpi-sub">YAPABİLİR · YAPTI</span>
       </div>
-      <div class="kpi-card clickable kpi-brass" data-kpi-rule="GCC_MENA" title="Include GCC & MENA Arab Markets">
+      <div class="kpi-card clickable kpi-brass" data-kpi-rule="GCC_MENA" title="Include GCC & MENA Priority">
         <span class="kpi-label">GCC &amp; MENA Priority</span>
         <strong class="kpi-val" id="kpiArab">0</strong>
         <span class="kpi-sub">Arap &amp; Körfez masası</span>
       </div>
-      <div class="kpi-card clickable" data-kpi-rule="WA_MAIL" title="Include Direct Mail or WhatsApp">
+      <div class="kpi-card clickable" data-kpi-rule="WA_MAIL" title="Include Direct Mail / WhatsApp">
         <span class="kpi-label">Direct Mail / WA</span>
         <strong class="kpi-val" id="kpiDirectReach">0 / 0</strong>
         <span class="kpi-sub">Karar verici erişim</span>
       </div>
-      <button type="button" class="analytics-toggle-card" id="btnToggleAnalytics" data-i18n="btn_analytics_show">
-        Analytics &amp; Timeline ▾
-      </button>
+      <button type="button" class="analytics-toggle-card" id="btnToggleAnalytics">Hide Analytics ▴</button>
     </section>
 
-    <!-- TAB 1: CRM + COLLAPSIBLE ANALYTICS + UNIFIED QUERY & TABLE STUDIO -->
-    <main class="tab-panel active" id="tab-crm">
-      <section class="infographic-section" id="analyticsDeckWrap" hidden>
-        <div class="infographic-grid" id="infographicDeck">
+    <main>
+      <!-- Auto-Open 4-Panel Executive Analytics Studio -->
+      <section class="infographic-section" id="analyticsDeckWrap">
+        <div class="infographic-grid-4" id="infographicDeck">
           <div class="info-card">
             <div class="info-card-head">
-              <div>
-                <span class="info-eyebrow">EVENT CALENDAR (2021–2027)</span>
-                <h3>Dönemsel Dağılım</h3>
-              </div>
+              <div><span class="info-eyebrow">EVENT CALENDAR (2021–2027)</span><h3>Dönemsel Dağılım</h3></div>
               <button type="button" class="link-reset" id="btnResetTimelineFilter" hidden>Reset</button>
             </div>
             <div class="svg-container" id="timelineChart"></div>
@@ -229,21 +142,23 @@
 
           <div class="info-card">
             <div class="info-card-head">
-              <div>
-                <span class="info-eyebrow">ISTANBUL VENUE CLUSTERS</span>
-                <h3>Bölge Yoğunluğu</h3>
-              </div>
-              <button type="button" class="link-reset" id="btnResetClusterFilter" hidden>Reset</button>
+              <div><span class="info-eyebrow">TOP 5★ HOTELS</span><h3>Otel Sıralaması (Adet / YAPACAK)</h3></div>
             </div>
-            <div class="cluster-bars" id="clusterChart"></div>
+            <div class="cluster-bars" id="topHotelsChart"></div>
           </div>
 
           <div class="info-card">
             <div class="info-card-head">
-              <div>
-                <span class="info-eyebrow">DIRECT &amp; SOCIAL CHANNELS</span>
-                <h3>Erişim Kanalları</h3>
-              </div>
+              <div><span class="info-eyebrow">CLUSTERS &amp; FORMAT MIX</span><h3>Bölge &amp; Hedef Segment</h3></div>
+              <button type="button" class="link-reset" id="btnResetClusterFilter" hidden>Reset</button>
+            </div>
+            <div class="cluster-bars" id="clusterChart"></div>
+            <div id="formatPriorityChart"></div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-head">
+              <div><span class="info-eyebrow">DIRECT &amp; SOCIAL CHANNELS</span><h3>Erişim Kanalları</h3></div>
               <button type="button" class="link-reset" id="btnResetChannelFilter" hidden>Reset</button>
             </div>
             <div class="channel-grid" id="socialChannelChart"></div>
@@ -251,10 +166,10 @@
         </div>
       </section>
 
-      <!-- TIER 3A: Unified Command & Boolean Query Toolbar -->
+      <!-- Single-Line Unified Command & Boolean Query Bar -->
       <div class="command-toolbar-pro">
-        <select id="recipeSelect" class="recipe-select" title="Saved Query Recipes (Include / Exclude + Group By)">
-          <option value="ALL">All Accounts · Saved Recipes (▾)</option>
+        <select id="recipeSelect" class="recipe-select" title="Saved Query Recipes">
+          <option value="ALL">All Accounts · Saved Queries (▾)</option>
         </select>
 
         <select id="filterMicePillar" title="MICE Event Pillar">
@@ -267,49 +182,48 @@
 
         <div class="search-wrap search-wrap-pro">
           <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-          <input type="text" id="searchInput" placeholder="Search OR use vnu:HIL-BOM stage:YAPTI,YAPACAK -vnu:TUY-BEY score>=80..." />
+          <input type="text" id="searchInput" placeholder="Search company, hotel, stage:YAPTI,YAPACAK or -country:Türkiye..." />
         </div>
 
-        <button type="button" id="btnOpenQueryBuilder" class="btn btn-primary btn-sm" title="Visual Include / Exclude Rule Builder (AND / OR)">
-          <span data-i18n="btn_add_rule">+ Include / Exclude Rule</span>
-          <span class="pill-count" id="activeRuleBadge" style="background:rgba(255,255,255,0.22);color:#fff;">0</span>
+        <button type="button" id="btnOpenQueryBuilder" class="btn btn-primary btn-sm">
+          + Include / Exclude Rule <span class="pill-count" id="activeRuleBadge" style="background:rgba(255,255,255,0.22);color:#fff;">0</span>
         </button>
 
-        <select id="groupBySelect" title="Group table rows by Hotel, Stage, Country, Month...">
+        <select id="groupBySelect" title="Group rows dynamically">
           <option value="none">Group By: None</option>
-          <option value="venue">Group By: Hotel (VNU-*)</option>
-          <option value="stage">Group By: Event Stage</option>
-          <option value="country">Group By: Country / Origin</option>
-          <option value="segment">Group By: Market Segment</option>
-          <option value="month">Group By: Calendar Month</option>
-          <option value="format">Group By: Venue Format</option>
-          <option value="pco">Group By: PCO Cluster</option>
-          <option value="status">Group By: Pipeline Stage</option>
+          <option value="venue">Group By: Hotel</option>
+          <option value="stage">Group By: Stage</option>
+          <option value="country">Group By: Country</option>
+          <option value="segment">Group By: Segment</option>
+          <option value="month">Group By: Month</option>
+          <option value="format">Group By: Format</option>
+          <option value="pco">Group By: PCO</option>
+          <option value="status">Group By: Pipeline</option>
         </select>
 
         <div id="groupCollapseControls" class="density-switch" hidden>
-          <button type="button" class="mini-btn" id="btnExpandAllGroups" title="Expand all groups">Expand</button>
-          <button type="button" class="mini-btn" id="btnCollapseAllGroups" title="Collapse all groups">Collapse</button>
+          <button type="button" class="mini-btn" id="btnExpandAllGroups">Expand</button>
+          <button type="button" class="mini-btn" id="btnCollapseAllGroups">Collapse</button>
         </div>
 
-        <div class="density-switch viewmode-switch" role="group" aria-label="Grid Layout Mode">
+        <div class="density-switch viewmode-switch" role="group">
           <button type="button" class="viewmode-btn active" data-viewmode="table">Table</button>
           <button type="button" class="viewmode-btn" data-viewmode="cards">Cards</button>
           <button type="button" class="viewmode-btn" data-viewmode="split">Split</button>
         </div>
 
-        <div class="density-switch" role="group" aria-label="Row Density">
-          <button type="button" class="density-btn" data-density="compact" title="Compact Row Height">S</button>
-          <button type="button" class="density-btn active" data-density="standard" title="Standard Row Height">M</button>
-          <button type="button" class="density-btn" data-density="expanded" title="Expanded Row Height">L</button>
+        <div class="density-switch" role="group">
+          <button type="button" class="density-btn" data-density="compact">S</button>
+          <button type="button" class="density-btn active" data-density="standard">M</button>
+          <button type="button" class="density-btn" data-density="expanded">L</button>
         </div>
 
         <button type="button" id="btnColumnStudio" class="btn btn-glass btn-sm">
-          <span data-i18n="btn_columns">Table Studio</span> <span class="pill-count" id="visibleColBadge">34</span>
+          Table Studio <span class="pill-count" id="visibleColBadge">33</span>
         </button>
 
         <div class="export-dropdown-wrap">
-          <button type="button" id="btnExportMenu" class="btn btn-emerald btn-sm" data-i18n="btn_export">Export ▾</button>
+          <button type="button" id="btnExportMenu" class="btn btn-emerald btn-sm">Export ▾</button>
           <div class="export-popover" id="exportMenuPopover" hidden>
             <button type="button" id="btnExpVisibleCsv">Export Visible Columns (CSV)</button>
             <button type="button" id="btnExpFullCsv">Export Filtered Query (Full CSV)</button>
@@ -320,16 +234,12 @@
           </div>
         </div>
 
-        <button type="button" id="btnResetFilters" class="btn btn-glass btn-sm" data-i18n="btn_reset">Reset</button>
+        <button type="button" id="btnResetFilters" class="btn btn-glass btn-sm">Reset</button>
       </div>
 
-      <!-- Visual Include / Exclude Rule Builder Popover -->
       <div class="query-builder-popover" id="queryBuilderPopover" hidden></div>
-
-      <!-- TIER 3B: Live Include / Exclude Rule Pills (Auto-hidden when empty) -->
       <div class="active-chips-bar" id="activeFilterChips" hidden></div>
 
-      <!-- Column Studio Floating Popover -->
       <div class="column-studio" id="columnStudio" hidden>
         <div class="column-studio-head">
           <div>
@@ -344,7 +254,7 @@
         <div class="preset-row">
           <button type="button" class="preset-btn active" data-preset="all">All Columns</button>
           <button type="button" class="preset-btn" data-preset="planner_rfp">Event Planner Core</button>
-          <button type="button" class="preset-btn" data-preset="venues_focus">Hotels, IDs &amp; Proof</button>
+          <button type="button" class="preset-btn" data-preset="venues_focus">Hotels &amp; Proof</button>
           <button type="button" class="preset-btn" data-preset="outreach">Outreach &amp; Direct WA</button>
           <button type="button" class="preset-btn" data-preset="social">Social Channels</button>
         </div>
@@ -352,7 +262,6 @@
         <div class="column-groups-wrap" id="columnCheckboxes"></div>
       </div>
 
-      <!-- Data Grid -->
       <div class="grid-wrapper density-standard" id="gridWrapper">
         <table class="crm-grid" id="crmTable">
           <thead id="crmHead"></thead>
@@ -368,167 +277,16 @@
       <div class="grid-summary-bar" id="gridSummaryBar"></div>
 
       <div class="grid-footer">
-        <span id="visibleCountInfo">0 accounts shown</span>
+        <span id="visibleCountInfo">Loading normalized backend...</span>
         <div class="grid-pagination" id="gridPagination"></div>
       </div>
     </main>
-
-    <!-- TAB 1B: 12-MONTH EVENT CALENDAR, COUNTRY SCORECARD & DAILY CALL QUEUE -->
-    <main class="tab-panel" id="tab-calendar">
-      <div class="panel-hero">
-        <div>
-          <span class="info-eyebrow">ARAB &amp; GLOBAL TARGET CALENDAR COMMAND</span>
-          <h2>Monthly MICE Schedule, Country Scorecard &amp; Priority Queue</h2>
-          <p>Ülke kartlarına veya aylık takvime tıklayarak o ay İstanbul 5★ otellerinde etkinliği olan Arap &amp; Yabancı kurumları doğrudan Lead Grid içinde açabilirsiniz.</p>
-        </div>
-      </div>
-
-      <h3 class="subhead">Priority Target Markets (Arab &amp; International vs Domestic)</h3>
-      <div class="country-score-grid" id="countryScoreGrid"></div>
-
-      <h3 class="subhead">12-Month Istanbul Event Calendar Matrix (2026–2027)</h3>
-      <div class="calendar-matrix-grid" id="calendarMatrixGrid"></div>
-
-      <h3 class="subhead">Priority Arab &amp; International Call Queue (5★ Hotel Core Fit)</h3>
-      <div class="cards-grid" id="dailyCallQueueGrid"></div>
-    </main>
-
-    <!-- TAB 2: INTERACTIVE ISTANBUL & GLOBAL ORIGIN MAP -->
-    <main class="tab-panel" id="tab-map">
-      <div class="map-toolbar-glass">
-        <div class="map-mode-group">
-          <button class="smart-pill map-mode-btn active" data-map-mode="istanbul">Istanbul Venue Clusters</button>
-          <button class="smart-pill map-mode-btn" data-map-mode="global">Global Origin Hubs</button>
-        </div>
-        <div class="map-mode-group">
-          <button class="smart-pill map-stage-btn active" data-map-stage="ALL">All</button>
-          <button class="smart-pill map-stage-btn" data-map-stage="YAPACAK">YAPACAK</button>
-          <button class="smart-pill map-stage-btn" data-map-stage="YAPABİLİR">YAPABİLİR</button>
-          <button class="smart-pill map-stage-btn" data-map-stage="YAPTI">YAPTI</button>
-          <button class="smart-pill map-stage-btn" data-map-stage="GCC_MENA">GCC &amp; MENA</button>
-        </div>
-        <div class="map-legend">
-          <span><i style="background:#047857;"></i>YAPACAK</span>
-          <span><i style="background:#1D4ED8;"></i>YAPABİLİR</span>
-          <span><i style="background:#475569;"></i>YAPTI</span>
-          <span><i style="background:#FEF9E7;border:2px solid #9A7414;"></i>GCC &amp; MENA</span>
-        </div>
-      </div>
-
-      <div class="map-layout">
-        <aside class="map-sidebar" id="mapClusterSidebar"></aside>
-        <div class="map-canvas-wrap">
-          <div id="leafletMapCanvas" class="leaflet-map-box"></div>
-        </div>
-      </div>
-    </main>
-
-    <!-- TAB 3: SALES KANBAN PIPELINE -->
-    <main class="tab-panel" id="tab-kanban">
-      <div class="panel-hero">
-        <div>
-          <span class="info-eyebrow">SALES PIPELINE</span>
-          <h2>Interactive MICE Deal Board</h2>
-          <p>Kartları aşamalar arasında sürükleyip bırakın ya da menüden taşıyın; tüm güncellemeler ana grid ve dışa aktarımla anında eşleşir.</p>
-        </div>
-      </div>
-      <div class="kanban-board" id="kanbanBoard"></div>
-    </main>
-
-    <!-- TAB 4: LEAD FINDER & SOCIAL SOURCING -->
-    <main class="tab-panel" id="tab-osint">
-      <div class="panel-hero">
-        <div>
-          <span class="info-eyebrow">LEAD SOURCING &amp; SEARCH QUERIES</span>
-          <h2>Instagram, TikTok, LinkedIn &amp; 22 Event Finder Queries</h2>
-          <p>Hedef marka, domain veya otel adını girin; sosyal medya biyografilerini, Meta reklamlarını, PDF broşürleri ve etkinlik kayıt sayfalarını tek tıkla tarayın.</p>
-        </div>
-        <div class="dork-inputs">
-          <input type="text" id="dorkTargetInput" placeholder="e.g. Hilton Bomonti, company.com, Brand Name" value="Hilton Bomonti" />
-          <input type="text" id="dorkCityInput" placeholder="City" value="Istanbul" />
-        </div>
-      </div>
-      <div class="cards-grid" id="osintMethodsGrid"></div>
-    </main>
-
-    <!-- TAB 5: ISTANBUL VERIFIED VENUES -->
-    <main class="tab-panel" id="tab-venues">
-      <div class="panel-hero">
-        <div>
-          <span class="info-eyebrow">RELATIONAL VENUE ID REGISTRY (VNU-*)</span>
-          <h2>5★ Event Hotels, Palaces &amp; Convention Halls</h2>
-          <p>Her otel benzersiz bir <strong>VNU-* ID</strong> taşır. <strong>View Hotel Leads</strong> ile o otele bağlı tüm Arap &amp; Yabancı kurumları doğrudan Lead Grid içinde açabilirsiniz.</p>
-        </div>
-        <div class="dork-inputs" style="flex-direction:column;align-items:flex-end;gap:8px;">
-          <input type="text" id="venueSearchInput" placeholder="Search VNU-* ID, hotel name, district or corridor..." />
-          <div style="display:flex;gap:6px;flex-wrap:wrap;" id="venueFilterPills">
-            <button type="button" class="smart-pill active" data-vf="ALL">All Venues</button>
-            <button type="button" class="smart-pill" data-vf="WORKED">★ Worked Venues</button>
-            <button type="button" class="smart-pill" data-vf="HOTEL">5★ Hotels Only</button>
-            <button type="button" class="smart-pill" data-vf="FAIR">Fairgrounds (TÜYAP/İFM)</button>
-          </div>
-        </div>
-      </div>
-      <div class="hotel-compare-bar" id="hotelCompareBar" hidden></div>
-      <div class="cards-grid" id="venuesGrid"></div>
-    </main>
-
-    <!-- TAB 6: ARCHITECTURE, APIs, SKILLS & ENGINEERING STACK -->
-    <main class="tab-panel" id="tab-github">
-      <div class="panel-hero">
-        <div>
-          <span class="info-eyebrow">INFRASTRUCTURE, APIs &amp; ENGINEERING STACK</span>
-          <h2>Production Data Pipeline, APIs &amp; Automation Architecture</h2>
-          <p>DNS MX doğrulama servisleri, Leaflet + OSM/Esri harita motoru, MICE taksonomi sınıflandırıcı, paralel DOM doğrulama ve GitHub Actions CI/CD altyapısı.</p>
-        </div>
-      </div>
-
-      <!-- Architecture Pipeline Flow -->
-      <div class="infra-pipeline-flow">
-        <div class="infra-step"><span>01 · Sourcing &amp; Feeds</span><strong>Meta Ad Library · IG · TikTok · Expo PDF · Zawya</strong></div>
-        <div class="infra-arrow">→</div>
-        <div class="infra-step"><span>02 · Browser Workers</span><strong>4 Concurrent Headless Chromium Runners</strong></div>
-        <div class="infra-arrow">→</div>
-        <div class="infra-step"><span>03 · MX &amp; E.164 API</span><strong>DNS MX Lookup + Phone &amp; URL Sanitizer</strong></div>
-        <div class="infra-arrow">→</div>
-        <div class="infra-step"><span>04 · MICE &amp; Geo Engine</span><strong>4 Pillars × 8 Categories + Istanbul Clusters</strong></div>
-        <div class="infra-arrow">→</div>
-        <div class="infra-step"><span>05 · CI / Edge CDN</span><strong>GitHub Actions Schema CI + Static CDN</strong></div>
-      </div>
-
-      <h3 class="subhead">Data Readiness Metrics</h3>
-      <div class="infra-telemetry-grid" id="infraTelemetryGrid"></div>
-
-      <h3 class="subhead">Stage Readiness Matrix (YAPACAK · YAPABİLİR · YAPTI)</h3>
-      <div class="stage-matrix-grid" id="stageMatrixGrid"></div>
-
-      <h3 class="subhead">M · I · C · E Breakdown</h3>
-      <div class="infra-telemetry-grid" id="micePillarMatrixGrid"></div>
-
-      <h3 class="subhead">Market Segment Distribution (8 Executive Segments)</h3>
-      <div class="infra-telemetry-grid" id="marketSegmentMatrixGrid"></div>
-
-      <h3 class="subhead">APIs, Protocols &amp; Core Architecture Stack</h3>
-      <div class="cards-grid" id="apiIntegrationsGrid"></div>
-
-      <h3 class="subhead">Platform Automation &amp; Event-Planner Skills</h3>
-      <div class="cards-grid" id="antigravityGrid"></div>
-
-      <h3 class="subhead">Priority Missing Fields</h3>
-      <div class="gap-radar-list" id="dataGapRadarList"></div>
-
-      <h3 class="subhead">Parallel Discovery Workers</h3>
-      <div class="agents-pipeline" id="agentsPipeline"></div>
-
-      <h3 class="subhead">Open-Source CLI &amp; Enrichment Tooling</h3>
-      <div class="cards-grid" id="githubToolsGrid"></div>
-    </main>
   </div>
 
-  <!-- Floating Bulk Action Liquid Glass Bar -->
+  <!-- Floating Bulk Action Bar -->
   <div class="bulk-bar" id="bulkActionBar" hidden>
     <span class="bulk-count"><strong id="bulkCountNum">0</strong> selected</span>
-    <select id="bulkStatusSelect" title="Bulk Pipeline Stage">
+    <select id="bulkStatusSelect">
       <option value="">Move Pipeline Stage...</option>
       <option value="Verified">Verified</option>
       <option value="DM Sent">DM Sent</option>
@@ -538,174 +296,26 @@
       <option value="Proposal Sent">Proposal Sent</option>
       <option value="Confirmed (Won)">Confirmed (Won)</option>
     </select>
-    <button class="btn btn-glass btn-sm" id="btnBulkCopyEmails">Copy Emails</button>
-    <button class="btn btn-emerald btn-sm" id="btnBulkExportCsv">Export Selected CSV</button>
-    <button class="btn btn-glass btn-sm" id="btnClearSelection">Clear</button>
+    <button type="button" class="btn btn-glass btn-sm" id="btnBulkCopyEmails">Copy Emails</button>
+    <button type="button" class="btn btn-emerald btn-sm" id="btnBulkExportCsv">Export Selected CSV</button>
+    <button type="button" class="btn btn-glass btn-sm" id="btnClearSelection">Clear</button>
   </div>
 
-  <!-- Spotlight Command Palette (Ctrl+K) -->
-  <div class="modal" id="cmdPaletteModal" aria-hidden="true">
-    <div class="cmd-card">
-      <div class="cmd-input-row">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-        <input type="text" id="cmdPaletteInput" placeholder="Search account, MICE category, venue, email or tab..." autocomplete="off" />
-        <button class="btn btn-glass btn-sm" id="btnCloseCmdPalette">ESC</button>
-      </div>
-      <div class="cmd-results" id="cmdPaletteResults"></div>
-    </div>
-  </div>
+  <div id="sharedModalsHost"></div>
 
-  <!-- 360° Liquid Glass Right Dossier Drawer -->
-  <aside class="glass-drawer" id="detailDrawer" aria-hidden="true">
-    <div class="drawer-header">
-      <div class="drawer-head-left">
-        <div class="drawer-badges" id="drawerBadges"></div>
-        <h2 id="drawerCompany">Organization</h2>
-      </div>
-      <button class="btn btn-glass btn-sm" id="btnCloseDrawer">Close</button>
-    </div>
-    <div class="drawer-body" id="drawerBody"></div>
-  </aside>
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-
-  <!-- Add New Lead Modal -->
-  <div class="modal" id="leadModal" aria-hidden="true">
-    <div class="modal-card">
-      <div class="modal-head">
-        <div>
-          <span class="info-eyebrow">NEW MICE ACCOUNT</span>
-          <h3>Add Event Organizer, Specs &amp; Direct Contacts</h3>
-        </div>
-        <button class="btn btn-glass btn-sm" id="btnCloseModal">Close</button>
-      </div>
-      <form id="leadForm" class="modal-form">
-        <div class="form-grid">
-          <label>Organization Name * <input required name="company" placeholder="e.g. Gulf Summit Group" /></label>
-          <label>MICE Pillar
-            <select name="micePillar">
-              <option value="Conferences">Conferences</option>
-              <option value="Exhibitions">Exhibitions</option>
-              <option value="Meetings">Meetings</option>
-              <option value="Incentives">Incentives</option>
-            </select>
-          </label>
-          <label>MICE Category
-            <select name="miceCategory">
-              <option value="Executive Summits & Business Forums">Executive Summits &amp; Forums</option>
-              <option value="Medical & Scientific Congresses">Medical &amp; Scientific Congresses</option>
-              <option value="Trade Exhibitions & Organizers">Trade Exhibitions &amp; Organizers</option>
-              <option value="Expo Exhibitors & Brand Stands">Expo Exhibitors &amp; Stands</option>
-              <option value="Chambers, Trade Councils & B2B Missions">Chambers &amp; B2B Missions</option>
-              <option value="Executive Training & Clinic Academies">Executive Training &amp; Clinics</option>
-              <option value="Luxury VIP Galas & Brand Launches">Luxury VIP Galas &amp; Launches</option>
-              <option value="Incentive Trips & Dealer Reward Programs">Incentive &amp; Dealer Trips</option>
-            </select>
-          </label>
-          <label>Event Stage
-            <select name="eventStage">
-              <option value="YAPACAK">YAPACAK (Confirmed)</option>
-              <option value="YAPABİLİR">YAPABİLİR (Prospect)</option>
-              <option value="YAPTI">YAPTI (5Y Proof)</option>
-            </select>
-          </label>
-          <label>PAX Tier <input name="paxTier" placeholder="e.g. Large · 500–1,500 PAX" value="Mid · 150–400 PAX" /></label>
-          <label>Room Setup <input name="roomSetup" placeholder="e.g. Plenary + 4 Breakouts" value="Plenary + Breakouts" /></label>
-          <label>Budget Bracket <input name="budgetTier" placeholder="e.g. Full Turnkey ($45K–$100K)" value="Full Turnkey ($45K–$100K)" /></label>
-          <label>Origin Country / City * <input required name="country" placeholder="e.g. UAE (Dubai)" /></label>
-          <label>Market Segment
-            <select name="segment">
-              <option value="GCC & Gulf Markets">GCC &amp; Gulf Markets</option>
-              <option value="MENA & Levant">MENA &amp; Levant</option>
-              <option value="Luxury & Real Estate VIP">Luxury &amp; Real Estate VIP</option>
-              <option value="Diplomatic & Humanitarian">Diplomatic &amp; Humanitarian</option>
-              <option value="Medical & Life Sciences">Medical &amp; Life Sciences</option>
-              <option value="Europe & UK">Europe &amp; UK</option>
-              <option value="Global & APAC">Global &amp; APAC</option>
-              <option value="Türkiye Enterprise">Türkiye Enterprise</option>
-            </select>
-          </label>
-          <label>HQ Address <input name="hqAddress" placeholder="Street, district, city, country" /></label>
-          <label>Past Venue (Nerede Yaptı?) <input name="pastVenue" placeholder="e.g. Hilton Bomonti" /></label>
-          <label>Target Venue (Nerede Yapacak?) <input name="targetVenue" placeholder="e.g. Pullman Istanbul / Çırağan" /></label>
-          <label>Event Title * <input required name="eventTitle" placeholder="e.g. Istanbul Investors Forum" /></label>
-          <label>Event Dates <input name="eventDate" placeholder="e.g. 2027-02-15" /></label>
-          <label>Decision Maker * <input required name="contactName" placeholder="e.g. Tariq Al-Mansoor" /></label>
-          <label>Role / Title <input name="contactTitle" placeholder="e.g. Head of Events" /></label>
-          <label>Corporate Email <input type="email" name="corpEmail" placeholder="events@company.com" /></label>
-          <label>Direct Email <input type="email" name="personalEmail" placeholder="name@gmail.com" /></label>
-          <label>WhatsApp (E.164) <input name="whatsapp" placeholder="+971501234567" /></label>
-          <label>Instagram <input name="instagram" placeholder="https://instagram.com/..." /></label>
-          <label>LinkedIn <input name="linkedin" placeholder="https://linkedin.com/company/..." /></label>
-          <label>Lead Score (0–100) <input type="number" name="score" min="0" max="100" value="85" /></label>
-          <label>Proof Label <input name="sourceLabel" placeholder="e.g. Official Site" /></label>
-          <label>Proof URL <input name="sourceUrl" placeholder="https://..." /></label>
-        </div>
-        <label class="full">Production Scope &amp; AV Notes <input name="productionNeed" placeholder="Venue sourcing, AV & LED stage, Simultaneous (AR/EN/TR), 5★ Room Block" /></label>
-        <label class="full">First Pitch Note <textarea name="hookTr" rows="2" placeholder="Kısa ilk temas mesajı veya RFP notu..."></textarea></label>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-glass" id="btnCancelModal">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Account</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Workspace Configurator & Scoring Studio Modal -->
-  <div class="modal" id="settingsModal" aria-hidden="true">
-    <div class="modal-card settings-modal-card">
-      <div class="modal-head">
-        <div>
-          <span class="info-eyebrow">WORKSPACE INFRASTRUCTURE &amp; RULES</span>
-          <h3>Segments, Stages, Categories, Scoring &amp; Currency</h3>
-        </div>
-        <button class="btn btn-glass btn-sm" id="btnCloseSettings">Close</button>
-      </div>
-      <div class="settings-tabs" id="settingsTabs">
-        <button class="smart-pill active" data-stab="weights">Scoring Engine</button>
-        <button class="smart-pill" data-stab="segments">Segments &amp; Stages</button>
-        <button class="smart-pill" data-stab="categories">Categories &amp; Layout</button>
-        <button class="smart-pill" data-stab="currency">Currency, RFP &amp; Reset</button>
-      </div>
-      <div class="settings-body" id="settingsModalBody"></div>
-    </div>
-  </div>
-
-  <!-- Executive Branded Proposal / PDF Print Preview Modal -->
-  <div class="modal" id="proposalModal" aria-hidden="true">
-    <div class="modal-card settings-modal-card" style="max-width:780px;">
-      <div class="modal-head no-print">
-        <div>
-          <span class="info-eyebrow">ROYAL MICE EXECUTIVE RFP PROPOSAL</span>
-          <h3 id="proposalModalTitle">Proposal Preview</h3>
-        </div>
-        <div style="display:flex;gap:8px;">
-          <button class="btn btn-emerald btn-sm" id="btnTriggerPrint">Print / Save PDF</button>
-          <button class="btn btn-primary btn-sm" id="btnCopyProposalText">Copy Brief</button>
-          <button class="btn btn-glass btn-sm" id="btnCloseProposal">Close</button>
-        </div>
-      </div>
-      <div class="proposal-sheet" id="proposalSheetBody"></div>
-    </div>
-  </div>
-
-  <!-- Floating Right-Click Context Menu for Cells, Rows & Columns -->
-  <div class="grid-context-menu" id="gridContextMenu" hidden></div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="data/reference.js?v=v16_0"></script>
-  <script src="js/settings.js?v=v16_0"></script>
-  <script src="js/state.js?v=v16_0"></script>
-  <script src="js/graph.js?v=v16_0"></script>
-  <script src="js/store.js?v=v16_0"></script>
-  <script src="js/query.js?v=v16_0"></script>
-  <script src="js/charts.js?v=v16_0"></script>
-  <script src="js/grid.js?v=v16_0"></script>
-  <script src="js/drawer.js?v=v16_0"></script>
-  <script src="js/map.js?v=v16_0"></script>
-  <script src="js/pipeline.js?v=v16_0"></script>
-  <script src="js/mobile.js?v=v16_0"></script>
-  <script src="app.js?v=v16_0"></script>
+  <script src="data/reference.js?v=v17_0"></script>
+  <script src="js/db.js?v=v17_0"></script>
+  <script src="js/settings.js?v=v17_0"></script>
+  <script src="js/state.js?v=v17_0"></script>
+  <script src="js/graph.js?v=v17_0"></script>
+  <script src="js/store.js?v=v17_0"></script>
+  <script src="js/query.js?v=v17_0"></script>
+  <script src="js/charts.js?v=v17_0"></script>
+  <script src="js/grid.js?v=v17_0"></script>
+  <script src="js/drawer.js?v=v17_0"></script>
+  <script src="js/pipeline.js?v=v17_0"></script>
+  <script src="js/mobile.js?v=v17_0"></script>
+  <script src="js/chrome.js?v=v17_0"></script>
+  <script src="app.js?v=v17_0"></script>
 </body>
 </html>

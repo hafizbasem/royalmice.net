@@ -1,95 +1,18 @@
 /* ==========================================================================
-   Royal MICE v16 — Unidirectional Reactive State, Mutation Ledger,
-   20-Step Undo/Redo Stack & TR/EN/AR Localization Core
+   Royal MICE v17 — Reactive State, Mutation Ledger & 20-Step Undo/Redo Core
+   Syncs durably to IndexedDB (ROYAL_DB) + localStorage fallback
    ========================================================================== */
 window.ROYAL_STATE = (() => {
   const EDITS_KEY = 'royal_mice_v16_edits';
   const CUSTOM_KEY = 'royal_mice_v16_custom_leads';
-  const LANG_KEY = 'royal_mice_v16_ui_lang';
   const MAX_HISTORY = 20;
-
-  const I18N = {
-    TR: {
-      tab_crm: 'Lead Grid',
-      tab_calendar: 'Takvim & Pazarlar',
-      tab_map: 'Mekan Haritası',
-      tab_kanban: 'Pipeline',
-      tab_osint: 'Lead Finder',
-      tab_venues: 'Oteller (VNU)',
-      tab_github: 'Sistem & API',
-      btn_config: 'Ayarlar',
-      btn_search: 'Ara',
-      btn_new: 'Yeni Kayıt',
-      btn_analytics_show: 'Analytics & Zaman Çizelgesi ▾',
-      btn_analytics_hide: 'Grafikleri Gizle ▴',
-      btn_add_rule: '+ Kural / Hariç Tut',
-      btn_columns: 'Tablo Stüdyosu',
-      btn_export: 'Dışa Aktar ▾',
-      btn_reset: 'Sıfırla',
-      btn_undo: 'Geri Al',
-      btn_redo: 'Yinele',
-      lbl_groupby: 'Grupla:',
-      lbl_include: '✓ DAHİL ET',
-      lbl_exclude: '✕ HARİÇ TUT',
-      empty_grid: 'Aktif sorgu kurallarıyla eşleşen kayıt bulunamadı. Çipleri gevşetin veya Sıfırla butonuna basın.'
-    },
-    EN: {
-      tab_crm: 'Lead Grid',
-      tab_calendar: 'Calendar & Markets',
-      tab_map: 'Venue Map',
-      tab_kanban: 'Pipeline',
-      tab_osint: 'Lead Finder',
-      tab_venues: 'Venues (VNU)',
-      tab_github: 'Stack & APIs',
-      btn_config: 'Configure',
-      btn_search: 'Search',
-      btn_new: 'New Account',
-      btn_analytics_show: 'Analytics & Timeline ▾',
-      btn_analytics_hide: 'Hide Analytics ▴',
-      btn_add_rule: '+ Include / Exclude Rule',
-      btn_columns: 'Table Studio',
-      btn_export: 'Export ▾',
-      btn_reset: 'Reset',
-      btn_undo: 'Undo',
-      btn_redo: 'Redo',
-      lbl_groupby: 'Group By:',
-      lbl_include: '✓ INCLUDE',
-      lbl_exclude: '✕ EXCLUDE',
-      empty_grid: 'No accounts match the active query rules. Adjust rule pills or reset filters.'
-    },
-    AR: {
-      tab_crm: 'جدول العملاء',
-      tab_calendar: 'التقويم والأسواق',
-      tab_map: 'خريطة الفنادق',
-      tab_kanban: 'مراحل البيع',
-      tab_osint: 'باحث الفعاليات',
-      tab_venues: 'الفنادق (VNU)',
-      tab_github: 'البنية التقنية',
-      btn_config: 'الإعدادات',
-      btn_search: 'بحث',
-      btn_new: 'حساب جديد',
-      btn_analytics_show: 'التحليلات والجدول الزمني ▾',
-      btn_analytics_hide: 'إخفاء التحليلات ▴',
-      btn_add_rule: '+ قاعدة تضمين / استبعاد',
-      btn_columns: 'إعدادات الجدول',
-      btn_export: 'تصدير ▾',
-      btn_reset: 'إعادة ضبط',
-      btn_undo: 'تراجع',
-      btn_redo: 'إعادة',
-      lbl_groupby: 'تجميع حسب:',
-      lbl_include: '✓ تضمين',
-      lbl_exclude: '✕ استبعاد',
-      empty_grid: 'لا توجد حسابات مطابقة لقواعد الاستعلام الحالية.'
-    }
-  };
 
   let rawFileLeads = [];
   let customLeads = loadJson(CUSTOM_KEY, []);
   let editsLedger = loadJson(EDITS_KEY, {});
   let mergedLeads = [];
   let venuesCatalog = [];
-  let uiLang = localStorage.getItem(LANG_KEY) || 'EN';
-  if (!I18N[uiLang]) uiLang = 'EN';
+  let dbMeta = { mode: 'init', tables: {} };
 
   const undoStack = [];
   const redoStack = [];
@@ -111,6 +34,9 @@ window.ROYAL_STATE = (() => {
       localStorage.setItem(EDITS_KEY, JSON.stringify(editsLedger));
       localStorage.setItem(CUSTOM_KEY, JSON.stringify(customLeads));
     } catch (_) { /* ignore quota */ }
+    if (window.ROYAL_DB) {
+      window.ROYAL_DB.saveEditsToIdb(editsLedger, customLeads).catch(() => {});
+    }
   }
 
   function subscribe(events, fn) {
@@ -150,11 +76,7 @@ window.ROYAL_STATE = (() => {
       const patch = editsLedger[item.id];
       const combined = patch ? { ...item, ...patch } : { ...item };
       if (S) combined.status = S.normalizeStatus(combined.status);
-      if (patch) {
-        combined._editedFields = Object.keys(patch).filter((k) => k !== '_updatedAt');
-      } else {
-        combined._editedFields = [];
-      }
+      combined._editedFields = patch ? Object.keys(patch).filter((k) => k !== '_updatedAt') : [];
       if (ST) ST.computeLeadScore(combined);
       return combined;
     });
@@ -162,11 +84,27 @@ window.ROYAL_STATE = (() => {
     return mergedLeads;
   }
 
+  async function hydrateFromBackend(legacyCacheRaw) {
+    let payload = null;
+    if (window.ROYAL_DB) {
+      try {
+        payload = await window.ROYAL_DB.fetchNormalizedDatabase();
+        const idbState = await window.ROYAL_DB.loadEditsFromIdb();
+        if (idbState.edits && !Object.keys(editsLedger).length) editsLedger = idbState.edits;
+        if (idbState.custom && !customLeads.length) customLeads = idbState.custom;
+      } catch (_) {}
+    }
+    if (!payload) {
+      payload = { mode: 'flat', manifest: {}, leads: [], venues: [], tables: {} };
+    }
+    dbMeta = { mode: payload.mode, manifest: payload.manifest || {}, tables: payload.tables || {} };
+    hydrate(payload.leads, payload.venues, legacyCacheRaw);
+  }
+
   function hydrate(fileLeads, venues, legacyCacheRaw) {
     rawFileLeads = Array.isArray(fileLeads) ? fileLeads : [];
     if (Array.isArray(venues)) venuesCatalog = venues;
 
-    // One-time safe migration from legacy v8-v15 lead cache into Field Mutation Ledger
     if (legacyCacheRaw && Object.keys(editsLedger).length === 0) {
       try {
         const legacy = JSON.parse(legacyCacheRaw);
@@ -186,15 +124,16 @@ window.ROYAL_STATE = (() => {
           }
           saveLedger();
         }
-      } catch (_) { /* ignore */ }
+      } catch (_) {}
     }
 
     recomputeMerged();
-    emit('leads:loaded', { leads: mergedLeads, venues: venuesCatalog });
+    emit('leads:loaded', { leads: mergedLeads, venues: venuesCatalog, dbMeta });
   }
 
   function getLeads() { return mergedLeads; }
   function getVenues() { return venuesCatalog; }
+  function getDbMeta() { return dbMeta; }
   function getLeadById(id) {
     return window.ROYAL_GRAPH ? window.ROYAL_GRAPH.getLead(id) : mergedLeads.find((x) => x.id === id);
   }
@@ -262,24 +201,14 @@ window.ROYAL_STATE = (() => {
     return added;
   }
 
-  function revertLeadEdits(id) {
-    if (!editsLedger[id]) return false;
-    pushUndo('Revert account edits');
-    delete editsLedger[id];
-    saveLedger();
-    recomputeMerged();
-    emit('leads:mutated', { ids: [id], label: 'Revert' });
-    return true;
-  }
-
   function resetAllEdits() {
     if (!Object.keys(editsLedger).length && !customLeads.length) return false;
-    pushUndo('Reset all local edits');
+    pushUndo('Revert all edits');
     editsLedger = {};
     customLeads = [];
     saveLedger();
     recomputeMerged();
-    emit('leads:mutated', { ids: [], label: 'Reset Edits' });
+    emit('leads:mutated', { ids: [], label: 'Revert' });
     return true;
   }
 
@@ -322,38 +251,23 @@ window.ROYAL_STATE = (() => {
     emit('leads:mutated', { ids: [], label: 'Re-score' });
   }
 
-  function getLang() { return uiLang; }
-  function setLang(lang) {
-    if (!I18N[lang]) return uiLang;
-    uiLang = lang;
-    localStorage.setItem(LANG_KEY, lang);
-    document.documentElement.lang = lang.toLowerCase();
-    emit('lang:changed', lang);
-    return uiLang;
-  }
-  function t(key) {
-    return (I18N[uiLang] && I18N[uiLang][key]) || I18N.EN[key] || key;
-  }
-
   return {
     subscribe,
     emit,
     hydrate,
+    hydrateFromBackend,
     getLeads,
     getVenues,
+    getDbMeta,
     getLeadById,
     mutateLead,
     mutateMany,
     addCustomLead,
     importLeads,
-    revertLeadEdits,
     resetAllEdits,
     undo,
     redo,
     getHistoryMeta,
-    refreshScores,
-    getLang,
-    setLang,
-    t
+    refreshScores
   };
 })();

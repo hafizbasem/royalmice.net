@@ -37,8 +37,6 @@ window.ROYAL_DRAWER = (() => {
     const comp = S.getCompleteness(lead);
 
     $('#drawerBadges').innerHTML = `
-      <span class="badge badge-slate mono">${S.esc(lead.orgId || lead.id)}</span>
-      <span class="badge badge-blue mono">${S.esc(lead.primaryVenueId || 'VNU-IST-CTY')}</span>
       <span class="badge ${stgCls}">${stg}</span>
       <span class="badge ${S.miceBadgeClass(lead.micePillar)}">${S.esc(lead.micePillar || 'MICE')}</span>
       ${lead.workedVenueMatch ? `<span class="badge badge-brass">★ ${S.esc(lead.workedVenueMatch)}</span>` : ''}
@@ -125,7 +123,7 @@ window.ROYAL_DRAWER = (() => {
             <strong>${S.esc(lead.pastVenue || lead.venue || 'Belirtilmemiş')}</strong>
           </div>
           <div class="venue-box target">
-            <span>TARGET VENUE (${S.esc(lead.primaryVenueId || 'VNU-IST-CTY')})</span>
+            <span>TARGET VENUE (HEDEF OTEL)</span>
             <strong>${S.esc(lead.targetVenue || lead.venue || 'Venue Sourcing')}</strong>
           </div>
         </div>
@@ -138,8 +136,8 @@ window.ROYAL_DRAWER = (() => {
           return `<div style="margin-top:9px;">
             <span class="cell-sub" style="font-weight:700;">CORRIDOR 5★ ALTERNATIVES (1-CLICK ASSIGN OR FILTER):</span>
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;">
-              ${alts.map((av) => `<button type="button" class="mini-btn" data-assign-vnu="${S.esc(av.venueId)}" title="${S.esc(av.capacity)}">Assign ${S.esc(av.venueId)} · ${S.esc(av.name.slice(0, 22))}</button>`).join('')}
-              ${lead.primaryVenueId ? `<button type="button" class="mini-btn" onclick="window.filterByVenueId && window.filterByVenueId('${S.esc(lead.primaryVenueId)}')">All at ${S.esc(lead.primaryVenueId)} (${curV ? curV.leadCount : ''})</button>` : ''}
+              ${alts.map((av) => `<button type="button" class="mini-btn" data-assign-vnu="${S.esc(av.venueId)}" title="${S.esc(av.capacity)}">Assign ${S.esc(av.name.split(',')[0].slice(0, 26))}</button>`).join('')}
+              ${curV ? `<button type="button" class="mini-btn" onclick="window.filterByVenueId && window.filterByVenueId('${S.esc(lead.primaryVenueId)}')">All at ${S.esc(curV.name.split(',')[0].slice(0, 22))} (${curV.liveLeadCount ?? curV.leadCount ?? ''})</button>` : ''}
             </div>
           </div>`;
         })()}

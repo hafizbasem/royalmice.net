@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal MICE — Istanbul 5★ Event Hotels &amp; Venues</title>
+  <link rel="icon" type="image/png" href="assets/logo-raw.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=v17_0" />
+</head>
+<body data-page="venues">
+  <div class="ambient-light" aria-hidden="true"></div>
+  <div class="app-shell">
+    <div id="sharedTopBarHost"></div>
+    <main class="page-standalone-main">
+      <div class="panel-hero">
+        <div>
+          <span class="info-eyebrow">ISTANBUL 5★ VENUES &amp; WORKED HALLS</span>
+          <h2>5★ Event Hotels, Palaces &amp; Convention Centers</h2>
+          <p><strong>View Leads</strong> ile o otele bağlı tüm kurumları Lead Grid'de açabilir, 3 adede kadar oteli yan yana karşılaştırabilirsiniz.</p>
+        </div>
+        <div class="dork-inputs" style="flex-direction:column;align-items:flex-end;gap:8px;">
+          <input type="text" id="venueSearchInput" placeholder="Search hotel name, district or corridor..." />
+          <div style="display:flex;gap:6px;flex-wrap:wrap;" id="venueFilterPills">
+            <button type="button" class="smart-pill active" data-vf="ALL">All Venues</button>
+            <button type="button" class="smart-pill" data-vf="WORKED">★ Worked Venues</button>
+            <button type="button" class="smart-pill" data-vf="HOTEL">5★ Hotels Only</button>
+            <button type="button" class="smart-pill" data-vf="FAIR">Fairgrounds (TÜYAP/İFM)</button>
+          </div>
+        </div>
+      </div>
+      <div class="hotel-compare-bar" id="hotelCompareBar" hidden></div>
+      <div class="cards-grid" id="venuesGrid"></div>
+    </main>
+  </div>
+  <div id="sharedModalsHost"></div>
+  <script src="data/reference.js?v=v17_0"></script>
+  <script src="js/db.js?v=v17_0"></script>
+  <script src="js/settings.js?v=v17_0"></script>
+  <script src="js/state.js?v=v17_0"></script>
+  <script src="js/graph.js?v=v17_0"></script>
+  <script src="js/store.js?v=v17_0"></script>
+  <script src="js/query.js?v=v17_0"></script>
+  <script src="js/grid.js?v=v17_0"></script>
+  <script src="js/drawer.js?v=v17_0"></script>
+  <script src="js/chrome.js?v=v17_0"></script>
+  <script src="app.js?v=v17_0"></script>
+</body>
+</html>

@@ -49,5 +49,10 @@ jobs:
           assert len(venues) >= 25 and len(vids) == len(venues), 'Duplicate/insufficient canonical venues'
           for row in data:
             assert row['primaryVenueId'] in vids, f'Dangling foreign key primaryVenueId on {row[\"id\"]}: {row[\"primaryVenueId\"]}'
-          print(f'Verified {len(data)} unique geocoded Royal MICE leads + {len(venues)} canonical VNU venues cleanly.')
+          orgs_db = json.load(open('data/db/orgs.json', encoding='utf-8'))
+          events_db = json.load(open('data/db/events.json', encoding='utf-8'))
+          venues_db = json.load(open('data/db/venues.json', encoding='utf-8'))
+          contacts_db = json.load(open('data/db/contacts.json', encoding='utf-8'))
+          assert len(events_db) == len(data) and len(venues_db) == len(venues) and len(orgs_db) >= 340 and len(contacts_db) == len(orgs_db), 'Normalized DB table mismatch'
+          print(f'Verified {len(data)} leads + {len(venues)} venues + normalized DB tables cleanly.')
           "

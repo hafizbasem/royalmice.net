@@ -177,16 +177,16 @@ window.ROYAL_MAP = (() => {
       for (const v of vCatalog) {
         const cnt = activeCounts.get(v.venueId) ?? (v.liveLeadCount ?? v.leadCount ?? 0);
         if (!v.lat || !v.lng || v.venueId === 'VNU-IST-CTY' || cnt === 0) continue;
+        const shortTitle = v.name.split(',')[0].replace(/\s*Hotel\s*&?\s*Convention Center/i, '').replace(/\s*Hotel\s*Istanbul/i, '').replace(/\s*The Bosphorus/i, '').slice(0, 22);
         const vPin = window.L.divIcon({
           className: 'vnu-map-pin',
-          html: `<div class="vnu-pin-badge ${v.worked ? 'worked' : ''}">${v.venueId.replace('VNU-', '')} · ${cnt}</div>`,
-          iconSize: [96, 22]
+          html: `<div class="vnu-pin-badge ${v.worked ? 'worked' : ''}">${esc(shortTitle)} · ${cnt}</div>`,
+          iconSize: [120, 22]
         });
         const vm = window.L.marker([v.lat, v.lng], { icon: vPin, zIndexOffset: 500 });
-        const esc = window.esc || ((s) => s);
         vm.bindPopup(`
           <div style="min-width:225px;font-family:-apple-system,Inter,sans-serif;font-size:12px;">
-            <span style="font-size:10px;font-weight:700;color:#1D4ED8;">${esc(v.venueId)} · ${v.worked ? '★ Worked Hall' : esc(v.corridor)}</span>
+            <span style="font-size:10px;font-weight:700;color:#1D4ED8;">${v.worked ? '★ Worked Hall' : esc(v.corridor)}</span>
             <strong style="display:block;margin:3px 0;font-size:13px;">${esc(v.name)}</strong>
             <div style="color:#475569;font-size:11px;margin-bottom:8px;">${cnt} Matching (${v.arabCount} Arab · ${v.intlCount} Int'l)</div>
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
