@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Royal MICE â€” Backend Database, IndexedDB &amp; API Architecture</title>
+  <title>Royal MICE — Backend Database, IndexedDB &amp; API Architecture</title>
   <link rel="icon" type="image/png" href="assets/logo-raw.png" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=v18_1" />
+  <link rel="stylesheet" href="styles.css?v=v19_0" />
 </head>
 <body data-page="system">
   <div class="ambient-light" aria-hidden="true"></div>
@@ -17,7 +17,7 @@
         <div>
           <span class="info-eyebrow">NORMALIZED RELATIONAL BACKEND &amp; SQLITE ARCHITECTURE</span>
           <h2>Multi-Table Backend Database, IndexedDB &amp; Telemetry</h2>
-          <p>Veriler <strong>orgs Â· events Â· venues Â· contacts</strong> olarak normalize edilmiÅŸ veritabanÄ± tablolarÄ±nda tutulur, tarayÄ±cÄ±da <strong>IndexedDB</strong> Ã¼zerinde kalÄ±cÄ± olarak eÅŸlenir.</p>
+          <p>Veriler <strong>orgs · events · venues · contacts</strong> olarak normalize edilmiş veritabanı tablolarında tutulur, tarayıcıda <strong>IndexedDB</strong> üzerinde kalıcı olarak eşlenir.</p>
         </div>
       </div>
 
@@ -25,24 +25,24 @@
       <div class="db-stat-grid" id="backendDbSummaryGrid"></div>
 
       <div class="infra-pipeline-flow">
-        <div class="infra-step"><span>01 Â· Sourcing &amp; Feeds</span><strong>Normalized JSON Tables (data/db/*)</strong></div>
-        <div class="infra-arrow">â†’</div>
-        <div class="infra-step"><span>02 Â· SQLite Relational DB</span><strong>data/royalmice.db (5 Tables + View)</strong></div>
-        <div class="infra-arrow">â†’</div>
-        <div class="infra-step"><span>03 Â· Client Gateway</span><strong>ROYAL_DB + IndexedDB Ledger</strong></div>
-        <div class="infra-arrow">â†’</div>
-        <div class="infra-step"><span>04 Â· Graph &amp; Query AST</span><strong>In-Memory Foreign-Key Join &amp; Boolean Engine</strong></div>
-        <div class="infra-arrow">â†’</div>
-        <div class="infra-step"><span>05 Â· Multi-Page UI</span><strong>6 Modular Routes + GitHub CI</strong></div>
+        <div class="infra-step"><span>01 · Sourcing &amp; Feeds</span><strong>Normalized JSON Tables (data/db/*)</strong></div>
+        <div class="infra-arrow">→</div>
+        <div class="infra-step"><span>02 · SQLite Relational DB</span><strong>data/royalmice.db (5 Tables + View)</strong></div>
+        <div class="infra-arrow">→</div>
+        <div class="infra-step"><span>03 · Client Gateway</span><strong>ROYAL_DB + IndexedDB Ledger</strong></div>
+        <div class="infra-arrow">→</div>
+        <div class="infra-step"><span>04 · Graph &amp; Query AST</span><strong>In-Memory Foreign-Key Join &amp; Boolean Engine</strong></div>
+        <div class="infra-arrow">→</div>
+        <div class="infra-step"><span>05 · Multi-Page UI</span><strong>6 Modular Routes + GitHub CI</strong></div>
       </div>
 
       <h3 class="subhead">Data Readiness Metrics</h3>
       <div class="infra-telemetry-grid" id="infraTelemetryGrid"></div>
 
-      <h3 class="subhead">Stage Readiness Matrix (YAPACAK Â· YAPABÄ°LÄ°R Â· YAPTI)</h3>
+      <h3 class="subhead">Stage Readiness Matrix (YAPACAK · YAPABİLİR · YAPTI)</h3>
       <div class="stage-matrix-grid" id="stageMatrixGrid"></div>
 
-      <h3 class="subhead">M Â· I Â· C Â· E Breakdown</h3>
+      <h3 class="subhead">M · I · C · E Breakdown</h3>
       <div class="infra-telemetry-grid" id="micePillarMatrixGrid"></div>
 
       <h3 class="subhead">Market Segment Distribution (8 Segments)</h3>
@@ -65,17 +65,17 @@
     </main>
   </div>
   <div id="sharedModalsHost"></div>
-  <script src="data/reference.js?v=v18_1"></script>
-  <script src="js/db.js?v=v18_1"></script>
-  <script src="js/settings.js?v=v18_1"></script>
-  <script src="js/state.js?v=v18_1"></script>
-  <script src="js/graph.js?v=v18_1"></script>
-  <script src="js/store.js?v=v18_1"></script>
-  <script src="js/query.js?v=v18_1"></script>
-  <script src="js/grid.js?v=v18_1"></script>
-  <script src="js/drawer.js?v=v18_1"></script>
-  <script src="js/pipeline.js?v=v18_1"></script>
-  <script src="js/chrome.js?v=v18_1"></script>
-  <script src="app.js?v=v18_1"></script>
+  <script src="data/reference.js?v=v19_0"></script>
+  <script src="js/db.js?v=v19_0"></script>
+  <script src="js/settings.js?v=v19_0"></script>
+  <script src="js/state.js?v=v19_0"></script>
+  <script src="js/graph.js?v=v19_0"></script>
+  <script src="js/store.js?v=v19_0"></script>
+  <script src="js/query.js?v=v19_0"></script>
+  <script src="js/grid.js?v=v19_0"></script>
+  <script src="js/drawer.js?v=v19_0"></script>
+  <script src="js/pipeline.js?v=v19_0"></script>
+  <script src="js/chrome.js?v=v19_0"></script>
+  <script src="app.js?v=v19_0"></script>
 </body>
 </html>

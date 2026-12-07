@@ -234,12 +234,14 @@ window.ROYAL_STORE = (() => {
     return [
       // === CORE 10 DEFAULT VISIBLE COLUMNS ===
       {
-        id: 'select', label: '✓', defaultWidth: 32, locked: true, noRowClick: true, group: 'Core 10', tier: 'core',
+        id: 'select', label: '✓', shortLabel: 'Seçim', mergedDesc: 'Toplu satır seçimi', defaultWidth: 32, locked: true, noRowClick: true, group: 'Core 10', tier: 'core',
+        hasData: () => true,
         headerRender: () => `<input type="checkbox" id="chkSelectAll" title="Select all visible rows" />`,
         render: (l) => `<input type="checkbox" class="row-select-chk" data-sel-id="${esc(l.id)}" ${selectedIdsRef.has(l.id) ? 'checked' : ''} />`
       },
       {
-        id: 'num', label: '#', defaultWidth: 36, locked: true, group: 'Core 10', tier: 'core',
+        id: 'num', label: '#', shortLabel: '# Sıra', mergedDesc: 'Satır no · Aşama kenar şeridi', defaultWidth: 36, locked: true, group: 'Core 10', tier: 'core',
+        hasData: () => true,
         render: (l, i) => {
           const st = normalizeStage(l);
           const rail = st === 'YAPACAK' ? 'will' : (st === 'YAPABİLİR' ? 'can' : 'did');
@@ -247,7 +249,8 @@ window.ROYAL_STORE = (() => {
         }
       },
       {
-        id: 'eventStage', label: 'Stage · 5Y', sortKey: 'eventStage', defaultWidth: 100, locked: true, group: 'Core 10', tier: 'core',
+        id: 'eventStage', label: 'Stage · 5Y', shortLabel: 'Aşama & 5Y', mergedDesc: 'YAPACAK/YAPTI · 5Y Sayısı · Aciliyet', sortKey: 'eventStage', defaultWidth: 100, locked: true, group: 'Core 10', tier: 'core',
+        hasData: (l) => Boolean(l.eventStage),
         render: (l) => {
           const st = normalizeStage(l);
           const lbl = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.getStageLabel(st, false) : st;
@@ -263,7 +266,8 @@ window.ROYAL_STORE = (() => {
         }
       },
       {
-        id: 'company', label: 'Organization', sortKey: 'company', defaultWidth: 196, locked: true, group: 'Core 10', tier: 'core',
+        id: 'company', label: 'Organization', shortLabel: 'Kurum & Köken', mergedDesc: 'Firma · Öncelik · Ülke/Şehir · Format · Pillar', sortKey: 'company', defaultWidth: 196, locked: true, group: 'Core 10', tier: 'core',
+        hasData: (l) => Boolean(l.company),
         render: (l) => {
           const pri = l.targetPriority || 'Türkiye Enterprise';
           const isArab = pri.includes('Arab');
@@ -278,7 +282,8 @@ window.ROYAL_STORE = (() => {
         }
       },
       {
-        id: 'score', label: 'Score & $', sortKey: 'score', defaultWidth: 108, group: 'Core 10', tier: 'core',
+        id: 'score', label: 'Score & $', shortLabel: 'Skor & Bütçe $', mergedDesc: 'Skor Halkası · Tamlık % · Tahmini Bütçe', sortKey: 'score', defaultWidth: 108, group: 'Core 10', tier: 'core',
+        hasData: (l) => Number(l.score) > 0,
         render: (l) => {
           const c = getCompleteness(l);
           const money = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.formatCurrency(l.budgetEstimateUsd || 45000) : `$${Math.round((l.budgetEstimateUsd || 45000) / 1000)}K`;
@@ -292,7 +297,8 @@ window.ROYAL_STORE = (() => {
         }
       },
       {
-        id: 'scaleScope', label: 'PAX & AV', sortKey: 'paxTier', defaultWidth: 138, group: 'Core 10', tier: 'core',
+        id: 'scaleScope', label: 'PAX & AV', shortLabel: 'Kapasite & AV', mergedDesc: 'PAX · Salon Düzeni · RFP / Prodüksiyon', sortKey: 'paxTier', defaultWidth: 138, group: 'Core 10', tier: 'core',
+        hasData: (l) => Boolean(l.paxTier || l.productionNeed),
         render: (l) => {
           const scopes = (l.rfpScope || []).slice(0, 2).map((t) => `<span class="quiet-tag">${esc(t.replace(/\s*&.*/, ''))}</span>`).join('');
           return `<span class="cell-title clamp-1">${esc(l.paxTier || 'Mid · 150–400 PAX')}</span>
@@ -301,7 +307,8 @@ window.ROYAL_STORE = (() => {
         }
       },
       {
-        id: 'neredeYapti', label: 'Nerede Yaptı', sortKey: 'pastVenue', defaultWidth: 198, group: 'Core 10', tier: 'core',
+        id: 'neredeYapti', label: 'Nerede Yaptı', shortLabel: 'Nerede Yaptı (TR)', mergedDesc: 'Mekân · Yer · Adres · Tarih · Konu', sortKey: 'pastVenue', defaultWidth: 198, group: 'Core 10', tier: 'core',
+        hasData: (l) => Boolean(l.pastActivityVenue || l.pastVenue),
         render: (l) => {
           const pvVenue = l.pastActivityVenue || l.pastVenue || 'İstanbul 5★ Otel';
           const pvLoc = [l.pastActivityLocation, l.pastActivityAddress].filter(Boolean).join(' · ');
@@ -315,7 +322,8 @@ window.ROYAL_STORE = (() => {
         }
       },
       {
-        id: 'targetPlan', label: 'Target & \'27', sortKey: 'targetVenue', defaultWidth: 152, editable: 'targetVenue', group: 'Core 10', tier: 'core',
+        id: 'targetPlan', label: 'Target & \'27', shortLabel: 'Hedef & \'27', mergedDesc: 'Hedef 5★ Otel · Worked Hall · 2027 Tarih', sortKey: 'targetVenue', defaultWidth: 152, editable: 'targetVenue', group: 'Core 10', tier: 'core',
+        hasData: (l) => !isVagueVenue(l.targetVenue),
         render: (l) => {
           const worked = l.isWorkedVenue ? '<span class="worked-pill" title="Royal MICE worked this venue">★ Worked</span>' : '';
           const venueNode = isVagueVenue(l.targetVenue)
@@ -328,7 +336,8 @@ window.ROYAL_STORE = (() => {
         }
       },
       {
-        id: 'contactReach', label: 'Reach & DM', sortKey: 'contactName', defaultWidth: 176, group: 'Core 10', tier: 'core', noRowClick: true,
+        id: 'contactReach', label: 'Reach & DM', shortLabel: 'Yetkili & Erişim', mergedDesc: 'Yetkili · WhatsApp · Direct/Corp Mail · Tel', sortKey: 'contactName', defaultWidth: 176, group: 'Core 10', tier: 'core', noRowClick: true,
+        hasData: (l) => Boolean(cleanPhone(l.whatsapp).length >= 7 || l.personalEmail || l.corpEmail || l.email),
         render: (l) => {
           const waNum = cleanPhone(l.whatsapp);
           const waHref = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(l.hookAr || l.hookTr || '')}` : '';
@@ -352,7 +361,8 @@ window.ROYAL_STORE = (() => {
         }
       },
       {
-        id: 'pipelineAction', label: 'CRM & Follow-Up', sortKey: 'status', defaultWidth: 138, group: 'Core 10', tier: 'core', noRowClick: true,
+        id: 'pipelineAction', label: 'CRM & Follow-Up', shortLabel: 'CRM & Takip', mergedDesc: 'CRM Durumu · Takip Tarihi Seçici', sortKey: 'status', defaultWidth: 138, group: 'Core 10', tier: 'core', noRowClick: true,
+        hasData: (l) => Boolean(l.status),
         render: (l) => {
           const cur = normalizeStatus(l.status);
           const fu = l.followUpDate || '';
@@ -365,7 +375,8 @@ window.ROYAL_STORE = (() => {
 
       // === OPTIONAL 6 INTELLIGENCE COLUMNS (Toggleable via Table Studio Ribbon) ===
       {
-        id: 'trackRecord5Y', label: '5Y Track Record (22–26)', sortKey: 'recurrenceTier', defaultWidth: 175, group: 'Optional 6', tier: 'opt',
+        id: 'trackRecord5Y', label: '5Y Track Record (22–26)', shortLabel: '5Y TR İzlemi', mergedDesc: '22–26 Aktif Yıllar · Sıklık · Potansiyel Neden', sortKey: 'recurrenceTier', defaultWidth: 175, group: 'Optional 6', tier: 'opt',
+        hasData: (l) => Boolean(l.yearlyHistory || (Array.isArray(l.activeYears) && l.activeYears.length)),
         render: (l) => {
           const yrs = Array.isArray(l.activeYears) ? l.activeYears.map(String) : [];
           const spark = ['2022', '2023', '2024', '2025', '2026'].map((y) => {
@@ -378,7 +389,8 @@ window.ROYAL_STORE = (() => {
         }
       },
       {
-        id: 'digitalSignals', label: 'Social Channels', defaultWidth: 185, group: 'Optional 6', tier: 'opt', noRowClick: true,
+        id: 'digitalSignals', label: 'Social Channels', shortLabel: 'Sosyal Medya', mergedDesc: 'Instagram · LinkedIn · TikTok · Facebook · YT', defaultWidth: 185, group: 'Optional 6', tier: 'opt', noRowClick: true,
+        hasData: (l) => Boolean(l.instagram || l.linkedin || l.tiktok || l.facebook || l.youtube),
         render: (l) => {
           const chips = [
             l.instagram ? renderSocialChip(l.instagram, 'ig', SVG_ICONS.ig) : '',
@@ -393,30 +405,46 @@ window.ROYAL_STORE = (() => {
         }
       },
       {
-        id: 'hook', label: 'Sales Hook & Quick Note', defaultWidth: 225, group: 'Optional 6', tier: 'opt', noRowClick: true,
+        id: 'hook', label: 'Sales Hook & Quick Note', shortLabel: 'Kanca & Not', mergedDesc: 'Satır İçi CRM Notu · Teklif Kancası', defaultWidth: 225, group: 'Optional 6', tier: 'opt', noRowClick: true,
+        hasData: (l) => Boolean(l.hookTr || l.hookAr || l.notes),
         render: (l) => `<input type="text" class="inline-note-inp" data-note-id="${esc(l.id)}" value="${esc(l.notes || '')}" placeholder="Write quick CRM note..." />
           <span class="cell-sub-muted clamp-1" title="${esc(l.hookTr || l.hookAr || '')}">${esc(l.hookTr || l.hookAr || '-')}</span>`
       },
       {
-        id: 'whyTurkey', label: 'Why Türkiye & Segment', sortKey: 'segment', defaultWidth: 190, group: 'Optional 6', tier: 'opt',
+        id: 'whyTurkey', label: 'Why Türkiye & Segment', shortLabel: 'Neden TR & Segment', mergedDesc: 'Türkiye Tercih Gerekçesi · Stratejik Segment', sortKey: 'segment', defaultWidth: 190, group: 'Optional 6', tier: 'opt',
+        hasData: (l) => Boolean(l.whyTurkey || l.segment),
         render: (l) => `<span class="badge badge-slate" style="margin-bottom:3px;">${esc(l.segment || 'Global')}</span>
           <span class="cell-sub clamp-2">${esc(l.whyTurkey || inferWhyTurkey(l))}</span>`
       },
       {
-        id: 'sources', label: 'Proof Sources', defaultWidth: 165, group: 'Optional 6', tier: 'opt', noRowClick: true,
+        id: 'sources', label: 'Proof Sources', shortLabel: 'Kanıt Kaynakları', mergedDesc: 'Doğrulanmış HTTP Kanıt URL Bağlantıları', defaultWidth: 165, group: 'Optional 6', tier: 'opt', noRowClick: true,
+        hasData: (l) => getSources(l).length > 0,
         render: (l) => {
           const chips = getSources(l).slice(0, 3).map((s) => `<a class="source-chip" data-stop-row="1" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.url)}">${esc(s.label)}</a>`).join('');
           return `<div class="source-chips">${chips || '<span class="cell-sub">—</span>'}</div>`;
         }
       },
       {
-        id: 'quickOps', label: 'Actions', defaultWidth: 148, group: 'Optional 6', tier: 'opt', noRowClick: true,
+        id: 'quickOps', label: 'Actions', shortLabel: 'Hızlı İşlem', mergedDesc: 'Sabit Dossier · PDF Teklif Butonları', defaultWidth: 148, group: 'Optional 6', tier: 'opt', noRowClick: true,
+        hasData: () => true,
         render: (l) => `<div class="action-row" data-stop-row="1">
           <button type="button" class="mini-btn" data-action="open-drawer" data-id="${esc(l.id)}">Dossier</button>
           <button type="button" class="mini-btn" data-action="open-pdf" data-id="${esc(l.id)}">PDF</button>
         </div>`
       }
     ];
+  }
+
+  function computeColumnCoverage(columns, leads) {
+    const n = Math.max(1, (leads || []).length);
+    const out = {};
+    for (const c of columns) {
+      if (!c.hasData || !leads?.length) { out[c.id] = 100; continue; }
+      let ok = 0;
+      for (const l of leads) { if (c.hasData(l)) ok++; }
+      out[c.id] = Math.round((ok * 100) / n);
+    }
+    return out;
   }
 
   function buildCsvRows(list) {
@@ -485,6 +513,6 @@ window.ROYAL_STORE = (() => {
     normalizeStatus, miceBadgeClass, isBlank, isVagueVenue,
     getSources, getCompleteness, normalizeStage, getTimeBucket, getVenueCluster,
     socialDisplayHandle, socialHref, renderSocialChip, inferWhyTurkey,
-    createColumns, downloadCsv
+    createColumns, computeColumnCoverage, downloadCsv
   };
 })();

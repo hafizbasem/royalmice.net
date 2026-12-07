@@ -410,6 +410,12 @@ window.ROYAL_QUERY = (() => {
     emitChange();
   }
 
+  function setSortPair(primaryKey, primaryDir, secondaryKey, secondaryDir) {
+    if (primaryKey) ast.sortPrimary = { key: primaryKey, dir: primaryDir || 'desc' };
+    if (secondaryKey) ast.sortSecondary = { key: secondaryKey, dir: secondaryDir || 'desc' };
+    emitChange();
+  }
+
   function addOrMergeRule({ groupId = 'g1', field, op = 'IN', values = [] }) {
     const cleanVals = Array.from(new Set(values.map((v) => String(v)).filter(Boolean)));
     if (!field || !cleanVals.length) return;
@@ -661,6 +667,7 @@ window.ROYAL_QUERY = (() => {
     setChannel,
     setGroupBy,
     setSort,
+    setSortPair,
     addOrMergeRule,
     replaceRule,
     flipRulePolarity,

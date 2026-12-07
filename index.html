@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Royal MICE â€” Istanbul MICE CRM, Analytics &amp; Query Studio</title>
+  <title>Royal MICE — Istanbul MICE CRM, Analytics &amp; Query Studio</title>
   <meta name="description" content="Royal MICE Istanbul event planner workspace: Meetings, Incentives, Conferences, Exhibitions (MICE) CRM, venue sourcing & client outreach." />
   <link rel="icon" type="image/png" href="assets/logo-raw.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="styles.css?v=v18_1" />
+  <link rel="stylesheet" href="styles.css?v=v19_0" />
 </head>
 <body data-page="crm">
   <div class="ambient-light" aria-hidden="true"></div>
@@ -21,13 +21,13 @@
       <div class="m-brand">
         <div class="m-logo-box"><img src="assets/logo-raw.png" alt="Royal MICE" /></div>
         <div>
-          <strong id="mHeaderTitle">Royal MICE Â· Leads</strong>
+          <strong id="mHeaderTitle">Royal MICE · Leads</strong>
           <span>Istanbul Event Planner CRM</span>
         </div>
       </div>
       <div class="m-head-right">
         <span class="pill-count" id="mLeadCountBadge">0</span>
-        <button class="m-filter-btn" id="mBtnFilters" title="Include / Exclude Rules &amp; Group By">âš™</button>
+        <button class="m-filter-btn" id="mBtnFilters" title="Include / Exclude Rules &amp; Group By">⚙</button>
         <button class="m-add-btn" id="mBtnAdd" title="Add New Account">+</button>
       </div>
     </header>
@@ -41,10 +41,10 @@
           </div>
           <div class="m-chip-rail">
             <button class="m-chip active" data-mchip="ALL">All</button>
-            <button class="m-chip" data-mchip="ARAB_INTL">â˜… Arab &amp; Int'l</button>
-            <button class="m-chip" data-mchip="HOTEL_CORE">â˜… 5â˜… Hotel Fit</button>
+            <button class="m-chip" data-mchip="ARAB_INTL">★ Arab &amp; Int'l</button>
+            <button class="m-chip" data-mchip="HOTEL_CORE">★ 5★ Hotel Fit</button>
             <button class="m-chip" data-mchip="HOTEL_EXPO">Boutique Expos</button>
-            <button class="m-chip" data-mchip="WORKED_VENUES">â˜… Worked Venues</button>
+            <button class="m-chip" data-mchip="WORKED_VENUES">★ Worked Venues</button>
             <button class="m-chip" data-mchip="YAPACAK">YAPACAK</button>
             <button class="m-chip" data-mchip="GCC_MENA">GCC &amp; MENA</button>
             <button class="m-chip" data-mchip="WA">WhatsApp</button>
@@ -75,8 +75,8 @@
       <div class="m-sheet-head">
         <div><div id="mSheetBadges" style="display:flex;gap:5px;margin-bottom:4px;flex-wrap:wrap;"></div><h3 id="mSheetTitle">Organization</h3></div>
         <div style="display:flex;gap:5px;align-items:center;">
-          <button class="btn btn-glass btn-sm" id="mBtnPrevSheet">â€¹</button>
-          <button class="btn btn-glass btn-sm" id="mBtnNextSheet">â€º</button>
+          <button class="btn btn-glass btn-sm" id="mBtnPrevSheet">‹</button>
+          <button class="btn btn-glass btn-sm" id="mBtnNextSheet">›</button>
           <button class="btn btn-glass btn-sm" id="mBtnCloseSheet">Close</button>
         </div>
       </div>
@@ -106,29 +106,29 @@
         <span class="kpi-sub" id="kpiPortfolioValue">0 visible</span>
       </div>
       <div class="kpi-card clickable kpi-emerald" data-kpi-rule="YAPACAK" title="Include YAPACAK">
-        <span class="kpi-label">YAPACAK Â· Confirmed</span>
+        <span class="kpi-label">YAPACAK · Confirmed</span>
         <strong class="kpi-val" id="kpiWillDo">0</strong>
-        <span class="kpi-sub">2026â€“2027 takvimli</span>
+        <span class="kpi-sub">2026–2027 takvimli</span>
       </div>
       <div class="kpi-card clickable kpi-sapphire" data-kpi-rule="YAPTI" title="Include YAPTI Past Proof">
         <span class="kpi-label">Prospect / TR Proof</span>
         <strong class="kpi-val" id="kpiCanDid">0 / 0</strong>
-        <span class="kpi-sub">YAPABÄ°LÄ°R Â· YAPTI</span>
+        <span class="kpi-sub">YAPABİLİR · YAPTI</span>
       </div>
       <div class="kpi-card clickable kpi-brass" data-kpi-rule="GCC_MENA" title="Include GCC & MENA Priority">
         <span class="kpi-label">GCC &amp; MENA Priority</span>
         <strong class="kpi-val" id="kpiArab">0</strong>
-        <span class="kpi-sub" id="kpiArabSub">Arap &amp; KÃ¶rfez masasÄ±</span>
+        <span class="kpi-sub" id="kpiArabSub">Arap &amp; Körfez masası</span>
       </div>
       <div class="kpi-card clickable" data-kpi-rule="WA_MAIL" title="Include Direct Mail / WhatsApp">
         <span class="kpi-label">Direct Mail / WA</span>
         <strong class="kpi-val" id="kpiDirectReach">0 / 0</strong>
-        <span class="kpi-sub">Karar verici eriÅŸim</span>
+        <span class="kpi-sub">Karar verici erişim</span>
       </div>
       <div class="kpi-card clickable kpi-emerald" data-kpi-rule="VETERAN_5Y" title="Filter 3Y+ Verified Recurring Veterans">
         <span class="kpi-label">5Y Veterans &amp; Score</span>
-        <strong class="kpi-val" id="kpiVetScore">0 Â· 0</strong>
-        <span class="kpi-sub" id="kpiVetScoreSub">3Y+ TR Proof Â· Avg Score</span>
+        <strong class="kpi-val" id="kpiVetScore">0 · 0</strong>
+        <span class="kpi-sub" id="kpiVetScoreSub">3Y+ TR Proof · Avg Score</span>
       </div>
     </section>
 
@@ -138,7 +138,7 @@
         <div class="infographic-bento-6" id="infographicDeck">
           <div class="info-card">
             <div class="info-card-head">
-              <div><span class="info-eyebrow">TRAJECTORY &amp; VALUE (2021â€“2027)</span><h3>DÃ¶nemsel YÃ¶rÃ¼nge &amp; USD Trend</h3></div>
+              <div><span class="info-eyebrow">TRAJECTORY &amp; VALUE (2021–2027)</span><h3>Dönemsel Yörünge &amp; USD Trend</h3></div>
               <button type="button" class="link-reset" id="btnResetTimelineFilter" hidden>Reset</button>
             </div>
             <div class="svg-container" id="timelineChart"></div>
@@ -146,11 +146,11 @@
 
           <div class="info-card">
             <div class="info-card-head">
-              <div><span class="info-eyebrow">VENUE &amp; GEO EXPLORER</span><h3>KeÅŸif &amp; Lokasyonlar</h3></div>
+              <div><span class="info-eyebrow">VENUE &amp; GEO EXPLORER</span><h3>Keşif &amp; Lokasyonlar</h3></div>
               <div class="bento-mini-tabs" role="tablist">
                 <button type="button" class="bento-tab active" data-exp-tab="hotels">Oteller</button>
                 <button type="button" class="bento-tab" data-exp-tab="corridors">Koridorlar</button>
-                <button type="button" class="bento-tab" data-exp-tab="countries">Ãœlkeler</button>
+                <button type="button" class="bento-tab" data-exp-tab="countries">Ülkeler</button>
                 <button type="button" class="link-reset" id="btnResetClusterFilter" hidden>Reset</button>
               </div>
             </div>
@@ -159,21 +159,21 @@
 
           <div class="info-card">
             <div class="info-card-head">
-              <div><span class="info-eyebrow">FORMAT &amp; BUDGET SHARE</span><h3>Ã–ncelik &amp; BÃ¼tÃ§e PayÄ± (%)</h3></div>
+              <div><span class="info-eyebrow">FORMAT &amp; BUDGET SHARE</span><h3>Öncelik &amp; Bütçe Payı (%)</h3></div>
             </div>
             <div id="formatPriorityChart"></div>
           </div>
 
           <div class="info-card">
             <div class="info-card-head">
-              <div><span class="info-eyebrow">5Y TR PROOF FUNNEL</span><h3>KanÄ±t DerinliÄŸi &amp; Worked Halls</h3></div>
+              <div><span class="info-eyebrow">5Y TR PROOF FUNNEL</span><h3>Kanıt Derinliği &amp; Worked Halls</h3></div>
             </div>
             <div class="cluster-bars" id="proofDepthChart"></div>
           </div>
 
           <div class="info-card">
             <div class="info-card-head">
-              <div><span class="info-eyebrow">REACHABILITY &amp; GAP RADAR</span><h3>DoÄŸrudan EriÅŸim &amp; Eksik RadarÄ±</h3></div>
+              <div><span class="info-eyebrow">REACHABILITY &amp; GAP RADAR</span><h3>Doğrudan Erişim &amp; Eksik Radarı</h3></div>
               <button type="button" class="link-reset" id="btnResetChannelFilter" hidden>Reset</button>
             </div>
             <div id="socialChannelChart"></div>
@@ -188,99 +188,180 @@
         </div>
       </section>
 
-      <!-- Streamlined Unified Command & Query Toolbar (Zero Table/Cards/S/M/L clutter) -->
-      <div class="command-toolbar-pro">
-        <select id="recipeSelect" class="recipe-select" title="Saved Query Recipes">
-          <option value="ALL">All Accounts Â· Saved Queries (â–¾)</option>
-        </select>
+      <!-- LAYER 1: v19.0 Command & Live-Counted Quick Filter Bar -->
+      <section class="command-atelier-bar" id="commandAtelierBar">
+        <div class="cmd-row-primary">
+          <div class="search-wrap search-wrap-atelier">
+            <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="searchInput" placeholder="Kurum, otel, şehir ara veya / · ⌘K..." />
+          </div>
 
-        <select id="filterMicePillar" title="MICE Event Pillar">
-          <option value="ALL">MÂ·IÂ·CÂ·E: All</option>
-          <option value="Meetings">Meetings</option>
-          <option value="Incentives">Incentives</option>
-          <option value="Conferences">Conferences</option>
-          <option value="Exhibitions">Exhibitions</option>
-        </select>
-
-        <div class="search-wrap search-wrap-pro">
-          <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-          <input type="text" id="searchInput" placeholder="Search company, venue, stage:YAPACAK or press âŒ˜K..." />
-        </div>
-
-        <button type="button" id="btnOpenQueryBuilder" class="btn btn-primary btn-sm">
-          + Rule (IN / OUT) <span class="pill-count" id="activeRuleBadge" style="background:rgba(255,255,255,0.22);color:#fff;">0</span>
-        </button>
-
-        <select id="groupBySelect" title="Group rows dynamically">
-          <option value="none">Group By: None</option>
-          <option value="venue">Group By: Hotel</option>
-          <option value="stage">Group By: Stage</option>
-          <option value="country">Group By: Country</option>
-          <option value="segment">Group By: Segment</option>
-          <option value="month">Group By: Month</option>
-          <option value="format">Group By: Format</option>
-          <option value="pco">Group By: PCO</option>
-          <option value="status">Group By: Pipeline</option>
-        </select>
-
-        <div id="groupCollapseControls" class="group-collapse-pills" hidden>
-          <button type="button" class="mini-btn" id="btnExpandAllGroups">Expand</button>
-          <button type="button" class="mini-btn" id="btnCollapseAllGroups">Collapse</button>
-        </div>
-
-        <div class="export-dropdown-wrap">
-          <button type="button" id="btnExportMenu" class="btn btn-emerald btn-sm">Export â–¾</button>
-          <div class="export-popover" id="exportMenuPopover" hidden>
-            <button type="button" id="btnExpVisibleCsv">Export Visible Columns (CSV)</button>
-            <button type="button" id="btnExpFullCsv">Export Filtered Query (52-Col Full CSV)</button>
-            <button type="button" id="btnExpJsonBackup">Download Full JSON Backup</button>
-            <label class="export-import-lbl">Import JSON Data<input type="file" id="fileImport" accept=".json" hidden /></label>
-            <div class="ctx-sep"></div>
-            <button type="button" id="btnShareQueryLink">Copy Shareable Query Link</button>
+          <div class="quick-seg-bar" id="quickSegmentBar" role="group" aria-label="Hızlı segment filtreleri">
+            <button type="button" class="qseg-btn active" data-qseg="ALL">Tümü <span class="qseg-cnt" id="qsAllCnt">0</span></button>
+            <button type="button" class="qseg-btn" data-qseg="ARAB">★ Arab &amp; GCC <span class="qseg-cnt" id="qsArabCnt">0</span></button>
+            <button type="button" class="qseg-btn" data-qseg="INTL">International <span class="qseg-cnt" id="qsIntlCnt">0</span></button>
+            <button type="button" class="qseg-btn" data-qseg="YAPACAK">YAPACAK <span class="qseg-cnt" id="qsWillCnt">0</span></button>
+            <button type="button" class="qseg-btn" data-qseg="HOTEL5">5★ Oteller <span class="qseg-cnt" id="qsHotelCnt">0</span></button>
+            <button type="button" class="qseg-btn" data-qseg="WA">WA Hazır <span class="qseg-cnt" id="qsWaCnt">0</span></button>
           </div>
         </div>
 
-        <button type="button" id="btnResetFilters" class="btn btn-glass btn-sm">Reset</button>
-      </div>
+        <div class="cmd-row-secondary">
+          <div class="score-threshold-pills" role="group" aria-label="Minimum skor filtresi">
+            <span class="cmd-mini-lbl">Skor:</span>
+            <button type="button" class="sc-thresh-btn active" data-minscore="0">Tümü</button>
+            <button type="button" class="sc-thresh-btn" data-minscore="75">≥75</button>
+            <button type="button" class="sc-thresh-btn" data-minscore="85">≥85</button>
+            <button type="button" class="sc-thresh-btn" data-minscore="90">≥90</button>
+          </div>
+
+          <select id="quickHotelSelect" class="atelier-sel" title="Otele göre anında ekle">
+            <option value="">Otel Seç (Tümü) ▾</option>
+          </select>
+
+          <select id="quickCountrySelect" class="atelier-sel" title="Ülkeye göre anında ekle">
+            <option value="">Ülke Seç (Tümü) ▾</option>
+          </select>
+
+          <select id="recipeSelect" class="atelier-sel recipe-select" title="Kayıtlı Akıllı Sorgular">
+            <option value="ALL">Kayıtlı Sorgular ▾</option>
+          </select>
+
+          <select id="filterMicePillar" class="atelier-sel" title="MICE Etkinlik Türü">
+            <option value="ALL">M·I·C·E: Tümü</option>
+            <option value="Meetings">Meetings</option>
+            <option value="Incentives">Incentives</option>
+            <option value="Conferences">Conferences</option>
+            <option value="Exhibitions">Exhibitions</option>
+          </select>
+
+          <select id="groupBySelect" class="atelier-sel" title="Satırları dinamik grupla">
+            <option value="none">Grupla: Yok</option>
+            <option value="venue">Grupla: Otel</option>
+            <option value="stage">Grupla: Aşama</option>
+            <option value="country">Grupla: Ülke</option>
+            <option value="segment">Grupla: Segment</option>
+            <option value="month">Grupla: Ay</option>
+            <option value="format">Grupla: Format</option>
+            <option value="pco">Grupla: PCO</option>
+            <option value="status">Grupla: CRM</option>
+          </select>
+
+          <div id="groupCollapseControls" class="group-collapse-pills" hidden>
+            <button type="button" class="mini-btn" id="btnExpandAllGroups">Aç</button>
+            <button type="button" class="mini-btn" id="btnCollapseAllGroups">Kapat</button>
+          </div>
+
+          <div class="cmd-right-actions">
+            <button type="button" id="btnOpenQueryBuilder" class="btn btn-primary btn-sm">
+              + Kural <span class="pill-count" id="activeRuleBadge" style="background:rgba(255,255,255,0.22);color:#fff;">0</span>
+            </button>
+
+            <div class="export-dropdown-wrap">
+              <button type="button" id="btnExportMenu" class="btn btn-emerald btn-sm">Export ▾</button>
+              <div class="export-popover" id="exportMenuPopover" hidden>
+                <button type="button" id="btnExpVisibleCsv">Export Visible Columns (CSV)</button>
+                <button type="button" id="btnExpFullCsv">Export Filtered Query (52-Col Full CSV)</button>
+                <button type="button" id="btnExpJsonBackup">Download Full JSON Backup</button>
+                <label class="export-import-lbl">Import JSON Data<input type="file" id="fileImport" accept=".json" hidden /></label>
+                <div class="ctx-sep"></div>
+                <button type="button" id="btnShareQueryLink">Copy Shareable Query Link</button>
+              </div>
+            </div>
+
+            <button type="button" id="btnResetFilters" class="btn btn-glass btn-sm" title="Yalnızca aktif arama ve filtre kurallarını temizler (sütun düzeniniz korunur)">Filtre Temizle</button>
+          </div>
+        </div>
+      </section>
 
       <div class="query-builder-popover" id="queryBuilderPopover" hidden></div>
       <div class="active-chips-bar" id="activeFilterChips" hidden></div>
 
-      <!-- Unified Table Shell: Fused Inline Table Studio Ribbon + Viewport-Locked Table + Live Telemetry Footer -->
+      <!-- LAYER 2: Table Atelier (Slider 4–16, 1–5 Presets, Dual Sort, Smart Pin, Live Optional Switches & 2-Col Studio) -->
       <section class="crm-table-shell" id="crmTableShell">
         <div class="table-studio-ribbon" id="tableStudioRibbon">
           <div class="tsr-top-row">
             <div class="tsr-left">
-              <span class="tsr-counter-badge" id="tsrColCountBadge"><strong>10</strong> / 16 SÃ¼tun AÃ§Ä±k</span>
+              <span class="tsr-counter-badge" id="tsrColCountBadge"><strong>10</strong> / 16 Sütun</span>
               <span class="tsr-fit-pill" id="tsrWidthFitPill">Viewport Fit</span>
-              <div class="tsr-stepper" role="group" aria-label="Adjust visible column count">
-                <button type="button" class="tsr-step-btn" id="btnColStepMinus" title="Fewer columns">âˆ’</button>
-                <button type="button" class="tsr-num-btn" data-colcount="6">6</button>
-                <button type="button" class="tsr-num-btn" data-colcount="8">8</button>
-                <button type="button" class="tsr-num-btn active" data-colcount="10">10â˜…</button>
-                <button type="button" class="tsr-num-btn" data-colcount="13">13</button>
-                <button type="button" class="tsr-num-btn" data-colcount="16">16</button>
-                <button type="button" class="tsr-step-btn" id="btnColStepPlus" title="More columns">+</button>
+              <div class="tsr-slider-box" title="Sütun sayısını sürükleyerek anlık ayarla (4–16)">
+                <button type="button" class="tsr-step-btn" id="btnColStepMinus" title="Sütun azalt">−</button>
+                <input type="range" id="tsrColSlider" min="4" max="16" step="1" value="10" aria-label="Visible column count" />
+                <button type="button" class="tsr-step-btn" id="btnColStepPlus" title="Sütun artır">+</button>
               </div>
               <div class="tsr-presets" id="tsrPresets">
-                <button type="button" class="tsr-preset-btn active" data-preset="core10">Cockpit (10)</button>
-                <button type="button" class="tsr-preset-btn" data-preset="calling">Calling (7)</button>
-                <button type="button" class="tsr-preset-btn" data-preset="proof">TR Proof (9)</button>
-                <button type="button" class="tsr-preset-btn" data-preset="outreach">Outreach (12)</button>
-                <button type="button" class="tsr-preset-btn" data-preset="all">Full (16)</button>
+                <button type="button" class="tsr-preset-btn active" data-preset="core10" title="1 Tuşu: Operasyonel 10 Ana Sütun">1:Cockpit</button>
+                <button type="button" class="tsr-preset-btn" data-preset="calling" title="2 Tuşu: Hızlı Arama & WA Masası (7 Sütun)">2:Çağrı</button>
+                <button type="button" class="tsr-preset-btn" data-preset="proof" title="3 Tuşu: Türkiye 5★ Mekan & 5Y Kanıt (9 Sütun)">3:TR Kanıt</button>
+                <button type="button" class="tsr-preset-btn" data-preset="outreach" title="4 Tuşu: Tam Erişim, Sosyal & Kanca (12 Sütun)">4:Erişim</button>
+                <button type="button" class="tsr-preset-btn" data-preset="all" title="5 Tuşu: Tüm 16 Birleşik Sütun">5:Tümü (16)</button>
               </div>
             </div>
             <div class="tsr-right">
-              <button type="button" class="tsr-util-btn" id="btnToggleTsrDrawer" title="SÃ¼tunlarÄ± Tek Tek SeÃ§, Sabitle veya SÄ±rala">SÃ¼tunlarÄ± SeÃ§ &amp; Sabitle â–¾</button>
-              <button type="button" class="tsr-util-btn" id="btnToggleSublines" title="Toggle secondary cell sublines cleanly">Sub-lines</button>
-              <button type="button" class="tsr-util-btn" id="btnSaveCustomLayout" title="Save active column set & pins">+ Profil</button>
-              <button type="button" class="tsr-util-btn" id="btnResetColOrder" title="Reset column order, pins & widths">Reset</button>
+              <div class="tsr-dual-sort" title="Tablo başlıkları kapalı olsa bile 1° ve 2° sıralama">
+                <select id="tsrSortPrimary" class="tsr-sort-sel" aria-label="Birincil sıralama">
+                  <option value="score:desc">1° Skor ↓</option>
+                  <option value="score:asc">1° Skor ↑</option>
+                  <option value="budgetEstimateUsd:desc">1° Bütçe $ ↓</option>
+                  <option value="eventStage:asc">1° Aşama</option>
+                  <option value="targetPriority:desc">1° Arab/Int'l ★</option>
+                  <option value="company:asc">1° Kurum A–Z</option>
+                  <option value="country:asc">1° Ülke A–Z</option>
+                  <option value="followUpDate:asc">1° Takip Tarihi</option>
+                </select>
+                <span class="tsr-sort-plus">+</span>
+                <select id="tsrSortSecondary" class="tsr-sort-sel sec" aria-label="İkincil sıralama">
+                  <option value="targetPriority:desc">2° Öncelik ★</option>
+                  <option value="budgetEstimateUsd:desc">2° Bütçe $ ↓</option>
+                  <option value="score:desc">2° Skor ↓</option>
+                  <option value="company:asc">2° Kurum A–Z</option>
+                  <option value="eventDate:asc">2° Tarih</option>
+                </select>
+              </div>
+
+              <select id="tsrSmartPinSel" class="tsr-sort-sel" title="Hızlı sol sütun dondurma (Sabitleme)">
+                <option value="4">Sabit: İlk 4</option>
+                <option value="2">Sabit: İlk 2</option>
+                <option value="0">Sabit: Yok</option>
+                <option value="custom" hidden>Sabit: Özel</option>
+              </select>
+
+              <button type="button" class="tsr-util-btn" id="btnToggleSublines" title="Alt satır detay etiketlerini gizle/göster">Alt Satır</button>
+              <button type="button" class="tsr-util-btn tsr-studio-trigger" id="btnToggleTsrDrawer" title="Kısayol: C tuşu — Tüm 16 sütunu doluluk %, pin ve genişlikle yönet">⚙ Sütun Atölyesi (C) ▾</button>
+              <button type="button" class="tsr-util-btn" id="btnResetColOrder" title="Yalnızca sütun, sıralama ve dondurma düzenini Core 10'a sıfırlar">Tablo Sıfırla</button>
             </div>
           </div>
 
-          <div class="tsr-pills-row" id="tsrPillsRow" hidden>
-            <div class="tsr-pills-track" id="tsrColumnPills"></div>
-            <div class="tsr-saved-layouts" id="layoutProfilesBar"></div>
+          <!-- Always-Visible Quick Optional Switches & Saved Custom Profiles -->
+          <div class="tsr-quick-opt-bar">
+            <div class="tsr-quick-opt-list" id="tsrQuickOptTrack"></div>
+            <div class="tsr-profiles-wrap">
+              <div class="tsr-saved-layouts" id="layoutProfilesBar"></div>
+              <button type="button" class="tsr-util-btn dashed" id="btnSaveCustomLayout" title="Mevcut sütunları, sırayı ve sabitleri özel profil olarak kaydet">+ Profil Kaydet</button>
+            </div>
+          </div>
+
+          <!-- Expandable 2-Column Column Atelier (Live Coverage %, Switches, Pin, S/M/L Width, ↑/↓ & Drag) -->
+          <div class="tsr-advanced-drawer" id="tsrPillsRow" hidden>
+            <div class="tsr-adv-head">
+              <div class="tsr-adv-search-wrap">
+                <input type="text" id="tsrColSearch" placeholder="Sütun adı veya birleşik alan ara (ör. WA, 5Y, Mekân)..." />
+              </div>
+              <div class="tsr-adv-actions">
+                <div class="tsr-pagesize-mini">
+                  <span>Satır:</span>
+                  <button type="button" class="tsr-ps-btn" data-ps="15">15</button>
+                  <button type="button" class="tsr-ps-btn active" data-ps="25">25</button>
+                  <button type="button" class="tsr-ps-btn" data-ps="50">50</button>
+                  <button type="button" class="tsr-ps-btn" data-ps="100">100</button>
+                  <button type="button" class="tsr-ps-btn" data-ps="0">Tümü</button>
+                </div>
+                <button type="button" class="tsr-util-btn" id="btnTsrEnableAll">Tümünü Aç (16)</button>
+                <button type="button" class="tsr-util-btn" id="btnTsrCoreOnly">Sadece Core (10)</button>
+                <button type="button" class="tsr-util-btn" id="btnTsrAutoFit">Auto-Fit Genişlik</button>
+              </div>
+            </div>
+            <div class="tsr-atelier-grid" id="tsrColumnPills"></div>
           </div>
         </div>
 
@@ -326,19 +407,19 @@
 
   <div id="sharedModalsHost"></div>
 
-  <script src="data/reference.js?v=v18_1"></script>
-  <script src="js/db.js?v=v18_1"></script>
-  <script src="js/settings.js?v=v18_1"></script>
-  <script src="js/state.js?v=v18_1"></script>
-  <script src="js/graph.js?v=v18_1"></script>
-  <script src="js/store.js?v=v18_1"></script>
-  <script src="js/query.js?v=v18_1"></script>
-  <script src="js/charts.js?v=v18_1"></script>
-  <script src="js/grid.js?v=v18_1"></script>
-  <script src="js/drawer.js?v=v18_1"></script>
-  <script src="js/pipeline.js?v=v18_1"></script>
-  <script src="js/mobile.js?v=v18_1"></script>
-  <script src="js/chrome.js?v=v18_1"></script>
-  <script src="app.js?v=v18_1"></script>
+  <script src="data/reference.js?v=v19_0"></script>
+  <script src="js/db.js?v=v19_0"></script>
+  <script src="js/settings.js?v=v19_0"></script>
+  <script src="js/state.js?v=v19_0"></script>
+  <script src="js/graph.js?v=v19_0"></script>
+  <script src="js/store.js?v=v19_0"></script>
+  <script src="js/query.js?v=v19_0"></script>
+  <script src="js/charts.js?v=v19_0"></script>
+  <script src="js/grid.js?v=v19_0"></script>
+  <script src="js/drawer.js?v=v19_0"></script>
+  <script src="js/pipeline.js?v=v19_0"></script>
+  <script src="js/mobile.js?v=v19_0"></script>
+  <script src="js/chrome.js?v=v19_0"></script>
+  <script src="app.js?v=v19_0"></script>
 </body>
 </html>

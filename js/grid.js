@@ -215,7 +215,10 @@ window.ROYAL_GRID = (() => {
     });
   }
 
-  function renderTableStudioRibbon(columns, visibleCols, onToggleCol, onPinCol, onReorderCols) {
+  function renderTableStudioRibbon({
+    columns, visibleCols, coverageMap = {}, searchQuery = '',
+    onToggleCol, onPinCol, onWidthCol, onStepColOrder, onReorderCols
+  }) {
     const S = window.ROYAL_STORE;
     const ordered = orderColumns(columns);
     const pinnedSet = getPinnedSet();
@@ -224,68 +227,120 @@ window.ROYAL_GRID = (() => {
     const totalCols = ordered.length;
 
     const badge = $('#tsrColCountBadge');
-    if (badge) badge.innerHTML = `<strong>${visCount}</strong> / ${totalCols} Sütun Açık · ${totalCols - visCount} Opsiyonel`;
+    if (badge) badge.innerHTML = `<strong>${visCount}</strong> / ${totalCols} Sütun`;
+
+    const slider = $('#tsrColSlider');
+    if (slider && Number(slider.value) !== visCount) slider.value = String(visCount);
 
     updateFitPill();
 
-    $$('.tsr-num-btn[data-colcount]').forEach((b) => {
-      b.classList.toggle('active', Number(b.dataset.colcount) === visCount);
-    });
+    // 1. Always-visible Quick Optional Switches (Optional 6)
+    const quickOptEl = $('#tsrQuickOptTrack');
+    const optCols = ordered.filter((c) => c.tier === 'opt');
+    if (quickOptEl) {
+      quickOptEl.innerHTML = `
+        <span class="tsr-qopt-lbl">Opsiyonel (6):</span>
+        ${optCols.map((c) => {
+          const on = visibleCols.has(c.id);
+          const cov = coverageMap[c.id] ?? 100;
+          return `<button type="button" class="tsr-qopt-btn ${on ? 'on' : ''}" data-qopt-id="${S.esc(c.id)}" title="${S.esc(c.mergedDesc || c.label)} · %${cov} Dolu">
+            <span class="qopt-dot"></span>
+            <span>${S.esc(c.shortLabel || c.label)}</span>
+            <span class="qopt-cov">%${cov}</span>
+          </button>`;
+        }).join('')}
+      `;
+      quickOptEl.querySelectorAll('[data-qopt-id]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const cid = b.dataset.qoptId;
+          onToggleCol(cid, !visibleCols.has(cid));
+        });
+      });
+    }
 
+    // 2. Expandable 2-Column Column Atelier (Live Coverage %, Switches, Pin, Width S/M/L, ↑/↓ & Drag)
     const rail = $('#tsrColumnPills');
     if (!rail) return;
-    const coreCols = ordered.filter((c) => c.tier !== 'opt');
-    const optCols = ordered.filter((c) => c.tier === 'opt');
+    const term = String(searchQuery || '').trim().toLowerCase();
+    const matchesTerm = (c) => !term || `${c.label} ${c.shortLabel || ''} ${c.mergedDesc || ''}`.toLowerCase().includes(term);
 
-    const pillHtml = (c) => {
+    const coreCols = ordered.filter((c) => c.tier !== 'opt' && matchesTerm(c));
+    const filteredOptCols = optCols.filter(matchesTerm);
+
+    const rowCardHtml = (c) => {
       const isVis = visibleCols.has(c.id);
       const isPin = pinnedSet.has(c.id);
-      const cls = ['tsr-col-pill', isVis ? 'on' : 'off', isPin ? 'pinned' : '', c.locked ? 'locked' : ''].filter(Boolean).join(' ');
-      return `<div class="${cls}" draggable="true" data-tsr-col="${S.esc(c.id)}" title="${S.esc(c.label)} · Tıkla Aç/Kapa · Sürükle Sırala">
-        <button type="button" class="tsr-col-toggle" data-tsr-toggle="${S.esc(c.id)}" ${c.locked ? 'disabled' : ''}>
-          <span class="tsr-chk">${isVis ? '✓' : '+'}</span>
-          <span>${S.esc(c.label.replace(/\s*\(.*?\)/g, ''))}</span>
-        </button>
-        ${!c.locked ? `<button type="button" class="tsr-pin-btn ${isPin ? 'active' : ''}" data-tsr-pin="${S.esc(c.id)}" title="Sola Sabitle (Pin)">📌</button>` : ''}
+      const cov = coverageMap[c.id] ?? 100;
+      const curW = getColWidth(c);
+      const wMode = curW <= 135 ? 'S' : (curW >= 225 ? 'L' : 'M');
+      return `<div class="tsr-row-card ${isVis ? 'on' : 'off'}" draggable="true" data-tsr-col="${S.esc(c.id)}">
+        <div class="tsr-row-left">
+          <span class="tsr-drag-ico" title="Sürükleyerek sırayı değiştir">⋮⋮</span>
+          ${c.locked ? '' : `<div class="tsr-step-arrows">
+            <button type="button" class="tsr-arr-btn" data-mv-col="${S.esc(c.id)}" data-mv-dir="-1" title="Öne taşı">↑</button>
+            <button type="button" class="tsr-arr-btn" data-mv-col="${S.esc(c.id)}" data-mv-dir="1" title="Sona taşı">↓</button>
+          </div>`}
+          <label class="tsr-switch-wrap">
+            <input type="checkbox" class="tsr-switch-inp" data-tsr-toggle="${S.esc(c.id)}" ${isVis ? 'checked' : ''} ${c.locked ? 'disabled' : ''} />
+            <span class="tsr-switch-track"></span>
+          </label>
+          <div class="tsr-row-meta">
+            <div class="tsr-row-title-line">
+              <strong>${S.esc(c.shortLabel || c.label)}</strong>
+              <span class="tsr-cov-pill ${cov >= 85 ? 'hi' : (cov >= 50 ? 'mid' : 'low')}">%${cov}</span>
+            </div>
+            <span class="tsr-row-desc">${S.esc(c.mergedDesc || '')}</span>
+          </div>
+        </div>
+        <div class="tsr-row-right">
+          ${!c.locked ? `<button type="button" class="tsr-pin-pill ${isPin ? 'active' : ''}" data-tsr-pin="${S.esc(c.id)}" title="Sola Sabitle">📌</button>` : '<span class="tsr-lock-tag">Sabit</span>'}
+          <div class="tsr-w-group" role="group" title="Sütun genişliği">
+            <button type="button" class="tsr-w-btn ${wMode === 'S' ? 'active' : ''}" data-w-col="${S.esc(c.id)}" data-w-px="${Math.max(48, Math.round((c.defaultWidth || 160) * 0.78))}">Dar</button>
+            <button type="button" class="tsr-w-btn ${wMode === 'M' ? 'active' : ''}" data-w-col="${S.esc(c.id)}" data-w-px="${c.defaultWidth || 165}">Orta</button>
+            <button type="button" class="tsr-w-btn ${wMode === 'L' ? 'active' : ''}" data-w-col="${S.esc(c.id)}" data-w-px="${Math.round((c.defaultWidth || 165) * 1.38)}">Geniş</button>
+          </div>
+        </div>
       </div>`;
     };
 
     rail.innerHTML = `
-      <span class="tsr-group-lbl">Core (10):</span>
-      ${coreCols.map(pillHtml).join('')}
-      <span class="tsr-divider"></span>
-      <span class="tsr-group-lbl opt">Opsiyonel (6):</span>
-      ${optCols.map(pillHtml).join('')}
-    `;
+      <div class="tsr-atelier-col">
+        <div class="tsr-atelier-col-head"><span>Core 10 — Operasyonel Sütunlar</span><small>${coreCols.filter((x) => visibleCols.has(x.id)).length}/${coreCols.length} Açık</small></div>
+        <div class="tsr-atelier-list">${coreCols.map(rowCardHtml).join('') || '<div class="cell-sub" style="padding:10px;">Eşleşen Core sütun yok</div>'}</div>
+      </div>
+      <div class="tsr-atelier-col">
+        <div class="tsr-atelier-col-head opt"><span>Opsiyonel 6 — Derin İstihbarat Sütunları</span><small>${filteredOptCols.filter((x) => visibleCols.has(x.id)).length}/${filteredOptCols.length} Açık</small></div>
+        <div class="tsr-atelier-list">${filteredOptCols.map(rowCardHtml).join('') || '<div class="cell-sub" style="padding:10px;">Eşleşen opsiyonel sütun yok</div>'}</div>
+      </div>`;
 
-    rail.querySelectorAll('[data-tsr-toggle]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const cid = btn.dataset.tsrToggle;
-        onToggleCol(cid, !visibleCols.has(cid));
-      });
+    rail.querySelectorAll('[data-tsr-toggle]').forEach((inp) => {
+      inp.addEventListener('change', () => onToggleCol(inp.dataset.tsrToggle, inp.checked));
     });
     rail.querySelectorAll('[data-tsr-pin]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        onPinCol(btn.dataset.tsrPin);
-      });
+      btn.addEventListener('click', () => onPinCol(btn.dataset.tsrPin));
+    });
+    rail.querySelectorAll('[data-w-col]').forEach((btn) => {
+      btn.addEventListener('click', () => onWidthCol(btn.dataset.wCol, Number(btn.dataset.wPx)));
+    });
+    rail.querySelectorAll('[data-mv-col]').forEach((btn) => {
+      btn.addEventListener('click', () => onStepColOrder(btn.dataset.mvCol, Number(btn.dataset.mvDir), ordered.map((x) => x.id)));
     });
 
     let dragPillId = null;
-    rail.querySelectorAll('[data-tsr-col]').forEach((pill) => {
-      pill.addEventListener('dragstart', (e) => {
-        dragPillId = pill.dataset.tsrCol;
+    rail.querySelectorAll('[data-tsr-col]').forEach((card) => {
+      card.addEventListener('dragstart', (e) => {
+        dragPillId = card.dataset.tsrCol;
         e.dataTransfer.effectAllowed = 'move';
-        pill.classList.add('dragging');
+        card.classList.add('dragging');
       });
-      pill.addEventListener('dragend', () => { dragPillId = null; pill.classList.remove('dragging'); });
-      pill.addEventListener('dragover', (e) => { if (dragPillId) e.preventDefault(); });
-      pill.addEventListener('drop', (e) => {
-        if (!dragPillId || dragPillId === pill.dataset.tsrCol) return;
+      card.addEventListener('dragend', () => { dragPillId = null; card.classList.remove('dragging'); });
+      card.addEventListener('dragover', (e) => { if (dragPillId) e.preventDefault(); });
+      card.addEventListener('drop', (e) => {
+        if (!dragPillId || dragPillId === card.dataset.tsrCol) return;
         e.preventDefault();
         const ids = ordered.map((x) => x.id);
         const fromIdx = ids.indexOf(dragPillId);
-        const toIdx = ids.indexOf(pill.dataset.tsrCol);
+        const toIdx = ids.indexOf(card.dataset.tsrCol);
         if (fromIdx < 0 || toIdx < 0) return;
         const [moved] = ids.splice(fromIdx, 1);
         ids.splice(toIdx, 0, moved);

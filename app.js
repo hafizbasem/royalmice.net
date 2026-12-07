@@ -366,6 +366,78 @@
     if (rBtn) rBtn.disabled = !meta.canRedo;
   }
 
+  let tsrColSearchTerm = '';
+
+  function syncTopAtelierTelemetry(allLeads, ast) {
+    if (CURRENT_PAGE !== 'crm' || !Q) return;
+    // Live counts inside Quick Segment Pills
+    const allN = allLeads.length;
+    const arabN = allLeads.filter((l) => l.targetPriority === 'Arab & GCC Priority').length;
+    const intlN = allLeads.filter((l) => l.targetPriority === 'International Priority').length;
+    const willN = allLeads.filter((l) => S.normalizeStage(l) === 'YAPACAK').length;
+    const hotelN = allLeads.filter((l) => !l.isFairgroundMegaExpo && l.venueFormat !== 'Fairground Mega-Expo (TÜYAP / İFM)').length;
+    const waN = allLeads.filter((l) => S.cleanPhone(l.whatsapp).length >= 7).length;
+
+    if ($('#qsAllCnt')) $('#qsAllCnt').textContent = allN;
+    if ($('#qsArabCnt')) $('#qsArabCnt').textContent = arabN;
+    if ($('#qsIntlCnt')) $('#qsIntlCnt').textContent = intlN;
+    if ($('#qsWillCnt')) $('#qsWillCnt').textContent = willN;
+    if ($('#qsHotelCnt')) $('#qsHotelCnt').textContent = hotelN;
+    if ($('#qsWaCnt')) $('#qsWaCnt').textContent = waN;
+
+    // Highlight active Quick Segment & Score Threshold
+    const rules = (ast.groups || []).flatMap((g) => g.rules || []);
+    const hasRule = (f, v) => rules.some((r) => r.field === f && r.op === 'IN' && (r.values || []).includes(v));
+    const anyRuleActive = rules.some((r) => r.values?.length) || (ast.globalExcludes || []).length > 0 || ast.minScore > 0 || Boolean(ast.search);
+
+    $$('.qseg-btn').forEach((b) => {
+      const k = b.dataset.qseg;
+      let active = false;
+      if (k === 'ALL') active = !anyRuleActive;
+      else if (k === 'ARAB') active = hasRule('targetPriority', 'Arab & GCC Priority');
+      else if (k === 'INTL') active = hasRule('targetPriority', 'International Priority');
+      else if (k === 'YAPACAK') active = hasRule('eventStage', 'YAPACAK');
+      else if (k === 'HOTEL5') active = hasRule('readiness', 'hotel_core');
+      else if (k === 'WA') active = hasRule('readiness', 'has_wa');
+      b.classList.toggle('active', active);
+    });
+
+    $$('.sc-thresh-btn').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.minscore) === Number(ast.minScore || 0));
+    });
+
+    // Populate Quick Hotel & Quick Country Dropdowns
+    const hSel = $('#quickHotelSelect');
+    if (hSel && window.ROYAL_GRAPH) {
+      const venues = window.ROYAL_GRAPH.getVenueOptionsSorted().filter((v) => v.totalCount > 0).slice(0, 32);
+      hSel.innerHTML = `<option value="">Otel Seç (${venues.length}) ▾</option>` +
+        venues.map((v) => `<option value="${S.esc(v.venueId)}">${S.esc(v.worked ? '★ ' : '')}${S.esc(v.name.split(',')[0].slice(0, 28))} (${v.totalCount})</option>`).join('');
+    }
+    const cSel = $('#quickCountrySelect');
+    if (cSel) {
+      const cmap = new Map();
+      allLeads.forEach((l) => { const c = l.country || 'Other'; cmap.set(c, (cmap.get(c) || 0) + 1); });
+      const topC = Array.from(cmap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 30);
+      cSel.innerHTML = `<option value="">Ülke Seç (${topC.length}) ▾</option>` +
+        topC.map(([c, n]) => `<option value="${S.esc(c)}">${S.esc(c)} (${n})</option>`).join('');
+    }
+
+    // Sync Dual Sort Selects + Smart Pin + Page Size buttons
+    const sp = ast.sortPrimary || { key: 'score', dir: 'desc' };
+    const ss = ast.sortSecondary || { key: 'targetPriority', dir: 'desc' };
+    if ($('#tsrSortPrimary')) $('#tsrSortPrimary').value = `${sp.key}:${sp.dir}`;
+    if ($('#tsrSortSecondary')) $('#tsrSortSecondary').value = `${ss.key}:${ss.dir}`;
+    const pins = ST?.getConfig().pinnedCols || ['select', 'num', 'eventStage', 'company'];
+    const pinSel = $('#tsrSmartPinSel');
+    if (pinSel) {
+      if (pins.length === 0) pinSel.value = '0';
+      else if (pins.length === 2 && pins.includes('select') && pins.includes('num')) pinSel.value = '2';
+      else if (pins.length === 4 && pins.includes('company')) pinSel.value = '4';
+      else pinSel.value = 'custom';
+    }
+    $$('.tsr-ps-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.ps) === pageSize));
+  }
+
   function renderAll() {
     const all = getLeads();
     const filtered = getFilteredLeads();
@@ -384,6 +456,7 @@
       renderRecipeSelect();
       renderActiveChipsBar();
       renderQueryBuilder();
+      syncTopAtelierTelemetry(all, ast);
       window.ROYAL_CHARTS.renderKPIs(all, filtered);
       window.ROYAL_CHARTS.renderTimelineChart(all, ast.activeTimeBucket, (b) => { page = 1; Q.setTimeBucket(b); });
       window.ROYAL_CHARTS.renderExplorerCard(all, ast.activeCluster, (c) => { page = 1; Q.setCluster(c); });
@@ -905,10 +978,14 @@
     COLUMNS.filter((c) => c.locked).forEach((c) => visibleCols.add(c.id));
     applySublinesState();
 
-    window.ROYAL_GRID.renderTableStudioRibbon(
-      COLUMNS,
+    const coverageMap = S.computeColumnCoverage ? S.computeColumnCoverage(COLUMNS, getLeads()) : {};
+
+    window.ROYAL_GRID.renderTableStudioRibbon({
+      columns: COLUMNS,
       visibleCols,
-      (id, checked) => {
+      coverageMap,
+      searchQuery: tsrColSearchTerm,
+      onToggleCol: (id, checked) => {
         if (checked) visibleCols.add(id); else visibleCols.delete(id);
         COLUMNS.filter((c) => c.locked).forEach((c) => visibleCols.add(c.id));
         localStorage.setItem(S.COLS_STORAGE_KEY, JSON.stringify(Array.from(visibleCols)));
@@ -916,19 +993,35 @@
         initSettings();
         renderTableOnly();
       },
-      (colId) => {
+      onPinCol: (colId) => {
         const cur = new Set(ST?.getConfig().pinnedCols || ['select', 'num', 'eventStage', 'company']);
         if (cur.has(colId)) cur.delete(colId); else cur.add(colId);
         ST?.saveConfig({ pinnedCols: Array.from(cur) });
         initSettings();
         renderTableOnly();
       },
-      (newOrder) => {
+      onWidthCol: (colId, px) => {
+        const next = { ...(ST?.getConfig().colWidths || {}), [colId]: px };
+        ST?.saveConfig({ colWidths: next });
+        initSettings();
+        renderTableOnly();
+      },
+      onStepColOrder: (colId, dir, curOrder) => {
+        const idx = curOrder.indexOf(colId);
+        const nxt = idx + dir;
+        if (idx < 0 || nxt < 0 || nxt >= curOrder.length) return;
+        const arr = [...curOrder];
+        [arr[idx], arr[nxt]] = [arr[nxt], arr[idx]];
+        ST?.saveConfig({ columnOrder: arr });
+        initSettings();
+        renderTableOnly();
+      },
+      onReorderCols: (newOrder) => {
         ST?.saveConfig({ columnOrder: newOrder });
         initSettings();
         renderTableOnly();
       }
-    );
+    });
     renderLayoutProfilesBar();
   }
 
@@ -1003,30 +1096,105 @@
     showToast('All query rules cleared');
   });
 
-  $$('.tsr-num-btn[data-colcount]').forEach((btn) => btn.addEventListener('click', () => applyColCount(Number(btn.dataset.colcount))));
+  $$('.qseg-btn[data-qseg]').forEach((btn) => btn.addEventListener('click', () => {
+    const k = btn.dataset.qseg;
+    page = 1;
+    if (k === 'ALL') { if ($('#searchInput')) $('#searchInput').value = ''; Q.reset(); return; }
+    const map = {
+      ARAB: ['targetPriority', 'Arab & GCC Priority'],
+      INTL: ['targetPriority', 'International Priority'],
+      YAPACAK: ['eventStage', 'YAPACAK'],
+      HOTEL5: ['readiness', 'hotel_core'],
+      WA: ['readiness', 'has_wa']
+    };
+    const [f, v] = map[k] || [];
+    if (!f) return;
+    if (btn.classList.contains('active')) {
+      const grp = Q.getAst().groups?.[0];
+      const rIdx = grp?.rules?.findIndex((r) => r.field === f && r.op === 'IN' && (r.values || []).includes(v));
+      if (rIdx >= 0) {
+        const nextVals = grp.rules[rIdx].values.filter((x) => x !== v);
+        Q.replaceRule(grp.id, rIdx, nextVals.length ? { field: f, op: 'IN', values: nextVals } : null);
+      }
+    } else {
+      Q.addOrMergeRule({ field: f, op: 'IN', values: [v] });
+    }
+  }));
+
+  $$('.sc-thresh-btn[data-minscore]').forEach((btn) => btn.addEventListener('click', () => {
+    page = 1;
+    Q.setMinScore(Number(btn.dataset.minscore) || 0);
+  }));
+
+  $('#quickHotelSelect')?.addEventListener('change', (e) => {
+    const vid = e.target.value; if (!vid) return;
+    Q.addOrMergeRule({ field: 'venueId', op: 'IN', values: [vid] });
+    e.target.value = '';
+  });
+  $('#quickCountrySelect')?.addEventListener('change', (e) => {
+    const c = e.target.value; if (!c) return;
+    Q.addOrMergeRule({ field: 'country', op: 'IN', values: [c] });
+    e.target.value = '';
+  });
+
+  const applyDualSortFromUI = () => {
+    const p = ($('#tsrSortPrimary')?.value || 'score:desc').split(':');
+    const s = ($('#tsrSortSecondary')?.value || 'targetPriority:desc').split(':');
+    Q.setSortPair(p[0], p[1], s[0], s[1]);
+  };
+  $('#tsrSortPrimary')?.addEventListener('change', applyDualSortFromUI);
+  $('#tsrSortSecondary')?.addEventListener('change', applyDualSortFromUI);
+
+  $('#tsrSmartPinSel')?.addEventListener('change', (e) => {
+    const v = e.target.value;
+    if (v === '4') ST?.saveConfig({ pinnedCols: ['select', 'num', 'eventStage', 'company'] });
+    else if (v === '2') ST?.saveConfig({ pinnedCols: ['select', 'num'] });
+    else if (v === '0') ST?.saveConfig({ pinnedCols: [] });
+    initSettings();
+    renderTableOnly();
+  });
+
+  $('#tsrColSlider')?.addEventListener('input', (e) => applyColCount(Number(e.target.value)));
   $('#btnColStepMinus')?.addEventListener('click', () => applyColCount(visibleCols.size - 1));
   $('#btnColStepPlus')?.addEventListener('click', () => applyColCount(visibleCols.size + 1));
   $$('#tsrPresets .tsr-preset-btn').forEach((btn) => btn.addEventListener('click', () => applyPresetByName(btn.dataset.preset)));
 
-  $('#btnToggleTsrDrawer')?.addEventListener('click', () => {
+  const toggleTsrDrawer = () => {
     const row = $('#tsrPillsRow');
     if (!row) return;
     row.hidden = !row.hidden;
-    $('#btnToggleTsrDrawer').classList.toggle('active', !row.hidden);
-    $('#btnToggleTsrDrawer').textContent = row.hidden ? 'Sütunları Seç & Sabitle ▾' : 'Sütunları Gizle ▴';
+    $('#btnToggleTsrDrawer')?.classList.toggle('active', !row.hidden);
+    if ($('#btnToggleTsrDrawer')) $('#btnToggleTsrDrawer').textContent = row.hidden ? '⚙ Sütun Atölyesi (C) ▾' : '⚙ Atölyeyi Kapat ▴';
+  };
+  $('#btnToggleTsrDrawer')?.addEventListener('click', toggleTsrDrawer);
+  $('#tsrColSearch')?.addEventListener('input', (e) => { tsrColSearchTerm = e.target.value; initSettings(); });
+  $$('.tsr-ps-btn[data-ps]').forEach((b) => b.addEventListener('click', () => {
+    pageSize = Number(b.dataset.ps); page = 1;
+    ST?.saveConfig({ defaultPageSize: pageSize });
+    initSettings();
+    renderTableOnly();
+  }));
+  $('#btnTsrEnableAll')?.addEventListener('click', () => applyPresetByName('all'));
+  $('#btnTsrCoreOnly')?.addEventListener('click', () => applyPresetByName('core10'));
+  $('#btnTsrAutoFit')?.addEventListener('click', () => {
+    ST?.saveConfig({ colWidths: {} });
+    initSettings();
+    renderTableOnly();
+    showToast('Sütun genişlikleri sıfırlandı');
   });
+
   $('#btnToggleSublines')?.addEventListener('click', () => {
     const cur = Boolean(ST?.getConfig().compactSublines);
     ST?.saveConfig({ compactSublines: !cur });
     applySublinesState();
   });
   $('#btnSaveCustomLayout')?.addEventListener('click', () => {
-    const name = prompt('Save current column combination & pins as:');
+    const name = prompt('Mevcut sütunları, sırayı ve sabitleri kaydet (Profil adı):');
     if (!name || !ST) return;
     const cfg = ST.getConfig();
     ST.saveLayout({ name, visibleCols: Array.from(visibleCols), columnOrder: cfg.columnOrder || [], pinnedCols: cfg.pinnedCols || [], pageSize });
     renderLayoutProfilesBar();
-    showToast(`Saved profile "${name}"`);
+    showToast(`Profil "${name}" kaydedildi`);
   });
   $('#btnResetColOrder')?.addEventListener('click', () => {
     ST?.saveConfig({ columnOrder: [], colWidths: {}, pinnedCols: ['select', 'num', 'eventStage', 'company'], compactSublines: false });
@@ -1035,7 +1203,7 @@
     $$('#tsrPresets .tsr-preset-btn').forEach((b) => b.classList.toggle('active', b.dataset.preset === 'core10'));
     initSettings();
     renderTableOnly();
-    showToast('Reset to Core 10 cockpit columns');
+    showToast('Tablo sütun düzeni Core 10’a sıfırlandı');
   });
 
   $('#btnExportMenu')?.addEventListener('click', (e) => {
@@ -1108,6 +1276,12 @@
     if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); const lbl = R.undo(); if (lbl) showToast(`Undid: ${lbl}`); return; }
     if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); const lbl = R.redo(); if (lbl) showToast(`Redid: ${lbl}`); return; }
     if (!typing && e.key === '/') { e.preventDefault(); $('#searchInput')?.focus(); }
+    if (!typing && CURRENT_PAGE === 'crm' && e.key.toLowerCase() === 'c' && !e.ctrlKey && !e.metaKey) { e.preventDefault(); toggleTsrDrawer(); }
+    if (!typing && CURRENT_PAGE === 'crm' && ['1', '2', '3', '4', '5'].includes(e.key)) {
+      const pMap = { '1': 'core10', '2': 'calling', '3': 'proof', '4': 'outreach', '5': 'all' };
+      applyPresetByName(pMap[e.key]);
+      showToast(`Görünüm ${e.key}: ${pMap[e.key].toUpperCase()}`);
+    }
     if (!typing && CURRENT_PAGE === 'crm' && (e.key === 'j' || e.key === 'ArrowDown')) { if (window.ROYAL_GRID.stepRowFocus(1)) e.preventDefault(); }
     if (!typing && CURRENT_PAGE === 'crm' && (e.key === 'k' || e.key === 'ArrowUp')) { if (window.ROYAL_GRID.stepRowFocus(-1)) e.preventDefault(); }
     if (!typing && CURRENT_PAGE === 'crm' && e.key === 'Enter') window.ROYAL_GRID.openFocusedRow();
