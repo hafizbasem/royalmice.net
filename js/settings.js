@@ -2,44 +2,47 @@
    Royal MICE v13 — Executive Segmentation, Multi-Facet Engine & Config Studio
    ========================================================================== */
 window.ROYAL_SETTINGS = (() => {
-  const CFG_KEY = 'royal_mice_v16_config';
+  const CFG_KEY = 'royal_mice_v18_config';
   const VIEWS_KEY = 'royal_mice_v16_saved_views';
-  const LAYOUT_KEY = 'royal_mice_v16_layouts';
+  const LAYOUT_KEY = 'royal_mice_v18_layouts';
   const CURRENCY_RATES = { USD: { sym: '$', rate: 1 }, EUR: { sym: '€', rate: 0.92 }, TRY: { sym: '₺', rate: 35.0 } };
 
   const DEFAULT_LAYOUTS = [
     {
-      id: 'ly-arab-desk',
-      name: '★ Arab & GCC Calling Desk',
+      id: 'ly-cockpit-10',
+      name: '★ Cockpit Core (10)',
       builtin: true,
-      visibleCols: ['select', 'num', 'eventStage', 'company', 'venueFormat', 'score', 'country', 'targetVenue', 'eventDate', 'contactName', 'personalEmail', 'whatsapp', 'status', 'followUpDate', 'hook'],
-      columnOrder: ['select', 'num', 'eventStage', 'company', 'venueFormat', 'score', 'country', 'targetVenue', 'eventDate', 'contactName', 'personalEmail', 'whatsapp', 'status', 'followUpDate', 'hook'],
-      pinnedCols: ['select', 'num', 'eventStage', 'company'],
-      pageSize: 25,
-      viewMode: 'table',
-      density: 'compact'
-    },
-    {
-      id: 'ly-split-exec',
-      name: 'Executive Split Command',
-      builtin: true,
-      visibleCols: ['select', 'num', 'eventStage', 'company', 'score', 'targetVenue', 'status'],
+      visibleCols: ['select', 'num', 'eventStage', 'company', 'score', 'scaleScope', 'neredeYapti', 'targetPlan', 'contactReach', 'pipelineAction'],
       columnOrder: [],
       pinnedCols: ['select', 'num', 'eventStage', 'company'],
-      pageSize: 25,
-      viewMode: 'split',
-      density: 'standard'
+      pageSize: 25
     },
     {
-      id: 'ly-hotel-sourcing',
-      name: '5★ Hotel & Card Sourcing',
+      id: 'ly-speed-call-7',
+      name: 'Speed Calling Desk (7)',
       builtin: true,
-      visibleCols: ['select', 'num', 'eventStage', 'company', 'venueFormat', 'paxSetup', 'hqAddress', 'pastVenue', 'targetVenue', 'eventDate', 'productionNeed', 'sources', 'status'],
+      visibleCols: ['select', 'num', 'eventStage', 'company', 'score', 'contactReach', 'pipelineAction'],
       columnOrder: [],
       pinnedCols: ['select', 'num', 'eventStage', 'company'],
-      pageSize: 50,
-      viewMode: 'cards',
-      density: 'standard'
+      pageSize: 25
+    },
+    {
+      id: 'ly-proof-sourcing-9',
+      name: 'TR Proof & Hotels (9)',
+      builtin: true,
+      visibleCols: ['select', 'num', 'eventStage', 'company', 'neredeYapti', 'targetPlan', 'trackRecord5Y', 'whyTurkey', 'sources'],
+      columnOrder: [],
+      pinnedCols: ['select', 'num', 'eventStage', 'company'],
+      pageSize: 50
+    },
+    {
+      id: 'ly-full-16',
+      name: 'Full Intelligence (16)',
+      builtin: true,
+      visibleCols: ['select', 'num', 'eventStage', 'company', 'score', 'scaleScope', 'neredeYapti', 'targetPlan', 'contactReach', 'pipelineAction', 'trackRecord5Y', 'digitalSignals', 'hook', 'whyTurkey', 'sources', 'quickOps'],
+      columnOrder: [],
+      pinnedCols: ['select', 'num', 'eventStage', 'company'],
+      pageSize: 25
     }
   ];
 
@@ -115,11 +118,10 @@ window.ROYAL_SETTINGS = (() => {
     marginPct: 22,
     defaultPitchLang: 'AUTO',
     defaultPageSize: 25,
-    gridViewMode: 'table',
     columnOrder: [],
     pinnedCols: ['select', 'num', 'eventStage', 'company'],
     colWidths: {},
-    analyticsExpanded: true,
+    compactSublines: false,
     showKpis: true,
     showCharts: true,
     hiddenCategories: []
@@ -451,9 +453,7 @@ window.ROYAL_SETTINGS = (() => {
       visibleCols: layoutObj.visibleCols || [],
       columnOrder: layoutObj.columnOrder || [],
       pinnedCols: layoutObj.pinnedCols || config.pinnedCols || ['select', 'num', 'eventStage', 'company'],
-      pageSize: Number(layoutObj.pageSize ?? 25),
-      viewMode: layoutObj.viewMode || 'table',
-      density: layoutObj.density || 'standard'
+      pageSize: Number(layoutObj.pageSize ?? 25)
     });
     localStorage.setItem(LAYOUT_KEY, JSON.stringify(custom));
     return custom;

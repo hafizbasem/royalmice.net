@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Royal MICE v16 — Table Studio 2.0: Dynamic Zero-Overlap Pin Engine,
-   Group By Rollups, Drag/Resize Columns, Multi-Sort, Inline Edit & Context Menu
+   Royal MICE v18 — Sovereign Atelier Executive Table Engine
+   Single-Table Zero-Loss Engine · Inline Table Studio Ribbon · Live Hover
+   Action Capsule · Non-Blocking Peek Popover · Dynamic Sticky Pinning
    ========================================================================== */
 window.ROYAL_GRID = (() => {
   const $ = (s) => document.querySelector(s);
@@ -12,6 +13,8 @@ window.ROYAL_GRID = (() => {
   let lastHandlers = null;
   let lastOrderedCols = [];
   let eventsBound = false;
+  let peekTimer = null;
+  let hoverLeadId = null;
 
   function getPinnedSet() {
     const cfg = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.getConfig() : {};
@@ -22,7 +25,7 @@ window.ROYAL_GRID = (() => {
   function getColWidth(col) {
     const cfg = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.getConfig() : {};
     const w = cfg.colWidths && Number(cfg.colWidths[col.id]);
-    return w && w >= 40 ? w : (col.defaultWidth || 160);
+    return w && w >= 36 ? w : (col.defaultWidth || 160);
   }
 
   function orderColumns(columns) {
@@ -41,10 +44,6 @@ window.ROYAL_GRID = (() => {
     if (numEl) numEl.textContent = cnt;
   }
 
-  /**
-   * Computes exact cumulative pixel `left` offsets directly from rendered `<th>` widths.
-   * Physically eliminates header clipping regardless of column order, visibility, or zoom.
-   */
   function applyDynamicStickyOffsets() {
     const tbl = $('#crmTable');
     if (!tbl || tbl.style.display === 'none') return;
@@ -95,7 +94,7 @@ window.ROYAL_GRID = (() => {
       const w = getColWidth(col);
       const isPinned = pinnedSet.has(col.id);
       const cls = [col.sortKey ? 'sortable' : '', isPinned ? 'dyn-pinned' : ''].filter(Boolean).join(' ');
-      const styleStr = `width:${w}px;min-width:${w}px;max-width:${Math.max(w, 48)}px;`;
+      const styleStr = `width:${w}px;min-width:${w}px;max-width:${Math.max(w, 42)}px;`;
       const resizeHandle = `<span class="col-resize-handle" data-resize-col="${S.esc(col.id)}" title="Drag to resize"></span>`;
       if (col.headerRender) {
         return `<th class="${cls}" data-col-id="${S.esc(col.id)}" style="${styleStr}">${col.headerRender()}${resizeHandle}</th>`;
@@ -151,8 +150,7 @@ window.ROYAL_GRID = (() => {
           <input type="number" id="jumpPageInput" min="1" max="${totalPages}" value="${safePage}" aria-label="Jump to page" />
           <button type="button" class="mini-btn" id="btnJumpPage">Go</button>
         </label>
-      </div>
-    `;
+      </div>`;
     el.querySelectorAll('[data-ps]').forEach((b) => b.addEventListener('click', () => lastHandlers?.onPageSizeChange(Number(b.dataset.ps))));
     el.querySelectorAll('[data-pnum]').forEach((b) => b.addEventListener('click', () => lastHandlers?.onPageChange(Number(b.dataset.pnum))));
     $('#btnFirstPage')?.addEventListener('click', () => lastHandlers?.onPageChange(1));
@@ -169,165 +167,204 @@ window.ROYAL_GRID = (() => {
     if (!bar) return;
     const ST = window.ROYAL_SETTINGS;
     const S = window.ROYAL_STORE;
-    const n = list.length;
-    const totalUsd = list.reduce((s, x) => s + (Number(x.budgetEstimateUsd) || 35000), 0);
-    const avgScore = n ? Math.round(list.reduce((s, x) => s + (Number(x.score) || 0), 0) / n) : 0;
-    const directCnt = list.filter((x) => x.personalEmail || (S ? S.cleanPhone(x.whatsapp).length >= 7 : false)).length;
+    const selectedPool = selectedIds.size ? list.filter((x) => selectedIds.has(x.id)) : list;
+    const cohort = selectedIds.size ? selectedPool : list;
+    const n = cohort.length;
+    const totalUsd = cohort.reduce((s, x) => s + (Number(x.budgetEstimateUsd) || 35000), 0);
+    const avgScore = n ? Math.round(cohort.reduce((s, x) => s + (Number(x.score) || 0), 0) / n) : 0;
+    const directCnt = cohort.filter((x) => x.personalEmail || (S ? S.cleanPhone(x.whatsapp).length >= 7 : false)).length;
+    const vetCnt = cohort.filter((x) => (x.recurrenceTier || '').includes('5Y') || (Array.isArray(x.activeYears) && x.activeYears.length >= 3)).length;
     const reachPct = n ? Math.round((directCnt / n) * 100) : 0;
     const budgetText = ST ? ST.formatCurrency(totalUsd) : `$${Math.round(totalUsd / 1000)}K`;
-    bar.innerHTML = `
-      <span><b>${n}</b> Matched</span>
-      <span>•</span>
-      <span>Est. Pipeline: <b style="color:var(--emerald);">${budgetText}</b></span>
-      <span>•</span>
-      <span>Avg Score: <b>${avgScore}</b></span>
-      <span>•</span>
-      <span>WA / Direct Mail: <b>%${reachPct}</b> (${directCnt})</span>
-      ${selectedIds.size ? `<span>•</span><span style="color:var(--sapphire);"><b>${selectedIds.size}</b> Selected</span>` : ''}
-    `;
+
+    bar.classList.toggle('selection-mode', selectedIds.size > 0);
+    bar.innerHTML = selectedIds.size > 0
+      ? `<span><b style="color:var(--sapphire);">${selectedIds.size} Seçili Kurum</b></span>
+         <span>•</span>
+         <span>Seçili Pipeline: <b style="color:var(--emerald);">${budgetText}</b></span>
+         <span>•</span>
+         <span>Ort. Skor: <b>${avgScore}</b></span>
+         <span>•</span>
+         <span>WA/Mail Hazır: <b>%${reachPct}</b></span>`
+      : `<span>Gösterilen: <b>${list.length}</b> Kurum</span>
+         <span>•</span>
+         <span>Est. Pipeline: <b style="color:var(--emerald);">${budgetText}</b></span>
+         <span>•</span>
+         <span>Ort. Skor: <b>${avgScore}</b></span>
+         <span>•</span>
+         <span>WA/Direct Hazır: <b>%${reachPct}</b></span>
+         <span>•</span>
+         <span>5Y Repeat: <b>${vetCnt}</b></span>`;
   }
 
-  function renderCardDeck(pageList) {
-    const deck = $('#crmCardDeck');
-    const S = window.ROYAL_STORE;
-    const ST = window.ROYAL_SETTINGS;
-    if (!deck) return;
-    if (!pageList.length) {
-      deck.innerHTML = '<div class="intel-card" style="grid-column:1/-1;text-align:center;padding:36px;">No matching accounts. Clear or adjust your filters.</div>';
-      return;
-    }
-    deck.innerHTML = pageList.map((l) => {
-      const stg = S.normalizeStage(l);
-      const stgCls = stg === 'YAPACAK' ? 'badge-will' : stg === 'YAPABİLİR' ? 'badge-can' : 'badge-did';
-      const pri = l.targetPriority || 'Türkiye Enterprise';
-      const priCls = pri.includes('Arab') ? 'badge-brass' : (pri.includes('International') ? 'badge-blue' : 'badge-slate');
-      const money = ST ? ST.formatCurrency(l.budgetEstimateUsd || 45000) : '$45K';
-      const waNum = S.cleanPhone(l.whatsapp);
-      const mail = l.personalEmail || l.corpEmail || l.email || '';
-      const vObj = window.ROYAL_GRAPH?.getVenue(l.primaryVenueId);
-      const venueLbl = vObj ? vObj.name : (l.targetVenue || l.pastVenue || 'İstanbul 5★ Hotel');
-      return `
-        <article class="intel-card deck-lead-card" data-id="${S.esc(l.id)}">
-          <div>
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:6px;">
-              <div style="display:flex;gap:4px;flex-wrap:wrap;">
-                <span class="badge ${stgCls}">${S.esc(stg)}</span>
-                <span class="badge ${priCls}">${S.esc(pri)}</span>
-              </div>
-              <span class="score-pill ${Number(l.score) >= 80 ? 'score-high' : 'score-mid'}">${Number(l.score) || 0}</span>
-            </div>
-            <h4 style="margin:0 0 4px;">${S.esc(l.company)}</h4>
-            <div class="cell-sub" style="margin-bottom:6px;">${S.esc(l.country)} · ${S.esc(l.eventDate || '2026–2027')}</div>
-            <div class="cell-sub" style="color:var(--ink);font-weight:500;">${S.esc(venueLbl)}</div>
-            <div class="cell-sub" style="margin-top:4px;">${S.esc(l.venueFormat || '')} · <strong style="color:var(--emerald);">${S.esc(money)}</strong></div>
-          </div>
-          <div class="action-row" style="margin-top:10px;" data-stop-row="1">
-            <button type="button" class="btn btn-primary btn-sm" data-action="open-drawer" data-id="${S.esc(l.id)}">Dossier &amp; RFP</button>
-            ${waNum ? `<a class="mini-btn wa" data-stop-row="1" href="https://wa.me/${waNum}" target="_blank" rel="noopener">WA</a>` : ''}
-            ${mail ? `<button type="button" class="mini-btn" data-action="copy-text" data-val="${S.esc(mail)}" data-msg="Email copied">Mail</button>` : ''}
-            <button type="button" class="mini-btn" data-action="filter-vnu" data-vnu="${S.esc(l.primaryVenueId || 'VNU-IST-CTY')}">Hotel Filter</button>
-          </div>
-        </article>
-      `;
-    }).join('');
+  function updateFitPill() {
+    const fitPill = $('#tsrWidthFitPill');
+    if (!fitPill) return;
+    requestAnimationFrame(() => {
+      const wrapW = $('#gridWrapper')?.clientWidth || 1400;
+      const tblW = $('#crmTable')?.scrollWidth || 0;
+      if (!tblW) return;
+      const diff = Math.round(tblW - wrapW);
+      if (diff <= 18) {
+        fitPill.textContent = 'Viewport Fit ✓';
+        fitPill.className = 'tsr-fit-pill fit-ok';
+      } else {
+        fitPill.textContent = `+${diff}px Yatay Scroll`;
+        fitPill.className = 'tsr-fit-pill fit-scroll';
+      }
+    });
   }
 
-  let activeSplitId = null;
-
-  function renderSplitView(pageList, allLeads) {
-    const listEl = $('#splitMasterList');
-    const detailEl = $('#splitDetailPane');
+  function renderTableStudioRibbon(columns, visibleCols, onToggleCol, onPinCol, onReorderCols) {
     const S = window.ROYAL_STORE;
-    const ST = window.ROYAL_SETTINGS;
-    if (!listEl || !detailEl) return;
-    if (!pageList.length) {
-      listEl.innerHTML = '<div style="padding:24px;text-align:center;color:var(--ink-muted);">No accounts matching rules.</div>';
-      detailEl.innerHTML = '<div style="padding:36px;text-align:center;color:var(--ink-muted);">Adjust Boolean query rules to inspect accounts.</div>';
-      return;
-    }
-    if (!activeSplitId || !pageList.some((x) => x.id === activeSplitId)) activeSplitId = pageList[0].id;
-    const sel = pageList.find((x) => x.id === activeSplitId) || pageList[0];
+    const ordered = orderColumns(columns);
+    const pinnedSet = getPinnedSet();
+    const activeCols = ordered.filter((c) => visibleCols.has(c.id));
+    const visCount = activeCols.length;
+    const totalCols = ordered.length;
 
-    listEl.innerHTML = pageList.map((l) => {
-      const on = l.id === sel.id;
-      const stg = S.normalizeStage(l);
-      const pv = window.ROYAL_GRAPH?.getVenue(l.primaryVenueId);
-      const vShort = pv ? pv.name.split(',')[0].slice(0, 28) : (l.venueCorridor || 'İstanbul 5★');
-      return `<button type="button" class="split-list-item ${on ? 'active' : ''}" data-split-id="${S.esc(l.id)}">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-          <span style="font-size:10px;color:var(--sapphire);font-weight:600;">${S.esc(vShort)}</span>
-          <span class="score-pill ${Number(l.score) >= 80 ? 'score-high' : 'score-mid'}" style="transform:scale(.85);">${Number(l.score) || 0}</span>
-        </div>
-        <strong style="display:block;font-size:13px;color:var(--ink);margin:2px 0;">${S.esc(l.company)}</strong>
-        <span style="font-size:11px;color:var(--ink-secondary);display:block;">${S.esc(stg)} · ${S.esc(l.country)} · ${S.esc(l.eventDate || '2027')}</span>
-      </button>`;
-    }).join('');
+    const badge = $('#tsrColCountBadge');
+    if (badge) badge.innerHTML = `<strong>${visCount}</strong> / ${totalCols} Sütun Açık · ${totalCols - visCount} Opsiyonel`;
 
-    listEl.querySelectorAll('[data-split-id]').forEach((b) => b.addEventListener('click', () => {
-      activeSplitId = b.dataset.splitId;
-      renderSplitView(pageList, allLeads);
-    }));
+    updateFitPill();
 
-    const venuesList = Array.isArray(window.ROYAL_VENUES) ? window.ROYAL_VENUES : [];
-    const primaryV = venuesList.find((v) => v.venueId === sel.primaryVenueId);
-    const alts = (primaryV && Array.isArray(primaryV.altVenueIds) ? primaryV.altVenueIds : ['VNU-HIL-BOM', 'VNU-SWI-BSP', 'VNU-CIR-PAL'])
-      .map((vid) => venuesList.find((v) => v.venueId === vid)).filter(Boolean);
-    const relatedPcoCnt = (allLeads || pageList).filter((x) => x.pcoGroup === sel.pcoGroup && x.id !== sel.id).length;
-    const waNum = S.cleanPhone(sel.whatsapp);
-    const mail = sel.personalEmail || sel.corpEmail || sel.email || '';
-    const money = ST ? ST.formatCurrency(sel.budgetEstimateUsd || 45000, false) : '$45,000';
+    $$('.tsr-num-btn[data-colcount]').forEach((b) => {
+      b.classList.toggle('active', Number(b.dataset.colcount) === visCount);
+    });
 
-    detailEl.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
-        <div>
-          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">
-            <span class="badge badge-brass">${S.esc(sel.targetPriority || 'Priority')}</span>
-            <span class="badge badge-will">${S.esc(sel.venueFormat || '5★ Hotel Event')}</span>
-            <span class="badge badge-blue">${S.esc(S.normalizeStage(sel))}</span>
-          </div>
-          <h3 style="margin:0;font-size:18px;">${S.esc(sel.company)}</h3>
-          <span class="cell-sub">${S.esc(sel.eventTitle || '-')} · <strong class="mono">${S.esc(sel.eventDate || '-')}</strong> · Est. <strong style="color:var(--emerald);">${S.esc(money)}</strong></span>
-        </div>
-        <div class="action-row">
-          <button type="button" class="btn btn-primary btn-sm" data-action="open-drawer" data-id="${S.esc(sel.id)}">Full Dossier &amp; PDF ↗</button>
-          ${waNum ? `<a class="btn btn-emerald btn-sm" href="https://wa.me/${waNum}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
-          ${mail ? `<button type="button" class="btn btn-glass btn-sm" data-action="copy-text" data-val="${S.esc(mail)}" data-msg="Email copied">Copy Mail</button>` : ''}
-        </div>
-      </div>
-      <div class="planner-spec-grid">
-        <div class="spec-pill-box"><span>TARGET VENUE</span><strong>${S.esc(sel.targetVenue || 'İstanbul')}</strong></div>
-        <div class="spec-pill-box"><span>PAST VENUE HISTORY</span><strong>${S.esc(sel.pastVenue || '—')}</strong></div>
-        <div class="spec-pill-box"><span>DECISION MAKER &amp; MAIL</span><strong>${S.esc(sel.contactName || '-')} · ${S.esc(mail || '—')}</strong></div>
-        <div class="spec-pill-box"><span>PCO / ECOSYSTEM CLUSTER</span><strong>${S.esc(sel.pcoGroup || 'Independent')} (+${relatedPcoCnt} related)</strong></div>
-      </div>
-      <div style="margin-top:12px;">
-        <span class="cell-sub" style="font-weight:700;">SAME-CORRIDOR 5★ ALTERNATIVE VENUES (CLICK TO INCLUDE OR FILTER):</span>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
-          ${alts.map((av) => {
-            const st = window.ROYAL_GRAPH?.getVenueStats(av.venueId);
-            const cnt = st ? st.totalCount : av.leadCount;
-            return `<button type="button" class="mini-btn" data-action="filter-vnu" data-vnu="${S.esc(av.venueId)}" title="${S.esc(av.capacity)}">${S.esc(av.name.slice(0, 32))} (${cnt})</button>`;
-          }).join('')}
-        </div>
-      </div>
-      <div style="margin-top:12px;padding:10px;border-radius:10px;background:#FFFCF4;border:1px solid var(--brass-border);font-size:12px;">
-        <strong style="display:block;margin-bottom:4px;color:var(--brass);">Outreach Hook:</strong>
-        <span>${S.esc(sel.hookAr || sel.hookTr || '')}</span>
-      </div>
+    const rail = $('#tsrColumnPills');
+    if (!rail) return;
+    const coreCols = ordered.filter((c) => c.tier !== 'opt');
+    const optCols = ordered.filter((c) => c.tier === 'opt');
+
+    const pillHtml = (c) => {
+      const isVis = visibleCols.has(c.id);
+      const isPin = pinnedSet.has(c.id);
+      const cls = ['tsr-col-pill', isVis ? 'on' : 'off', isPin ? 'pinned' : '', c.locked ? 'locked' : ''].filter(Boolean).join(' ');
+      return `<div class="${cls}" draggable="true" data-tsr-col="${S.esc(c.id)}" title="${S.esc(c.label)} · Tıkla Aç/Kapa · Sürükle Sırala">
+        <button type="button" class="tsr-col-toggle" data-tsr-toggle="${S.esc(c.id)}" ${c.locked ? 'disabled' : ''}>
+          <span class="tsr-chk">${isVis ? '✓' : '+'}</span>
+          <span>${S.esc(c.label.replace(/\s*\(.*?\)/g, ''))}</span>
+        </button>
+        ${!c.locked ? `<button type="button" class="tsr-pin-btn ${isPin ? 'active' : ''}" data-tsr-pin="${S.esc(c.id)}" title="Sola Sabitle (Pin)">📌</button>` : ''}
+      </div>`;
+    };
+
+    rail.innerHTML = `
+      <span class="tsr-group-lbl">Core (10):</span>
+      ${coreCols.map(pillHtml).join('')}
+      <span class="tsr-divider"></span>
+      <span class="tsr-group-lbl opt">Opsiyonel (6):</span>
+      ${optCols.map(pillHtml).join('')}
     `;
+
+    rail.querySelectorAll('[data-tsr-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cid = btn.dataset.tsrToggle;
+        onToggleCol(cid, !visibleCols.has(cid));
+      });
+    });
+    rail.querySelectorAll('[data-tsr-pin]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        onPinCol(btn.dataset.tsrPin);
+      });
+    });
+
+    let dragPillId = null;
+    rail.querySelectorAll('[data-tsr-col]').forEach((pill) => {
+      pill.addEventListener('dragstart', (e) => {
+        dragPillId = pill.dataset.tsrCol;
+        e.dataTransfer.effectAllowed = 'move';
+        pill.classList.add('dragging');
+      });
+      pill.addEventListener('dragend', () => { dragPillId = null; pill.classList.remove('dragging'); });
+      pill.addEventListener('dragover', (e) => { if (dragPillId) e.preventDefault(); });
+      pill.addEventListener('drop', (e) => {
+        if (!dragPillId || dragPillId === pill.dataset.tsrCol) return;
+        e.preventDefault();
+        const ids = ordered.map((x) => x.id);
+        const fromIdx = ids.indexOf(dragPillId);
+        const toIdx = ids.indexOf(pill.dataset.tsrCol);
+        if (fromIdx < 0 || toIdx < 0) return;
+        const [moved] = ids.splice(fromIdx, 1);
+        ids.splice(toIdx, 0, moved);
+        onReorderCols(ids);
+      });
+    });
+  }
+
+  function showPeekPopover(lead, anchorEl) {
+    const pop = $('#peekPopover');
+    const S = window.ROYAL_STORE;
+    if (!pop || !lead || !S) return;
+    const rect = anchorEl.getBoundingClientRect();
+    const pvVenue = lead.pastActivityVenue || lead.pastVenue || '-';
+    const pvLoc = [lead.pastActivityLocation, lead.pastActivityAddress].filter(Boolean).join(' — ');
+    const pvDate = lead.pastActivityDate || '-';
+    const pvTopic = lead.pastActivityTopic || lead.eventTitle || '-';
+    const yhSummary = lead.yearlyHistory ? String(lead.yearlyHistory).slice(0, 150) + (String(lead.yearlyHistory).length > 150 ? '…' : '') : '';
+    pop.innerHTML = `
+      <div class="peek-head">
+        <strong>${S.esc(lead.company)}</strong>
+        <span class="badge badge-slate">${S.esc(pvDate)}</span>
+      </div>
+      <div class="peek-row"><span>Mekân:</span><strong>${S.esc(pvVenue)}</strong></div>
+      ${pvLoc ? `<div class="peek-row"><span>Yer / Adres:</span><span>${S.esc(pvLoc)}</span></div>` : ''}
+      <div class="peek-row"><span>Konu:</span><span>${S.esc(pvTopic)}</span></div>
+      ${yhSummary ? `<div class="peek-row"><span>5Y Arşiv:</span><span>${S.esc(yhSummary)}</span></div>` : ''}
+      <div class="peek-row"><span>Neden TR:</span><span>${S.esc(lead.whyTurkey || S.inferWhyTurkey(lead))}</span></div>
+    `;
+    pop.hidden = false;
+    const ph = pop.offsetHeight || 220;
+    const left = Math.min(rect.left, window.innerWidth - 340);
+    const fitsBelow = rect.bottom + ph + 14 <= window.innerHeight;
+    const top = fitsBelow
+      ? rect.bottom + 6
+      : Math.max(12, rect.top - ph - 6);
+    pop.style.left = `${Math.max(12, left)}px`;
+    pop.style.top = `${Math.min(Math.max(12, top), window.innerHeight - ph - 12)}px`;
+  }
+
+  function hidePeekPopover() {
+    clearTimeout(peekTimer);
+    const pop = $('#peekPopover');
+    if (pop) pop.hidden = true;
+  }
+
+  function showHoverCapsule(tr) {
+    const cap = $('#rowHoverCapsule');
+    const S = window.ROYAL_STORE;
+    if (!cap || !tr || !S) return;
+    const id = tr.dataset.id;
+    const lead = window.ROYAL_STATE?.getLeadById(id);
+    if (!lead) { cap.hidden = true; return; }
+    hoverLeadId = id;
+    const rect = tr.getBoundingClientRect();
+    const waNum = S.cleanPhone(lead.whatsapp);
+    const waHref = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(lead.hookAr || lead.hookTr || '')}` : '';
+    const mail = lead.personalEmail || lead.corpEmail || lead.email || '';
+
+    cap.innerHTML = `
+      <button type="button" class="rhc-btn primary" data-rhc="drawer">Dossier</button>
+      ${waHref ? `<a class="rhc-btn wa" href="${waHref}" target="_blank" rel="noopener">WA</a>` : ''}
+      ${mail ? `<button type="button" class="rhc-btn" data-rhc="mail" data-val="${S.esc(mail)}">Mail</button>` : ''}
+      <button type="button" class="rhc-btn" data-rhc="pdf">PDF</button>
+    `;
+    cap.hidden = false;
+    cap.style.top = `${Math.max(60, Math.round(rect.top + (rect.height - 28) / 2))}px`;
+    const shellRect = $('#crmTableShell')?.getBoundingClientRect();
+    const rightEdge = shellRect ? shellRect.right - 14 : window.innerWidth - 20;
+    cap.style.left = `${Math.max(200, Math.round(rightEdge - cap.offsetWidth))}px`;
+  }
+
+  function hideHoverCapsule() {
+    hoverLeadId = null;
+    const cap = $('#rowHoverCapsule');
+    if (cap) cap.hidden = true;
   }
 
   function stepRowFocus(dir) {
-    const viewMode = window.ROYAL_SETTINGS ? (window.ROYAL_SETTINGS.getConfig().gridViewMode || 'table') : 'table';
-    if (viewMode === 'split') {
-      const btns = $$('#splitMasterList [data-split-id]');
-      if (!btns.length) return false;
-      const idx = btns.findIndex((b) => b.dataset.splitId === activeSplitId);
-      const next = Math.max(0, Math.min(btns.length - 1, (idx < 0 ? 0 : idx) + dir));
-      btns[next]?.click();
-      btns[next]?.scrollIntoView({ block: 'nearest' });
-      return true;
-    }
     const rows = $$('#crmBody tr[data-id]');
     if (!rows.length) return false;
     const curIdx = rows.findIndex((r) => r.dataset.id === focusedRowId);
@@ -382,81 +419,57 @@ window.ROYAL_GRID = (() => {
       items.push(`<button type="button" class="ctx-item exc" data-ctx="exc-country" data-val="${S.esc(lead.country)}">✕ Exclude Country: ${S.esc(lead.country)}</button>`);
       items.push(`<button type="button" class="ctx-item exc" data-ctx="exc-stage" data-val="${S.esc(stg)}">✕ Exclude Stage: ${S.esc(stg)}</button>`);
       items.push('<div class="ctx-sep"></div>');
-      items.push(`<button type="button" class="ctx-item" data-ctx="open-drawer" data-id="${S.esc(lead.id)}">📄 Open Full Dossier &amp; PDF</button>`);
-      if (mail) items.push(`<button type="button" class="ctx-item" data-ctx="copy" data-val="${S.esc(mail)}">📋 Copy Email (${S.esc(mail)})</button>`);
-      if (lead.whatsapp) items.push(`<button type="button" class="ctx-item" data-ctx="copy" data-val="${S.esc(lead.whatsapp)}">📋 Copy WhatsApp</button>`);
+      items.push(`<button type="button" class="ctx-item" data-ctx="open-drawer" data-id="${S.esc(lead.id)}">Open Full Dossier &amp; PDF</button>`);
+      if (mail) items.push(`<button type="button" class="ctx-item" data-ctx="copy" data-val="${S.esc(mail)}">Copy Email (${S.esc(mail)})</button>`);
+      if (lead.whatsapp) items.push(`<button type="button" class="ctx-item" data-ctx="copy" data-val="${S.esc(lead.whatsapp)}">Copy WhatsApp</button>`);
     }
 
     if (!items.length) return;
     menu.innerHTML = items.join('');
     menu.hidden = false;
-    const vw = window.innerWidth, vh = window.innerHeight;
-    menu.style.left = Math.min(x, vw - 245) + 'px';
-    menu.style.top = Math.min(y, vh - 260) + 'px';
+    menu.style.left = Math.min(x, window.innerWidth - 245) + 'px';
+    menu.style.top = Math.min(y, window.innerHeight - 260) + 'px';
   }
 
   function startInlineEdit(cellEl, kind, leadId) {
     const lead = window.ROYAL_STATE ? window.ROYAL_STATE.getLeadById(leadId) : null;
-    if (!lead || cellEl.querySelector('.inline-edit-box')) return;
+    if (!lead || cellEl.querySelector('.inline-edit-box') || kind !== 'targetVenue') return;
     const S = window.ROYAL_STORE;
-    if (kind === 'targetVenue') {
-      const venues = window.ROYAL_GRAPH ? window.ROYAL_GRAPH.getVenueOptionsSorted() : (window.ROYAL_VENUES || []);
-      const curVid = lead.primaryVenueId || 'VNU-IST-CTY';
-      cellEl.innerHTML = `<div class="inline-edit-box" data-stop-row="1">
-        <select class="inline-vnu-sel">
-          ${venues.map((v) => `<option value="${S.esc(v.venueId)}" ${v.venueId === curVid ? 'selected' : ''}>${S.esc(v.name.slice(0, 38))}</option>`).join('')}
-        </select>
-        <div class="inline-edit-actions">
-          <button type="button" class="mini-btn" data-ie-save="1">Save</button>
-          <button type="button" class="mini-btn" data-ie-cancel="1">Cancel</button>
-        </div>
-      </div>`;
-      const sel = cellEl.querySelector('.inline-vnu-sel');
-      sel.focus();
-      cellEl.querySelector('[data-ie-save]').addEventListener('click', (e) => {
-        e.stopPropagation();
-        const nextVid = sel.value;
-        const vObj = window.ROYAL_GRAPH?.getVenue(nextVid);
-        const existingTargets = Array.isArray(lead.targetVenueIds) ? lead.targetVenueIds.filter((id) => id !== nextVid) : [];
-        const nextTargetIds = [nextVid, ...existingTargets];
-        const nextUnion = Array.from(new Set([...nextTargetIds, ...(lead.pastVenueIds || [])]));
-        const isFair = nextVid === 'VNU-TUY-BEY' || nextVid === 'VNU-IFM-YSL';
-        window.ROYAL_STATE.mutateLead(lead.id, {
-          primaryVenueId: nextVid,
-          targetVenueIds: nextTargetIds,
-          venueIds: nextUnion,
-          targetVenue: vObj ? vObj.name : lead.targetVenue,
-          venueFormat: isFair ? 'Fairground Mega-Expo (TÜYAP / İFM)' : (lead.venueFormat === 'Fairground Mega-Expo (TÜYAP / İFM)' ? '5★ Hotel & Ballroom Events' : lead.venueFormat),
-          isFairgroundMegaExpo: isFair
-        }, `Assign ${nextVid}`);
-        window.showToast && window.showToast(`${lead.company} → ${nextVid}`);
-      });
-      cellEl.querySelector('[data-ie-cancel]').addEventListener('click', (e) => {
-        e.stopPropagation();
-        window.ROYAL_STATE.emit('query:changed');
-      });
-    } else if (kind === 'followUpDate') {
-      cellEl.innerHTML = `<div class="inline-edit-box" data-stop-row="1">
-        <input type="date" class="inline-fu-date" value="${S.esc(lead.followUpDate || '')}" />
-        <input type="text" class="inline-fu-note" placeholder="Follow-up note..." value="${S.esc(lead.notes || '')}" />
-        <div class="inline-edit-actions">
-          <button type="button" class="mini-btn" data-ie-save="1">Save</button>
-          <button type="button" class="mini-btn" data-ie-cancel="1">Cancel</button>
-        </div>
-      </div>`;
-      cellEl.querySelector('.inline-fu-note').focus();
-      cellEl.querySelector('[data-ie-save]').addEventListener('click', (e) => {
-        e.stopPropagation();
-        const followUpDate = cellEl.querySelector('.inline-fu-date').value;
-        const notes = cellEl.querySelector('.inline-fu-note').value.trim();
-        window.ROYAL_STATE.mutateLead(lead.id, { followUpDate, notes }, 'Follow-up update');
-        window.showToast && window.showToast('Follow-up & note saved');
-      });
-      cellEl.querySelector('[data-ie-cancel]').addEventListener('click', (e) => {
-        e.stopPropagation();
-        window.ROYAL_STATE.emit('query:changed');
-      });
-    }
+    const venues = window.ROYAL_GRAPH ? window.ROYAL_GRAPH.getVenueOptionsSorted() : (window.ROYAL_VENUES || []);
+    const curVid = lead.primaryVenueId || 'VNU-IST-CTY';
+    cellEl.innerHTML = `<div class="inline-edit-box" data-stop-row="1">
+      <select class="inline-vnu-sel">
+        ${venues.map((v) => `<option value="${S.esc(v.venueId)}" ${v.venueId === curVid ? 'selected' : ''}>${S.esc(v.name.slice(0, 38))}</option>`).join('')}
+      </select>
+      <div class="inline-edit-actions">
+        <button type="button" class="mini-btn" data-ie-save="1">Save</button>
+        <button type="button" class="mini-btn" data-ie-cancel="1">Cancel</button>
+      </div>
+    </div>`;
+    const sel = cellEl.querySelector('.inline-vnu-sel');
+    sel.focus();
+    cellEl.querySelector('[data-ie-save]').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const nextVid = sel.value;
+      const vObj = window.ROYAL_GRAPH?.getVenue(nextVid);
+      const existingTargets = Array.isArray(lead.targetVenueIds) ? lead.targetVenueIds.filter((id) => id !== nextVid) : [];
+      const nextTargetIds = [nextVid, ...existingTargets];
+      const nextUnion = Array.from(new Set([...nextTargetIds, ...(lead.pastVenueIds || [])]));
+      const isFair = nextVid === 'VNU-TUY-BEY' || nextVid === 'VNU-IFM-YSL';
+      window.ROYAL_STATE.mutateLead(lead.id, {
+        primaryVenueId: nextVid,
+        targetVenueIds: nextTargetIds,
+        venueIds: nextUnion,
+        targetVenue: vObj ? vObj.name : lead.targetVenue,
+        venueFormat: isFair ? 'Fairground Mega-Expo (TÜYAP / İFM)' : (lead.venueFormat === 'Fairground Mega-Expo (TÜYAP / İFM)' ? '5★ Hotel & Ballroom Events' : lead.venueFormat),
+        isFairgroundMegaExpo: isFair
+      }, `Assign ${nextVid}`);
+      window.showToast && window.showToast(`${lead.company} → ${vObj ? vObj.name : nextVid}`);
+    });
+    cellEl.querySelector('[data-ie-cancel]').addEventListener('click', (e) => {
+      e.stopPropagation();
+      window.ROYAL_STATE.emit('query:changed');
+    });
   }
 
   function bindGridEventsOnce() {
@@ -477,24 +490,32 @@ window.ROYAL_GRID = (() => {
         }
         return true;
       }
-      if (e.target.closest('[data-stop-row]') || e.target.closest('.inline-status') || e.target.closest('.row-select-chk')) {
+      if (e.target.closest('[data-stop-row]') || e.target.closest('.inline-status') || e.target.closest('.inline-fu-picker') || e.target.closest('.inline-note-inp') || e.target.closest('.row-select-chk')) {
         return true;
       }
       return false;
     };
 
-    $('#crmCardDeck')?.addEventListener('click', (e) => {
-      if (handleDelegatedActions(e)) return;
-      const card = e.target.closest('.deck-lead-card[data-id]');
-      if (card && window.openDrawer) window.openDrawer(card.dataset.id);
-    });
-
-    $('#splitDetailPane')?.addEventListener('click', (e) => { handleDelegatedActions(e); });
+    const cap = $('#rowHoverCapsule');
+    if (cap) {
+      cap.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-rhc]');
+        if (!btn || !hoverLeadId) return;
+        const kind = btn.dataset.rhc;
+        if (kind === 'drawer') window.openDrawer && window.openDrawer(hoverLeadId);
+        else if (kind === 'mail') window.copyText && window.copyText(btn.dataset.val, 'Email copied');
+        else if (kind === 'pdf' && window.openDrawer) {
+          window.openDrawer(hoverLeadId);
+          setTimeout(() => document.getElementById('btnPrintProposal')?.click(), 60);
+        }
+      });
+    }
 
     const tbody = $('#crmBody');
     if (tbody) {
       tbody.addEventListener('click', (e) => {
         hideContextMenu();
+        hidePeekPopover();
         const grpBtn = e.target.closest('[data-grp-act]');
         if (grpBtn) {
           e.stopPropagation();
@@ -519,7 +540,6 @@ window.ROYAL_GRID = (() => {
           window.ROYAL_STATE?.emit('query:changed');
           return;
         }
-
         if (handleDelegatedActions(e)) return;
         const row = e.target.closest('tr[data-id]');
         if (row && window.openDrawer) {
@@ -541,7 +561,38 @@ window.ROYAL_GRID = (() => {
           lastHandlers?.onRowSelect(e.target.dataset.selId, e.target.checked);
         } else if (e.target.classList.contains('inline-status')) {
           lastHandlers?.onStatusChange(e.target.dataset.statusId, e.target.value);
+        } else if (e.target.classList.contains('inline-fu-picker')) {
+          window.ROYAL_STATE?.mutateLead(e.target.dataset.fuId, { followUpDate: e.target.value }, 'Follow-up updated');
+          window.showToast && window.showToast('Follow-up date saved');
+        } else if (e.target.classList.contains('inline-note-inp')) {
+          window.ROYAL_STATE?.mutateLead(e.target.dataset.noteId, { notes: e.target.value.trim() }, 'Note updated');
+          window.showToast && window.showToast('Note saved');
         }
+      });
+
+      tbody.addEventListener('mouseover', (e) => {
+        const tr = e.target.closest('tr[data-id]');
+        if (tr) showHoverCapsule(tr);
+        const peekEl = e.target.closest('[data-peek-id]');
+        if (peekEl) {
+          clearTimeout(peekTimer);
+          const pid = peekEl.dataset.peekId;
+          peekTimer = setTimeout(() => {
+            const lead = window.ROYAL_STATE?.getLeadById(pid);
+            if (lead) showPeekPopover(lead, peekEl);
+          }, 260);
+        }
+      });
+
+      tbody.addEventListener('mouseout', (e) => {
+        if (e.target.closest('[data-peek-id]') && (!e.relatedTarget || !e.relatedTarget.closest('[data-peek-id]'))) {
+          hidePeekPopover();
+        }
+      });
+
+      $('#crmTableShell')?.addEventListener('mouseleave', (e) => {
+        if (!e.relatedTarget || !e.relatedTarget.closest('#rowHoverCapsule')) hideHoverCapsule();
+        hidePeekPopover();
       });
 
       tbody.addEventListener('contextmenu', (e) => {
@@ -558,28 +609,21 @@ window.ROYAL_GRID = (() => {
       thead.addEventListener('click', (e) => {
         if (e.target.classList.contains('col-resize-handle')) return;
         const th = e.target.closest('th.sortable');
-        if (th && window.ROYAL_QUERY) {
-          window.ROYAL_QUERY.setSort(th.dataset.sort, e.shiftKey);
-        }
+        if (th && window.ROYAL_QUERY) window.ROYAL_QUERY.setSort(th.dataset.sort, e.shiftKey);
       });
-
       thead.addEventListener('contextmenu', (e) => {
         const th = e.target.closest('th[data-col-id]');
         if (!th) return;
         e.preventDefault();
         showContextMenu(e.clientX, e.clientY, null, th.dataset.colId);
       });
-
       thead.addEventListener('dragstart', (e) => {
         const th = e.target.closest('th[draggable="true"]');
         if (!th) return;
         dragSrcColId = th.dataset.colId;
         e.dataTransfer.effectAllowed = 'move';
       });
-      thead.addEventListener('dragover', (e) => {
-        if (!dragSrcColId) return;
-        e.preventDefault();
-      });
+      thead.addEventListener('dragover', (e) => { if (dragSrcColId) e.preventDefault(); });
       thead.addEventListener('drop', (e) => {
         const th = e.target.closest('th[data-col-id]');
         if (!th || !dragSrcColId || th.dataset.colId === dragSrcColId) return;
@@ -595,12 +639,10 @@ window.ROYAL_GRID = (() => {
         window.ROYAL_STATE?.emit('layout:changed');
       });
 
-      // Column right-edge drag resizing
       let resizing = null;
       thead.addEventListener('mousedown', (e) => {
         if (!e.target.classList.contains('col-resize-handle')) return;
-        e.stopPropagation();
-        e.preventDefault();
+        e.stopPropagation(); e.preventDefault();
         const colId = e.target.dataset.resizeCol;
         const th = e.target.closest('th');
         if (!th || !colId) return;
@@ -608,7 +650,7 @@ window.ROYAL_GRID = (() => {
       });
       window.addEventListener('mousemove', (e) => {
         if (!resizing) return;
-        const w = Math.max(46, Math.min(460, Math.round(resizing.startW + (e.clientX - resizing.startX))));
+        const w = Math.max(40, Math.min(460, Math.round(resizing.startW + (e.clientX - resizing.startX))));
         resizing.th.style.width = `${w}px`;
         resizing.th.style.minWidth = `${w}px`;
         resizing.th.style.maxWidth = `${w}px`;
@@ -616,9 +658,8 @@ window.ROYAL_GRID = (() => {
       });
       window.addEventListener('mouseup', (e) => {
         if (!resizing) return;
-        const w = Math.max(46, Math.min(460, Math.round(resizing.startW + (e.clientX - resizing.startX))));
-        const cfg = window.ROYAL_SETTINGS?.getConfig() || {};
-        const nextWidths = { ...(cfg.colWidths || {}), [resizing.colId]: w };
+        const w = Math.max(40, Math.min(460, Math.round(resizing.startW + (e.clientX - resizing.startX))));
+        const nextWidths = { ...(window.ROYAL_SETTINGS?.getConfig().colWidths || {}), [resizing.colId]: w };
         window.ROYAL_SETTINGS?.saveConfig({ colWidths: nextWidths });
         resizing = null;
         applyDynamicStickyOffsets();
@@ -658,6 +699,8 @@ window.ROYAL_GRID = (() => {
   function renderTable({ columns, visibleCols, list, totalCount, selectedIds, sortPrimary, sortSecondary, groupBy, page, pageSize, handlers }) {
     bindGridEventsOnce();
     lastHandlers = handlers;
+    hideHoverCapsule();
+    hidePeekPopover();
     const S = window.ROYAL_STORE;
     const ST = window.ROYAL_SETTINGS;
     const orderedCols = orderColumns(columns);
@@ -670,9 +713,7 @@ window.ROYAL_GRID = (() => {
     const curPage = Math.min(Math.max(1, page), totalPages);
     const startIdx = effectivePageSize === 0 ? 0 : (curPage - 1) * effectivePageSize;
     const pageList = effectivePageSize === 0 ? list : list.slice(startIdx, startIdx + effectivePageSize);
-    const viewMode = ST ? (ST.getConfig().gridViewMode || 'table') : 'table';
 
-    if ($('#visibleColBadge')) $('#visibleColBadge').textContent = activeCols.length;
     if ($('#visibleCountInfo')) {
       $('#visibleCountInfo').textContent = isGrouped
         ? `Grouped View · ${list.length} / ${totalCount} accounts`
@@ -683,27 +724,6 @@ window.ROYAL_GRID = (() => {
 
     renderPagination(list.length, curPage, pageSize);
     renderSummaryBar(list, selectedIds);
-
-    const tbl = $('#crmTable'), deck = $('#crmCardDeck'), splitEl = $('#splitViewContainer');
-    if (viewMode === 'split' && splitEl) {
-      if (tbl) tbl.style.display = 'none';
-      if (deck) deck.hidden = true;
-      splitEl.hidden = false;
-      renderSplitView(pageList, handlers.allLeads || list);
-      updateBulkBar(selectedIds);
-      return;
-    }
-    if (splitEl) splitEl.hidden = true;
-    if (viewMode === 'cards' && deck) {
-      if (tbl) tbl.style.display = 'none';
-      deck.hidden = false;
-      renderCardDeck(pageList);
-      updateBulkBar(selectedIds);
-      return;
-    }
-    if (tbl) tbl.style.display = '';
-    if (deck) deck.hidden = true;
-
     renderTableHeader(activeCols, pageList, selectedIds, sortPrimary, sortSecondary);
 
     const tbody = $('#crmBody');
@@ -762,90 +782,16 @@ window.ROYAL_GRID = (() => {
     requestAnimationFrame(applyDynamicStickyOffsets);
   }
 
-  function renderColumnStudio(columns, visibleCols, onToggleCol, onReorderCol) {
-    const S = window.ROYAL_STORE;
-    const ST = window.ROYAL_SETTINGS;
-    const ordered = orderColumns(columns);
-    const pinnedSet = getPinnedSet();
-    const groups = [];
-    for (const c of ordered) {
-      let g = groups.find((x) => x.name === c.group);
-      if (!g) { g = { name: c.group || 'Other', items: [] }; groups.push(g); }
-      g.items.push(c);
-    }
-    const container = $('#columnCheckboxes');
-    if (!container) return;
-
-    container.innerHTML = groups.map((g) => `
-      <div class="col-group-box">
-        <span class="col-group-title">${S.esc(g.name)}</span>
-        <div class="col-group-items">
-          ${g.items.map((c) => {
-            const isPinned = pinnedSet.has(c.id);
-            const curW = getColWidth(c);
-            const szLbl = curW >= 270 ? 'L' : curW <= 130 ? 'S' : 'M';
-            return `<div class="col-check-item" style="justify-content:space-between;gap:6px;">
-              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;min-width:0;flex:1;">
-                <input type="checkbox" data-col-id="${c.id}" ${visibleCols.has(c.id) ? 'checked' : ''} ${c.locked ? 'disabled' : ''} />
-                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${S.esc(c.label)}</span>
-              </label>
-              <span class="col-order-btns">
-                <button type="button" class="mini-btn ${isPinned ? 'active-pin' : ''}" data-pin-col="${c.id}" title="Pin Left">📌</button>
-                <button type="button" class="mini-btn" data-width-cycle="${c.id}" title="Cycle Column Width (${curW}px)">${szLbl}</button>
-                ${c.locked ? '' : `<button type="button" class="mini-btn" data-mv-col="${c.id}" data-mv-dir="-1" title="Move Left">←</button><button type="button" class="mini-btn" data-mv-col="${c.id}" data-mv-dir="1" title="Move Right">→</button>`}
-              </span>
-            </div>`;
-          }).join('')}
-        </div>
-      </div>
-    `).join('');
-
-    container.querySelectorAll('input[data-col-id]').forEach((inp) => {
-      inp.addEventListener('change', (e) => onToggleCol(e.target.getAttribute('data-col-id'), e.target.checked));
-    });
-    container.querySelectorAll('[data-pin-col]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const cur = getPinnedSet();
-        const cid = btn.dataset.pinCol;
-        if (cur.has(cid)) cur.delete(cid); else cur.add(cid);
-        ST?.saveConfig({ pinnedCols: Array.from(cur) });
-        renderColumnStudio(columns, visibleCols, onToggleCol, onReorderCol);
-        window.ROYAL_STATE?.emit('layout:changed');
-      });
-    });
-    container.querySelectorAll('[data-width-cycle]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const cid = btn.dataset.widthCycle;
-        const col = ordered.find((x) => x.id === cid);
-        const curW = getColWidth(col);
-        const nextW = curW < 150 ? 210 : (curW < 270 ? 310 : (col.defaultWidth >= 180 ? 130 : col.defaultWidth));
-        const curMap = { ...(ST?.getConfig().colWidths || {}), [cid]: nextW };
-        ST?.saveConfig({ colWidths: curMap });
-        renderColumnStudio(columns, visibleCols, onToggleCol, onReorderCol);
-        window.ROYAL_STATE?.emit('layout:changed');
-      });
-    });
-    if (onReorderCol) {
-      container.querySelectorAll('[data-mv-col]').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          onReorderCol(btn.dataset.mvCol, Number(btn.dataset.mvDir), ordered.map((x) => x.id));
-        });
-      });
-    }
-  }
-
   return {
     renderTable,
-    renderColumnStudio,
+    renderTableStudioRibbon,
     updateBulkBar,
     orderColumns,
     stepRowFocus,
     openFocusedRow,
     toggleFocusedSelection,
     applyDynamicStickyOffsets,
+    updateFitPill,
     collapseAllGroups: (keys) => { keys.forEach((k) => collapsedGroups.add(k)); },
     expandAllGroups: () => { collapsedGroups.clear(); }
   };

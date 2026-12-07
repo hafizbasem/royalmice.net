@@ -33,14 +33,14 @@
   const COLUMNS = S.createColumns(selectedIds);
 
   const COLUMN_PRESETS = {
-    all: COLUMNS.map((c) => c.id),
-    planner_rfp: ['select', 'num', 'eventStage', 'company', 'venueFormat', 'miceCategory', 'trackRecord5Y', 'paxSetup', 'rfpScope', 'score', 'hqAddress', 'pastVenue', 'targetVenue', 'eventDate', 'corpEmail', 'whatsapp', 'sources', 'status', 'followUpDate', 'hook'],
-    venues_focus: ['select', 'num', 'eventStage', 'company', 'venueFormat', 'miceCategory', 'completeness', 'score', 'hqAddress', 'pastVenue', 'targetVenue', 'eventDate', 'productionNeed', 'sources', 'status'],
-    outreach: ['select', 'num', 'eventStage', 'company', 'miceCategory', 'score', 'country', 'hqAddress', 'targetVenue', 'contactName', 'corpEmail', 'personalEmail', 'whatsapp', 'altPhone', 'instagram', 'status', 'followUpDate', 'hook'],
-    social: ['select', 'num', 'eventStage', 'company', 'country', 'contactName', 'instagram', 'tiktok', 'facebook', 'linkedin', 'youtubeX', 'socialSignals', 'whatsapp', 'status', 'hook']
+    core10: S.CORE_10_COLS || ['select', 'num', 'eventStage', 'company', 'score', 'scaleScope', 'neredeYapti', 'targetPlan', 'contactReach', 'pipelineAction'],
+    calling: ['select', 'num', 'eventStage', 'company', 'score', 'contactReach', 'pipelineAction'],
+    proof: ['select', 'num', 'eventStage', 'company', 'neredeYapti', 'targetPlan', 'trackRecord5Y', 'whyTurkey', 'sources'],
+    outreach: ['select', 'num', 'eventStage', 'company', 'score', 'neredeYapti', 'targetPlan', 'contactReach', 'pipelineAction', 'digitalSignals', 'hook', 'quickOps'],
+    all: COLUMNS.map((c) => c.id)
   };
 
-  let visibleCols = new Set(COLUMN_PRESETS.all);
+  let visibleCols = new Set(COLUMN_PRESETS.core10);
   let activeSettingsTab = 'weights';
   let page = 1;
   let pageSize = ST ? Number(ST.getConfig().defaultPageSize || 25) : 25;
@@ -341,6 +341,7 @@
         onRowSelect: (id, checked) => {
           if (checked) selectedIds.add(id); else selectedIds.delete(id);
           window.ROYAL_GRID.updateBulkBar(selectedIds);
+          window.ROYAL_GRID.renderTable && renderSummaryOnly(filtered, selectedIds);
         },
         onTogglePageSelect: (pageList, checked) => {
           pageList.forEach((x) => checked ? selectedIds.add(x.id) : selectedIds.delete(x.id));
@@ -374,10 +375,7 @@
     updateUndoRedoButtons();
 
     if (CURRENT_PAGE === 'crm') {
-      const expanded = cfg.analyticsExpanded !== false;
       if ($('#kpiStrip')) $('#kpiStrip').style.display = cfg.showKpis !== false ? '' : 'none';
-      if ($('#analyticsDeckWrap')) $('#analyticsDeckWrap').hidden = !expanded;
-      if ($('#btnToggleAnalytics')) $('#btnToggleAnalytics').textContent = expanded ? 'Hide Analytics ▴' : 'Analytics & Timeline ▾';
       if ($('#filterMicePillar')) $('#filterMicePillar').value = ast.activePillar || 'ALL';
       if ($('#groupBySelect')) $('#groupBySelect').value = ast.groupBy || 'none';
       const isGrouped = ast.groupBy && ast.groupBy !== 'none';
@@ -387,13 +385,13 @@
       renderActiveChipsBar();
       renderQueryBuilder();
       window.ROYAL_CHARTS.renderKPIs(all, filtered);
-      if (expanded) {
-        window.ROYAL_CHARTS.renderTimelineChart(all, ast.activeTimeBucket, (b) => { page = 1; Q.setTimeBucket(b); });
-        window.ROYAL_CHARTS.renderClusterChart(all, ast.activeCluster, (c) => { page = 1; Q.setCluster(c); });
-        window.ROYAL_CHARTS.renderTopHotelsChart(all);
-        window.ROYAL_CHARTS.renderFormatPriorityChart(all);
-        window.ROYAL_CHARTS.renderChannelChart(all, ast.activeChannel, (ch) => { page = 1; Q.setChannel(ch); });
-      }
+      window.ROYAL_CHARTS.renderTimelineChart(all, ast.activeTimeBucket, (b) => { page = 1; Q.setTimeBucket(b); });
+      window.ROYAL_CHARTS.renderExplorerCard(all, ast.activeCluster, (c) => { page = 1; Q.setCluster(c); });
+      window.ROYAL_CHARTS.renderFormatPriorityChart(all);
+      window.ROYAL_CHARTS.renderProofDepthChart(all);
+      window.ROYAL_CHARTS.renderChannelChart(all, ast.activeChannel, (ch) => { page = 1; Q.setChannel(ch); });
+      window.ROYAL_CHARTS.renderUrgencyWindowChart(all);
+      initSettings();
       renderTableOnly();
     } else if (CURRENT_PAGE === 'calendar') {
       renderCalendarTab();
@@ -824,13 +822,17 @@
   function renderCmdResults(q) {
     const term = (q || '').trim().toLowerCase();
     const quickActions = [
+      { title: 'Show Core 10 Columns (Zero-Scroll Default)', sub: 'Table Studio', action: () => applyColCount(10) },
+      { title: 'Show All 16 Intelligence Columns', sub: 'Table Studio', action: () => applyColCount(16) },
+      { title: 'Speed Calling Preset (7 Columns)', sub: 'Table Studio', action: () => applyPresetByName('calling') },
+      { title: 'Filter Missing WhatsApp (Gap Radar)', sub: 'Query Engine', action: () => Q.addOrMergeRule({ field: 'readiness', op: 'IN', values: ['missing_wa'] }) },
       { title: 'Include Hilton Bomonti + Çırağan (YAPTI & YAPACAK)', sub: 'Query Recipe', action: () => { Q.applyRecipe('rcp-hilton-ciragan-events'); if (CURRENT_PAGE !== 'crm') navigateToGridWithCurrentQuery(); } },
       { title: 'Open Calendar & Target Markets', sub: 'Switch Page', action: () => { window.location.href = 'calendar.html'; } },
       { title: 'Open Istanbul Venue Map', sub: 'Switch Page', action: () => { window.location.href = 'map.html'; } },
       { title: 'Open 5★ Hotels & Venues', sub: 'Switch Page', action: () => { window.location.href = 'venues.html'; } },
       { title: 'Open Sales Pipeline & Lead Finder', sub: 'Switch Page', action: () => { window.location.href = 'pipeline.html'; } },
       { title: 'Open Backend Database & API Console', sub: 'Switch Page', action: () => { window.location.href = 'system.html'; } }
-    ].filter((a) => !term || a.title.toLowerCase().includes(term));
+    ].filter((a) => !term || a.title.toLowerCase().includes(term) || a.sub.toLowerCase().includes(term));
 
     const matches = getLeads().filter((l) => !term || `${l.company} ${l.country} ${l.targetVenue} ${l.pastVenue}`.toLowerCase().includes(term)).slice(0, 12);
     const el = $('#cmdPaletteResults');
@@ -853,71 +855,103 @@
     $('#cmdPaletteModal')?.setAttribute('aria-hidden', 'true');
   }
 
-  function applyDensity(mode) {
+  function applySublinesState() {
     const wrap = $('#gridWrapper');
-    if (!wrap) return;
-    wrap.classList.remove('density-compact', 'density-standard', 'density-expanded');
-    wrap.classList.add(`density-${mode}`);
-    $$('.density-btn').forEach((b) => b.classList.toggle('active', b.dataset.density === mode));
-    localStorage.setItem(S.DENSITY_STORAGE_KEY, mode);
-    window.ROYAL_GRID.applyDynamicStickyOffsets();
+    if (!wrap || !ST) return;
+    const hideSub = Boolean(ST.getConfig().compactSublines);
+    wrap.classList.toggle('sublines-compact', hideSub);
+    $('#btnToggleSublines')?.classList.toggle('active', hideSub);
+  }
+
+  function applyColCount(targetCount) {
+    const ordered = window.ROYAL_GRID.orderColumns(COLUMNS);
+    const locked = ordered.filter((c) => c.locked).map((c) => c.id);
+    const rest = ordered.filter((c) => !c.locked).map((c) => c.id);
+    const clamped = Math.max(locked.length, Math.min(ordered.length, Number(targetCount) || 10));
+    const chosen = [...locked, ...rest.slice(0, clamped - locked.length)];
+    visibleCols = new Set(chosen);
+    localStorage.setItem(S.COLS_STORAGE_KEY, JSON.stringify(chosen));
+    $$('#tsrPresets .tsr-preset-btn').forEach((b) => b.classList.remove('active'));
+    initSettings();
+    renderTableOnly();
+    showToast(`${visibleCols.size} / ${ordered.length} columns active`);
+  }
+
+  function applyPresetByName(presetName) {
+    const cols = COLUMN_PRESETS[presetName] || COLUMN_PRESETS.core10;
+    visibleCols = new Set(cols);
+    localStorage.setItem(S.COLS_STORAGE_KEY, JSON.stringify(Array.from(visibleCols)));
+    $$('#tsrPresets .tsr-preset-btn').forEach((b) => b.classList.toggle('active', b.dataset.preset === presetName));
+    initSettings();
+    renderTableOnly();
+  }
+
+  function renderSummaryOnly(filtered, selIds) {
+    const bar = $('#gridSummaryBar');
+    if (!bar || !filtered) return;
+    renderTableOnly();
   }
 
   function initSettings() {
     if (CURRENT_PAGE !== 'crm') return;
+    const validIds = new Set(COLUMNS.map((c) => c.id));
     try {
       const savedCols = JSON.parse(localStorage.getItem(S.COLS_STORAGE_KEY) || 'null');
-      if (Array.isArray(savedCols) && savedCols.length >= 4) visibleCols = new Set(savedCols);
+      if (Array.isArray(savedCols)) {
+        const cleaned = savedCols.filter((id) => validIds.has(id));
+        if (cleaned.length >= 4) visibleCols = new Set(cleaned);
+      }
     } catch (_) { /* ignore */ }
-    applyDensity(localStorage.getItem(S.DENSITY_STORAGE_KEY) || 'standard');
-    window.ROYAL_GRID.renderColumnStudio(COLUMNS, visibleCols, (id, checked) => {
-      if (checked) visibleCols.add(id); else visibleCols.delete(id);
-      localStorage.setItem(S.COLS_STORAGE_KEY, JSON.stringify(Array.from(visibleCols)));
-      renderTableOnly();
-    }, (colId, dir, curOrder) => {
-      const idx = curOrder.indexOf(colId);
-      const nextIdx = idx + dir;
-      if (idx < 0 || nextIdx < 0 || nextIdx >= curOrder.length) return;
-      const arr = [...curOrder];
-      [arr[idx], arr[nextIdx]] = [arr[nextIdx], arr[idx]];
-      ST?.saveConfig({ columnOrder: arr });
-      initSettings();
-      renderTableOnly();
-    });
+    COLUMNS.filter((c) => c.locked).forEach((c) => visibleCols.add(c.id));
+    applySublinesState();
+
+    window.ROYAL_GRID.renderTableStudioRibbon(
+      COLUMNS,
+      visibleCols,
+      (id, checked) => {
+        if (checked) visibleCols.add(id); else visibleCols.delete(id);
+        COLUMNS.filter((c) => c.locked).forEach((c) => visibleCols.add(c.id));
+        localStorage.setItem(S.COLS_STORAGE_KEY, JSON.stringify(Array.from(visibleCols)));
+        $$('#tsrPresets .tsr-preset-btn').forEach((b) => b.classList.remove('active'));
+        initSettings();
+        renderTableOnly();
+      },
+      (colId) => {
+        const cur = new Set(ST?.getConfig().pinnedCols || ['select', 'num', 'eventStage', 'company']);
+        if (cur.has(colId)) cur.delete(colId); else cur.add(colId);
+        ST?.saveConfig({ pinnedCols: Array.from(cur) });
+        initSettings();
+        renderTableOnly();
+      },
+      (newOrder) => {
+        ST?.saveConfig({ columnOrder: newOrder });
+        initSettings();
+        renderTableOnly();
+      }
+    );
     renderLayoutProfilesBar();
   }
 
   function renderLayoutProfilesBar() {
     const bar = $('#layoutProfilesBar');
     if (!bar || !ST) return;
-    const layouts = ST.getLayouts();
-    bar.innerHTML = [
-      '<span style="font-size:11px;font-weight:700;color:var(--ink-muted);">LAYOUTS:</span>',
-      ...layouts.map((ly) => `<button type="button" class="saved-view-chip" data-lyid="${S.esc(ly.id)}">${S.esc(ly.name)}${ly.builtin ? '' : ` <span data-dly="${S.esc(ly.id)}">✕</span>`}</button>`),
-      '<button type="button" class="saved-view-chip" id="btnSaveLayoutProfile" style="border-style:dashed;color:var(--sapphire);">+ Save Layout</button>'
-    ].join('');
+    const customLayouts = ST.getLayouts().filter((ly) => !ly.builtin);
+    if (!customLayouts.length) { bar.innerHTML = ''; return; }
+    bar.innerHTML = customLayouts.map((ly) =>
+      `<button type="button" class="saved-view-chip" data-lyid="${S.esc(ly.id)}">${S.esc(ly.name)} <span data-dly="${S.esc(ly.id)}">✕</span></button>`
+    ).join('');
     bar.querySelectorAll('[data-lyid]').forEach((b) => b.addEventListener('click', (e) => {
       if (e.target.dataset.dly) { e.stopPropagation(); ST.deleteLayout(e.target.dataset.dly); renderLayoutProfilesBar(); return; }
-      const ly = layouts.find((x) => x.id === b.dataset.lyid);
+      const ly = customLayouts.find((x) => x.id === b.dataset.lyid);
       if (!ly) return;
       visibleCols = new Set(ly.visibleCols);
       localStorage.setItem(S.COLS_STORAGE_KEY, JSON.stringify(ly.visibleCols));
-      ST.saveConfig({ columnOrder: ly.columnOrder || [], pinnedCols: ly.pinnedCols || ['select', 'num', 'eventStage', 'company'], gridViewMode: ly.viewMode || 'table', defaultPageSize: ly.pageSize ?? 25 });
+      ST.saveConfig({ columnOrder: ly.columnOrder || [], pinnedCols: ly.pinnedCols || ['select', 'num', 'eventStage', 'company'], defaultPageSize: ly.pageSize ?? 25 });
       pageSize = Number(ly.pageSize ?? 25);
-      applyDensity(ly.density || 'standard');
-      $$('.viewmode-btn').forEach((vb) => vb.classList.toggle('active', vb.dataset.viewmode === (ly.viewMode || 'table')));
       initSettings();
       renderAll();
-      showToast(`Applied layout "${ly.name}"`);
+      showToast(`Applied custom profile "${ly.name}"`);
     }));
-    $('#btnSaveLayoutProfile')?.addEventListener('click', () => {
-      const name = prompt('Save current Columns, Order, Pins, Widths & Density as:');
-      if (!name) return;
-      const cfg = ST.getConfig();
-      ST.saveLayout({ name, visibleCols: Array.from(visibleCols), columnOrder: cfg.columnOrder || [], pinnedCols: cfg.pinnedCols || [], pageSize, viewMode: cfg.gridViewMode || 'table', density: localStorage.getItem(S.DENSITY_STORAGE_KEY) || 'standard' });
-      renderLayoutProfilesBar();
-      showToast(`Layout "${name}" saved`);
-    });
   }
 
   // Reactive Store Hooks
@@ -935,12 +969,6 @@
 
   $('#btnUndoAction')?.addEventListener('click', () => { const lbl = R.undo(); if (lbl) showToast(`Undid: ${lbl}`); });
   $('#btnRedoAction')?.addEventListener('click', () => { const lbl = R.redo(); if (lbl) showToast(`Redid: ${lbl}`); });
-
-  $('#btnToggleAnalytics')?.addEventListener('click', () => {
-    const cur = ST?.getConfig().analyticsExpanded !== false;
-    ST?.saveConfig({ analyticsExpanded: !cur });
-    renderAll();
-  });
 
   $('#recipeSelect')?.addEventListener('change', (e) => {
     const rcp = Q.applyRecipe(e.target.value);
@@ -975,29 +1003,33 @@
     showToast('All query rules cleared');
   });
 
-  $$('.viewmode-btn').forEach((btn) => btn.addEventListener('click', () => {
-    $$('.viewmode-btn').forEach((b) => b.classList.toggle('active', b === btn));
-    ST?.saveConfig({ gridViewMode: btn.dataset.viewmode });
-    renderTableOnly();
-  }));
-  $$('.density-btn').forEach((btn) => btn.addEventListener('click', () => applyDensity(btn.dataset.density)));
+  $$('.tsr-num-btn[data-colcount]').forEach((btn) => btn.addEventListener('click', () => applyColCount(Number(btn.dataset.colcount))));
+  $('#btnColStepMinus')?.addEventListener('click', () => applyColCount(visibleCols.size - 1));
+  $('#btnColStepPlus')?.addEventListener('click', () => applyColCount(visibleCols.size + 1));
+  $$('#tsrPresets .tsr-preset-btn').forEach((btn) => btn.addEventListener('click', () => applyPresetByName(btn.dataset.preset)));
 
-  $('#btnColumnStudio')?.addEventListener('click', () => { $('#columnStudio').hidden = !$('#columnStudio').hidden; });
-  $('#btnCloseColumnStudio')?.addEventListener('click', () => { $('#columnStudio').hidden = true; });
-  $('#btnResetColOrder')?.addEventListener('click', () => {
-    ST?.saveConfig({ columnOrder: [], colWidths: {}, pinnedCols: ['select', 'num', 'eventStage', 'company'] });
-    initSettings();
-    renderTableOnly();
-    showToast('Column order, pins & widths reset');
+  $('#btnToggleSublines')?.addEventListener('click', () => {
+    const cur = Boolean(ST?.getConfig().compactSublines);
+    ST?.saveConfig({ compactSublines: !cur });
+    applySublinesState();
   });
-  $$('.preset-btn').forEach((btn) => btn.addEventListener('click', () => {
-    $$('.preset-btn').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    visibleCols = new Set(COLUMN_PRESETS[btn.dataset.preset] || COLUMN_PRESETS.all);
-    localStorage.setItem(S.COLS_STORAGE_KEY, JSON.stringify(Array.from(visibleCols)));
+  $('#btnSaveCustomLayout')?.addEventListener('click', () => {
+    const name = prompt('Save current column combination & pins as:');
+    if (!name || !ST) return;
+    const cfg = ST.getConfig();
+    ST.saveLayout({ name, visibleCols: Array.from(visibleCols), columnOrder: cfg.columnOrder || [], pinnedCols: cfg.pinnedCols || [], pageSize });
+    renderLayoutProfilesBar();
+    showToast(`Saved profile "${name}"`);
+  });
+  $('#btnResetColOrder')?.addEventListener('click', () => {
+    ST?.saveConfig({ columnOrder: [], colWidths: {}, pinnedCols: ['select', 'num', 'eventStage', 'company'], compactSublines: false });
+    visibleCols = new Set(COLUMN_PRESETS.core10);
+    localStorage.setItem(S.COLS_STORAGE_KEY, JSON.stringify(COLUMN_PRESETS.core10));
+    $$('#tsrPresets .tsr-preset-btn').forEach((b) => b.classList.toggle('active', b.dataset.preset === 'core10'));
     initSettings();
     renderTableOnly();
-  }));
+    showToast('Reset to Core 10 cockpit columns');
+  });
 
   $('#btnExportMenu')?.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -1161,7 +1193,10 @@
     renderVenuesTab();
   }));
   window.addEventListener('scroll', () => $('#topBar')?.classList.toggle('scrolled', window.scrollY > 18), { passive: true });
-  window.addEventListener('resize', () => window.ROYAL_GRID.applyDynamicStickyOffsets(), { passive: true });
+  window.addEventListener('resize', () => {
+    window.ROYAL_GRID.applyDynamicStickyOffsets();
+    window.ROYAL_GRID.updateFitPill && window.ROYAL_GRID.updateFitPill();
+  }, { passive: true });
 
   // Bootstrap
   if (window.ROYAL_MAP && CURRENT_PAGE === 'map') window.ROYAL_MAP.bindControls(getLeads);

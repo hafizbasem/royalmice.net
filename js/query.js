@@ -14,7 +14,9 @@ window.ROYAL_QUERY = (() => {
     has_mx: 'DNS MX Verified',
     has_hq: 'Full Street HQ Address',
     has_src2: '2+ HTTP Sources',
-    has_social: 'Social Channels (IG/TT/LI/FB)'
+    has_social: 'Social Channels (IG/TT/LI/FB)',
+    missing_wa: 'Gap: Missing WhatsApp',
+    missing_mail: 'Gap: Missing Direct/Corp Mail'
   };
 
   const FIELD_DEFS = {
@@ -95,6 +97,10 @@ window.ROYAL_QUERY = (() => {
       label: 'Pipeline Stage',
       getValues: (l) => [window.ROYAL_STORE ? window.ROYAL_STORE.normalizeStatus(l.status) : (l.status || 'New Lead')]
     },
+    bookingWindow: {
+      label: 'Booking Urgency Window',
+      getValues: (l) => [l.bookingWindow || 'Pipeline 2027 · Q2–Q4']
+    },
     readiness: {
       label: 'Qualification & Channel',
       getValues: (l) => {
@@ -103,8 +109,10 @@ window.ROYAL_QUERY = (() => {
         if (!(l.geoRegion === 'Türkiye' && l.targetPriority === 'Türkiye Enterprise')) out.push('arab_intl');
         if (!l.isFairgroundMegaExpo && l.venueFormat !== 'Fairground Mega-Expo (TÜYAP / İFM)') out.push('hotel_core');
         if (l.isWorkedVenue) out.push('worked_hall');
-        if ((S ? S.cleanPhone(l.whatsapp).length : String(l.whatsapp || '').replace(/[^\d]/g, '').length) >= 7) out.push('has_wa');
+        const hasWa = (S ? S.cleanPhone(l.whatsapp).length : String(l.whatsapp || '').replace(/[^\d]/g, '').length) >= 7;
+        if (hasWa) out.push('has_wa'); else out.push('missing_wa');
         if (l.personalEmail) out.push('has_personal_mail');
+        if (!l.personalEmail && !l.corpEmail && !l.email) out.push('missing_mail');
         if (l.emailVerified) out.push('has_mx');
         if (l.hqAddress && String(l.hqAddress).trim().length >= 12) out.push('has_hq');
         if ((S ? S.getSources(l).length : (l.sources || []).length) >= 2) out.push('has_src2');

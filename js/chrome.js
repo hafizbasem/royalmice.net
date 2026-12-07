@@ -25,7 +25,7 @@ window.ROYAL_CHROME = (() => {
           <div class="brand-text">
             <div class="brand-title-row">
               <h1>Royal MICE</h1>
-              <span class="brand-edition">v17</span>
+              <span class="brand-edition">v18.0</span>
             </div>
           </div>
         </a>

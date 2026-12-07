@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="styles.css?v=v17_7" />
+  <link rel="stylesheet" href="styles.css?v=v18_0" />
 </head>
 <body data-page="crm">
   <div class="ambient-light" aria-hidden="true"></div>
@@ -98,8 +98,8 @@
   <div class="app-shell">
     <div id="sharedTopBarHost"></div>
 
-    <!-- 5 Compact KPI Pills + Analytics Deck Toggle (Auto-Open by Default) -->
-    <section class="kpi-strip-pro" id="kpiStrip">
+    <!-- 6-Card Symmetric Executive KPI Strip (Always Paired With Analytics Studio) -->
+    <section class="kpi-strip-pro kpi-strip-6" id="kpiStrip">
       <div class="kpi-card clickable" data-kpi-rule="ALL" title="Show entire portfolio">
         <span class="kpi-label">Portfolio &amp; Query Est.</span>
         <strong class="kpi-val" id="kpiTotal">0</strong>
@@ -111,30 +111,34 @@
         <span class="kpi-sub">2026–2027 takvimli</span>
       </div>
       <div class="kpi-card clickable kpi-sapphire" data-kpi-rule="YAPTI" title="Include YAPTI Past Proof">
-        <span class="kpi-label">Prospect / 5Y Proof</span>
+        <span class="kpi-label">Prospect / TR Proof</span>
         <strong class="kpi-val" id="kpiCanDid">0 / 0</strong>
         <span class="kpi-sub">YAPABİLİR · YAPTI</span>
       </div>
       <div class="kpi-card clickable kpi-brass" data-kpi-rule="GCC_MENA" title="Include GCC & MENA Priority">
         <span class="kpi-label">GCC &amp; MENA Priority</span>
         <strong class="kpi-val" id="kpiArab">0</strong>
-        <span class="kpi-sub">Arap &amp; Körfez masası</span>
+        <span class="kpi-sub" id="kpiArabSub">Arap &amp; Körfez masası</span>
       </div>
       <div class="kpi-card clickable" data-kpi-rule="WA_MAIL" title="Include Direct Mail / WhatsApp">
         <span class="kpi-label">Direct Mail / WA</span>
         <strong class="kpi-val" id="kpiDirectReach">0 / 0</strong>
         <span class="kpi-sub">Karar verici erişim</span>
       </div>
-      <button type="button" class="analytics-toggle-card" id="btnToggleAnalytics">Hide Analytics ▴</button>
+      <div class="kpi-card clickable kpi-emerald" data-kpi-rule="VETERAN_5Y" title="Filter 3Y+ Verified Recurring Veterans">
+        <span class="kpi-label">5Y Veterans &amp; Score</span>
+        <strong class="kpi-val" id="kpiVetScore">0 · 0</strong>
+        <span class="kpi-sub" id="kpiVetScoreSub">3Y+ TR Proof · Avg Score</span>
+      </div>
     </section>
 
     <main>
-      <!-- Auto-Open 4-Panel Executive Analytics Studio -->
-      <section class="infographic-section" id="analyticsDeckWrap">
-        <div class="infographic-grid-4" id="infographicDeck">
+      <!-- Always-Visible 6-Module Executive Analytics Bento -->
+      <section class="infographic-section infographic-bento-wrap" id="analyticsDeckWrap">
+        <div class="infographic-bento-6" id="infographicDeck">
           <div class="info-card">
             <div class="info-card-head">
-              <div><span class="info-eyebrow">EVENT CALENDAR (2021–2027)</span><h3>Dönemsel Dağılım</h3></div>
+              <div><span class="info-eyebrow">TRAJECTORY &amp; VALUE (2021–2027)</span><h3>Dönemsel Yörünge &amp; USD Trend</h3></div>
               <button type="button" class="link-reset" id="btnResetTimelineFilter" hidden>Reset</button>
             </div>
             <div class="svg-container" id="timelineChart"></div>
@@ -142,31 +146,49 @@
 
           <div class="info-card">
             <div class="info-card-head">
-              <div><span class="info-eyebrow">TOP 5★ HOTELS</span><h3>Otel Sıralaması (Adet / YAPACAK)</h3></div>
+              <div><span class="info-eyebrow">VENUE &amp; GEO EXPLORER</span><h3>Keşif &amp; Lokasyonlar</h3></div>
+              <div class="bento-mini-tabs" role="tablist">
+                <button type="button" class="bento-tab active" data-exp-tab="hotels">Oteller</button>
+                <button type="button" class="bento-tab" data-exp-tab="corridors">Koridorlar</button>
+                <button type="button" class="bento-tab" data-exp-tab="countries">Ülkeler</button>
+                <button type="button" class="link-reset" id="btnResetClusterFilter" hidden>Reset</button>
+              </div>
             </div>
-            <div class="cluster-bars" id="topHotelsChart"></div>
+            <div class="cluster-bars" id="explorerChart"></div>
           </div>
 
           <div class="info-card">
             <div class="info-card-head">
-              <div><span class="info-eyebrow">CLUSTERS &amp; FORMAT MIX</span><h3>Bölge &amp; Hedef Segment</h3></div>
-              <button type="button" class="link-reset" id="btnResetClusterFilter" hidden>Reset</button>
+              <div><span class="info-eyebrow">FORMAT &amp; BUDGET SHARE</span><h3>Öncelik &amp; Bütçe Payı (%)</h3></div>
             </div>
-            <div class="cluster-bars" id="clusterChart"></div>
             <div id="formatPriorityChart"></div>
           </div>
 
           <div class="info-card">
             <div class="info-card-head">
-              <div><span class="info-eyebrow">DIRECT &amp; SOCIAL CHANNELS</span><h3>Erişim Kanalları</h3></div>
+              <div><span class="info-eyebrow">5Y TR PROOF FUNNEL</span><h3>Kanıt Derinliği &amp; Worked Halls</h3></div>
+            </div>
+            <div class="cluster-bars" id="proofDepthChart"></div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-head">
+              <div><span class="info-eyebrow">REACHABILITY &amp; GAP RADAR</span><h3>Doğrudan Erişim &amp; Eksik Radarı</h3></div>
               <button type="button" class="link-reset" id="btnResetChannelFilter" hidden>Reset</button>
             </div>
-            <div class="channel-grid" id="socialChannelChart"></div>
+            <div id="socialChannelChart"></div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-head">
+              <div><span class="info-eyebrow">BOOKING URGENCY HEATMAP</span><h3>Takvim Penceresi &amp; Aciliyet</h3></div>
+            </div>
+            <div id="urgencyWindowChart"></div>
           </div>
         </div>
       </section>
 
-      <!-- Single-Line Unified Command & Boolean Query Bar -->
+      <!-- Streamlined Unified Command & Query Toolbar (Zero Table/Cards/S/M/L clutter) -->
       <div class="command-toolbar-pro">
         <select id="recipeSelect" class="recipe-select" title="Saved Query Recipes">
           <option value="ALL">All Accounts · Saved Queries (▾)</option>
@@ -182,7 +204,7 @@
 
         <div class="search-wrap search-wrap-pro">
           <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-          <input type="text" id="searchInput" placeholder="Search company, hotel, stage:YAPTI,YAPACAK or -country:Türkiye..." />
+          <input type="text" id="searchInput" placeholder="Search company, venue, stage:YAPACAK or press ⌘K..." />
         </div>
 
         <button type="button" id="btnOpenQueryBuilder" class="btn btn-primary btn-sm">
@@ -201,32 +223,16 @@
           <option value="status">Group By: Pipeline</option>
         </select>
 
-        <div id="groupCollapseControls" class="density-switch" hidden>
+        <div id="groupCollapseControls" class="group-collapse-pills" hidden>
           <button type="button" class="mini-btn" id="btnExpandAllGroups">Expand</button>
           <button type="button" class="mini-btn" id="btnCollapseAllGroups">Collapse</button>
         </div>
-
-        <div class="density-switch viewmode-switch" role="group">
-          <button type="button" class="viewmode-btn active" data-viewmode="table">Table</button>
-          <button type="button" class="viewmode-btn" data-viewmode="cards">Cards</button>
-          <button type="button" class="viewmode-btn" data-viewmode="split">Split</button>
-        </div>
-
-        <div class="density-switch" role="group">
-          <button type="button" class="density-btn" data-density="compact">S</button>
-          <button type="button" class="density-btn active" data-density="standard">M</button>
-          <button type="button" class="density-btn" data-density="expanded">L</button>
-        </div>
-
-        <button type="button" id="btnColumnStudio" class="btn btn-glass btn-sm">
-          Columns <span class="pill-count" id="visibleColBadge">34</span>
-        </button>
 
         <div class="export-dropdown-wrap">
           <button type="button" id="btnExportMenu" class="btn btn-emerald btn-sm">Export ▾</button>
           <div class="export-popover" id="exportMenuPopover" hidden>
             <button type="button" id="btnExpVisibleCsv">Export Visible Columns (CSV)</button>
-            <button type="button" id="btnExpFullCsv">Export Filtered Query (Full CSV)</button>
+            <button type="button" id="btnExpFullCsv">Export Filtered Query (52-Col Full CSV)</button>
             <button type="button" id="btnExpJsonBackup">Download Full JSON Backup</button>
             <label class="export-import-lbl">Import JSON Data<input type="file" id="fileImport" accept=".json" hidden /></label>
             <div class="ctx-sep"></div>
@@ -240,47 +246,63 @@
       <div class="query-builder-popover" id="queryBuilderPopover" hidden></div>
       <div class="active-chips-bar" id="activeFilterChips" hidden></div>
 
-      <div class="column-studio" id="columnStudio" hidden>
-        <div class="column-studio-head">
-          <div>
-            <strong>Table Studio 2.0 (Pin · Width · Drag Order · Visibility)</strong>
-            <span>Right-click any column header or toggle 📌 Pin, S/M/L width, and column order below.</span>
+      <!-- Unified Table Shell: Fused Inline Table Studio Ribbon + Viewport-Locked Table + Live Telemetry Footer -->
+      <section class="crm-table-shell" id="crmTableShell">
+        <div class="table-studio-ribbon" id="tableStudioRibbon">
+          <div class="tsr-top-row">
+            <div class="tsr-left">
+              <span class="tsr-counter-badge" id="tsrColCountBadge"><strong>10</strong> / 16 Sütun Açık</span>
+              <span class="tsr-fit-pill" id="tsrWidthFitPill">Viewport Fit</span>
+              <div class="tsr-stepper" role="group" aria-label="Adjust visible column count">
+                <button type="button" class="tsr-step-btn" id="btnColStepMinus" title="Fewer columns">−</button>
+                <button type="button" class="tsr-num-btn" data-colcount="6">6</button>
+                <button type="button" class="tsr-num-btn" data-colcount="8">8</button>
+                <button type="button" class="tsr-num-btn active" data-colcount="10">10★</button>
+                <button type="button" class="tsr-num-btn" data-colcount="13">13</button>
+                <button type="button" class="tsr-num-btn" data-colcount="16">16</button>
+                <button type="button" class="tsr-step-btn" id="btnColStepPlus" title="More columns">+</button>
+              </div>
+              <div class="tsr-presets" id="tsrPresets">
+                <button type="button" class="tsr-preset-btn active" data-preset="core10">Cockpit (10)</button>
+                <button type="button" class="tsr-preset-btn" data-preset="calling">Calling (7)</button>
+                <button type="button" class="tsr-preset-btn" data-preset="proof">TR Proof (9)</button>
+                <button type="button" class="tsr-preset-btn" data-preset="outreach">Outreach (12)</button>
+                <button type="button" class="tsr-preset-btn" data-preset="all">Full (16)</button>
+              </div>
+            </div>
+            <div class="tsr-right">
+              <button type="button" class="tsr-util-btn" id="btnToggleSublines" title="Toggle secondary cell sublines cleanly">Sub-lines</button>
+              <button type="button" class="tsr-util-btn" id="btnSaveCustomLayout" title="Save active column set & pins">+ Profil Kaydet</button>
+              <button type="button" class="tsr-util-btn" id="btnResetColOrder" title="Reset column order, pins & widths">Reset</button>
+            </div>
           </div>
-          <div style="display:flex;gap:8px;">
-            <button type="button" class="btn btn-glass btn-sm" id="btnResetColOrder">Reset Pins &amp; Order</button>
-            <button type="button" class="btn btn-glass btn-sm" id="btnCloseColumnStudio">Close</button>
+
+          <div class="tsr-pills-row">
+            <div class="tsr-pills-track" id="tsrColumnPills"></div>
+            <div class="tsr-saved-layouts" id="layoutProfilesBar"></div>
           </div>
         </div>
-        <div class="preset-row">
-          <button type="button" class="preset-btn active" data-preset="all">All Columns</button>
-          <button type="button" class="preset-btn" data-preset="planner_rfp">Event Planner Core</button>
-          <button type="button" class="preset-btn" data-preset="venues_focus">Hotels &amp; Proof</button>
-          <button type="button" class="preset-btn" data-preset="outreach">Outreach &amp; Direct WA</button>
-          <button type="button" class="preset-btn" data-preset="social">Social Channels</button>
+
+        <div class="grid-wrapper" id="gridWrapper">
+          <table class="crm-grid" id="crmTable">
+            <thead id="crmHead"></thead>
+            <tbody id="crmBody"></tbody>
+          </table>
         </div>
-        <div class="layout-profiles-bar" id="layoutProfilesBar"></div>
-        <div class="column-groups-wrap" id="columnCheckboxes"></div>
-      </div>
 
-      <div class="grid-wrapper density-standard" id="gridWrapper">
-        <table class="crm-grid" id="crmTable">
-          <thead id="crmHead"></thead>
-          <tbody id="crmBody"></tbody>
-        </table>
-        <div class="cards-grid crm-card-deck" id="crmCardDeck" hidden></div>
-        <div class="split-master-detail" id="splitViewContainer" hidden>
-          <div class="split-master-list" id="splitMasterList"></div>
-          <div class="split-detail-pane" id="splitDetailPane"></div>
+        <div class="table-bottom-dock">
+          <div class="grid-summary-bar" id="gridSummaryBar"></div>
+          <div class="grid-footer">
+            <span id="visibleCountInfo">Loading normalized backend...</span>
+            <div class="grid-pagination" id="gridPagination"></div>
+          </div>
         </div>
-      </div>
-
-      <div class="grid-summary-bar" id="gridSummaryBar"></div>
-
-      <div class="grid-footer">
-        <span id="visibleCountInfo">Loading normalized backend...</span>
-        <div class="grid-pagination" id="gridPagination"></div>
-      </div>
+      </section>
     </main>
+
+    <!-- Non-blocking Hover Deep-Intel Peek Popover & Floating Row Quick Action Capsule -->
+    <div class="peek-popover" id="peekPopover" hidden></div>
+    <div class="row-hover-capsule" id="rowHoverCapsule" hidden></div>
   </div>
 
   <!-- Floating Bulk Action Bar -->
@@ -303,19 +325,19 @@
 
   <div id="sharedModalsHost"></div>
 
-  <script src="data/reference.js?v=v17_7"></script>
-  <script src="js/db.js?v=v17_7"></script>
-  <script src="js/settings.js?v=v17_7"></script>
-  <script src="js/state.js?v=v17_7"></script>
-  <script src="js/graph.js?v=v17_7"></script>
-  <script src="js/store.js?v=v17_7"></script>
-  <script src="js/query.js?v=v17_7"></script>
-  <script src="js/charts.js?v=v17_7"></script>
-  <script src="js/grid.js?v=v17_7"></script>
-  <script src="js/drawer.js?v=v17_7"></script>
-  <script src="js/pipeline.js?v=v17_7"></script>
-  <script src="js/mobile.js?v=v17_7"></script>
-  <script src="js/chrome.js?v=v17_7"></script>
-  <script src="app.js?v=v17_7"></script>
+  <script src="data/reference.js?v=v18_0"></script>
+  <script src="js/db.js?v=v18_0"></script>
+  <script src="js/settings.js?v=v18_0"></script>
+  <script src="js/state.js?v=v18_0"></script>
+  <script src="js/graph.js?v=v18_0"></script>
+  <script src="js/store.js?v=v18_0"></script>
+  <script src="js/query.js?v=v18_0"></script>
+  <script src="js/charts.js?v=v18_0"></script>
+  <script src="js/grid.js?v=v18_0"></script>
+  <script src="js/drawer.js?v=v18_0"></script>
+  <script src="js/pipeline.js?v=v18_0"></script>
+  <script src="js/mobile.js?v=v18_0"></script>
+  <script src="js/chrome.js?v=v18_0"></script>
+  <script src="app.js?v=v18_0"></script>
 </body>
 </html>

@@ -4,8 +4,11 @@
 window.ROYAL_STORE = (() => {
   const STORAGE_KEY = 'royal_mice_v8_leads_cache';
   const LEGACY_KEYS = ['royal_mice_v7_leads_cache', 'royal_mice_v6_leads_cache'];
-  const COLS_STORAGE_KEY = 'royal_mice_v16_visible_cols';
-  const DENSITY_STORAGE_KEY = 'royal_mice_v16_density';
+  const COLS_STORAGE_KEY = 'royal_mice_v18_visible_cols';
+  const CORE_10_COLS = [
+    'select', 'num', 'eventStage', 'company', 'score',
+    'scaleScope', 'neredeYapti', 'targetPlan', 'contactReach', 'pipelineAction'
+  ];
 
   const STATUSES = [
     'New Lead', 'Verified', 'DM Sent', 'WhatsApp Sent',
@@ -211,183 +214,207 @@ window.ROYAL_STORE = (() => {
     return 'İstanbul merkezli aktif bayi/sektör buluşmaları ve uluslararası katılımcı erişimi.';
   }
 
+  function renderScoreRing(n) {
+    const score = Math.max(0, Math.min(100, Number(n) || 0));
+    const r = 12;
+    const circ = 75.4;
+    const dash = ((score / 100) * circ).toFixed(1);
+    const stroke = score >= 82 ? '#047857' : (score >= 68 ? '#1D4ED8' : '#9A7414');
+    return `<div class="score-ring" title="Lead Score ${score}/100">
+      <svg viewBox="0 0 30 30" width="32" height="32">
+        <circle cx="15" cy="15" r="${r}" fill="none" stroke="rgba(15,23,42,0.08)" stroke-width="2.6"/>
+        <circle cx="15" cy="15" r="${r}" fill="none" stroke="${stroke}" stroke-width="2.6" stroke-linecap="round"
+          stroke-dasharray="${dash} ${circ}" transform="rotate(-90 15 15)"/>
+      </svg>
+      <span>${score}</span>
+    </div>`;
+  }
+
   function createColumns(selectedIdsRef) {
     return [
+      // === CORE 10 DEFAULT VISIBLE COLUMNS ===
       {
-        id: 'select', label: '✓', defaultWidth: 42, locked: true, noRowClick: true, group: 'Core',
+        id: 'select', label: '✓', defaultWidth: 34, locked: true, noRowClick: true, group: 'Core 10', tier: 'core',
         headerRender: () => `<input type="checkbox" id="chkSelectAll" title="Select all visible rows" />`,
         render: (l) => `<input type="checkbox" class="row-select-chk" data-sel-id="${esc(l.id)}" ${selectedIdsRef.has(l.id) ? 'checked' : ''} />`
       },
-      { id: 'num', label: '#', defaultWidth: 46, locked: true, group: 'Core', render: (_, i) => `<span class="col-num">${i + 1}</span>` },
       {
-        id: 'eventStage', label: 'Stage', sortKey: 'eventStage', defaultWidth: 108, locked: true, group: 'Core',
+        id: 'num', label: '#', defaultWidth: 40, locked: true, group: 'Core 10', tier: 'core',
+        render: (l, i) => {
+          const st = normalizeStage(l);
+          const rail = st === 'YAPACAK' ? 'will' : (st === 'YAPABİLİR' ? 'can' : 'did');
+          return `<span class="stage-rail stage-rail-${rail}"></span><span class="col-num">${i + 1}</span>`;
+        }
+      },
+      {
+        id: 'eventStage', label: 'Stage · 5Y', sortKey: 'eventStage', defaultWidth: 114, locked: true, group: 'Core 10', tier: 'core',
         render: (l) => {
           const st = normalizeStage(l);
           const lbl = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.getStageLabel(st, false) : st;
-          if (st === 'YAPACAK') return `<span class="badge badge-will">${esc(lbl)}</span>`;
-          if (st === 'YAPABİLİR') return `<span class="badge badge-can">${esc(lbl)}</span>`;
-          return `<span class="badge badge-did">${esc(lbl)}</span>`;
+          const badgeCls = st === 'YAPACAK' ? 'badge-will' : (st === 'YAPABİLİR' ? 'badge-can' : 'badge-did');
+          const yrsCnt = Array.isArray(l.activeYears) ? l.activeYears.length : (l.recurrenceTier?.includes('5Y') ? 4 : 1);
+          const bw = l.bookingWindow || '';
+          const isUrgent = /immediate|q4 2026|q1 2027/i.test(bw);
+          return `<span class="badge ${badgeCls}">${esc(lbl)}</span>
+            <div class="cell-meta-row">
+              <span class="meta-chip-plain mono" title="Verified years in Türkiye">${yrsCnt}/5Y</span>
+              ${isUrgent ? '<span class="urgency-dot" title="Immediate Q4 2026 – Q1 2027 Window"></span>' : ''}
+            </div>`;
         }
       },
       {
-        id: 'company', label: 'Organization & Sector', sortKey: 'company', defaultWidth: 255, locked: true, group: 'Core',
+        id: 'company', label: 'Organization', sortKey: 'company', defaultWidth: 214, locked: true, group: 'Core 10', tier: 'core',
         render: (l) => {
-          const editedTag = Array.isArray(l._editedFields) && l._editedFields.length ? `<span class="badge badge-blue" style="margin-left:4px;font-size:9px;" title="Locally modified (${esc(l._editedFields.join(', '))})">Edited</span>` : '';
-          return `<span class="cell-title">${esc(l.company)}${editedTag}</span><span class="cell-sub">${esc(l.subSegment || l.companySize || 'Mid-Size')} · ${esc(l.vertical || '-')}</span>${l.workedVenueMatch ? `<span class="badge badge-brass" style="margin-top:3px;font-size:10px;">★ ${esc(l.workedVenueMatch)}</span>` : ''}`;
-        }
-      },
-      {
-        id: 'venueFormat', label: 'Venue Format & Tier', sortKey: 'venueFormat', defaultWidth: 215, group: 'MICE & RFP Specs',
-        render: (l) => {
-          const fmt = l.venueFormat || '5★ Hotel & Ballroom Events';
           const pri = l.targetPriority || 'Türkiye Enterprise';
-          const fmtCls = l.isFairgroundMegaExpo ? 'badge-did' : (fmt.includes('Boutique') ? 'badge-brass' : 'badge-will');
-          const priCls = pri.includes('Arab') ? 'badge-brass' : (pri.includes('International') ? 'badge-blue' : 'badge-slate');
-          return `<span class="badge ${fmtCls}" style="font-size:10px;">${esc(fmt)}</span><span class="badge ${priCls}" style="margin-top:4px;font-size:10px;">${esc(pri)}</span>`;
+          const isArab = pri.includes('Arab');
+          const isIntl = pri.includes('International');
+          const priTag = isArab ? '<span class="pri-dot pri-arab" title="Arab & GCC Priority">★ GCC</span>' : (isIntl ? '<span class="pri-dot pri-intl" title="International Priority">Int\'l</span>' : '');
+          const editedTag = Array.isArray(l._editedFields) && l._editedFields.length ? `<span class="edited-dot" title="Locally edited (${esc(l._editedFields.join(', '))})">●</span>` : '';
+          const city = String(l.hqAddress || '').split(',')[0].slice(0, 22);
+          const fmtShort = l.isFairgroundMegaExpo ? 'TÜYAP / Expo' : ((l.venueFormat || '').includes('Boutique') ? 'Boutique Expo' : '5★ Ballroom');
+          return `<div class="cell-title-row">${priTag}<span class="cell-title clamp-1">${esc(l.company)}${editedTag}</span></div>
+            <span class="cell-sub clamp-1">${esc(l.country || '-')}${city ? ` · ${esc(city)}` : ''}</span>
+            <span class="cell-sub-muted clamp-1">${esc(fmtShort)} · ${esc(l.micePillar || 'Events')}${l.workedVenueMatch ? ' · ★ Worked' : ''}</span>`;
         }
       },
       {
-        id: 'miceCategory', label: 'MICE & Sub-Segment', sortKey: 'micePillar', defaultWidth: 205, group: 'MICE & RFP Specs',
-        render: (l) => `<span class="badge ${miceBadgeClass(l.micePillar)}">${esc(l.micePillar || 'Meetings')}</span><span class="cell-sub clamp-2">${esc(l.miceCategory || '-')}</span><span class="cell-sub" style="color:var(--sapphire);font-weight:600;">${esc(l.subSegment || '')}</span>`
-      },
-      {
-        id: 'paxSetup', label: 'PAX, Setup & Persona', sortKey: 'paxTier', defaultWidth: 210, group: 'MICE & RFP Specs',
-        render: (l) => `<span class="cell-title">${esc(l.paxTier || 'Mid · 150–400 PAX')}</span><span class="cell-sub clamp-2">${esc(l.roomSetup || 'Plenary + Breakouts')}</span><span class="cell-sub" style="color:var(--brass);font-weight:600;">${esc(l.buyerPersona || 'Corporate Events Desk')} · ${esc(l.serviceDemand || '')}</span>`
-      },
-      {
-        id: 'rfpScope', label: 'RFP Scope & Est. USD', sortKey: 'budgetEstimateUsd', defaultWidth: 215, group: 'MICE & RFP Specs',
-        render: (l) => {
-          const tags = (l.rfpScope || []).slice(0, 3).map((t) => `<span class="scope-tag">${esc(t)}</span>`).join('');
-          const money = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.formatCurrency(l.budgetEstimateUsd || 45000) : `$${Math.round((l.budgetEstimateUsd || 45000) / 1000)}K`;
-          return `<div class="scope-tags">${tags || '<span class="scope-tag">Turnkey DMC</span>'}</div><span class="cell-sub mono"><strong style="color:var(--emerald);">${esc(money)}</strong> · ${esc(l.budgetTier || 'Full Turnkey')} · ${esc(l.bookingWindow || l.leadTime || '')}</span>`;
-        }
-      },
-      {
-        id: 'score', label: 'Score & Market Segment', sortKey: 'score', defaultWidth: 165, group: 'Core',
-        render: (l) => {
-          const n = Number(l.score) || 0;
-          const cls = n >= 80 ? 'score-high' : n >= 65 ? 'score-mid' : 'score-low';
-          const segCls = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.getSegmentBadgeClass(l.segment) : 'badge-slate';
-          const segLbl = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.getSegmentLabel(l.segment) : (l.segment || 'Global');
-          return `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span class="score-pill ${cls}">${n}</span><span class="badge ${segCls}" title="${esc(l.geoRegion || '')}">${esc(segLbl)}</span></div>`;
-        }
-      },
-      {
-        id: 'completeness', label: 'Readiness %', sortKey: 'completeness', defaultWidth: 125, group: 'Core',
+        id: 'score', label: 'Score & $', sortKey: 'score', defaultWidth: 122, group: 'Core 10', tier: 'core',
         render: (l) => {
           const c = getCompleteness(l);
-          const color = c.pct >= 88 ? '#047857' : c.pct >= 70 ? '#1D4ED8' : '#B45309';
-          return `<div class="comp-cell"><span class="mono" style="font-weight:700;color:${color};">%${c.pct}</span><div class="comp-bar"><div style="width:${c.pct}%;background:${color};"></div></div>${c.missing.length ? `<span class="cell-sub" title="${esc(c.missing.join(', '))}">Gap: ${esc(c.missing.slice(0, 2).join(', '))}</span>` : '<span class="cell-sub" style="color:#047857;">Ready to Pitch</span>'}</div>`;
+          const money = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.formatCurrency(l.budgetEstimateUsd || 45000) : `$${Math.round((l.budgetEstimateUsd || 45000) / 1000)}K`;
+          return `<div class="score-gauge-cell">
+            ${renderScoreRing(l.score)}
+            <div class="score-val-col">
+              <strong class="mono score-usd">${esc(money)}</strong>
+              <div class="comp-bar-mini" title="Data Completeness %${c.pct}${c.missing.length ? ' · Gap: ' + c.missing.slice(0, 2).join(', ') : ''}"><span style="width:${c.pct}%"></span></div>
+            </div>
+          </div>`;
         }
       },
-      { id: 'country', label: 'Origin & Language', sortKey: 'country', defaultWidth: 140, group: 'Core', render: (l) => `<span class="cell-title">${esc(l.country || '-')}</span><span class="cell-sub">${esc(l.language || '-')}</span>` },
       {
-        id: 'hqAddress', label: 'HQ Street Address', sortKey: 'hqAddress', defaultWidth: 210, group: 'Venues & Location',
-        render: (l) => l.hqAddress
-          ? `<span class="cell-sub clamp-2" style="color:var(--ink); display:flex; gap:5px; align-items:flex-start;">${SVG_ICONS.pin}<span>${esc(l.hqAddress)}</span></span>`
-          : '<span class="badge badge-warn">Missing Address</span>'
+        id: 'scaleScope', label: 'PAX & AV', sortKey: 'paxTier', defaultWidth: 154, group: 'Core 10', tier: 'core',
+        render: (l) => {
+          const scopes = (l.rfpScope || []).slice(0, 2).map((t) => `<span class="quiet-tag">${esc(t.replace(/\s*&.*/, ''))}</span>`).join('');
+          return `<span class="cell-title clamp-1">${esc(l.paxTier || 'Mid · 150–400 PAX')}</span>
+            <span class="cell-sub clamp-1">${esc(l.roomSetup || 'Plenary + Breakouts')}</span>
+            <div class="quiet-tags">${scopes || `<span class="quiet-tag">${esc((l.productionNeed || 'Turnkey AV').slice(0, 22))}</span>`}</div>`;
+        }
       },
       {
-        id: 'pastVenue', label: 'Nerede Yaptı (Mekân · Yer · Adres · Tarih · Konu)', sortKey: 'pastVenue', defaultWidth: 300, group: 'Venues & Location',
+        id: 'neredeYapti', label: 'Nerede Yaptı', sortKey: 'pastVenue', defaultWidth: 220, group: 'Core 10', tier: 'core',
         render: (l) => {
-          const pvVenue = l.pastActivityVenue || l.pastVenue || 'İstanbul 5★ Otel / Mekân';
-          const pvLoc = l.pastActivityLocation || '';
-          const pvAddr = l.pastActivityAddress || '';
+          const pvVenue = l.pastActivityVenue || l.pastVenue || 'İstanbul 5★ Otel';
+          const pvLoc = [l.pastActivityLocation, l.pastActivityAddress].filter(Boolean).join(' · ');
           const pvDate = l.pastActivityDate || '';
           const pvTopic = l.pastActivityTopic || l.eventTitle || '';
-          return `
-            <span class="cell-title clamp-2" title="${esc(pvVenue)}">${esc(pvVenue)}</span>
-            ${(pvLoc || pvAddr) ? `<span class="cell-sub clamp-2" style="color:var(--ink-secondary);margin-top:2px;"><b>Yer/Adres:</b> ${esc([pvLoc, pvAddr].filter(Boolean).join(' — '))}</span>` : ''}
-            <span class="cell-sub clamp-2" style="color:var(--sapphire);margin-top:2px;"><b>${esc(pvDate || 'Tarih')}</b> · ${esc(pvTopic)}</span>
-          `;
+          return `<div class="peek-trigger" data-peek-id="${esc(l.id)}">
+            <div class="pv-head-row"><span class="cell-title clamp-1">${esc(pvVenue)}</span>${pvDate ? `<span class="pv-date-pill mono">${esc(pvDate)}</span>` : ''}</div>
+            ${pvLoc ? `<span class="cell-sub clamp-1">${esc(pvLoc)}</span>` : ''}
+            <span class="cell-sub-muted clamp-1">${esc(pvTopic)}</span>
+          </div>`;
         }
       },
       {
-        id: 'targetVenue', label: 'Target Venue (✎ DblClick)', sortKey: 'targetVenue', defaultWidth: 225, editable: 'targetVenue', group: 'Venues & Location',
+        id: 'targetPlan', label: 'Target & \'27', sortKey: 'targetVenue', defaultWidth: 170, editable: 'targetVenue', group: 'Core 10', tier: 'core',
         render: (l) => {
-          const inner = isVagueVenue(l.targetVenue)
-            ? `<span class="badge badge-warn">${esc(l.targetVenue || 'TBD / Venue Sourcing')}</span>`
-            : `<span class="cell-sub clamp-2" style="color:var(--ink); font-weight:600;">${esc(l.targetVenue)}</span>`;
-          return `<div class="inline-editable-cell" data-inline-edit="targetVenue" data-lead-id="${esc(l.id)}" title="Double-click to change target hotel">${inner}</div>`;
-        }
-      },
-      { id: 'eventDate', label: 'Event & Dates', sortKey: 'eventDate', defaultWidth: 185, group: 'Venues & Location', render: (l) => `<span class="cell-title clamp-2">${esc(l.eventTitle || '-')}</span><span class="cell-sub mono">${esc(l.eventDate || '-')}</span>` },
-      {
-        id: 'trackRecord5Y', label: '5Y History & Potential (Why/How)', sortKey: 'recurrenceTier', defaultWidth: 255, group: 'Venues & Location',
-        render: (l) => {
-          const yrs = Array.isArray(l.activeYears) ? l.activeYears : [];
-          const pills = yrs.slice(-5).map((y) => `<span class="scope-tag mono" style="font-size:9.5px;">${esc(y)}</span>`).join('');
-          return `<div class="scope-tags">${pills || `<span class="scope-tag">${esc(l.recurrenceTier || 'Annual')}</span>`}</div><span class="cell-sub clamp-2" title="${esc(l.potentialReason || '')}">${esc(l.potentialReason || l.yearlyHistory || '')}</span>`;
-        }
-      },
-      { id: 'frequency', label: 'Frequency', sortKey: 'frequency', defaultWidth: 105, group: 'Venues & Location', render: (l) => `<span class="badge badge-slate">${esc(l.frequency || 'Annual')}</span>` },
-      { id: 'whyTurkey', label: 'Why Istanbul?', defaultWidth: 210, group: 'Venues & Location', render: (l) => `<span class="cell-sub clamp-2" style="color:var(--ink-secondary);">${esc(l.whyTurkey || inferWhyTurkey(l))}</span>` },
-      { id: 'contactName', label: 'Decision Maker', sortKey: 'contactName', defaultWidth: 165, group: 'Contacts & Direct', render: (l) => `<span class="cell-title">${esc(l.contactName || '-')}</span><span class="cell-sub">${esc(l.contactTitle || '-')}</span>` },
-      {
-        id: 'corpEmail', label: 'Corporate Email', sortKey: 'corpEmail', defaultWidth: 185, group: 'Contacts & Direct',
-        render: (l) => {
-          const mail = l.corpEmail || l.email || '';
-          if (!mail) return '<span class="cell-sub">—</span>';
-          return `<span class="mono">${esc(mail)}</span><div class="action-row">${l.emailVerified ? '<span class="badge badge-mx">MX ✓</span>' : ''}<button type="button" class="mini-btn" data-action="copy-text" data-val="${esc(mail)}" data-msg="Corporate email copied">Copy</button></div>`;
+          const worked = l.isWorkedVenue ? '<span class="worked-pill" title="Royal MICE worked this venue">★ Worked</span>' : '';
+          const venueNode = isVagueVenue(l.targetVenue)
+            ? `<span class="badge badge-warn">${esc(l.targetVenue || 'TBD Sourcing')}</span>`
+            : `<span class="cell-title clamp-1">${esc(l.targetVenue)}</span>`;
+          return `<div class="inline-editable-cell" data-inline-edit="targetVenue" data-lead-id="${esc(l.id)}" title="Double-click to assign target 5★ hotel">
+            ${venueNode}
+            <div class="cell-meta-row"><span class="cell-sub mono clamp-1">${esc(l.eventDate || '2027 Pipeline')}</span>${worked}</div>
+          </div>`;
         }
       },
       {
-        id: 'personalEmail', label: 'Direct / Personal Email', sortKey: 'personalEmail', defaultWidth: 185, group: 'Contacts & Direct',
+        id: 'contactReach', label: 'Reach & DM', sortKey: 'contactName', defaultWidth: 192, group: 'Core 10', tier: 'core', noRowClick: true,
         render: (l) => {
-          const pmail = l.personalEmail || '';
-          if (!pmail) return '<span class="cell-sub" style="color:#94A3B8;">—</span>';
-          return `<span class="mono" style="color:var(--sapphire); font-weight:600;">${esc(pmail)}</span><div class="action-row"><span class="badge badge-blue">Direct</span><button type="button" class="mini-btn" data-action="copy-text" data-val="${esc(pmail)}" data-msg="Direct email copied">Copy</button></div>`;
+          const waNum = cleanPhone(l.whatsapp);
+          const waHref = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(l.hookAr || l.hookTr || '')}` : '';
+          const pMail = l.personalEmail || '';
+          const cMail = l.corpEmail || l.email || '';
+          const mailToCopy = pMail || cMail;
+          const socialDots = [
+            l.instagram ? ['IG', socialHref(l.instagram, 'ig')] : null,
+            l.linkedin ? ['LI', socialHref(l.linkedin, 'li')] : null,
+            l.tiktok ? ['TT', socialHref(l.tiktok, 'tt')] : null,
+            l.facebook ? ['FB', socialHref(l.facebook, 'fb')] : null
+          ].filter(Boolean).slice(0, 3).map(([k, h]) => `<a class="micro-soc" data-stop-row="1" href="${esc(h)}" target="_blank" rel="noopener" title="${k}">${k}</a>`).join('');
+          return `<span class="cell-title clamp-1">${esc(l.contactName || 'Events Lead')}</span>
+            <span class="cell-sub clamp-1">${esc(l.contactTitle || '-')}</span>
+            <div class="reach-bar" data-stop-row="1">
+              ${waHref ? `<a class="reach-pill wa" href="${waHref}" target="_blank" rel="noopener" title="${esc(l.whatsapp)}">WA</a>` : '<span class="reach-pill muted" title="No WhatsApp">—</span>'}
+              ${mailToCopy ? `<button type="button" class="reach-pill ${pMail ? 'mail-direct' : 'mail-corp'}" data-action="copy-text" data-val="${esc(mailToCopy)}" data-msg="Email copied" title="${esc(mailToCopy)}">${pMail ? 'Direct' : 'Corp'}</button>` : ''}
+              ${l.altPhone ? `<button type="button" class="reach-pill tel" data-action="copy-text" data-val="${esc(l.altPhone)}" data-msg="Office line copied" title="${esc(l.altPhone)}">Tel</button>` : ''}
+              ${socialDots}
+            </div>`;
         }
       },
       {
-        id: 'whatsapp', label: 'WhatsApp Direct', sortKey: 'whatsapp', defaultWidth: 170, group: 'Contacts & Direct',
+        id: 'pipelineAction', label: 'CRM & Follow-Up', sortKey: 'status', defaultWidth: 150, group: 'Core 10', tier: 'core', noRowClick: true,
         render: (l) => {
-          const num = cleanPhone(l.whatsapp);
-          if (!l.whatsapp) return '<span class="cell-sub">—</span>';
-          const waHref = num ? `https://wa.me/${num}?text=${encodeURIComponent(l.hookAr || l.hookTr || '')}` : '#';
-          return `<span class="mono">${esc(l.whatsapp)}</span><div class="action-row">${l.waBusiness ? '<span class="badge badge-will">WA Biz</span>' : ''}${num ? `<a class="mini-btn wa" data-stop-row="1" href="${waHref}" target="_blank" rel="noopener">Open WA</a>` : ''}<button type="button" class="mini-btn" data-action="copy-text" data-val="${esc(l.whatsapp)}" data-msg="WhatsApp copied">Copy</button></div>`;
+          const cur = normalizeStatus(l.status);
+          const fu = l.followUpDate || '';
+          const todayIso = new Date().toISOString().slice(0, 10);
+          const dueCls = fu ? (fu < todayIso ? 'due-overdue' : (fu <= new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10) ? 'due-soon' : 'due-ok')) : '';
+          return `<select class="inline-status" data-status-id="${esc(l.id)}">${STATUSES.map((st) => `<option value="${esc(st)}" ${cur === st ? 'selected' : ''}>${esc(st)}</option>`).join('')}</select>
+            <input type="date" class="inline-fu-picker ${dueCls}" data-fu-id="${esc(l.id)}" value="${esc(fu)}" title="Next follow-up date" />`;
         }
       },
-      { id: 'altPhone', label: 'Office Line', defaultWidth: 135, group: 'Contacts & Direct', render: (l) => l.altPhone ? `<span class="mono">${esc(l.altPhone)}</span>` : '<span class="cell-sub">—</span>' },
-      { id: 'instagram', label: 'Instagram', defaultWidth: 130, group: 'Social Channels', render: (l) => renderSocialChip(l.instagram, 'ig', SVG_ICONS.ig) },
-      { id: 'tiktok', label: 'TikTok', defaultWidth: 130, group: 'Social Channels', render: (l) => renderSocialChip(l.tiktok, 'tt', SVG_ICONS.tt) },
-      { id: 'facebook', label: 'Facebook', defaultWidth: 130, group: 'Social Channels', render: (l) => renderSocialChip(l.facebook, 'fb', SVG_ICONS.fb) },
-      { id: 'linkedin', label: 'LinkedIn', defaultWidth: 130, group: 'Social Channels', render: (l) => renderSocialChip(l.linkedin, 'li', SVG_ICONS.li) },
+
+      // === OPTIONAL 6 INTELLIGENCE COLUMNS (Toggleable via Table Studio Ribbon) ===
       {
-        id: 'youtubeX', label: 'YouTube & X', defaultWidth: 135, group: 'Social Channels',
+        id: 'trackRecord5Y', label: '5Y Track Record (22–26)', sortKey: 'recurrenceTier', defaultWidth: 175, group: 'Optional 6', tier: 'opt',
         render: (l) => {
-          const parts = [];
-          if (l.youtube) parts.push(renderSocialChip(l.youtube, 'yt', SVG_ICONS.yt));
-          if (l.xAccount) parts.push(renderSocialChip(l.xAccount, 'x', SVG_ICONS.x));
-          return parts.length ? `<div style="display:flex;flex-direction:column;gap:4px;">${parts.join('')}</div>` : '<span class="cell-sub">—</span>';
+          const yrs = Array.isArray(l.activeYears) ? l.activeYears.map(String) : [];
+          const spark = ['2022', '2023', '2024', '2025', '2026'].map((y) => {
+            const on = yrs.includes(y);
+            return `<span class="yr-dot ${on ? 'on' : ''}" title="${y}: ${on ? 'Active in Türkiye' : 'No record'}">'${y.slice(-2)}</span>`;
+          }).join('');
+          return `<div class="yr-spark">${spark}</div>
+            <span class="cell-sub clamp-1">${esc(l.frequency || 'Annual')} · ${esc(l.recurrenceTier || '')}</span>
+            <span class="cell-sub-muted clamp-1" title="${esc(l.potentialReason || '')}">${esc(l.potentialReason || l.yearlyHistory || '')}</span>`;
         }
       },
-      { id: 'socialSignals', label: 'Social Signals', defaultWidth: 185, group: 'Social Channels', render: (l) => l.socialSignals ? `<span class="cell-sub clamp-2" style="color:var(--ink);">${esc(l.socialSignals)}</span>` : '<span class="cell-sub">—</span>' },
       {
-        id: 'productionNeed', label: 'Production Brief & Scale', defaultWidth: 210, group: 'MICE & RFP Specs',
-        render: (l) => `<span class="cell-sub clamp-2" style="color:var(--ink);">${esc(l.productionNeed || '-')}</span>${l.estimatedScale ? `<span class="cell-sub"><strong>Scale:</strong> ${esc(l.estimatedScale)}</span>` : '<span class="badge badge-warn">Scale Missing</span>'}`
+        id: 'digitalSignals', label: 'Social Channels', defaultWidth: 185, group: 'Optional 6', tier: 'opt', noRowClick: true,
+        render: (l) => {
+          const chips = [
+            l.instagram ? renderSocialChip(l.instagram, 'ig', SVG_ICONS.ig) : '',
+            l.linkedin ? renderSocialChip(l.linkedin, 'li', SVG_ICONS.li) : '',
+            l.tiktok ? renderSocialChip(l.tiktok, 'tt', SVG_ICONS.tt) : '',
+            l.facebook ? renderSocialChip(l.facebook, 'fb', SVG_ICONS.fb) : '',
+            l.youtube ? renderSocialChip(l.youtube, 'yt', SVG_ICONS.yt) : '',
+            l.xAccount ? renderSocialChip(l.xAccount, 'x', SVG_ICONS.x) : ''
+          ].filter(Boolean).slice(0, 3).join('');
+          return `<div class="social-stack">${chips || '<span class="cell-sub">—</span>'}</div>
+            ${l.socialSignals ? `<span class="cell-sub-muted clamp-1">${esc(l.socialSignals)}</span>` : ''}`;
+        }
       },
       {
-        id: 'sources', label: 'Proof Sources (2+)', defaultWidth: 170, group: 'Pipeline & Proof',
+        id: 'hook', label: 'Sales Hook & Quick Note', defaultWidth: 225, group: 'Optional 6', tier: 'opt', noRowClick: true,
+        render: (l) => `<input type="text" class="inline-note-inp" data-note-id="${esc(l.id)}" value="${esc(l.notes || '')}" placeholder="Write quick CRM note..." />
+          <span class="cell-sub-muted clamp-1" title="${esc(l.hookTr || l.hookAr || '')}">${esc(l.hookTr || l.hookAr || '-')}</span>`
+      },
+      {
+        id: 'whyTurkey', label: 'Why Türkiye & Segment', sortKey: 'segment', defaultWidth: 190, group: 'Optional 6', tier: 'opt',
+        render: (l) => `<span class="badge badge-slate" style="margin-bottom:3px;">${esc(l.segment || 'Global')}</span>
+          <span class="cell-sub clamp-2">${esc(l.whyTurkey || inferWhyTurkey(l))}</span>`
+      },
+      {
+        id: 'sources', label: 'Proof Sources', defaultWidth: 165, group: 'Optional 6', tier: 'opt', noRowClick: true,
         render: (l) => {
-          const chips = getSources(l).map((s) => `<a class="source-chip" data-stop-row="1" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.url)}">${esc(s.label)}</a>`).join('');
+          const chips = getSources(l).slice(0, 3).map((s) => `<a class="source-chip" data-stop-row="1" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.url)}">${esc(s.label)}</a>`).join('');
           return `<div class="source-chips">${chips || '<span class="cell-sub">—</span>'}</div>`;
         }
       },
       {
-        id: 'status', label: 'Pipeline Stage', sortKey: 'status', defaultWidth: 150, group: 'Pipeline & Proof', noRowClick: true,
-        render: (l) => {
-          const cur = normalizeStatus(l.status);
-          return `<select class="inline-status" data-status-id="${esc(l.id)}">${STATUSES.map((st) => `<option value="${esc(st)}" ${cur === st ? 'selected' : ''}>${esc(st)}</option>`).join('')}</select>`;
-        }
-      },
-      {
-        id: 'followUpDate', label: 'Follow-Up & Note (✎)', sortKey: 'followUpDate', defaultWidth: 165, editable: 'followUpDate', group: 'Pipeline & Proof', noRowClick: true,
-        render: (l) => `<div class="inline-editable-cell" data-inline-edit="followUpDate" data-lead-id="${esc(l.id)}"><span class="mono" style="font-size:11px;font-weight:600;color:${l.followUpDate ? 'var(--emerald)' : 'var(--ink-muted)'};">${esc(l.followUpDate || 'Set follow-up ✎')}</span>${l.notes ? `<span class="cell-sub clamp-2" title="${esc(l.notes)}">${esc(l.notes)}</span>` : ''}</div>`
-      },
-      {
-        id: 'hook', label: 'Pitch Strategy & Actions', defaultWidth: 215, group: 'Pipeline & Proof', noRowClick: true,
-        render: (l) => `<span class="cell-sub">${esc((l.hookTr || '').slice(0, 62))}${(l.hookTr || '').length > 62 ? '…' : ''}</span><div class="action-row"><button type="button" class="mini-btn" data-action="open-drawer" data-id="${esc(l.id)}">Dossier &amp; RFP</button><button type="button" class="mini-btn" data-action="open-pdf" data-id="${esc(l.id)}">PDF</button></div>`
+        id: 'quickOps', label: 'Actions', defaultWidth: 148, group: 'Optional 6', tier: 'opt', noRowClick: true,
+        render: (l) => `<div class="action-row" data-stop-row="1">
+          <button type="button" class="mini-btn" data-action="open-drawer" data-id="${esc(l.id)}">Dossier</button>
+          <button type="button" class="mini-btn" data-action="open-pdf" data-id="${esc(l.id)}">PDF</button>
+        </div>`
       }
     ];
   }
@@ -427,38 +454,19 @@ window.ROYAL_STORE = (() => {
     }
     const fieldMap = {
       eventStage: ['Stage', (l) => normalizeStage(l)],
-      company: ['Organization', (l) => l.company],
-      entityIds: ['Org/Hotel IDs', (l) => `${l.orgId || l.id} | ${l.primaryVenueId || ''}`],
-      venueFormat: ['Venue Format & Priority', (l) => `${l.venueFormat || ''} | ${l.targetPriority || ''}`],
-      miceCategory: ['MICE Category', (l) => `${l.micePillar} - ${l.miceCategory}`],
-      paxSetup: ['PAX & Setup', (l) => `${l.paxTier} | ${l.roomSetup}`],
-      rfpScope: ['Est. Budget USD', (l) => l.budgetEstimateUsd || 45000],
-      score: ['Score & Segment', (l) => `${l.score} (${l.segment})`],
-      completeness: ['Readiness %', (l) => getCompleteness(l).pct],
-      country: ['Country', (l) => `${l.country} (${l.language})`],
-      hqAddress: ['HQ Address', (l) => l.hqAddress || ''],
-      pastVenue: ['Nerede Yaptı (Mekân | Yer | Adres | Tarih | Konu)', (l) => [l.pastActivityVenue || l.pastVenue || '', l.pastActivityLocation || '', l.pastActivityAddress || '', l.pastActivityDate || '', l.pastActivityTopic || ''].filter(Boolean).join(' | ')],
-      targetVenue: ['Target Venue', (l) => l.targetVenue || ''],
-      eventDate: ['Event & Date', (l) => `${l.eventTitle || ''} (${l.eventDate || ''})`],
-      trackRecord5Y: ['5Y Track Record & Potential', (l) => `${l.yearlyHistory || ''} | ${l.potentialReason || ''}`.trim()],
-      frequency: ['Frequency', (l) => l.frequency || ''],
-      whyTurkey: ['Why Istanbul', (l) => l.whyTurkey || ''],
-      contactName: ['Contact', (l) => `${l.contactName || ''} (${l.contactTitle || ''})`],
-      corpEmail: ['Corp Email', (l) => l.corpEmail || l.email || ''],
-      personalEmail: ['Direct Email', (l) => l.personalEmail || ''],
-      whatsapp: ['WhatsApp', (l) => l.whatsapp || ''],
-      altPhone: ['Office Phone', (l) => l.altPhone || ''],
-      instagram: ['Instagram', (l) => l.instagram || ''],
-      tiktok: ['TikTok', (l) => l.tiktok || ''],
-      facebook: ['Facebook', (l) => l.facebook || ''],
-      linkedin: ['LinkedIn', (l) => l.linkedin || ''],
-      youtubeX: ['YouTube/X', (l) => [l.youtube, l.xAccount].filter(Boolean).join(' ')],
-      socialSignals: ['Social Signals', (l) => l.socialSignals || ''],
-      productionNeed: ['Production Brief', (l) => l.productionNeed || ''],
+      company: ['Organization & Origin', (l) => `${l.company} (${l.country || ''} · ${l.venueFormat || ''})`],
+      score: ['Score & Est. Budget USD', (l) => `${l.score} | $${l.budgetEstimateUsd || 45000} (%${getCompleteness(l).pct})`],
+      scaleScope: ['PAX, RFP & AV', (l) => `${l.paxTier || ''} | ${l.roomSetup || ''} | ${l.productionNeed || ''}`],
+      neredeYapti: ['Nerede Yaptı (Mekân | Yer | Adres | Tarih | Konu)', (l) => [l.pastActivityVenue || l.pastVenue || '', l.pastActivityLocation || '', l.pastActivityAddress || '', l.pastActivityDate || '', l.pastActivityTopic || ''].filter(Boolean).join(' | ')],
+      targetPlan: ['Target Venue & 2027 Date', (l) => `${l.targetVenue || ''} (${l.eventDate || ''})`],
+      contactReach: ['Decision Maker, WA & Email', (l) => [l.contactName, l.whatsapp, l.personalEmail || l.corpEmail || l.email].filter(Boolean).join(' | ')],
+      pipelineAction: ['CRM Stage & Follow-Up', (l) => `${normalizeStatus(l.status)} | ${l.followUpDate || ''}`],
+      trackRecord5Y: ['5Y Track Record & Frequency', (l) => `${l.yearlyHistory || ''} | ${l.frequency || ''}`.trim()],
+      digitalSignals: ['Social Channels', (l) => [l.instagram, l.linkedin, l.tiktok, l.facebook, l.youtube].filter(Boolean).join(' | ')],
+      hook: ['Pitch Hook & Notes', (l) => `${l.notes || ''} ${l.hookTr || ''}`.trim()],
+      whyTurkey: ['Why Türkiye & Segment', (l) => `${l.segment || ''} | ${l.whyTurkey || ''}`],
       sources: ['Sources', (l) => getSources(l).map((s) => s.url).join(' | ')],
-      status: ['Pipeline Stage', (l) => normalizeStatus(l.status)],
-      followUpDate: ['Follow-Up & Notes', (l) => `${l.followUpDate || ''} ${l.notes || ''}`.trim()],
-      hook: ['Pitch Hook', (l) => l.hookTr || l.hookAr || '']
+      quickOps: ['Readiness Score', (l) => getCompleteness(l).pct]
     };
     const activeKeys = Object.keys(fieldMap).filter((k) => onlyColsSet.has(k));
     const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
@@ -472,7 +480,7 @@ window.ROYAL_STORE = (() => {
   }
 
   return {
-    STORAGE_KEY, LEGACY_KEYS, COLS_STORAGE_KEY, DENSITY_STORAGE_KEY,
+    STORAGE_KEY, LEGACY_KEYS, COLS_STORAGE_KEY, CORE_10_COLS,
     STATUSES, MICE_PILLARS, MICE_CATEGORIES, SVG_ICONS, esc, cleanPhone,
     normalizeStatus, miceBadgeClass, isBlank, isVagueVenue,
     getSources, getCompleteness, normalizeStage, getTimeBucket, getVenueCluster,

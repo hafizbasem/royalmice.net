@@ -1,0 +1,571 @@
+[
+  {
+    "id": "real-454",
+    "altPhone": "+97145567171",
+    "sources": [
+      {
+        "label": "meirc.com Contact",
+        "url": "https://www.meirc.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-384",
+    "altPhone": "+90 312 490 0424",
+    "corpEmail": "SyriaHF@un.org",
+    "personalEmail": "ridleyi@un.org",
+    "sources": [
+      {
+        "label": "Republic of Türkiye MFA — UN OCHA Ankara & Gaziantep Contacts",
+        "url": "https://cd.mfa.gov.tr/mission/international-organizations?clickedId=15"
+      },
+      {
+        "label": "UN OCHA — Syria Humanitarian Fund Contacts",
+        "url": "https://www.unocha.org/about-syria-humanitarian-fund/contacts"
+      },
+      {
+        "label": "ReliefWeb — UN OCHA Türkiye Cross-Border Contacts",
+        "url": "https://response.reliefweb.int/turkiye-cross-border/contacts"
+      }
+    ]
+  },
+  {
+    "id": "real-390",
+    "corpEmail": "s1.vendor.onboarding@sentinelone.com",
+    "sources": [
+      {
+        "label": "sentinelone.com Contact",
+        "url": "https://www.sentinelone.com/supplier-hub/"
+      }
+    ]
+  },
+  {
+    "id": "real-144",
+    "whatsapp": "+201155082222",
+    "waBusiness": true,
+    "sources": [
+      {
+        "label": "Gulf Canning Company — Official Website WhatsApp Widget",
+        "url": "https://gulfcanningeg.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-149",
+    "whatsapp": "+201063043338",
+    "waBusiness": true,
+    "altPhone": "+20 2 25245187"
+  },
+  {
+    "id": "real-498",
+    "facebook": "https://www.facebook.com/DubaiPremierCentre"
+  },
+  {
+    "id": "real-571",
+    "altPhone": "+90 312 490 47 32",
+    "facebook": "https://www.facebook.com/isdbgroup"
+  },
+  {
+    "id": "real-613",
+    "altPhone": "+90 216 999 71 00",
+    "linkedin": "https://www.linkedin.com/company/alshayagroup",
+    "facebook": "https://www.facebook.com/Alshaya",
+    "sources": [
+      {
+        "label": "Alshaya Group Türkiye — Merkez Ofis İletişim",
+        "url": "https://alshaya.com.tr/tr/iletisim/merkez-ofis"
+      },
+      {
+        "label": "Alshaya Group Official Global Portal",
+        "url": "https://www.alshaya.com/en/"
+      }
+    ]
+  },
+  {
+    "id": "real-633",
+    "whatsapp": "+905309156565",
+    "waBusiness": true,
+    "altPhone": "+90 850 226 0 123",
+    "facebook": "https://www.facebook.com/KatilimEmeklilik",
+    "sources": [
+      {
+        "label": "Katılım Emeklilik — Resmi İletişim & WhatsApp",
+        "url": "https://www.katilimemeklilik.com.tr/iletisim/bize-ulasin"
+      }
+    ]
+  },
+  {
+    "id": "real-646",
+    "altPhone": "+90 216 585 99 70",
+    "sources": [
+      {
+        "label": "Architecht — Resmi Web Sitesi",
+        "url": "https://architecht.com"
+      }
+    ]
+  },
+  {
+    "id": "real-662",
+    "facebook": "https://www.facebook.com/deikiletisim"
+  },
+  {
+    "id": "real-663",
+    "facebook": "https://www.facebook.com/deikiletisim"
+  },
+  {
+    "id": "real-665",
+    "facebook": "https://www.facebook.com/deikiletisim"
+  },
+  {
+    "id": "real-666",
+    "facebook": "https://www.facebook.com/deikiletisim"
+  },
+  {
+    "id": "real-667",
+    "whatsapp": "+96871116368",
+    "waBusiness": true
+  },
+  {
+    "id": "real-670",
+    "altPhone": "+90 539 598 97 38",
+    "facebook": "https://www.facebook.com/tuliborg",
+    "sources": [
+      {
+        "label": "TULİB — Resmi İletişim Sayfası",
+        "url": "https://www.tulib.org/iletisim/"
+      }
+    ]
+  },
+  {
+    "id": "real-671",
+    "whatsapp": "+447462486842",
+    "waBusiness": true,
+    "altPhone": "+33 1 44 88 58 20"
+  },
+  {
+    "id": "real-687",
+    "altPhone": "+971 4 424 9600",
+    "facebook": "https://www.facebook.com/dmcc.jlt",
+    "sources": [
+      {
+        "label": "DMCC — Official Contact Page",
+        "url": "https://dmcc.ae/contact"
+      }
+    ]
+  },
+  {
+    "id": "real-689",
+    "facebook": "https://www.facebook.com/RedSeaGlobal",
+    "sources": [
+      {
+        "label": "redseaglobal.com Official Social",
+        "url": "https://www.redseaglobal.com/en/"
+      }
+    ]
+  },
+  {
+    "id": "real-693",
+    "altPhone": "+974 3392 4466",
+    "facebook": "https://www.facebook.com/VisitQatar",
+    "tiktok": "https://www.tiktok.com/@visitqatar",
+    "sources": [
+      {
+        "label": "Visit Qatar — Media & Press Contacts",
+        "url": "https://visitqatar.com/intl-en/media-press"
+      }
+    ]
+  },
+  {
+    "id": "real-695",
+    "whatsapp": "+9625202221",
+    "waBusiness": true,
+    "facebook": "https://www.facebook.com/RoyalJordanian",
+    "sources": [
+      {
+        "label": "Royal Jordanian — Gold Sparrow Concierge WhatsApp",
+        "url": "https://www.rj.com/en/royal-club/welcome-to-royal-club/gold-sparrow"
+      }
+    ]
+  },
+  {
+    "id": "real-702",
+    "whatsapp": "+905526664573",
+    "waBusiness": true,
+    "facebook": "https://www.facebook.com/Alsultantat",
+    "altPhone": "+90 552 322 31 03",
+    "sources": [
+      {
+        "label": "alsultansweets.com Contact",
+        "url": "https://alsultansweets.com/en/contact-us/"
+      }
+    ]
+  },
+  {
+    "id": "real-219",
+    "whatsapp": "+905016870716",
+    "waBusiness": true,
+    "sources": [
+      {
+        "label": "SDA Official Linktree (WhatsApp & Socials)",
+        "url": "https://linktr.ee/syr_doc_assn"
+      }
+    ]
+  },
+  {
+    "id": "real-516",
+    "linkedin": "https://it.linkedin.com/company/ibsa-sa"
+  },
+  {
+    "id": "real-537",
+    "altPhone": "+61282845100",
+    "facebook": "https://www.facebook.com/OneRoyalOfficial",
+    "tiktok": "https://www.tiktok.com/@oneroyalofficial"
+  },
+  {
+    "id": "real-311",
+    "facebook": "https://www.facebook.com/groups/71000109201"
+  },
+  {
+    "id": "real-302",
+    "altPhone": "+90 212 323 51 00",
+    "sources": [
+      {
+        "label": "Z Event (PICS Istanbul Secretariat) — Official Contact",
+        "url": "https://zevent.com.tr/contact/"
+      }
+    ]
+  },
+  {
+    "id": "real-504",
+    "tiktok": "https://www.tiktok.com/@amwcconference"
+  },
+  {
+    "id": "real-506",
+    "altPhone": "+32 476 746 297",
+    "sources": [
+      {
+        "label": "ESHRE — Central Office Contact Us",
+        "url": "https://www.eshre.eu/Home/Contact-us.aspx"
+      }
+    ]
+  },
+  {
+    "id": "real-635",
+    "facebook": "https://www.facebook.com/menarinitr",
+    "sources": [
+      {
+        "label": "menarini.com.tr Official Social",
+        "url": "https://www.menarini.com.tr/"
+      }
+    ]
+  },
+  {
+    "id": "real-756",
+    "altPhone": "444 0 633",
+    "facebook": "https://www.facebook.com/SiemensHealthineers"
+  },
+  {
+    "id": "real-509",
+    "linkedin": "https://www.linkedin.com/company/international-water-association",
+    "facebook": "https://www.facebook.com/internationalwaterassociation",
+    "sources": [
+      {
+        "label": "IWA World Water Congress — Media & Social Channels",
+        "url": "https://worldwatercongress.org/media/"
+      }
+    ]
+  },
+  {
+    "id": "real-559",
+    "altPhone": "+974 4440 8308",
+    "facebook": "https://www.facebook.com/alfardanproperties",
+    "tiktok": "https://www.tiktok.com/@alfardanproperties"
+  },
+  {
+    "id": "real-606",
+    "altPhone": "+90 216 440 40 50",
+    "facebook": "https://www.facebook.com/izocam",
+    "sources": [
+      {
+        "label": "izocam.com.tr Official Social",
+        "url": "https://www.izocam.com.tr/"
+      }
+    ]
+  },
+  {
+    "id": "real-618",
+    "tiktok": "https://www.tiktok.com/@wafa_event",
+    "sources": [
+      {
+        "label": "Wafa Event — Official Legal Notice & Socials",
+        "url": "https://wafaevent.net/policies/legal-notice"
+      }
+    ]
+  },
+  {
+    "id": "real-694",
+    "altPhone": "+962 6 5678444",
+    "sources": [
+      {
+        "label": "Visit Jordan (JTB) — Official Media & Contact Directory",
+        "url": "https://media.visitjordan.com/Contact.aspx"
+      }
+    ]
+  },
+  {
+    "id": "real-614",
+    "whatsapp": "+904440123",
+    "waBusiness": true,
+    "facebook": "https://www.facebook.com/KuveytTurk"
+  },
+  {
+    "id": "real-119",
+    "whatsapp": "+12128665269",
+    "waBusiness": true
+  },
+  {
+    "id": "real-205",
+    "instagram": "https://www.instagram.com/gazi",
+    "facebook": "https://www.facebook.com/Gazi.Food",
+    "tiktok": "https://www.tiktok.com/@gazi_de",
+    "sources": [
+      {
+        "label": "GAZİ / Garmo AG — Official Website",
+        "url": "https://gazi.de/"
+      }
+    ]
+  },
+  {
+    "id": "real-578",
+    "altPhone": "+15148667040"
+  },
+  {
+    "id": "real-634",
+    "altPhone": "+90 212 317 23 00",
+    "linkedin": "https://tr.linkedin.com/company/astrazeneca",
+    "facebook": "https://www.facebook.com/AstraZenecaTurkiye",
+    "sources": [
+      {
+        "label": "astrazeneca.com.tr Contact",
+        "url": "https://www.astrazeneca.com.tr/contact-us.html"
+      }
+    ]
+  },
+  {
+    "id": "real-674",
+    "facebook": "https://www.facebook.com/profile.php?id=100087424967385",
+    "sources": [
+      {
+        "label": "busader.org.tr Official Social",
+        "url": "https://busader.org.tr/"
+      }
+    ]
+  },
+  {
+    "id": "real-140",
+    "altPhone": "+966 920020227",
+    "corpEmail": "info@alaseeldates.com.sa",
+    "sources": [
+      {
+        "label": "Saudi Dates — Alaseel Dates Official Brand Profile",
+        "url": "https://saudidates.world/our-brands/alaseel-dates"
+      }
+    ]
+  },
+  {
+    "id": "real-569",
+    "personalEmail": "baskan@ptbu.net",
+    "facebook": "https://www.facebook.com/ptbu.org"
+  },
+  {
+    "id": "real-650",
+    "instagram": "https://www.instagram.com/internationalmlsforum",
+    "facebook": "https://www.facebook.com/MLSForum"
+  },
+  {
+    "id": "real-684",
+    "altPhone": "+60 3 9195 1400",
+    "sources": [
+      {
+        "label": "IFSB — Official Contact Us",
+        "url": "https://www.ifsb.org/contact-us/"
+      }
+    ]
+  },
+  {
+    "id": "real-664",
+    "facebook": "https://www.facebook.com/deikiletisim"
+  },
+  {
+    "id": "real-636",
+    "altPhone": "+1 (650) 574 3000",
+    "instagram": "https://www.instagram.com/gileadsciences",
+    "linkedin": "https://www.linkedin.com/company/gilead-sciences",
+    "facebook": "https://www.facebook.com/GileadSciences",
+    "sources": [
+      {
+        "label": "gilead.com Contact",
+        "url": "https://www.gilead.com/contact-us"
+      }
+    ]
+  },
+  {
+    "id": "real-717",
+    "instagram": "https://www.instagram.com/iata_official",
+    "linkedin": "https://www.linkedin.com/company/international-air-transport-association-iata",
+    "facebook": "https://www.facebook.com/iata.org"
+  },
+  {
+    "id": "real-726",
+    "linkedin": "https://www.linkedin.com/company/fastmarkets",
+    "facebook": "https://www.facebook.com/Fastmarkets"
+  },
+  {
+    "id": "real-236",
+    "whatsapp": "+902129190555",
+    "waBusiness": true,
+    "sources": [
+      {
+        "label": "Natural Clinic — Official WhatsApp Click Redirect",
+        "url": "https://natural.clinic/api/whatsapp-click/"
+      }
+    ]
+  },
+  {
+    "id": "real-173",
+    "whatsapp": "+971502152824",
+    "waBusiness": true,
+    "altPhone": "+971 4 871 9200"
+  },
+  {
+    "id": "real-249",
+    "whatsapp": "+97450304203",
+    "waBusiness": true,
+    "altPhone": "+974 44559111",
+    "sources": [
+      {
+        "label": "Qatar Chamber — Directory WhatsApp Support",
+        "url": "https://www.qatarchamber.com/qcci-directory/"
+      }
+    ]
+  },
+  {
+    "id": "real-177",
+    "whatsapp": "+971521476288",
+    "waBusiness": true,
+    "sources": [
+      {
+        "label": "Gulf Rowad Institute — Downloads / Official WhatsApp",
+        "url": "https://gulfrowad.com/downloads"
+      },
+      {
+        "label": "Gulf Rowad Institute — Official Contact Page",
+        "url": "https://gulfrowad.com/public/contact-us"
+      }
+    ]
+  },
+  {
+    "id": "real-645",
+    "altPhone": "+49 89 20 80 39 100",
+    "personalEmail": "paul@dii-desertenergy.org",
+    "linkedin": "https://www.linkedin.com/company/dii-desertec-industrial-initiative-",
+    "sources": [
+      {
+        "label": "Dii Desert Energy — Corporate Information & Contacts",
+        "url": "https://dii-desertenergy.org/corporate-information/"
+      }
+    ]
+  },
+  {
+    "id": "real-385",
+    "whatsapp": "+97444897937",
+    "waBusiness": true,
+    "corpEmail": "institute@aljazeera.net",
+    "sources": [
+      {
+        "label": "Al Jazeera Media Institute — Official FAQ (WhatsApp & Email)",
+        "url": "https://institute.aljazeera.net/en/faq"
+      }
+    ]
+  },
+  {
+    "id": "real-673",
+    "whatsapp": "+966920007173",
+    "waBusiness": true,
+    "altPhone": "+971 56 402 2212",
+    "facebook": "https://www.facebook.com/ASQ.Group",
+    "sources": [
+      {
+        "label": "Abdul Samad Al Qurashi KSA — Official WhatsApp Endpoint",
+        "url": "https://sa.abdulsamadalqurashi.com/en/whatsapp/send"
+      },
+      {
+        "label": "Abdul Samad Al Qurashi UAE — Official Contact Page",
+        "url": "https://ae.abdulsamadalqurashi.com/en/Contact-us/page-552325431"
+      }
+    ]
+  },
+  {
+    "id": "real-579",
+    "altPhone": "+32 2 230 65 15",
+    "facebook": "https://www.facebook.com/ENSP.org"
+  },
+  {
+    "id": "real-604",
+    "altPhone": "+90 850 222 09 74",
+    "facebook": "https://www.facebook.com/qnbturkiye",
+    "tiktok": "https://www.tiktok.com/@qnbturkiye",
+    "sources": [
+      {
+        "label": "QNB Türkiye — Resmi Web Sitesi & İletişim",
+        "url": "https://www.qnb.com.tr/"
+      }
+    ]
+  },
+  {
+    "id": "real-550",
+    "whatsapp": "+966920009692",
+    "waBusiness": true
+  },
+  {
+    "id": "real-562",
+    "altPhone": "+90 850 222 22 44",
+    "facebook": "https://www.facebook.com/turkiyefinans"
+  },
+  {
+    "id": "real-563",
+    "altPhone": "+90 212 315 65 00",
+    "facebook": "https://www.facebook.com/Alternatifbank"
+  },
+  {
+    "id": "real-397",
+    "corpEmail": "info@uzakrota.com",
+    "sources": [
+      {
+        "label": "Uzakrota — Official Contact Page",
+        "url": "https://www.uzakrota.com/contact/"
+      }
+    ]
+  },
+  {
+    "id": "real-474",
+    "altPhone": "+90 216 338 56 03",
+    "sources": [
+      {
+        "label": "webrazzi.com Contact",
+        "url": "https://webrazzi.com/en/contact"
+      }
+    ]
+  },
+  {
+    "id": "real-395",
+    "whatsapp": "+905308514148",
+    "waBusiness": true,
+    "sources": [
+      {
+        "label": "Türk Eczacıları Birliği (TEB) — Yurt Dışı İlaç WhatsApp Hattı",
+        "url": "https://ithalilac.teb.org.tr/"
+      }
+    ]
+  }
+]
