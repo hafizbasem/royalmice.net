@@ -234,12 +234,12 @@ window.ROYAL_STORE = (() => {
     return [
       // === CORE 10 DEFAULT VISIBLE COLUMNS ===
       {
-        id: 'select', label: '✓', defaultWidth: 34, locked: true, noRowClick: true, group: 'Core 10', tier: 'core',
+        id: 'select', label: '✓', defaultWidth: 32, locked: true, noRowClick: true, group: 'Core 10', tier: 'core',
         headerRender: () => `<input type="checkbox" id="chkSelectAll" title="Select all visible rows" />`,
         render: (l) => `<input type="checkbox" class="row-select-chk" data-sel-id="${esc(l.id)}" ${selectedIdsRef.has(l.id) ? 'checked' : ''} />`
       },
       {
-        id: 'num', label: '#', defaultWidth: 40, locked: true, group: 'Core 10', tier: 'core',
+        id: 'num', label: '#', defaultWidth: 36, locked: true, group: 'Core 10', tier: 'core',
         render: (l, i) => {
           const st = normalizeStage(l);
           const rail = st === 'YAPACAK' ? 'will' : (st === 'YAPABİLİR' ? 'can' : 'did');
@@ -247,7 +247,7 @@ window.ROYAL_STORE = (() => {
         }
       },
       {
-        id: 'eventStage', label: 'Stage · 5Y', sortKey: 'eventStage', defaultWidth: 114, locked: true, group: 'Core 10', tier: 'core',
+        id: 'eventStage', label: 'Stage · 5Y', sortKey: 'eventStage', defaultWidth: 100, locked: true, group: 'Core 10', tier: 'core',
         render: (l) => {
           const st = normalizeStage(l);
           const lbl = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.getStageLabel(st, false) : st;
@@ -263,7 +263,7 @@ window.ROYAL_STORE = (() => {
         }
       },
       {
-        id: 'company', label: 'Organization', sortKey: 'company', defaultWidth: 214, locked: true, group: 'Core 10', tier: 'core',
+        id: 'company', label: 'Organization', sortKey: 'company', defaultWidth: 196, locked: true, group: 'Core 10', tier: 'core',
         render: (l) => {
           const pri = l.targetPriority || 'Türkiye Enterprise';
           const isArab = pri.includes('Arab');
@@ -278,7 +278,7 @@ window.ROYAL_STORE = (() => {
         }
       },
       {
-        id: 'score', label: 'Score & $', sortKey: 'score', defaultWidth: 122, group: 'Core 10', tier: 'core',
+        id: 'score', label: 'Score & $', sortKey: 'score', defaultWidth: 108, group: 'Core 10', tier: 'core',
         render: (l) => {
           const c = getCompleteness(l);
           const money = window.ROYAL_SETTINGS ? window.ROYAL_SETTINGS.formatCurrency(l.budgetEstimateUsd || 45000) : `$${Math.round((l.budgetEstimateUsd || 45000) / 1000)}K`;
@@ -292,7 +292,7 @@ window.ROYAL_STORE = (() => {
         }
       },
       {
-        id: 'scaleScope', label: 'PAX & AV', sortKey: 'paxTier', defaultWidth: 154, group: 'Core 10', tier: 'core',
+        id: 'scaleScope', label: 'PAX & AV', sortKey: 'paxTier', defaultWidth: 138, group: 'Core 10', tier: 'core',
         render: (l) => {
           const scopes = (l.rfpScope || []).slice(0, 2).map((t) => `<span class="quiet-tag">${esc(t.replace(/\s*&.*/, ''))}</span>`).join('');
           return `<span class="cell-title clamp-1">${esc(l.paxTier || 'Mid · 150–400 PAX')}</span>
@@ -301,7 +301,7 @@ window.ROYAL_STORE = (() => {
         }
       },
       {
-        id: 'neredeYapti', label: 'Nerede Yaptı', sortKey: 'pastVenue', defaultWidth: 220, group: 'Core 10', tier: 'core',
+        id: 'neredeYapti', label: 'Nerede Yaptı', sortKey: 'pastVenue', defaultWidth: 198, group: 'Core 10', tier: 'core',
         render: (l) => {
           const pvVenue = l.pastActivityVenue || l.pastVenue || 'İstanbul 5★ Otel';
           const pvLoc = [l.pastActivityLocation, l.pastActivityAddress].filter(Boolean).join(' · ');
@@ -315,7 +315,7 @@ window.ROYAL_STORE = (() => {
         }
       },
       {
-        id: 'targetPlan', label: 'Target & \'27', sortKey: 'targetVenue', defaultWidth: 170, editable: 'targetVenue', group: 'Core 10', tier: 'core',
+        id: 'targetPlan', label: 'Target & \'27', sortKey: 'targetVenue', defaultWidth: 152, editable: 'targetVenue', group: 'Core 10', tier: 'core',
         render: (l) => {
           const worked = l.isWorkedVenue ? '<span class="worked-pill" title="Royal MICE worked this venue">★ Worked</span>' : '';
           const venueNode = isVagueVenue(l.targetVenue)
@@ -328,7 +328,7 @@ window.ROYAL_STORE = (() => {
         }
       },
       {
-        id: 'contactReach', label: 'Reach & DM', sortKey: 'contactName', defaultWidth: 192, group: 'Core 10', tier: 'core', noRowClick: true,
+        id: 'contactReach', label: 'Reach & DM', sortKey: 'contactName', defaultWidth: 176, group: 'Core 10', tier: 'core', noRowClick: true,
         render: (l) => {
           const waNum = cleanPhone(l.whatsapp);
           const waHref = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(l.hookAr || l.hookTr || '')}` : '';
@@ -352,7 +352,7 @@ window.ROYAL_STORE = (() => {
         }
       },
       {
-        id: 'pipelineAction', label: 'CRM & Follow-Up', sortKey: 'status', defaultWidth: 150, group: 'Core 10', tier: 'core', noRowClick: true,
+        id: 'pipelineAction', label: 'CRM & Follow-Up', sortKey: 'status', defaultWidth: 138, group: 'Core 10', tier: 'core', noRowClick: true,
         render: (l) => {
           const cur = normalizeStatus(l.status);
           const fu = l.followUpDate || '';

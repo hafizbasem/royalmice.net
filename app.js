@@ -1008,6 +1008,13 @@
   $('#btnColStepPlus')?.addEventListener('click', () => applyColCount(visibleCols.size + 1));
   $$('#tsrPresets .tsr-preset-btn').forEach((btn) => btn.addEventListener('click', () => applyPresetByName(btn.dataset.preset)));
 
+  $('#btnToggleTsrDrawer')?.addEventListener('click', () => {
+    const row = $('#tsrPillsRow');
+    if (!row) return;
+    row.hidden = !row.hidden;
+    $('#btnToggleTsrDrawer').classList.toggle('active', !row.hidden);
+    $('#btnToggleTsrDrawer').textContent = row.hidden ? 'Sütunları Seç & Sabitle ▾' : 'Sütunları Gizle ▴';
+  });
   $('#btnToggleSublines')?.addEventListener('click', () => {
     const cur = Boolean(ST?.getConfig().compactSublines);
     ST?.saveConfig({ compactSublines: !cur });

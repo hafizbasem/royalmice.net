@@ -3306,19 +3306,30 @@ a.nav-tab {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
-@media (max-width: 1360px) {
+@media (max-width: 1120px) {
   .infographic-bento-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 780px) {
   .infographic-bento-6 { grid-template-columns: 1fr; }
 }
 
+.infographic-bento-wrap {
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
 .infographic-bento-6 .info-card {
-  padding: 9px 11px;
-  gap: 6px;
+  padding: 7px 10px;
+  gap: 4px;
   border-radius: 12px;
   background: #FFFFFF;
-  border: 1px solid var(--hairline);
+  border: 1px solid rgba(15, 23, 42, 0.065);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+.infographic-bento-6 .cluster-row {
+  padding: 2px 5px;
+}
+.infographic-bento-6 .svg-container svg {
+  max-height: 98px;
 }
 .infographic-bento-6 .info-card-head h3 {
   font-size: 12px;
@@ -3639,17 +3650,37 @@ a.nav-tab {
   display: none;
 }
 
-.crm-grid tbody td {
-  padding: 7px 10px;
-  vertical-align: middle;
+/* Modern Editorial Borderless-Vertical Table Aesthetic */
+.crm-grid thead th {
   background: #FFFFFF;
-  max-width: 280px;
+  color: var(--ink-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  padding: 9px 9px;
+  border-bottom: 1.5px solid rgba(15, 23, 42, 0.11);
+  border-right: none;
 }
-.crm-grid tbody tr:nth-child(even) td {
+.crm-grid thead th.dyn-pinned {
   background: #FAFBFD;
 }
+.crm-grid .dyn-last-pinned {
+  box-shadow: 4px 0 14px rgba(15, 23, 42, 0.055);
+  border-right: 1px solid rgba(15, 23, 42, 0.10) !important;
+}
+.crm-grid tbody td {
+  padding: 8px 9px;
+  vertical-align: middle;
+  background: #FFFFFF;
+  border-right: none;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.055);
+  max-width: none;
+}
+.crm-grid tbody tr:nth-child(even) td {
+  background: #FCFDFD;
+}
 .crm-grid tbody tr:hover td {
-  background: #F2F6FF !important;
+  background: #F4F7FF !important;
 }
 .grid-wrapper.sublines-compact .cell-sub-muted { display: none; }
 

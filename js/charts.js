@@ -178,7 +178,7 @@ window.ROYAL_CHARTS = (() => {
         const k = l.country || 'Other';
         cmap.set(k, (cmap.get(k) || 0) + 1);
       });
-      const top = Array.from(cmap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      const top = Array.from(cmap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 5);
       const maxCo = Math.max(1, ...top.map((x) => x[1]));
       el.innerHTML = top.map(([name, cnt]) => `
         <div class="cluster-row" data-co-val="${S.esc(name)}" title="Include Country: ${S.esc(name)}">
@@ -193,7 +193,7 @@ window.ROYAL_CHARTS = (() => {
       if (!window.ROYAL_GRAPH) { el.innerHTML = '<span class="cell-sub">Loading venues...</span>'; return; }
       const venues = window.ROYAL_GRAPH.getVenueOptionsSorted()
         .filter((v) => v.venueId !== 'VNU-IST-CTY' && v.venueFormat !== 'Fairground Mega-Expo (TÜYAP / İFM)' && v.totalCount > 0)
-        .slice(0, 6);
+        .slice(0, 5);
       const maxH = Math.max(1, ...venues.map((v) => v.totalCount));
       el.innerHTML = venues.map((v) => {
         const shortName = v.name.split(',')[0].replace(/\s*Hotel\s*&?\s*Conference Center/i, '').replace(/\s*The Bosphorus/i, '').slice(0, 24);
