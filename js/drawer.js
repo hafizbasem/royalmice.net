@@ -213,8 +213,9 @@ window.ROYAL_DRAWER = (() => {
         <textarea id="studioMsgOutput" rows="4" style="width:100%; border:1px solid var(--brass-border); background:#FFFCF4; border-radius:10px; padding:10px; font-size:12.5px; color:var(--ink);"></textarea>
         <div class="action-row" style="margin-top:8px;">
           <button class="btn btn-glass btn-sm" id="btnCopyStudioMsg">Copy Pitch</button>
-          ${waNum ? `<a class="btn btn-emerald btn-sm" id="btnSendStudioWa" href="#" target="_blank" rel="noopener">Send via WhatsApp</a>` : ''}
-          ${(persMail || corpMail) ? `<a class="btn btn-primary btn-sm" id="btnSendStudioMail" href="#">Open RFP Mail</a>` : ''}
+          <button class="btn btn-glass btn-sm" id="btnOpenProOutreach">Tam Stüdyo &amp; QR ✎</button>
+          ${waNum ? `<button type="button" class="btn btn-emerald btn-sm" id="btnSendStudioWa">Send via WhatsApp ↗</button>` : ''}
+          ${(persMail || corpMail) ? `<button type="button" class="btn btn-primary btn-sm" id="btnSendStudioMail">Doğrudan Mail Gönder ✉</button>` : ''}
         </div>
       </div>
 
@@ -242,11 +243,19 @@ window.ROYAL_DRAWER = (() => {
       box.value = msg;
       box.style.direction = curLang === 'AR' ? 'rtl' : 'ltr';
       box.style.textAlign = curLang === 'AR' ? 'right' : 'left';
-      const waBtn = $('#btnSendStudioWa');
-      if (waBtn && waNum) waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
-      const mailBtn = $('#btnSendStudioMail');
-      if (mailBtn && (persMail || corpMail)) mailBtn.href = `mailto:${encodeURIComponent(persMail || corpMail)}?subject=${encodeURIComponent('Royal MICE Istanbul — ' + (lead.eventTitle || lead.company))}&body=${encodeURIComponent(msg)}`;
     };
+
+    $('#btnSendStudioWa')?.addEventListener('click', () => {
+      const msg = $('#studioMsgOutput')?.value || '';
+      window.ROYAL_OUTREACH?.launchWhatsApp(lead, { lang: curLang, text: msg });
+    });
+    $('#btnSendStudioMail')?.addEventListener('click', () => {
+      const msg = $('#studioMsgOutput')?.value || '';
+      window.ROYAL_OUTREACH?.launchEmail(lead, { to: persMail || corpMail, lang: curLang, body: msg });
+    });
+    $('#btnOpenProOutreach')?.addEventListener('click', () => {
+      window.ROYAL_OUTREACH?.openModal(lead, { lang: curLang });
+    });
 
     $$('.studio-lang').forEach((b) => b.addEventListener('click', () => {
       $$('.studio-lang').forEach((x) => x.classList.remove('active'));
@@ -288,13 +297,7 @@ window.ROYAL_DRAWER = (() => {
       refreshStudioLinksOnly();
     });
 
-    const refreshStudioLinksOnly = () => {
-      const msg = $('#studioMsgOutput').value;
-      const waBtn = $('#btnSendStudioWa');
-      if (waBtn && waNum) waBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
-      const mailBtn = $('#btnSendStudioMail');
-      if (mailBtn && (persMail || corpMail)) mailBtn.href = `mailto:${encodeURIComponent(persMail || corpMail)}?subject=${encodeURIComponent('Royal MICE Istanbul — ' + (lead.eventTitle || lead.company))}&body=${encodeURIComponent(msg)}`;
-    };
+    const refreshStudioLinksOnly = () => {};
 
     refreshStudio();
 

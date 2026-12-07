@@ -25,7 +25,7 @@ window.ROYAL_CHROME = (() => {
           <div class="brand-text">
             <div class="brand-title-row">
               <h1>Royal MICE</h1>
-              <span class="brand-edition">v19.0</span>
+              <span class="brand-edition">v19.1</span>
             </div>
           </div>
         </a>
@@ -194,6 +194,21 @@ window.ROYAL_CHROME = (() => {
             </div>
           </div>
           <div class="proposal-sheet" id="proposalSheetBody"></div>
+        </div>
+      </div>
+
+      <!-- Direct Email & WhatsApp Pro Outreach Studio + Batch Blaster Modal -->
+      <div class="modal" id="outreachModal" aria-hidden="true">
+        <div class="modal-card outreach-modal-card">
+          <div class="modal-head">
+            <div>
+              <span class="info-eyebrow">ROYAL MICE v19.1 PRO · DIRECT OUTREACH COCKPIT</span>
+              <h3 id="outreachModalTitle">Doğrudan İletişim Stüdyosu</h3>
+            </div>
+            <button type="button" class="btn btn-glass btn-sm" id="btnCloseOutreachModal">Kapat</button>
+          </div>
+          <div class="outreach-queue-bar" id="outreachQueueHeader" hidden></div>
+          <div class="outreach-modal-body" id="outreachModalBody"></div>
         </div>
       </div>
 

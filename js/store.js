@@ -340,10 +340,11 @@ window.ROYAL_STORE = (() => {
         hasData: (l) => Boolean(cleanPhone(l.whatsapp).length >= 7 || l.personalEmail || l.corpEmail || l.email),
         render: (l) => {
           const waNum = cleanPhone(l.whatsapp);
-          const waHref = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(l.hookAr || l.hookTr || '')}` : '';
           const pMail = l.personalEmail || '';
           const cMail = l.corpEmail || l.email || '';
-          const mailToCopy = pMail || cMail;
+          const mailToSend = pMail || cMail;
+          const touch = window.ROYAL_OUTREACH?.getLeadTouch ? window.ROYAL_OUTREACH.getLeadTouch(l.id) : null;
+          const touchTag = touch ? `<span class="reach-touch-dot" title="Son temas: ${new Date(touch.ts).toLocaleString('tr-TR')}">${touch.channel === 'whatsapp' || touch.channel === 'qr' ? 'WA✓' : 'Mail✓'}</span>` : '';
           const socialDots = [
             l.instagram ? ['IG', socialHref(l.instagram, 'ig')] : null,
             l.linkedin ? ['LI', socialHref(l.linkedin, 'li')] : null,
@@ -351,11 +352,12 @@ window.ROYAL_STORE = (() => {
             l.facebook ? ['FB', socialHref(l.facebook, 'fb')] : null
           ].filter(Boolean).slice(0, 3).map(([k, h]) => `<a class="micro-soc" data-stop-row="1" href="${esc(h)}" target="_blank" rel="noopener" title="${k}">${k}</a>`).join('');
           return `<span class="cell-title clamp-1">${esc(l.contactName || 'Events Lead')}</span>
-            <span class="cell-sub clamp-1">${esc(l.contactTitle || '-')}</span>
+            <span class="cell-sub clamp-1">${esc(l.contactTitle || '-')} ${touchTag}</span>
             <div class="reach-bar" data-stop-row="1">
-              ${waHref ? `<a class="reach-pill wa" href="${waHref}" target="_blank" rel="noopener" title="${esc(l.whatsapp)}">WA</a>` : '<span class="reach-pill muted" title="No WhatsApp">—</span>'}
-              ${mailToCopy ? `<button type="button" class="reach-pill ${pMail ? 'mail-direct' : 'mail-corp'}" data-action="copy-text" data-val="${esc(mailToCopy)}" data-msg="Email copied" title="${esc(mailToCopy)}">${pMail ? 'Direct' : 'Corp'}</button>` : ''}
-              ${l.altPhone ? `<button type="button" class="reach-pill tel" data-action="copy-text" data-val="${esc(l.altPhone)}" data-msg="Office line copied" title="${esc(l.altPhone)}">Tel</button>` : ''}
+              ${waNum ? `<button type="button" class="reach-pill wa" data-action="send-wa" data-id="${esc(l.id)}" title="${esc(l.whatsapp)} — Tek tık WhatsApp gönder">WA ↗</button>` : '<span class="reach-pill muted" title="WhatsApp yok">—</span>'}
+              ${mailToSend ? `<button type="button" class="reach-pill ${pMail ? 'mail-direct' : 'mail-corp'}" data-action="send-mail" data-id="${esc(l.id)}" title="${esc(mailToSend)} — Doğrudan Mail gönder">${pMail ? 'Direct ✉' : 'Corp ✉'}</button>` : ''}
+              <button type="button" class="reach-pill outreach-edit" data-action="open-outreach" data-id="${esc(l.id)}" title="Mesaj Stüdyosu, QR & Şablonlar">✎</button>
+              ${l.altPhone ? `<button type="button" class="reach-pill tel" data-action="copy-text" data-val="${esc(l.altPhone)}" data-msg="Ofis hattı kopyalandı" title="${esc(l.altPhone)}">Tel</button>` : ''}
               ${socialDots}
             </div>`;
         }
@@ -427,10 +429,17 @@ window.ROYAL_STORE = (() => {
       {
         id: 'quickOps', label: 'Actions', shortLabel: 'Hızlı İşlem', mergedDesc: 'Sabit Dossier · PDF Teklif Butonları', defaultWidth: 148, group: 'Optional 6', tier: 'opt', noRowClick: true,
         hasData: () => true,
-        render: (l) => `<div class="action-row" data-stop-row="1">
-          <button type="button" class="mini-btn" data-action="open-drawer" data-id="${esc(l.id)}">Dossier</button>
-          <button type="button" class="mini-btn" data-action="open-pdf" data-id="${esc(l.id)}">PDF</button>
-        </div>`
+        render: (l) => {
+          const hasWa = cleanPhone(l.whatsapp).length >= 7;
+          const hasMail = Boolean(l.personalEmail || l.corpEmail || l.email);
+          return `<div class="action-row" data-stop-row="1">
+            ${hasWa ? `<button type="button" class="mini-btn reach-mini-wa" data-action="send-wa" data-id="${esc(l.id)}" title="WhatsApp Gönder">WA</button>` : ''}
+            ${hasMail ? `<button type="button" class="mini-btn reach-mini-mail" data-action="send-mail" data-id="${esc(l.id)}" title="Doğrudan Mail Gönder">Mail</button>` : ''}
+            <button type="button" class="mini-btn" data-action="open-outreach" data-id="${esc(l.id)}" title="İletişim Stüdyosu">✎</button>
+            <button type="button" class="mini-btn" data-action="open-drawer" data-id="${esc(l.id)}">Dossier</button>
+            <button type="button" class="mini-btn" data-action="open-pdf" data-id="${esc(l.id)}">PDF</button>
+          </div>`;
+        }
       }
     ];
   }

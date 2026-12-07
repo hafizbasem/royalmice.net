@@ -436,6 +436,23 @@
       else pinSel.value = 'custom';
     }
     $$('.tsr-ps-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.ps) === pageSize));
+
+    // Sync Outreach Daily Goal Meter & Due Follow-Ups Badge
+    const RO = window.ROYAL_OUTREACH;
+    if (RO) {
+      if ($('#cmdOutreachClientSel')) $('#cmdOutreachClientSel').value = RO.getMailClient();
+      const d = RO.getDailyStats();
+      const g = RO.getDailyGoal();
+      const tot = d.wa + d.mail;
+      if ($('#dailyOutreachNum')) $('#dailyOutreachNum').textContent = `${tot}/${g}`;
+      if ($('#btnDailyOutreachPill')) $('#btnDailyOutreachPill').title = `Bugün: ${d.wa} WhatsApp + ${d.mail} Mail (${d.ids.length} farklı kurum). Hedefi (${g}) değiştirmek için tıklayın.`;
+      const due = RO.getDueFollowUps(allLeads);
+      const dueBtn = $('#btnDueFollowUpQueue');
+      if (dueBtn && $('#dueFollowUpNum')) {
+        dueBtn.hidden = due.length === 0;
+        $('#dueFollowUpNum').textContent = String(due.length);
+      }
+    }
   }
 
   function renderAll() {
@@ -895,6 +912,8 @@
   function renderCmdResults(q) {
     const term = (q || '').trim().toLowerCase();
     const quickActions = [
+      { title: 'Start Batch WA & Email Blaster (Seri Gönderim)', sub: 'Direct Outreach', action: () => { const list = selectedIds.size ? getLeads().filter((l) => selectedIds.has(l.id)) : getFilteredLeads().slice(0, 30); window.ROYAL_OUTREACH?.openModal(list); } },
+      { title: 'Open Due Follow-Ups Queue (Takip Günü Gelenler)', sub: 'Direct Outreach', action: () => { const due = window.ROYAL_OUTREACH?.getDueFollowUps(getLeads()) || []; window.ROYAL_OUTREACH?.openModal(due); } },
       { title: 'Show Core 10 Columns (Zero-Scroll Default)', sub: 'Table Studio', action: () => applyColCount(10) },
       { title: 'Show All 16 Intelligence Columns', sub: 'Table Studio', action: () => applyColCount(16) },
       { title: 'Speed Calling Preset (7 Columns)', sub: 'Table Studio', action: () => applyPresetByName('calling') },
@@ -1243,6 +1262,14 @@
     e.target.value = '';
     showToast(`${count} accounts → ${val}`);
   });
+  $('#btnBulkOutreach')?.addEventListener('click', () => {
+    const sel = getLeads().filter((l) => selectedIds.has(l.id));
+    window.ROYAL_OUTREACH?.openModal(sel);
+  });
+  $('#btnBulkBccMail')?.addEventListener('click', () => {
+    const sel = getLeads().filter((l) => selectedIds.has(l.id));
+    window.ROYAL_OUTREACH?.launchBulkBccEmail(sel);
+  });
   $('#btnBulkCopyEmails')?.addEventListener('click', () => {
     const mails = getLeads().filter((l) => selectedIds.has(l.id)).map((l) => l.personalEmail || l.corpEmail || l.email).filter(Boolean);
     if (!mails.length) { showToast('No emails selected'); return; }
@@ -1269,6 +1296,33 @@
   $('#btnCloseCmdPalette')?.addEventListener('click', closeCmdPalette);
   $('#cmdPaletteInput')?.addEventListener('input', (e) => renderCmdResults(e.target.value));
 
+  $('#cmdOutreachClientSel')?.addEventListener('change', (e) => {
+    window.ROYAL_OUTREACH?.setMailClient(e.target.value);
+    showToast(`Mail yöntemi: ${e.target.options[e.target.selectedIndex]?.text || e.target.value}`);
+  });
+  $('#btnOpenOutreachQueue')?.addEventListener('click', () => {
+    const list = selectedIds.size ? getLeads().filter((l) => selectedIds.has(l.id)) : getFilteredLeads().slice(0, 40);
+    window.ROYAL_OUTREACH?.openModal(list);
+  });
+  $('#btnDueFollowUpQueue')?.addEventListener('click', () => {
+    const due = window.ROYAL_OUTREACH?.getDueFollowUps(getLeads()) || [];
+    window.ROYAL_OUTREACH?.openModal(due, { tpl: 'followup' });
+  });
+  $('#btnDailyOutreachPill')?.addEventListener('click', () => {
+    const RO = window.ROYAL_OUTREACH;
+    if (!RO) return;
+    const next = prompt('Günlük WhatsApp + Mail gönderim hedefi:', String(RO.getDailyGoal()));
+    if (next && Number(next) > 0) {
+      RO.setDailyGoal(Number(next));
+      syncTopAtelierTelemetry(getLeads(), Q.getAst());
+      showToast(`Günlük hedef ${RO.getDailyGoal()} olarak güncellendi`);
+    }
+  });
+  $('#btnCloseOutreachModal')?.addEventListener('click', () => window.ROYAL_OUTREACH?.closeModal());
+  window.addEventListener('royal:outreach-updated', () => {
+    if (CURRENT_PAGE === 'crm') syncTopAtelierTelemetry(getLeads(), Q.getAst());
+  });
+
   window.addEventListener('keydown', (e) => {
     const tag = (document.activeElement?.tagName || '').toLowerCase();
     const typing = tag === 'input' || tag === 'textarea' || tag === 'select';
@@ -1286,8 +1340,16 @@
     if (!typing && CURRENT_PAGE === 'crm' && (e.key === 'k' || e.key === 'ArrowUp')) { if (window.ROYAL_GRID.stepRowFocus(-1)) e.preventDefault(); }
     if (!typing && CURRENT_PAGE === 'crm' && e.key === 'Enter') window.ROYAL_GRID.openFocusedRow();
     if (!typing && CURRENT_PAGE === 'crm' && e.key.toLowerCase() === 'x') window.ROYAL_GRID.toggleFocusedSelection();
+    if (!typing && CURRENT_PAGE === 'crm' && !e.ctrlKey && !e.metaKey) {
+      const fid = window.ROYAL_GRID.getFocusedLeadId?.();
+      if (fid && e.key.toLowerCase() === 'w') { e.preventDefault(); window.ROYAL_OUTREACH?.launchWhatsApp(fid); }
+      else if (fid && e.key.toLowerCase() === 'e') { e.preventDefault(); window.ROYAL_OUTREACH?.launchEmail(fid); }
+      else if (fid && e.key.toLowerCase() === 'o') { e.preventDefault(); window.ROYAL_OUTREACH?.openModal(fid); }
+      else if (fid && e.key.toLowerCase() === 'q') { e.preventDefault(); window.ROYAL_OUTREACH?.openModal(fid, { showQr: true }); }
+    }
     if (e.key === 'Escape') {
       closeCmdPalette(); closeSettings();
+      window.ROYAL_OUTREACH?.closeModal();
       if ($('#queryBuilderPopover')) $('#queryBuilderPopover').hidden = true;
       if ($('#columnStudio')) $('#columnStudio').hidden = true;
       if ($('#exportMenuPopover')) $('#exportMenuPopover').hidden = true;

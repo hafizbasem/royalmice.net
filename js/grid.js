@@ -397,13 +397,14 @@ window.ROYAL_GRID = (() => {
     hoverLeadId = id;
     const rect = tr.getBoundingClientRect();
     const waNum = S.cleanPhone(lead.whatsapp);
-    const waHref = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(lead.hookAr || lead.hookTr || '')}` : '';
     const mail = lead.personalEmail || lead.corpEmail || lead.email || '';
 
     cap.innerHTML = `
       <button type="button" class="rhc-btn primary" data-rhc="drawer">Dossier</button>
-      ${waHref ? `<a class="rhc-btn wa" href="${waHref}" target="_blank" rel="noopener">WA</a>` : ''}
-      ${mail ? `<button type="button" class="rhc-btn" data-rhc="mail" data-val="${S.esc(mail)}">Mail</button>` : ''}
+      ${waNum ? `<button type="button" class="rhc-btn wa" data-rhc="wa">WA ↗</button>` : ''}
+      ${mail ? `<button type="button" class="rhc-btn mail" data-rhc="mail">Mail ✉</button>` : ''}
+      ${waNum ? `<button type="button" class="rhc-btn" data-rhc="qr" title="Telefondan QR ile gönder">QR</button>` : ''}
+      <button type="button" class="rhc-btn" data-rhc="outreach" title="İletişim Stüdyosu">✎</button>
       <button type="button" class="rhc-btn" data-rhc="pdf">PDF</button>
     `;
     cap.hidden = false;
@@ -474,6 +475,10 @@ window.ROYAL_GRID = (() => {
       items.push(`<button type="button" class="ctx-item exc" data-ctx="exc-country" data-val="${S.esc(lead.country)}">✕ Exclude Country: ${S.esc(lead.country)}</button>`);
       items.push(`<button type="button" class="ctx-item exc" data-ctx="exc-stage" data-val="${S.esc(stg)}">✕ Exclude Stage: ${S.esc(stg)}</button>`);
       items.push('<div class="ctx-sep"></div>');
+      if (lead.whatsapp) items.push(`<button type="button" class="ctx-item" data-ctx="send-wa" data-id="${S.esc(lead.id)}">WhatsApp'tan Hemen Gönder ↗</button>`);
+      if (mail) items.push(`<button type="button" class="ctx-item" data-ctx="send-mail" data-id="${S.esc(lead.id)}">Doğrudan Mail Gönder ✉</button>`);
+      items.push(`<button type="button" class="ctx-item" data-ctx="open-outreach" data-id="${S.esc(lead.id)}">İletişim Stüdyosu &amp; QR ✎</button>`);
+      items.push('<div class="ctx-sep"></div>');
       items.push(`<button type="button" class="ctx-item" data-ctx="open-drawer" data-id="${S.esc(lead.id)}">Open Full Dossier &amp; PDF</button>`);
       if (mail) items.push(`<button type="button" class="ctx-item" data-ctx="copy" data-val="${S.esc(mail)}">Copy Email (${S.esc(mail)})</button>`);
       if (lead.whatsapp) items.push(`<button type="button" class="ctx-item" data-ctx="copy" data-val="${S.esc(lead.whatsapp)}">Copy WhatsApp</button>`);
@@ -537,6 +542,9 @@ window.ROYAL_GRID = (() => {
         e.stopPropagation();
         const act = actEl.dataset.action;
         if (act === 'copy-text') window.copyText && window.copyText(actEl.dataset.val, actEl.dataset.msg || 'Copied');
+        else if (act === 'send-wa') window.ROYAL_OUTREACH?.launchWhatsApp(actEl.dataset.id);
+        else if (act === 'send-mail') window.ROYAL_OUTREACH?.launchEmail(actEl.dataset.id);
+        else if (act === 'open-outreach') window.ROYAL_OUTREACH?.openModal(actEl.dataset.id);
         else if (act === 'filter-vnu') window.filterByVenueId && window.filterByVenueId(actEl.dataset.vnu);
         else if (act === 'open-drawer') window.openDrawer && window.openDrawer(actEl.dataset.id);
         else if (act === 'open-pdf' && window.openDrawer) {
@@ -558,7 +566,10 @@ window.ROYAL_GRID = (() => {
         if (!btn || !hoverLeadId) return;
         const kind = btn.dataset.rhc;
         if (kind === 'drawer') window.openDrawer && window.openDrawer(hoverLeadId);
-        else if (kind === 'mail') window.copyText && window.copyText(btn.dataset.val, 'Email copied');
+        else if (kind === 'wa') window.ROYAL_OUTREACH?.launchWhatsApp(hoverLeadId);
+        else if (kind === 'mail') window.ROYAL_OUTREACH?.launchEmail(hoverLeadId);
+        else if (kind === 'qr') window.ROYAL_OUTREACH?.openModal(hoverLeadId, { showQr: true });
+        else if (kind === 'outreach') window.ROYAL_OUTREACH?.openModal(hoverLeadId);
         else if (kind === 'pdf' && window.openDrawer) {
           window.openDrawer(hoverLeadId);
           setTimeout(() => document.getElementById('btnPrintProposal')?.click(), 60);
@@ -732,6 +743,9 @@ window.ROYAL_GRID = (() => {
         else if (act === 'inc-country' && Q) Q.addOrMergeRule({ field: 'country', op: 'IN', values: [ctxBtn.dataset.val] });
         else if (act === 'exc-country' && Q) Q.addOrMergeRule({ field: 'country', op: 'NOT_IN', values: [ctxBtn.dataset.val] });
         else if (act === 'exc-stage' && Q) Q.addOrMergeRule({ field: 'eventStage', op: 'NOT_IN', values: [ctxBtn.dataset.val] });
+        else if (act === 'send-wa') window.ROYAL_OUTREACH?.launchWhatsApp(ctxBtn.dataset.id);
+        else if (act === 'send-mail') window.ROYAL_OUTREACH?.launchEmail(ctxBtn.dataset.id);
+        else if (act === 'open-outreach') window.ROYAL_OUTREACH?.openModal(ctxBtn.dataset.id);
         else if (act === 'open-drawer') window.openDrawer && window.openDrawer(ctxBtn.dataset.id);
         else if (act === 'copy') window.copyText && window.copyText(ctxBtn.dataset.val, 'Copied');
         else if (act === 'toggle-pin' && ST) {
@@ -844,6 +858,7 @@ window.ROYAL_GRID = (() => {
     orderColumns,
     stepRowFocus,
     openFocusedRow,
+    getFocusedLeadId: () => focusedRowId,
     toggleFocusedSelection,
     applyDynamicStickyOffsets,
     updateFitPill,

@@ -4394,3 +4394,179 @@ select#tsrSmartPinSel {
   cursor: pointer;
 }
 .tsr-w-btn.active { background: #FFFFFF; color: var(--ink); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
+
+/* ==========================================================================
+   Royal MICE v19.1 PRO — Direct Outreach Cockpit, QR, Cadence & Row Triggers
+   ========================================================================== */
+.reach-pill.outreach-edit {
+  background: #FEF3C7;
+  color: #92400E;
+  border-color: rgba(146, 64, 14, 0.22);
+}
+.reach-pill.outreach-edit:hover { background: #FDE68A; color: #78350F; }
+.reach-pill.wa:hover { background: #D1FAE5; border-color: rgba(4, 120, 87, 0.45); }
+.reach-pill.mail-direct:hover, .reach-pill.mail-corp:hover { background: #DBEAFE; border-color: rgba(29, 78, 216, 0.45); color: #1E40AF; }
+.reach-touch-dot {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 700;
+  background: #DCFCE7;
+  color: #166534;
+}
+.mini-btn.reach-mini-wa { background: #ECFDF5; color: #047857; border-color: rgba(4, 120, 87, 0.28); font-weight: 700; }
+.mini-btn.reach-mini-mail { background: #EFF6FF; color: #1D4ED8; border-color: rgba(29, 78, 216, 0.28); font-weight: 700; }
+.rhc-btn.mail { background: #1D4ED8; color: #FFFFFF; }
+
+.cmd-daily-pill { font-size: 11px !important; padding: 4px 9px !important; border-color: var(--sapphire-border) !important; color: var(--sapphire) !important; }
+.cmd-due-btn { font-size: 11px !important; padding: 4px 9px !important; background: #FEF2F2 !important; color: #B91C1C !important; border-color: rgba(185, 28, 28, 0.25) !important; }
+
+.outreach-modal-card {
+  width: min(860px, 96vw);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 18px 20px;
+}
+.outreach-queue-bar {
+  margin: 10px 0 12px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #EFF6FF, #F8FAFC);
+  border: 1px solid var(--sapphire-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.oq-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.oq-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.oq-counter { font-size: 12px; color: var(--ink); }
+.oq-filters { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.oq-f-pill {
+  border: 1px solid var(--hairline-strong);
+  background: #FFFFFF;
+  color: var(--ink-secondary);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.oq-f-pill.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+
+.outreach-warn-banner {
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #FFFBEB;
+  border: 1px solid #FCD34D;
+  color: #92400E;
+  font-size: 12px;
+}
+.outreach-lead-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1px solid var(--hairline);
+  margin-bottom: 12px;
+}
+.ol-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13.5px; }
+.ol-sub { font-size: 11.5px; color: var(--ink-secondary); margin-top: 4px; }
+.ol-contacts { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
+.ol-chip { font-size: 11px; padding: 2px 8px; border-radius: 8px; background: #FFFFFF; border: 1px solid var(--hairline); }
+.ol-chip.wa { background: #ECFDF5; color: #047857; border-color: rgba(4, 120, 87, 0.25); }
+.ol-mail-pick { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; background: #FFFFFF; padding: 2px 8px; border-radius: 8px; border: 1px solid var(--hairline); cursor: pointer; }
+
+.outreach-controls-grid {
+  display: grid;
+  grid-template-columns: auto 1fr 240px;
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 10px;
+}
+@media (max-width: 760px) { .outreach-controls-grid { grid-template-columns: 1fr; } }
+.oc-lbl { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); margin-bottom: 4px; }
+.om-enrich-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.om-subpanel {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #F8FAFC;
+  border: 1px solid var(--hairline);
+  margin-bottom: 10px;
+}
+.om-sig-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.om-sig-grid input { padding: 6px 9px; border-radius: 8px; border: 1px solid var(--hairline-strong); font-size: 12px; }
+.om-main-split { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.om-main-split.with-qr { grid-template-columns: 1fr 185px; }
+@media (max-width: 720px) { .om-main-split.with-qr { grid-template-columns: 1fr; } }
+
+.om-subject-inp {
+  width: 100%;
+  padding: 8px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--hairline-strong);
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 7px;
+  background: #FFFFFF;
+}
+.om-body-inp {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--brass-border);
+  background: #FFFCF5;
+  font-size: 12.5px;
+  line-height: 1.5;
+  font-family: var(--font-sans);
+  resize: vertical;
+}
+.om-compose-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+.om-autolog-lbl { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; font-size: 11.5px; }
+.om-cadence-pills { display: inline-flex; align-items: center; gap: 4px; }
+.om-qr-card {
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--hairline-strong);
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.om-qr-title { font-size: 11px; font-weight: 700; color: var(--ink); }
+.om-qr-svg svg { display: block; border-radius: 6px; border: 1px solid var(--hairline); }
+
+.outreach-cta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hairline);
+}
+.om-send-pair { display: flex; gap: 8px; flex-wrap: wrap; }
