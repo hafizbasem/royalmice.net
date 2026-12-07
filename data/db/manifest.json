@@ -1,26 +1,26 @@
 {
   "schemaVersion": "17.0-normalized",
-  "generatedAtUtc": "2026-12-07T10:55:59Z",
+  "generatedAtUtc": "2026-12-07T14:39:06Z",
   "tables": {
-    "orgs": 980,
-    "events": 980,
+    "orgs": 1058,
+    "events": 1058,
     "venues": 38,
-    "contacts": 980
+    "contacts": 1058
   },
   "stages": {
-    "YAPACAK": 431,
-    "YAPABİLİR": 136,
-    "YAPTI": 413
+    "YAPACAK": 455,
+    "YAPABİLİR": 168,
+    "YAPTI": 435
   },
   "priorities": {
-    "Arab & GCC Priority": 248,
-    "International Priority": 382,
-    "Türkiye Enterprise": 350
+    "Arab & GCC Priority": 335,
+    "International Priority": 381,
+    "Türkiye Enterprise": 342
   },
   "formats": {
-    "5★ Hotel Boutique Expo & Showcase": 255,
-    "5★ Hotel & Ballroom Events": 683,
-    "Fairground Mega-Expo (TÜYAP / İFM)": 42
+    "5★ Hotel Boutique Expo & Showcase": 276,
+    "5★ Hotel & Ballroom Events": 739,
+    "Fairground Mega-Expo (TÜYAP / İFM)": 43
   },
-  "totalPipelineUsd": 58968000
+  "totalPipelineUsd": 63598000
 }

@@ -121,6 +121,17 @@ STATUS_MIGRATION = {
     "Arşiv": "Archived",
 }
 
+VALID_CAT_PILLAR = {
+    "Incentive Trips & Dealer Reward Programs": "Incentives",
+    "Luxury VIP Galas & Brand Launches": "Incentives",
+    "Trade Exhibitions & Organizers": "Exhibitions",
+    "Expo Exhibitors & Brand Stands": "Exhibitions",
+    "Executive Training & Clinic Academies": "Meetings",
+    "Chambers, Trade Councils & B2B Missions": "Meetings",
+    "Medical & Scientific Congresses": "Conferences",
+    "Executive Summits & Business Forums": "Conferences",
+}
+
 def classify_mice_and_planner(r: dict) -> None:
     """Classify each org into 1 of 4 M-I-C-E pillars + 8 planner categories + real RFP/PAX/Setup specs."""
     primary = f"{r.get('company', '')} {r.get('vertical', '')} {r.get('eventTitle', '')}".lower()
@@ -129,8 +140,11 @@ def classify_mice_and_planner(r: dict) -> None:
     size_txt = str(r.get("companySize") or "").lower()
     stg = infer_stage(r)
 
+    if r.get("preserveCategory") and r.get("miceCategory") in VALID_CAT_PILLAR:
+        category = r["miceCategory"]
+        pillar = VALID_CAT_PILLAR[category]
     # 1. Determine Pillar + Granular Category using ONLY primary fields (zero false note substring hits)
-    if any(k in primary for k in ("bayi", "dealer", "incentive", "reward", "teşvik seyahati", "site global", "aviareps", "vigoti", "ondokuz organizasyon")):
+    elif any(k in primary for k in ("bayi", "dealer", "incentive", "reward", "teşvik seyahati", "site global", "aviareps", "vigoti", "ondokuz organizasyon")):
         pillar = "Incentives"
         category = "Incentive Trips & Dealer Reward Programs"
     elif any(k in primary for k in ("cartier", "bvlgari", "bulgari", "messika", "hublot", "damac", "binghatti", "azizi", "danube", "berkeley", "aldar", "london square", "astons", "arton", "henley", "the agency", "nas luxury", "golden investments", "white collar", "springboks", "almal", "dugasta", "tatweer", "bridal", "luxury high jewellery", "haute", "watchmaking")):
@@ -275,7 +289,7 @@ def classify_mice_and_planner(r: dict) -> None:
 
     # Determine Clean Geographic Region (5 Regions)
     geo_txt = f"{r.get('country', '')} {r.get('hqAddress', '')} {r.get('originHub', '')}".lower()
-    if any(k in geo_txt for k in ("saudi", "suudi", "riyad", "jeddah", "uae", "bae", "dubai", "abu dhabi", "qatar", "katar", "doha", "kuwait", "kuveyt", "bahrain", "bahreyn", "oman", "umman", "gcc", "gulf", "körfez")):
+    if any(k in geo_txt for k in ("saudi", "suudi", "riyad", "jeddah", "khobar", "dammam", "united arab emirates", "emirates", "uae", "bae", "dubai", "abu dhabi", "sharjah", "qatar", "katar", "doha", "kuwait", "kuveyt", "bahrain", "bahreyn", "oman", "umman", "muscat", "gcc", "gulf", "körfez")):
         geo = "GCC & Gulf"
     elif any(k in geo_txt for k in ("egypt", "mısır", "cairo", "kahire", "jordan", "ürdün", "amman", "iraq", "ırak", "erbil", "baghdad", "lebanon", "lübnan", "beirut", "libya", "syria", "suriye", "morocco", "fas", "tunisia", "tunus", "palestine", "filistin", "mena")):
         geo = "MENA & Levant"
@@ -314,7 +328,8 @@ def classify_mice_and_planner(r: dict) -> None:
     elif category == "Expo Exhibitors & Brand Stands":
         r["subSegment"] = "MENA Food & Fragrance Exhibitor" if geo in ("GCC & Gulf", "MENA & Levant") else ("TR Industrial Booth Client" if geo == "Türkiye" else "International Auto & Tech Brand")
     elif category == "Luxury VIP Galas & Brand Launches":
-        r["subSegment"] = "Gulf Real Estate & Sovereign VIP" if geo in ("GCC & Gulf", "MENA & Levant") else "Luxury Maison & Global Brand"
+        is_re = any(k in primary for k in ("real estate", "property", "estate", "gayrimenkul", "damac", "binghatti", "azizi", "danube", "berkeley", "aldar"))
+        r["subSegment"] = ("Gulf Real Estate & VIP" if is_re else "Luxury Maison & Boutique VIP") if geo in ("GCC & Gulf", "MENA & Levant") else "Luxury Maison & Global Brand"
     elif category == "Incentive Trips & Dealer Reward Programs":
         r["subSegment"] = "Dealer Reward & Incentive DMC"
     elif category == "Chambers, Trade Councils & B2B Missions":
@@ -942,8 +957,9 @@ def main():
 
             max_num += 1
             wa = sanitize_whatsapp(it.get("whatsapp"))
-            raw_seg = str(it.get("segment") or "").strip().upper()
-            seg = "P2-TR" if raw_seg in ("P2-TURK", "P2-TR", "TURK", "TR") else (raw_seg or ("P0-ARAP" if "AR" in str(it.get("language", "")).upper() else "P1-YABANCI"))
+            raw_seg = str(it.get("segment") or "").strip()
+            raw_seg_u = raw_seg.upper()
+            seg = "P2-TR" if raw_seg_u in ("P2-TURK", "P2-TR", "TURK", "TR") else (raw_seg or ("P0-ARAP" if "AR" in str(it.get("language", "")).upper() else "P1-YABANCI"))
             row = {
                 "id": f"real-{max_num:03d}",
                 "isTemplate": False,
@@ -979,6 +995,11 @@ def main():
                 "xAccount": sanitize_social_url(it.get("xAccount")),
                 "socialSignals": it.get("socialSignals") or "",
                 "whyTurkey": it.get("whyTurkey") or "",
+                "hookTr": it.get("hookTr") or "",
+                "hookAr": it.get("hookAr") or "",
+                "miceCategory": it.get("miceCategory") or "",
+                "micePillar": it.get("micePillar") or "",
+                "preserveCategory": bool(it.get("miceCategory") in VALID_CAT_PILLAR),
                 "yearlyHistory": " | ".join(str(x).strip() for x in it.get("yearlyHistory") if str(x).strip()) if isinstance(it.get("yearlyHistory"), list) else str(it.get("yearlyHistory") or "").strip(),
                 "potentialReason": str(it.get("potentialReason") or "").strip(),
                 "estimatedScale": it.get("estimatedScale") or "",
@@ -1004,7 +1025,7 @@ def main():
             r["emailVerified"] = bool(check_mx(r.get("corpEmail", "")) or check_mx(r.get("personalEmail", "")))
         assign_relational_ids(r)
         classify_mice_and_planner(r)
-        if r.get("geoRegion") in ("GCC & Gulf", "MENA & Levant") or r.get("segment") in ("GCC & Gulf Markets", "MENA & Levant"):
+        if r.get("geoRegion") in ("GCC & Gulf", "MENA & Levant") or r.get("segment") in ("GCC & Gulf Markets", "MENA & Levant") or "arap" in str(r.get("country") or "").lower():
             r["targetPriority"] = "Arab & GCC Priority"
         elif r.get("geoRegion") in ("Europe & UK", "Americas & APAC") or r.get("segment") in ("Europe & UK", "Global & APAC"):
             r["targetPriority"] = "International Priority"
@@ -1043,8 +1064,10 @@ def main():
             r["turkeyProofTier"] = "Past Türkiye Event Proof"
         elif r["eventStage"] == "YAPACAK":
             r["turkeyProofTier"] = "Confirmed 2026–2027 Türkiye"
-        else:
+        elif c_hq_tr:
             r["turkeyProofTier"] = "Active Türkiye Presence"
+        else:
+            r["turkeyProofTier"] = "GCC/MENA Event-Proven Prospect"
 
         # Structured 5-part "Nerede Yaptı" record: Mekan İsmi, Yeri, Adresi, Tarihi, Konusu
         tr_sub_hints = [
