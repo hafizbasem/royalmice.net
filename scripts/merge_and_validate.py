@@ -880,9 +880,11 @@ def main():
                 replace_richer_date = (k == "eventDate" and ("to" in val or "next:" in val or "(15th" in val) and len(val) > len(cur) + 6 and not cur.startswith(val[:10]))
                 replace_vague_date = (k == "eventDate" and (is_vague_date(cur) or replace_single_day_date or replace_richer_date) and not is_vague_date(val) and len(val) >= len(cur))
                 replace_richer_scale = (k == "estimatedScale" and len(val) > len(cur) + 12 and bool(re.search(r"\d", val)))
-                replace_staging_mail = (k in ("corpEmail", "personalEmail") and "hostingersite.com" in cur.lower())
-                replace_placeholder_contact = (k == "contactName" and ("Desk" in cur or "Lead" in cur or cur == "-") and len(val) >= 4)
-                if is_blank(cur) or replace_weak_hq or replace_vague_date or replace_richer_scale or replace_staging_mail or replace_placeholder_contact or replace_richer_meta:
+                replace_staging_mail = (k in ("corpEmail", "personalEmail") and ("hostingersite.com" in cur.lower() or "careers@" in cur.lower() or "jobs@" in cur.lower()))
+                is_placeholder_name = any(tok in cur for tok in ("Desk", "Lead", "Team", "Ekibi", "Ekip", "Support", "Management", "Yönetim", "Group")) or cur in ("-", "—")
+                replace_placeholder_contact = (k == "contactName" and is_placeholder_name and len(val) >= 4 and not any(tok in val for tok in ("Team", "Ekibi", "Desk")))
+                replace_placeholder_title = (k == "contactTitle" and any(tok in str(row.get("contactName") or "") for tok in ("Desk", "Lead", "Team", "Ekibi", "Support")) and len(val) >= 3)
+                if is_blank(cur) or replace_weak_hq or replace_vague_date or replace_richer_scale or replace_staging_mail or replace_placeholder_contact or replace_placeholder_title or replace_richer_meta:
                     row[k] = val
                     changed = True
                     patched_fields += 1

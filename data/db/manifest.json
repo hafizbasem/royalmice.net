@@ -1,6 +1,6 @@
 {
   "schemaVersion": "17.0-normalized",
-  "generatedAtUtc": "2026-12-07T14:39:06Z",
+  "generatedAtUtc": "2026-12-07T15:11:04Z",
   "tables": {
     "orgs": 1058,
     "events": 1058,
@@ -18,9 +18,9 @@
     "Türkiye Enterprise": 342
   },
   "formats": {
-    "5★ Hotel Boutique Expo & Showcase": 276,
+    "5★ Hotel Boutique Expo & Showcase": 275,
     "5★ Hotel & Ballroom Events": 739,
-    "Fairground Mega-Expo (TÜYAP / İFM)": 43
+    "Fairground Mega-Expo (TÜYAP / İFM)": 44
   },
   "totalPipelineUsd": 63598000
 }
