@@ -1,6 +1,6 @@
 {
   "schemaVersion": "17.0-normalized",
-  "generatedAtUtc": "2026-12-07T15:11:04Z",
+  "generatedAtUtc": "2026-12-07T15:28:57Z",
   "tables": {
     "orgs": 1058,
     "events": 1058,
@@ -22,5 +22,5 @@
     "5★ Hotel & Ballroom Events": 739,
     "Fairground Mega-Expo (TÜYAP / İFM)": 44
   },
-  "totalPipelineUsd": 63598000
+  "totalPipelineUsd": 63685000
 }

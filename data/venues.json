@@ -247,12 +247,12 @@
     "lat": 41.0468,
     "lng": 28.9885,
     "url": "https://www.iccistanbul.com/",
-    "leadCount": 60,
+    "leadCount": 61,
     "arabCount": 27,
-    "intlCount": 23,
+    "intlCount": 24,
     "trCount": 10,
     "yapacakCount": 17,
-    "yaptiCount": 38,
+    "yaptiCount": 39,
     "altVenueIds": [
       "VNU-EWG-BSN",
       "VNU-HIL-BOM",
@@ -369,9 +369,9 @@
         "eventStage": "YAPACAK"
       },
       {
-        "orgId": "ORG-SY-0786",
-        "company": "Syrian Forum (المنتدى السوري)",
-        "eventStage": "YAPTI"
+        "orgId": "ORG-EG-0357",
+        "company": "CAAIC — Afro-Asian Council for Artificial Intelligence & Cybersecurity",
+        "eventStage": "YAPABİLİR"
       }
     ]
   },
@@ -670,12 +670,12 @@
     "lat": 41.045,
     "lng": 28.985,
     "url": "https://royalmice.net/",
-    "leadCount": 119,
+    "leadCount": 117,
     "arabCount": 43,
-    "intlCount": 38,
-    "trCount": 38,
-    "yapacakCount": 52,
-    "yaptiCount": 22,
+    "intlCount": 37,
+    "trCount": 37,
+    "yapacakCount": 51,
+    "yaptiCount": 21,
     "altVenueIds": [
       "VNU-EWG-BSN",
       "VNU-HIL-BOM",
@@ -905,11 +905,11 @@
     "lat": 41.0365,
     "lng": 28.989,
     "url": "https://www.cvkhotelsandresorts.com/",
-    "leadCount": 79,
+    "leadCount": 80,
     "arabCount": 20,
     "intlCount": 25,
-    "trCount": 34,
-    "yapacakCount": 49,
+    "trCount": 35,
+    "yapacakCount": 50,
     "yaptiCount": 23,
     "altVenueIds": [
       "VNU-EWG-BSN",
