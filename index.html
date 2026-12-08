@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="styles.css?v=v19_1" />
+  <link rel="stylesheet" href="styles.css?v=v20_0" />
 </head>
 <body data-page="crm">
   <div class="ambient-light" aria-hidden="true"></div>
@@ -98,288 +98,319 @@
   <div class="app-shell">
     <div id="sharedTopBarHost"></div>
 
-    <!-- 6-Card Symmetric Executive KPI Strip (Always Paired With Analytics Studio) -->
-    <section class="kpi-strip-pro kpi-strip-6" id="kpiStrip">
-      <div class="kpi-card clickable" data-kpi-rule="ALL" title="Show entire portfolio">
-        <span class="kpi-label">Portfolio &amp; Query Est.</span>
-        <strong class="kpi-val" id="kpiTotal">0</strong>
-        <span class="kpi-sub" id="kpiPortfolioValue">0 visible</span>
-      </div>
-      <div class="kpi-card clickable kpi-emerald" data-kpi-rule="YAPACAK" title="Include YAPACAK">
-        <span class="kpi-label">YAPACAK · Confirmed</span>
-        <strong class="kpi-val" id="kpiWillDo">0</strong>
-        <span class="kpi-sub">2026–2027 takvimli</span>
-      </div>
-      <div class="kpi-card clickable kpi-sapphire" data-kpi-rule="YAPTI" title="Include YAPTI Past Proof">
-        <span class="kpi-label">Prospect / TR Proof</span>
-        <strong class="kpi-val" id="kpiCanDid">0 / 0</strong>
-        <span class="kpi-sub">YAPABİLİR · YAPTI</span>
-      </div>
-      <div class="kpi-card clickable kpi-brass" data-kpi-rule="GCC_MENA" title="Include GCC & MENA Priority">
-        <span class="kpi-label">GCC &amp; MENA Priority</span>
-        <strong class="kpi-val" id="kpiArab">0</strong>
-        <span class="kpi-sub" id="kpiArabSub">Arap &amp; Körfez masası</span>
-      </div>
-      <div class="kpi-card clickable" data-kpi-rule="WA_MAIL" title="Include Direct Mail / WhatsApp">
-        <span class="kpi-label">Direct Mail / WA</span>
-        <strong class="kpi-val" id="kpiDirectReach">0 / 0</strong>
-        <span class="kpi-sub">Karar verici erişim</span>
-      </div>
-      <div class="kpi-card clickable kpi-emerald" data-kpi-rule="VETERAN_5Y" title="Filter 3Y+ Verified Recurring Veterans">
-        <span class="kpi-label">5Y Veterans &amp; Score</span>
-        <strong class="kpi-val" id="kpiVetScore">0 · 0</strong>
-        <span class="kpi-sub" id="kpiVetScoreSub">3Y+ TR Proof · Avg Score</span>
-      </div>
-    </section>
-
-    <main>
-      <!-- Always-Visible 6-Module Executive Analytics Bento -->
-      <section class="infographic-section infographic-bento-wrap" id="analyticsDeckWrap">
-        <div class="infographic-bento-6" id="infographicDeck">
-          <div class="info-card">
-            <div class="info-card-head">
-              <div><span class="info-eyebrow">TRAJECTORY &amp; VALUE (2021–2027)</span><h3>Dönemsel Yörünge &amp; USD Trend</h3></div>
-              <button type="button" class="link-reset" id="btnResetTimelineFilter" hidden>Reset</button>
-            </div>
-            <div class="svg-container" id="timelineChart"></div>
+    <main class="v20-workspace-main">
+      <!-- ================================================================
+           v20.0 LIGHT EDITORIAL STICKY COMMAND BAR (2 Clean Rows · 3 Modes)
+           ================================================================ -->
+      <section class="sticky-cmd-hub" id="stickyCommandHub" aria-label="Workspace Command Bar">
+        <!-- STRIP 1: 3 Work Modes + Smart Search with Suggestions + Primary Actions -->
+        <div class="cmd-strip-1">
+          <div class="work-mode-seg" id="workModeSeg" role="group" aria-label="Çalışma modu">
+            <button type="button" class="wm-btn" data-wmode="sales" title="Hızlı Satış & WhatsApp Masası (Kompakt Özet + 7 Sütun)">Satış &amp; WA</button>
+            <button type="button" class="wm-btn active" data-wmode="analytics" title="Yönetici Analitik Kokpiti (8 Grafik + 10 Sütun)">Analitik</button>
+            <button type="button" class="wm-btn" data-wmode="deep" title="Derin İstihbarat (Tüm 16 Sütun + Odak Tablo)">Derin</button>
           </div>
 
-          <div class="info-card">
-            <div class="info-card-head">
-              <div><span class="info-eyebrow">VENUE &amp; GEO EXPLORER</span><h3>Keşif &amp; Lokasyonlar</h3></div>
-              <div class="bento-mini-tabs" role="tablist">
-                <button type="button" class="bento-tab active" data-exp-tab="hotels">Oteller</button>
-                <button type="button" class="bento-tab" data-exp-tab="corridors">Koridorlar</button>
-                <button type="button" class="bento-tab" data-exp-tab="countries">Ülkeler</button>
-                <button type="button" class="link-reset" id="btnResetClusterFilter" hidden>Reset</button>
-              </div>
+          <div class="v20-search-box" id="searchBoxWrap">
+            <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="searchInput" placeholder="Kurum, 5★ otel, ülke veya yetkili ara... (/)" autocomplete="off" />
+            <button type="button" class="v20-search-clear" id="btnClearSearch" hidden aria-label="Aramayı temizle">×</button>
+            <div class="search-suggest-pop" id="searchSuggestPop" hidden>
+              <span class="ss-lbl">Hızlı Öneriler:</span>
+              <button type="button" class="ss-chip" data-ss-act="arab_will">★ Arab &amp; GCC · YAPACAK</button>
+              <button type="button" class="ss-chip" data-ss-act="score90">Skor ≥ 90</button>
+              <button type="button" class="ss-chip" data-ss-act="hilton">Hilton Bomonti</button>
+              <button type="button" class="ss-chip" data-ss-act="no_wa">WA Eksik Radarı</button>
+              <button type="button" class="ss-chip" data-ss-act="luxury">Lüks Gala &amp; Lansman</button>
             </div>
-            <div class="cluster-bars" id="explorerChart"></div>
           </div>
 
-          <div class="info-card">
-            <div class="info-card-head">
-              <div><span class="info-eyebrow">FORMAT &amp; BUDGET SHARE</span><h3>Öncelik &amp; Bütçe Payı (%)</h3></div>
-            </div>
-            <div id="formatPriorityChart"></div>
-          </div>
-
-          <div class="info-card">
-            <div class="info-card-head">
-              <div><span class="info-eyebrow">5Y TR PROOF FUNNEL</span><h3>Kanıt Derinliği &amp; Worked Halls</h3></div>
-            </div>
-            <div class="cluster-bars" id="proofDepthChart"></div>
-          </div>
-
-          <div class="info-card">
-            <div class="info-card-head">
-              <div><span class="info-eyebrow">REACHABILITY &amp; GAP RADAR</span><h3>Doğrudan Erişim &amp; Eksik Radarı</h3></div>
-              <button type="button" class="link-reset" id="btnResetChannelFilter" hidden>Reset</button>
-            </div>
-            <div id="socialChannelChart"></div>
-          </div>
-
-          <div class="info-card">
-            <div class="info-card-head">
-              <div><span class="info-eyebrow">BOOKING URGENCY HEATMAP</span><h3>Takvim Penceresi &amp; Aciliyet</h3></div>
-            </div>
-            <div id="urgencyWindowChart"></div>
+          <div class="cmd-strip-cta">
+            <button type="button" id="btnDueFollowUpQueue" class="btn btn-glass btn-sm cmd-due-btn" hidden title="Takip tarihi bugün veya geçmiş kurumlar">
+              Takip <strong id="dueFollowUpNum">0</strong>
+            </button>
+            <button type="button" id="btnDailyOutreachPill" class="btn btn-glass btn-sm cmd-daily-pill" title="Bugünkü WA + Mail gönderim hedefi">
+              <strong id="dailyOutreachNum">0/30</strong>
+            </button>
+            <button type="button" id="btnOpenOutreachQueue" class="btn btn-emerald btn-sm" title="Seçili veya filtrelenmiş kurumlarda Seri WA/Mail başlat">
+              Seri WA / Mail
+            </button>
+            <button type="button" id="btnOpenCustomizer" class="btn btn-primary btn-sm v20-studio-btn" title="Kısayol: C — Sütunlar, Grafikler, Light Tasarım & Görünümler">
+              ⚙ Özelleştir <span class="v20-btn-mini-badge" id="viewColBadge">10/16</span>
+            </button>
           </div>
         </div>
-      </section>
 
-      <!-- LAYER 1: v19.0 Command & Live-Counted Quick Filter Bar -->
-      <section class="command-atelier-bar" id="commandAtelierBar">
-        <div class="cmd-row-primary">
-          <div class="search-wrap search-wrap-atelier">
-            <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-            <input type="text" id="searchInput" placeholder="Kurum, otel, şehir ara veya / · ⌘K..." />
-          </div>
-
-          <div class="quick-seg-bar" id="quickSegmentBar" role="group" aria-label="Hızlı segment filtreleri">
+        <!-- STRIP 2: 5 Segment Tabs + Pinned Views | 4 Light Popovers | Live Summary -->
+        <div class="cmd-strip-2">
+          <div class="seg-tabs-rail" id="quickSegmentBar" role="tablist" aria-label="Hızlı segmentler">
             <button type="button" class="qseg-btn active" data-qseg="ALL">Tümü <span class="qseg-cnt" id="qsAllCnt">0</span></button>
             <button type="button" class="qseg-btn" data-qseg="ARAB">★ Arab &amp; GCC <span class="qseg-cnt" id="qsArabCnt">0</span></button>
             <button type="button" class="qseg-btn" data-qseg="INTL">International <span class="qseg-cnt" id="qsIntlCnt">0</span></button>
             <button type="button" class="qseg-btn" data-qseg="YAPACAK">YAPACAK <span class="qseg-cnt" id="qsWillCnt">0</span></button>
-            <button type="button" class="qseg-btn" data-qseg="HOTEL5">5★ Oteller <span class="qseg-cnt" id="qsHotelCnt">0</span></button>
             <button type="button" class="qseg-btn" data-qseg="WA">WA Hazır <span class="qseg-cnt" id="qsWaCnt">0</span></button>
-          </div>
-        </div>
-
-        <div class="cmd-row-secondary">
-          <div class="score-threshold-pills" role="group" aria-label="Minimum skor filtresi">
-            <span class="cmd-mini-lbl">Skor:</span>
-            <button type="button" class="sc-thresh-btn active" data-minscore="0">Tümü</button>
-            <button type="button" class="sc-thresh-btn" data-minscore="75">≥75</button>
-            <button type="button" class="sc-thresh-btn" data-minscore="85">≥85</button>
-            <button type="button" class="sc-thresh-btn" data-minscore="90">≥90</button>
+            <div class="pinned-ws-tabs" id="pinnedWorkspaceTabs"></div>
           </div>
 
-          <select id="quickHotelSelect" class="atelier-sel" title="Otele göre anında ekle">
-            <option value="">Otel Seç (Tümü) ▾</option>
-          </select>
+          <div class="v20-strip2-right">
+            <div class="v20-mod-bar">
+              <!-- 1. FILTER POPOVER -->
+              <div class="v20-pop-anchor">
+                <button type="button" class="v20-ctrl-btn" id="btnPopFilter" data-pop-trigger="popFilter" title="Kısayol: F">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
+                  <span>Filtrele</span>
+                  <span class="v20-badge" id="activeRuleBadge" hidden>0</span>
+                </button>
+                <div class="v20-popover v20-pop-wide v20-pop-right" id="popFilter" hidden>
+                  <div class="pop-head">
+                    <strong>Akıllı Filtre &amp; Sorgu Merkezi</strong>
+                    <button type="button" class="link-reset" id="btnPopClearFilters">Tümünü Temizle</button>
+                  </div>
+                  <div class="pop-group">
+                    <span class="pop-lbl">Minimum Skor</span>
+                    <div class="score-threshold-pills">
+                      <button type="button" class="sc-thresh-btn active" data-minscore="0">Tümü</button>
+                      <button type="button" class="sc-thresh-btn" data-minscore="75">≥75</button>
+                      <button type="button" class="sc-thresh-btn" data-minscore="85">≥85</button>
+                      <button type="button" class="sc-thresh-btn" data-minscore="90">≥90</button>
+                    </div>
+                  </div>
+                  <div class="pop-group">
+                    <span class="pop-lbl">Hızlı Kriterler</span>
+                    <div class="pop-chip-row">
+                      <button type="button" class="pop-toggle-chip" data-quick-rule="stage:YAPACAK">YAPACAK</button>
+                      <button type="button" class="pop-toggle-chip" data-quick-rule="stage:YAPABİLİR">YAPABİLİR</button>
+                      <button type="button" class="pop-toggle-chip" data-quick-rule="stage:YAPTI">YAPTI</button>
+                      <button type="button" class="pop-toggle-chip" data-quick-rule="format:HOTEL5">5★ Oteller</button>
+                      <button type="button" class="pop-toggle-chip" data-quick-rule="reach:WA">WA Hazır</button>
+                      <button type="button" class="pop-toggle-chip" data-quick-rule="reach:DIRECT">Direct Mail</button>
+                    </div>
+                  </div>
+                  <div class="pop-select-grid">
+                    <label class="pop-field"><span>Otel / Mekân</span><select id="quickHotelSelect" class="atelier-sel"><option value="">Otel Seç (Tümü)</option></select></label>
+                    <label class="pop-field"><span>Ülke</span><select id="quickCountrySelect" class="atelier-sel"><option value="">Ülke Seç (Tümü)</option></select></label>
+                    <label class="pop-field"><span>M·I·C·E Türü</span>
+                      <select id="filterMicePillar" class="atelier-sel">
+                        <option value="ALL">M·I·C·E: Tümü</option>
+                        <option value="Meetings">Meetings</option>
+                        <option value="Incentives">Incentives</option>
+                        <option value="Conferences">Conferences</option>
+                        <option value="Exhibitions">Exhibitions</option>
+                      </select>
+                    </label>
+                    <label class="pop-field"><span>Kayıtlı Hazır Sorgular</span><select id="recipeSelect" class="atelier-sel recipe-select"><option value="ALL">Kayıtlı Sorgu Seç</option></select></label>
+                  </div>
+                  <div class="pop-foot-row">
+                    <button type="button" id="btnOpenQueryBuilder" class="btn btn-primary btn-sm">+ Gelişmiş Boolean Kural</button>
+                    <button type="button" id="btnSaveWorkspaceView" class="btn btn-glass btn-sm">★ Üst Şeride Pinle</button>
+                  </div>
+                </div>
+              </div>
 
-          <select id="quickCountrySelect" class="atelier-sel" title="Ülkeye göre anında ekle">
-            <option value="">Ülke Seç (Tümü) ▾</option>
-          </select>
+              <!-- 2. SORT POPOVER -->
+              <div class="v20-pop-anchor">
+                <button type="button" class="v20-ctrl-btn" id="btnPopSort" data-pop-trigger="popSort">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg>
+                  <span id="popSortLabel">Skor ↓</span>
+                </button>
+                <div class="v20-popover v20-pop-right" id="popSort" hidden>
+                  <div class="pop-head"><strong>Çift Katmanlı Sıralama</strong></div>
+                  <label class="pop-field" style="margin-bottom:8px;">
+                    <span>1° Birincil Sıralama</span>
+                    <select id="tsrSortPrimary" class="atelier-sel" style="width:100%;">
+                      <option value="score:desc">Skor (Yüksekten Düşüğe)</option>
+                      <option value="score:asc">Skor (Düşükten Yükseğe)</option>
+                      <option value="budgetEstimateUsd:desc">Bütçe $ (Yüksekten Düşüğe)</option>
+                      <option value="eventStage:asc">Aşama (YAPACAK Önce)</option>
+                      <option value="targetPriority:desc">Arab / International Öncelik ★</option>
+                      <option value="company:asc">Kurum Adı (A–Z)</option>
+                      <option value="country:asc">Ülke (A–Z)</option>
+                      <option value="followUpDate:asc">Takip Tarihi (Yakın Önce)</option>
+                    </select>
+                  </label>
+                  <label class="pop-field">
+                    <span>2° İkincil Sıralama</span>
+                    <select id="tsrSortSecondary" class="atelier-sel" style="width:100%;">
+                      <option value="targetPriority:desc">Arab / Int'l Öncelik ★</option>
+                      <option value="budgetEstimateUsd:desc">Bütçe $ ↓</option>
+                      <option value="score:desc">Skor ↓</option>
+                      <option value="company:asc">Kurum Adı A–Z</option>
+                      <option value="eventDate:asc">Etkinlik Tarihi</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
 
-          <select id="recipeSelect" class="atelier-sel recipe-select" title="Kayıtlı Akıllı Sorgular">
-            <option value="ALL">Kayıtlı Sorgular ▾</option>
-          </select>
+              <!-- 3. GROUP POPOVER -->
+              <div class="v20-pop-anchor">
+                <button type="button" class="v20-ctrl-btn" id="btnPopGroup" data-pop-trigger="popGroup">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg>
+                  <span id="popGroupLabel">Grupla</span>
+                </button>
+                <div class="v20-popover v20-pop-right" id="popGroup" hidden>
+                  <div class="pop-head"><strong>Satırları Grupla</strong></div>
+                  <select id="groupBySelect" hidden>
+                    <option value="none">none</option><option value="venue">venue</option><option value="stage">stage</option>
+                    <option value="country">country</option><option value="segment">segment</option><option value="month">month</option>
+                    <option value="format">format</option><option value="pco">pco</option><option value="status">status</option>
+                  </select>
+                  <div class="pop-chip-row" id="groupByPills">
+                    <button type="button" class="pop-toggle-chip active" data-grp="none">Gruplama Yok</button>
+                    <button type="button" class="pop-toggle-chip" data-grp="venue">5★ Otel</button>
+                    <button type="button" class="pop-toggle-chip" data-grp="stage">Aşama</button>
+                    <button type="button" class="pop-toggle-chip" data-grp="country">Ülke</button>
+                    <button type="button" class="pop-toggle-chip" data-grp="segment">Segment</button>
+                    <button type="button" class="pop-toggle-chip" data-grp="month">Ay</button>
+                    <button type="button" class="pop-toggle-chip" data-grp="format">Format</button>
+                    <button type="button" class="pop-toggle-chip" data-grp="pco">PCO</button>
+                    <button type="button" class="pop-toggle-chip" data-grp="status">CRM Durumu</button>
+                  </div>
+                </div>
+              </div>
 
-          <select id="filterMicePillar" class="atelier-sel" title="MICE Etkinlik Türü">
-            <option value="ALL">M·I·C·E: Tümü</option>
-            <option value="Meetings">Meetings</option>
-            <option value="Incentives">Incentives</option>
-            <option value="Conferences">Conferences</option>
-            <option value="Exhibitions">Exhibitions</option>
-          </select>
+              <div id="groupCollapseControls" class="group-collapse-pills" hidden>
+                <button type="button" class="mini-btn" id="btnExpandAllGroups">Aç</button>
+                <button type="button" class="mini-btn" id="btnCollapseAllGroups">Kapat</button>
+              </div>
 
-          <select id="groupBySelect" class="atelier-sel" title="Satırları dinamik grupla">
-            <option value="none">Grupla: Yok</option>
-            <option value="venue">Grupla: Otel</option>
-            <option value="stage">Grupla: Aşama</option>
-            <option value="country">Grupla: Ülke</option>
-            <option value="segment">Grupla: Segment</option>
-            <option value="month">Grupla: Ay</option>
-            <option value="format">Grupla: Format</option>
-            <option value="pco">Grupla: PCO</option>
-            <option value="status">Grupla: CRM</option>
-          </select>
-
-          <div id="groupCollapseControls" class="group-collapse-pills" hidden>
-            <button type="button" class="mini-btn" id="btnExpandAllGroups">Aç</button>
-            <button type="button" class="mini-btn" id="btnCollapseAllGroups">Kapat</button>
-          </div>
-
-          <div class="cmd-right-actions">
-            <select id="cmdOutreachClientSel" class="atelier-sel outreach-client-sync" title="Doğrudan Mail Gönderim Yöntemi">
-              <option value="gmail">Mail: Gmail Web</option>
-              <option value="outlook">Mail: Outlook Web</option>
-              <option value="mailto">Mail: Sistem (mailto:)</option>
-            </select>
-            <button type="button" id="btnDueFollowUpQueue" class="btn btn-glass btn-sm cmd-due-btn" hidden title="Takip tarihi bugün veya geçmiş kurumları seri aç">
-              Takip (<strong id="dueFollowUpNum">0</strong>)
-            </button>
-            <button type="button" id="btnDailyOutreachPill" class="btn btn-glass btn-sm cmd-daily-pill" title="Günlük hedefe göre bugün gönderilen WA + Mail sayısı (Tıklayıp hedefi değiştir)">
-              Hedef: <strong id="dailyOutreachNum">0/30</strong>
-            </button>
-            <button type="button" id="btnOpenOutreachQueue" class="btn btn-emerald btn-sm" title="Seçili veya filtrelenmiş kurumlarda Seri WA/Mail Gönderim Kokpitini başlat">
-              Seri WA / Mail
-            </button>
-
-            <button type="button" id="btnOpenQueryBuilder" class="btn btn-primary btn-sm">
-              + Kural <span class="pill-count" id="activeRuleBadge" style="background:rgba(255,255,255,0.22);color:#fff;">0</span>
-            </button>
-
-            <div class="export-dropdown-wrap">
-              <button type="button" id="btnExportMenu" class="btn btn-emerald btn-sm">Export ▾</button>
-              <div class="export-popover" id="exportMenuPopover" hidden>
-                <button type="button" id="btnExpVisibleCsv">Export Visible Columns (CSV)</button>
-                <button type="button" id="btnExpFullCsv">Export Filtered Query (52-Col Full CSV)</button>
-                <button type="button" id="btnExpJsonBackup">Download Full JSON Backup</button>
-                <label class="export-import-lbl">Import JSON Data<input type="file" id="fileImport" accept=".json" hidden /></label>
-                <div class="ctx-sep"></div>
-                <button type="button" id="btnShareQueryLink">Copy Shareable Query Link</button>
+              <!-- 4. EXPORT POPOVER -->
+              <div class="v20-pop-anchor">
+                <button type="button" class="v20-ctrl-btn" id="btnToolsMenu" data-pop-trigger="popTools">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                  <span>Export</span>
+                </button>
+                <div class="v20-popover v20-pop-right" id="popTools" hidden>
+                  <div class="pop-sec-title">Dışa Aktar &amp; Veri</div>
+                  <button type="button" class="pop-menu-btn" id="btnExpVisibleCsv">Görünür Sütunları İndir (CSV)</button>
+                  <button type="button" class="pop-menu-btn" id="btnExpFullCsv">Tam 52-Sütun Filtreli CSV</button>
+                  <button type="button" class="pop-menu-btn" id="btnExpJsonBackup">Tam JSON Yedek İndir</button>
+                  <label class="pop-menu-btn" style="cursor:pointer;">JSON Veri İçe Aktar<input type="file" id="fileImport" accept=".json" hidden /></label>
+                  <div class="ctx-sep"></div>
+                  <button type="button" class="pop-menu-btn" id="btnShareQueryLink">Filtreli Görünüm Linkini Kopyala</button>
+                </div>
               </div>
             </div>
 
-            <button type="button" id="btnResetFilters" class="btn btn-glass btn-sm" title="Yalnızca aktif arama ve filtre kurallarını temizler (sütun düzeniniz korunur)">Filtre Temizle</button>
+            <div class="v20-strip-summary">
+              <span class="live-summary-txt" id="liveStripSummary">Yükleniyor...</span>
+              <button type="button" id="btnResetFilters" class="v20-clear-btn" hidden>✕ Temizle</button>
+            </div>
           </div>
+        </div>
+
+        <!-- STRIP 3 (Conditional: 0px hidden when no filters active) -->
+        <div class="active-chips-bar v20-chips-row" id="activeFilterChips" hidden></div>
+        <div class="query-builder-popover" id="queryBuilderPopover" hidden></div>
+      </section>
+
+      <!-- ================================================================
+           v20.0 VISUAL ANALYTICS STUDIO 2.0 (Compact Strip | 8-Chart Cockpit | Focus)
+           ================================================================ -->
+      <section class="analytics-studio-wrap" id="analyticsStudioWrap">
+        <div class="analytics-compact-strip" id="analyticsCompactStrip" hidden></div>
+
+        <div id="analyticsCockpitWrap">
+          <!-- 6 Sparkline & Ring KPI Cards -->
+          <section class="kpi-strip-pro kpi-strip-6" id="kpiStrip">
+            <div class="kpi-card clickable kpi-v20" data-kpi-rule="ALL" title="Tüm portföyü göster">
+              <div class="kpi-text"><span class="kpi-label">Aktif Portföy &amp; Hacim</span><strong class="kpi-val" id="kpiTotal">0</strong><span class="kpi-sub" id="kpiPortfolioValue">0 toplam</span></div>
+              <div class="kpi-viz" id="kpiSparkTotal"></div>
+            </div>
+            <div class="kpi-card clickable kpi-emerald kpi-v20" data-kpi-rule="YAPACAK" title="YAPACAK kurumları filtrele">
+              <div class="kpi-text"><span class="kpi-label">YAPACAK · Takvimli</span><strong class="kpi-val" id="kpiWillDo">0</strong><span class="kpi-sub">2026–2027 planlı</span></div>
+              <div class="kpi-viz" id="kpiSparkWill"></div>
+            </div>
+            <div class="kpi-card clickable kpi-sapphire kpi-v20" data-kpi-rule="YAPTI" title="Geçmiş TR kanıtlılar">
+              <div class="kpi-text"><span class="kpi-label">Aday / TR Kanıt</span><strong class="kpi-val" id="kpiCanDid">0 / 0</strong><span class="kpi-sub">YAPABİLİR · YAPTI</span></div>
+              <div class="kpi-viz" id="kpiSparkCanDid"></div>
+            </div>
+            <div class="kpi-card clickable kpi-brass kpi-v20" data-kpi-rule="GCC_MENA" title="Arab & GCC kurumları filtrele">
+              <div class="kpi-text"><span class="kpi-label">★ Arab &amp; GCC Masası</span><strong class="kpi-val" id="kpiArab">0</strong><span class="kpi-sub" id="kpiArabSub">Arap &amp; Körfez</span></div>
+              <div class="kpi-viz" id="kpiSparkArab"></div>
+            </div>
+            <div class="kpi-card clickable kpi-v20" data-kpi-rule="WA_MAIL" title="WhatsApp / Direct Mail hazır">
+              <div class="kpi-text"><span class="kpi-label">WA / Direct Mail</span><strong class="kpi-val" id="kpiDirectReach">0 / 0</strong><span class="kpi-sub">Doğrudan erişim</span></div>
+              <div class="kpi-viz" id="kpiSparkReach"></div>
+            </div>
+            <div class="kpi-card clickable kpi-emerald kpi-v20" data-kpi-rule="VETERAN_5Y" title="3Y+ tekrarlı veteran kurumlar">
+              <div class="kpi-text"><span class="kpi-label">5Y Veteran &amp; Skor</span><strong class="kpi-val" id="kpiVetScore">0 · 0</strong><span class="kpi-sub" id="kpiVetScoreSub">3Y+ Kanıt · Ort. Skor</span></div>
+              <div class="kpi-viz" id="kpiSparkScore"></div>
+            </div>
+          </section>
+
+          <!-- 8 Interactive Cross-Filtering SVG Charts Bento -->
+          <section class="infographic-section infographic-bento-wrap" id="analyticsDeckWrap">
+            <div class="infographic-bento-8" id="infographicDeck">
+              <div class="info-card" data-chart-card="timeline">
+                <div class="info-card-head">
+                  <div><span class="info-eyebrow">TRAJECTORY &amp; USD</span><h3>Dönemsel Yörünge (21–27)</h3></div>
+                  <button type="button" class="link-reset" id="btnResetTimelineFilter" hidden>Sıfırla</button>
+                </div>
+                <div class="svg-container" id="timelineChart"></div>
+              </div>
+
+              <div class="info-card" data-chart-card="donut">
+                <div class="info-card-head">
+                  <div><span class="info-eyebrow">MARKET DONUT</span><h3>Pazar &amp; Bütçe Payı</h3></div>
+                </div>
+                <div id="marketDonutChart"></div>
+              </div>
+
+              <div class="info-card" data-chart-card="mice">
+                <div class="info-card-head">
+                  <div><span class="info-eyebrow">M·I·C·E MATRIX</span><h3>Sektör &amp; Kategori Dağılımı</h3></div>
+                </div>
+                <div class="cluster-bars" id="miceMatrixChart"></div>
+              </div>
+
+              <div class="info-card" data-chart-card="funnel">
+                <div class="info-card-head">
+                  <div><span class="info-eyebrow">STAGE FUNNEL</span><h3>Aşama &amp; Dönüşüm Hunisi</h3></div>
+                </div>
+                <div id="stageFunnelChart"></div>
+              </div>
+
+              <div class="info-card" data-chart-card="explorer">
+                <div class="info-card-head">
+                  <div><span class="info-eyebrow">VENUE &amp; GEO</span><h3>Keşif Liderleri</h3></div>
+                  <div class="bento-mini-tabs" role="tablist">
+                    <button type="button" class="bento-tab active" data-exp-tab="hotels">Oteller</button>
+                    <button type="button" class="bento-tab" data-exp-tab="corridors">Koridor</button>
+                    <button type="button" class="bento-tab" data-exp-tab="countries">Ülkeler</button>
+                    <button type="button" class="link-reset" id="btnResetClusterFilter" hidden>Sıfırla</button>
+                  </div>
+                </div>
+                <div class="cluster-bars" id="explorerChart"></div>
+              </div>
+
+              <div class="info-card" data-chart-card="heatmap">
+                <div class="info-card-head">
+                  <div><span class="info-eyebrow">SEASONAL HEATMAP</span><h3>12 Aylık Talep Yoğunluğu</h3></div>
+                </div>
+                <div id="monthlyHeatmapChart"></div>
+              </div>
+
+              <div class="info-card" data-chart-card="histogram">
+                <div class="info-card-head">
+                  <div><span class="info-eyebrow">SCORE DISTRIBUTION</span><h3>Kalite Skoru Histogramı</h3></div>
+                </div>
+                <div id="scoreHistogramChart"></div>
+              </div>
+
+              <div class="info-card" data-chart-card="channels">
+                <div class="info-card-head">
+                  <div><span class="info-eyebrow">READINESS GAUGE</span><h3>Erişim Kadranı &amp; Eksik Radarı</h3></div>
+                  <button type="button" class="link-reset" id="btnResetChannelFilter" hidden>Sıfırla</button>
+                </div>
+                <div id="socialChannelChart"></div>
+              </div>
+            </div>
+          </section>
         </div>
       </section>
 
-      <div class="query-builder-popover" id="queryBuilderPopover" hidden></div>
-      <div class="active-chips-bar" id="activeFilterChips" hidden></div>
-
-      <!-- LAYER 2: Table Atelier (Slider 4–16, 1–5 Presets, Dual Sort, Smart Pin, Live Optional Switches & 2-Col Studio) -->
+      <!-- CLEAN DATA TABLE SHELL (Zero redundant ribbons!) -->
       <section class="crm-table-shell" id="crmTableShell">
-        <div class="table-studio-ribbon" id="tableStudioRibbon">
-          <div class="tsr-top-row">
-            <div class="tsr-left">
-              <span class="tsr-counter-badge" id="tsrColCountBadge"><strong>10</strong> / 16 Sütun</span>
-              <span class="tsr-fit-pill" id="tsrWidthFitPill">Viewport Fit</span>
-              <div class="tsr-slider-box" title="Sütun sayısını sürükleyerek anlık ayarla (4–16)">
-                <button type="button" class="tsr-step-btn" id="btnColStepMinus" title="Sütun azalt">−</button>
-                <input type="range" id="tsrColSlider" min="4" max="16" step="1" value="10" aria-label="Visible column count" />
-                <button type="button" class="tsr-step-btn" id="btnColStepPlus" title="Sütun artır">+</button>
-              </div>
-              <div class="tsr-presets" id="tsrPresets">
-                <button type="button" class="tsr-preset-btn active" data-preset="core10" title="1 Tuşu: Operasyonel 10 Ana Sütun">1:Cockpit</button>
-                <button type="button" class="tsr-preset-btn" data-preset="calling" title="2 Tuşu: Hızlı Arama & WA Masası (7 Sütun)">2:Çağrı</button>
-                <button type="button" class="tsr-preset-btn" data-preset="proof" title="3 Tuşu: Türkiye 5★ Mekan & 5Y Kanıt (9 Sütun)">3:TR Kanıt</button>
-                <button type="button" class="tsr-preset-btn" data-preset="outreach" title="4 Tuşu: Tam Erişim, Sosyal & Kanca (12 Sütun)">4:Erişim</button>
-                <button type="button" class="tsr-preset-btn" data-preset="all" title="5 Tuşu: Tüm 16 Birleşik Sütun">5:Tümü (16)</button>
-              </div>
-            </div>
-            <div class="tsr-right">
-              <div class="tsr-dual-sort" title="Tablo başlıkları kapalı olsa bile 1° ve 2° sıralama">
-                <select id="tsrSortPrimary" class="tsr-sort-sel" aria-label="Birincil sıralama">
-                  <option value="score:desc">1° Skor ↓</option>
-                  <option value="score:asc">1° Skor ↑</option>
-                  <option value="budgetEstimateUsd:desc">1° Bütçe $ ↓</option>
-                  <option value="eventStage:asc">1° Aşama</option>
-                  <option value="targetPriority:desc">1° Arab/Int'l ★</option>
-                  <option value="company:asc">1° Kurum A–Z</option>
-                  <option value="country:asc">1° Ülke A–Z</option>
-                  <option value="followUpDate:asc">1° Takip Tarihi</option>
-                </select>
-                <span class="tsr-sort-plus">+</span>
-                <select id="tsrSortSecondary" class="tsr-sort-sel sec" aria-label="İkincil sıralama">
-                  <option value="targetPriority:desc">2° Öncelik ★</option>
-                  <option value="budgetEstimateUsd:desc">2° Bütçe $ ↓</option>
-                  <option value="score:desc">2° Skor ↓</option>
-                  <option value="company:asc">2° Kurum A–Z</option>
-                  <option value="eventDate:asc">2° Tarih</option>
-                </select>
-              </div>
-
-              <select id="tsrSmartPinSel" class="tsr-sort-sel" title="Hızlı sol sütun dondurma (Sabitleme)">
-                <option value="4">Sabit: İlk 4</option>
-                <option value="2">Sabit: İlk 2</option>
-                <option value="0">Sabit: Yok</option>
-                <option value="custom" hidden>Sabit: Özel</option>
-              </select>
-
-              <button type="button" class="tsr-util-btn" id="btnToggleSublines" title="Alt satır detay etiketlerini gizle/göster">Alt Satır</button>
-              <button type="button" class="tsr-util-btn tsr-studio-trigger" id="btnToggleTsrDrawer" title="Kısayol: C tuşu — Tüm 16 sütunu doluluk %, pin ve genişlikle yönet">⚙ Sütun Atölyesi (C) ▾</button>
-              <button type="button" class="tsr-util-btn" id="btnResetColOrder" title="Yalnızca sütun, sıralama ve dondurma düzenini Core 10'a sıfırlar">Tablo Sıfırla</button>
-            </div>
-          </div>
-
-          <!-- Always-Visible Quick Optional Switches & Saved Custom Profiles -->
-          <div class="tsr-quick-opt-bar">
-            <div class="tsr-quick-opt-list" id="tsrQuickOptTrack"></div>
-            <div class="tsr-profiles-wrap">
-              <div class="tsr-saved-layouts" id="layoutProfilesBar"></div>
-              <button type="button" class="tsr-util-btn dashed" id="btnSaveCustomLayout" title="Mevcut sütunları, sırayı ve sabitleri özel profil olarak kaydet">+ Profil Kaydet</button>
-            </div>
-          </div>
-
-          <!-- Expandable 2-Column Column Atelier (Live Coverage %, Switches, Pin, S/M/L Width, ↑/↓ & Drag) -->
-          <div class="tsr-advanced-drawer" id="tsrPillsRow" hidden>
-            <div class="tsr-adv-head">
-              <div class="tsr-adv-search-wrap">
-                <input type="text" id="tsrColSearch" placeholder="Sütun adı veya birleşik alan ara (ör. WA, 5Y, Mekân)..." />
-              </div>
-              <div class="tsr-adv-actions">
-                <div class="tsr-pagesize-mini">
-                  <span>Satır:</span>
-                  <button type="button" class="tsr-ps-btn" data-ps="15">15</button>
-                  <button type="button" class="tsr-ps-btn active" data-ps="25">25</button>
-                  <button type="button" class="tsr-ps-btn" data-ps="50">50</button>
-                  <button type="button" class="tsr-ps-btn" data-ps="100">100</button>
-                  <button type="button" class="tsr-ps-btn" data-ps="0">Tümü</button>
-                </div>
-                <button type="button" class="tsr-util-btn" id="btnTsrEnableAll">Tümünü Aç (16)</button>
-                <button type="button" class="tsr-util-btn" id="btnTsrCoreOnly">Sadece Core (10)</button>
-                <button type="button" class="tsr-util-btn" id="btnTsrAutoFit">Auto-Fit Genişlik</button>
-              </div>
-            </div>
-            <div class="tsr-atelier-grid" id="tsrColumnPills"></div>
-          </div>
-        </div>
-
         <div class="grid-wrapper" id="gridWrapper">
           <table class="crm-grid" id="crmTable">
             <thead id="crmHead"></thead>
@@ -401,6 +432,228 @@
     <div class="peek-popover" id="peekPopover" hidden></div>
     <div class="row-hover-capsule" id="rowHoverCapsule" hidden></div>
   </div>
+
+  <!-- Right Slide-Over 4-Tab Workspace Customizer Studio (100% Light Editorial) -->
+  <div class="customizer-backdrop" id="customizerBackdrop" hidden></div>
+  <aside class="customizer-drawer" id="customizerDrawer" aria-hidden="true">
+    <div class="cust-head">
+      <div>
+        <span class="info-eyebrow">ROYAL MICE v20.0 · WORKSPACE STUDIO</span>
+        <h3>Çalışma Alanı Özelleştirici</h3>
+      </div>
+      <button type="button" class="btn btn-glass btn-sm" id="btnCloseCustomizer">Kapat</button>
+    </div>
+
+    <div class="cust-tabs" id="customizerTabs" role="tablist">
+      <button type="button" class="cust-tab active" data-ctab="table">Tablo &amp; Sütun</button>
+      <button type="button" class="cust-tab" data-ctab="charts">Grafikler &amp; KPI</button>
+      <button type="button" class="cust-tab" data-ctab="design">Light Tasarım</button>
+      <button type="button" class="cust-tab" data-ctab="views">Görünüm &amp; İletişim</button>
+    </div>
+
+    <div class="cust-body">
+      <!-- TAB 1: TABLE & COLUMNS -->
+      <div class="cust-pane" data-cpane="table">
+        <div class="cust-section">
+          <div class="cust-sec-row">
+            <span class="pop-lbl" style="margin:0;">Hızlı Sütun Setleri (1–5)</span>
+            <div style="display:flex;gap:5px;align-items:center;">
+              <span class="tsr-counter-badge" id="tsrColCountBadge"><strong>10</strong> / 16 Sütun</span>
+              <span class="tsr-fit-pill" id="tsrWidthFitPill">Viewport Fit</span>
+            </div>
+          </div>
+          <div class="tsr-presets" id="tsrPresets" style="margin-top:6px;">
+            <button type="button" class="tsr-preset-btn active" data-preset="core10">1:Cockpit</button>
+            <button type="button" class="tsr-preset-btn" data-preset="calling">2:Çağrı</button>
+            <button type="button" class="tsr-preset-btn" data-preset="proof">3:TR Kanıt</button>
+            <button type="button" class="tsr-preset-btn" data-preset="outreach">4:Erişim</button>
+            <button type="button" class="tsr-preset-btn" data-preset="all">5:Tümü (16)</button>
+          </div>
+          <div class="cust-btn-row" style="margin-top:8px;">
+            <button type="button" class="mini-btn" id="btnTsrEnableAll">Tümünü Aç (16)</button>
+            <button type="button" class="mini-btn" id="btnTsrCoreOnly">Sadece Core (10)</button>
+            <button type="button" class="mini-btn" id="btnTsrAutoFit">Auto-Fit</button>
+            <button type="button" class="mini-btn" id="btnResetColOrder">Sıfırla</button>
+          </div>
+        </div>
+
+        <div class="cust-section">
+          <span class="pop-lbl">Okunabilirlik &amp; Tablo İnce Ayarları</span>
+          <div class="cust-kv-row">
+            <span>Satır Rahatlığı</span>
+            <div class="tsr-pagesize-mini" id="rowComfortGroup">
+              <button type="button" class="tsr-ps-btn" data-comfort="compact">Sıkı</button>
+              <button type="button" class="tsr-ps-btn active" data-comfort="standard">Standart</button>
+              <button type="button" class="tsr-ps-btn" data-comfort="spacious">Ferah</button>
+            </div>
+          </div>
+          <div class="cust-kv-row">
+            <span>Yazı Boyutu</span>
+            <div class="tsr-pagesize-mini" id="fontSizeGroup">
+              <button type="button" class="tsr-ps-btn" data-fsize="sm">Küçük</button>
+              <button type="button" class="tsr-ps-btn active" data-fsize="md">Normal</button>
+              <button type="button" class="tsr-ps-btn" data-fsize="lg">Büyük</button>
+            </div>
+          </div>
+          <div class="cust-kv-row">
+            <span>Sol Sütun Sabitleme</span>
+            <select id="tsrSmartPinSel" class="atelier-sel">
+              <option value="4">İlk 4 Sütun</option>
+              <option value="2">İlk 2 Sütun</option>
+              <option value="0">Sabitleme Yok</option>
+              <option value="custom" hidden>Özel</option>
+            </select>
+          </div>
+          <div class="cust-kv-row">
+            <span>Sayfa Başına Satır</span>
+            <div class="tsr-pagesize-mini">
+              <button type="button" class="tsr-ps-btn" data-ps="15">15</button>
+              <button type="button" class="tsr-ps-btn active" data-ps="25">25</button>
+              <button type="button" class="tsr-ps-btn" data-ps="50">50</button>
+              <button type="button" class="tsr-ps-btn" data-ps="100">100</button>
+              <button type="button" class="tsr-ps-btn" data-ps="0">Tümü</button>
+            </div>
+          </div>
+          <div class="cust-kv-row">
+            <label class="om-autolog-lbl"><input type="checkbox" id="chkZebraRows" /> Zebra Satır Çizgisi</label>
+            <button type="button" class="tsr-util-btn" id="btnToggleSublines">Alt Satırlar</button>
+          </div>
+        </div>
+
+        <div class="cust-section">
+          <div class="cust-sec-row">
+            <span class="pop-lbl" style="margin:0;">16 Sütun Switch, Doluluk &amp; Sıralama</span>
+            <button type="button" class="tsr-util-btn dashed" id="btnSaveCustomLayout">+ Sütun Profili</button>
+          </div>
+          <div class="tsr-saved-layouts" id="layoutProfilesBar" style="margin:6px 0;"></div>
+          <div class="tsr-adv-search-wrap" style="margin:6px 0 8px;">
+            <input type="text" id="tsrColSearch" placeholder="Sütun ara (ör. WA, 5Y, Mekân, Sosyal)..." />
+          </div>
+          <div class="tsr-atelier-grid cust-col-stack" id="tsrColumnPills"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: CHARTS & KPI -->
+      <div class="cust-pane" data-cpane="charts" hidden>
+        <div class="cust-section">
+          <span class="pop-lbl">Analitik Yerleşim Modu</span>
+          <div class="pop-seg-3" id="analyticsModeSeg">
+            <button type="button" class="pop-toggle-chip active" data-amode="cockpit">Tam Kokpit (8 Grafik)</button>
+            <button type="button" class="pop-toggle-chip" data-amode="compact">Kompakt Şerit</button>
+            <button type="button" class="pop-toggle-chip" data-amode="focus">Odak (Tablo)</button>
+          </div>
+        </div>
+        <div class="cust-section">
+          <span class="pop-lbl">Grafik Veri Kapsamı</span>
+          <div class="pop-seg-3" id="analyticsScopeSeg">
+            <button type="button" class="pop-toggle-chip active" data-ascope="filtered">Canlı Filtreli Veri</button>
+            <button type="button" class="pop-toggle-chip" data-ascope="all">Tüm Portföy (1.058)</button>
+          </div>
+        </div>
+        <div class="cust-section">
+          <div class="cust-kv-row">
+            <span>Grafik Grid Düzeni</span>
+            <div class="tsr-pagesize-mini" id="chartGridColsSeg">
+              <button type="button" class="tsr-ps-btn active" data-cgrid="4">4'lü Kompakt</button>
+              <button type="button" class="tsr-ps-btn" data-cgrid="2">2'li Geniş</button>
+            </div>
+          </div>
+          <div class="cust-kv-row">
+            <label class="om-autolog-lbl"><input type="checkbox" id="chkShowKpiStrip" checked /> 6 Sparkline KPI Şeridini Göster</label>
+          </div>
+        </div>
+        <div class="cust-section">
+          <span class="pop-lbl">8 Grafik Modülü (Aç/Kapa &amp; Sırala ↑/↓)</span>
+          <div class="chart-order-list" id="chartOrderList"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: 100% LIGHT EDITORIAL DESIGN -->
+      <div class="cust-pane" data-cpane="design" hidden>
+        <div class="cust-section">
+          <span class="pop-lbl">Açık Yüzey Paleti (%100 Light)</span>
+          <div class="light-swatch-grid" id="surfaceThemeSeg">
+            <button type="button" class="swatch-card active" data-theme-pick="porcelain">
+              <span class="sw-preview" style="background:linear-gradient(135deg,#FFFFFF 50%,#F1F5F9 50%);"></span>
+              <strong>Porcelain Beyaz</strong>
+              <small>Saf beyaz · net kontrast</small>
+            </button>
+            <button type="button" class="swatch-card" data-theme-pick="champagne">
+              <span class="sw-preview" style="background:linear-gradient(135deg,#FFFCF6 50%,#F6EFE0 50%);"></span>
+              <strong>Warm Champagne</strong>
+              <small>Fildişi · göz yormayan sıcak</small>
+            </button>
+            <button type="button" class="swatch-card" data-theme-pick="mist">
+              <span class="sw-preview" style="background:linear-gradient(135deg,#FFFFFF 50%,#EAF1F8 50%);"></span>
+              <strong>Nordic Mist</strong>
+              <small>Açık buz mavisi · ferah</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="cust-section">
+          <span class="pop-lbl">Kurumsal Vurgu Rengi (Accent)</span>
+          <div class="pop-seg-3" id="accentColorSeg">
+            <button type="button" class="pop-toggle-chip active" data-accent="sapphire"><i class="acc-dot" style="background:#1D4ED8;"></i>Safir Mavi</button>
+            <button type="button" class="pop-toggle-chip" data-accent="emerald"><i class="acc-dot" style="background:#047857;"></i>Zümrüt Yeşil</button>
+            <button type="button" class="pop-toggle-chip" data-accent="gold"><i class="acc-dot" style="background:#9A7414;"></i>Royal Gold</button>
+          </div>
+        </div>
+
+        <div class="cust-section">
+          <span class="pop-lbl">Kart Köşe &amp; Yüzey Stili</span>
+          <div class="pop-seg-3" id="cornerStyleSeg">
+            <button type="button" class="pop-toggle-chip" data-corner="sharp">Keskin (8px)</button>
+            <button type="button" class="pop-toggle-chip active" data-corner="modern">Modern (14px)</button>
+            <button type="button" class="pop-toggle-chip" data-corner="soft">Yumuşak (18px)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: WORKSPACE VIEWS & OUTREACH DEFAULTS -->
+      <div class="cust-pane" data-cpane="views" hidden>
+        <div class="cust-section">
+          <div class="cust-sec-row">
+            <span class="pop-lbl" style="margin:0;">Üst Şeride Pinlenen Görünümler</span>
+            <button type="button" class="btn btn-primary btn-xs" id="btnPinViewFromDrawer">+ Şu Anki Görünümü Pinle</button>
+          </div>
+          <div class="cust-views-list" id="customizerViewsList" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="cust-section">
+          <span class="pop-lbl">Doğrudan İletişim Varsayılanları</span>
+          <label class="pop-field" style="margin-bottom:8px;">
+            <span>Varsayılan Mail İstemcisi</span>
+            <select id="cmdOutreachClientSel" class="atelier-sel outreach-client-sync" style="width:100%;">
+              <option value="gmail">Gmail Web (Tek Tık Yeni Sekme)</option>
+              <option value="outlook">Outlook Web (Tek Tık Yeni Sekme)</option>
+              <option value="mailto">Sistem Mail Uygulaması (mailto:)</option>
+            </select>
+          </label>
+          <label class="pop-field" style="margin-bottom:8px;">
+            <span>WhatsApp Açılış Yöntemi</span>
+            <select id="custWaModeSel" class="atelier-sel" style="width:100%;">
+              <option value="web">WhatsApp Web / Tarayıcı (wa.me)</option>
+              <option value="desktop">WhatsApp Masaüstü Uygulaması (whatsapp://)</option>
+            </select>
+          </label>
+          <div class="cust-kv-row">
+            <span>Günlük Gönderim Hedefi</span>
+            <input type="number" id="custDailyGoalInp" min="5" max="300" value="30" style="width:76px;padding:4px 8px;border:1px solid var(--hairline-strong);border-radius:8px;font-size:12px;" />
+          </div>
+        </div>
+
+        <div class="cust-section">
+          <span class="pop-lbl">Ayar Yedekleme &amp; Sıfırlama</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-glass btn-sm" id="btnExportPrefsJson">Ayarları İndir (JSON)</button>
+            <label class="btn btn-glass btn-sm" style="cursor:pointer;">Ayar Yükle<input type="file" id="fileImportPrefs" accept=".json" hidden /></label>
+            <button type="button" class="btn btn-glass btn-sm" id="btnFactoryResetV20" style="color:#B91C1C;">Fabrika Varsayılanı</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
 
   <!-- Floating Bulk Action Bar -->
   <div class="bulk-bar" id="bulkActionBar" hidden>
@@ -424,20 +677,20 @@
 
   <div id="sharedModalsHost"></div>
 
-  <script src="data/reference.js?v=v19_1"></script>
-  <script src="js/db.js?v=v19_1"></script>
-  <script src="js/settings.js?v=v19_1"></script>
-  <script src="js/state.js?v=v19_1"></script>
-  <script src="js/graph.js?v=v19_1"></script>
-  <script src="js/store.js?v=v19_1"></script>
-  <script src="js/query.js?v=v19_1"></script>
-  <script src="js/charts.js?v=v19_1"></script>
-  <script src="js/grid.js?v=v19_1"></script>
-  <script src="js/drawer.js?v=v19_1"></script>
-  <script src="js/outreach.js?v=v19_1"></script>
-  <script src="js/pipeline.js?v=v19_1"></script>
-  <script src="js/mobile.js?v=v19_1"></script>
-  <script src="js/chrome.js?v=v19_1"></script>
-  <script src="app.js?v=v19_1"></script>
+  <script src="data/reference.js?v=v20_0"></script>
+  <script src="js/db.js?v=v20_0"></script>
+  <script src="js/settings.js?v=v20_0"></script>
+  <script src="js/state.js?v=v20_0"></script>
+  <script src="js/graph.js?v=v20_0"></script>
+  <script src="js/store.js?v=v20_0"></script>
+  <script src="js/query.js?v=v20_0"></script>
+  <script src="js/charts.js?v=v20_0"></script>
+  <script src="js/grid.js?v=v20_0"></script>
+  <script src="js/drawer.js?v=v20_0"></script>
+  <script src="js/outreach.js?v=v20_0"></script>
+  <script src="js/pipeline.js?v=v20_0"></script>
+  <script src="js/mobile.js?v=v20_0"></script>
+  <script src="js/chrome.js?v=v20_0"></script>
+  <script src="app.js?v=v20_0"></script>
 </body>
 </html>

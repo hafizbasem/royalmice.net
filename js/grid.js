@@ -228,6 +228,8 @@ window.ROYAL_GRID = (() => {
 
     const badge = $('#tsrColCountBadge');
     if (badge) badge.innerHTML = `<strong>${visCount}</strong> / ${totalCols} Sütun`;
+    const viewBadge = $('#viewColBadge');
+    if (viewBadge) viewBadge.textContent = `${visCount}/${totalCols}`;
 
     const slider = $('#tsrColSlider');
     if (slider && Number(slider.value) !== visCount) slider.value = String(visCount);

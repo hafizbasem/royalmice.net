@@ -368,7 +368,7 @@
 
   let tsrColSearchTerm = '';
 
-  function syncTopAtelierTelemetry(allLeads, ast) {
+  function syncTopAtelierTelemetry(allLeads, ast, filteredLeads) {
     if (CURRENT_PAGE !== 'crm' || !Q) return;
     // Live counts inside Quick Segment Pills
     const allN = allLeads.length;
@@ -453,6 +453,276 @@
         $('#dueFollowUpNum').textContent = String(due.length);
       }
     }
+
+    // v20.0 Clean Strip Labels, Badges & Natural Language Summary
+    const vis = filteredLeads || allLeads;
+    const activeRulesCnt = (ast.groups || []).reduce((s, g) => s + (g.rules || []).length, 0)
+      + (ast.search ? 1 : 0) + (ast.minScore > 0 ? 1 : 0)
+      + (ast.activePillar && ast.activePillar !== 'ALL' ? 1 : 0)
+      + (ast.activeTimeBucket ? 1 : 0) + (ast.activeCluster ? 1 : 0) + (ast.activeChannel ? 1 : 0);
+
+    const ruleBadge = $('#activeRuleBadge');
+    if (ruleBadge) {
+      ruleBadge.textContent = String(activeRulesCnt);
+      ruleBadge.hidden = activeRulesCnt === 0;
+    }
+    $('#btnPopFilter')?.classList.toggle('has-active', activeRulesCnt > 0);
+    if ($('#btnResetFilters')) $('#btnResetFilters').hidden = activeRulesCnt === 0;
+    if ($('#btnClearSearch')) $('#btnClearSearch').hidden = !($('#searchInput')?.value);
+
+    const sortLabels = {
+      'score:desc': 'Skor ↓', 'score:asc': 'Skor ↑', 'budgetEstimateUsd:desc': 'Bütçe $ ↓',
+      'eventStage:asc': 'Aşama', 'targetPriority:desc': 'Arab/Int\'l ★',
+      'company:asc': 'Kurum A–Z', 'country:asc': 'Ülke A–Z', 'followUpDate:asc': 'Takip Tarihi'
+    };
+    const spKey = `${(ast.sortPrimary || { key: 'score', dir: 'desc' }).key}:${(ast.sortPrimary || { key: 'score', dir: 'desc' }).dir}`;
+    if ($('#popSortLabel')) $('#popSortLabel').textContent = sortLabels[spKey] || 'Sırala';
+
+    const grpLabels = { none: 'Grupla', venue: 'Grup: Otel', stage: 'Grup: Aşama', country: 'Grup: Ülke', segment: 'Grup: Segment', month: 'Grup: Ay', format: 'Grup: Format', pco: 'Grup: PCO', status: 'Grup: CRM' };
+    const curGrp = ast.groupBy || 'none';
+    if ($('#popGroupLabel')) $('#popGroupLabel').textContent = grpLabels[curGrp] || 'Grupla';
+    $('#btnPopGroup')?.classList.toggle('has-active', curGrp !== 'none');
+    $$('#groupByPills [data-grp]').forEach((b) => b.classList.toggle('active', b.dataset.grp === curGrp));
+
+    // Sync Quick Filter chips inside Filter Popover
+    const hasRuleVal = (f, v) => (ast.groups || []).some((g) => (g.rules || []).some((r) => r.field === f && r.op === 'IN' && (r.values || []).includes(v)));
+    $$('[data-quick-rule]').forEach((b) => {
+      const [kind, val] = (b.dataset.quickRule || '').split(':');
+      const on = kind === 'stage' ? hasRuleVal('eventStage', val)
+        : (kind === 'format' ? hasRuleVal('readiness', 'hotel_core')
+        : (kind === 'reach' ? hasRuleVal('readiness', val === 'WA' ? 'has_wa' : 'has_personal_mail') : false));
+      b.classList.toggle('active', on);
+    });
+
+    const sumEl = $('#liveStripSummary');
+    if (sumEl) {
+      const totalUsd = vis.reduce((s, x) => s + (Number(x.budgetEstimateUsd) || 35000), 0);
+      const avgSc = vis.length ? Math.round(vis.reduce((s, x) => s + (Number(x.score) || 0), 0) / vis.length) : 0;
+      const usdTxt = ST ? ST.formatCurrency(totalUsd) : `$${Math.round(totalUsd / 1000)}K`;
+      sumEl.innerHTML = `<strong>${vis.length}</strong> / ${allLeads.length} kurum · <b style="color:var(--emerald);">${usdTxt}</b> · Ort. <strong>${avgSc}</strong>`;
+    }
+  }
+
+  /* ---------------- v20.0 Light Editorial Preferences, Modes & Customizer ---------------- */
+  const V20_PREFS_KEY = 'ROYAL_MICE_V20_PREFS';
+  const DEFAULT_CHART_ORDER = ['timeline', 'donut', 'mice', 'funnel', 'explorer', 'heatmap', 'histogram', 'channels'];
+  const CHART_LABELS = {
+    timeline: 'USD Yörünge & Alan Trendi (21–27)',
+    donut: 'Pazar & Bütçe Payı Donut',
+    mice: 'M·I·C·E 8-Sektör Matrisi',
+    funnel: 'Aşama & Dönüşüm Hunisi',
+    explorer: 'Keşif Liderleri (Otel / Ülke)',
+    heatmap: '12 Aylık Talep Isı Haritası',
+    histogram: 'Kalite Skoru Histogramı',
+    channels: 'Erişim Kadranı & Eksik Radarı'
+  };
+  const DEFAULT_V20_PREFS = {
+    workMode: 'analytics',
+    analyticsMode: 'cockpit',
+    analyticsScope: 'filtered',
+    surfaceTheme: 'porcelain',
+    accentColor: 'sapphire',
+    cornerStyle: 'modern',
+    rowComfort: 'standard',
+    fontSize: 'md',
+    zebraRows: false,
+    showKpiStrip: true,
+    chartGridCols: 4,
+    chartOrder: DEFAULT_CHART_ORDER.slice(),
+    hiddenCharts: [],
+    savedWorkspaceViews: []
+  };
+
+  function loadV20Prefs() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(V20_PREFS_KEY) || '{}');
+      const merged = { ...DEFAULT_V20_PREFS, ...parsed };
+      if (!['porcelain', 'champagne', 'mist'].includes(merged.surfaceTheme)) merged.surfaceTheme = 'porcelain';
+      if (!['sapphire', 'emerald', 'gold'].includes(merged.accentColor)) merged.accentColor = 'sapphire';
+      if (!Array.isArray(merged.chartOrder) || merged.chartOrder.length !== DEFAULT_CHART_ORDER.length) merged.chartOrder = DEFAULT_CHART_ORDER.slice();
+      return merged;
+    } catch {
+      return { ...DEFAULT_V20_PREFS };
+    }
+  }
+  let v20Prefs = loadV20Prefs();
+  function saveV20Prefs(patch) {
+    v20Prefs = { ...v20Prefs, ...patch };
+    if (!['porcelain', 'champagne', 'mist'].includes(v20Prefs.surfaceTheme)) v20Prefs.surfaceTheme = 'porcelain';
+    localStorage.setItem(V20_PREFS_KEY, JSON.stringify(v20Prefs));
+    applyV20StudioPrefs();
+  }
+
+  function renderChartOrderList() {
+    const host = $('#chartOrderList');
+    if (!host) return;
+    const hid = new Set(v20Prefs.hiddenCharts || []);
+    const ord = v20Prefs.chartOrder || DEFAULT_CHART_ORDER;
+    host.innerHTML = ord.map((cid, i) => `
+      <div class="co-row">
+        <label class="co-chk"><input type="checkbox" data-co-vis="${cid}" ${hid.has(cid) ? '' : 'checked'} /> <span>${CHART_LABELS[cid] || cid}</span></label>
+        <div class="co-btns">
+          <button type="button" class="mini-btn" data-co-move="${cid}:-1" ${i === 0 ? 'disabled' : ''}>↑</button>
+          <button type="button" class="mini-btn" data-co-move="${cid}:1" ${i === ord.length - 1 ? 'disabled' : ''}>↓</button>
+        </div>
+      </div>`).join('');
+    host.querySelectorAll('[data-co-vis]').forEach((chk) => chk.addEventListener('change', () => {
+      const next = new Set(v20Prefs.hiddenCharts || []);
+      if (chk.checked) next.delete(chk.dataset.coVis); else next.add(chk.dataset.coVis);
+      saveV20Prefs({ hiddenCharts: Array.from(next) });
+    }));
+    host.querySelectorAll('[data-co-move]').forEach((btn) => btn.addEventListener('click', () => {
+      const [cid, dStr] = btn.dataset.coMove.split(':');
+      const arr = [...(v20Prefs.chartOrder || DEFAULT_CHART_ORDER)];
+      const idx = arr.indexOf(cid);
+      const nextIdx = idx + Number(dStr);
+      if (idx < 0 || nextIdx < 0 || nextIdx >= arr.length) return;
+      [arr[idx], arr[nextIdx]] = [arr[nextIdx], arr[idx]];
+      saveV20Prefs({ chartOrder: arr });
+    }));
+  }
+
+  function applyV20StudioPrefs() {
+    document.documentElement.dataset.theme = v20Prefs.surfaceTheme || 'porcelain';
+    document.documentElement.dataset.accent = v20Prefs.accentColor || 'sapphire';
+    document.documentElement.dataset.corner = v20Prefs.cornerStyle || 'modern';
+    document.body.dataset.comfort = v20Prefs.rowComfort || 'standard';
+    document.body.dataset.fsize = v20Prefs.fontSize || 'md';
+    document.body.classList.toggle('zebra-rows', Boolean(v20Prefs.zebraRows));
+
+    const wrap = $('#analyticsStudioWrap');
+    const comp = $('#analyticsCompactStrip');
+    const cock = $('#analyticsCockpitWrap');
+    if (wrap && comp && cock) {
+      wrap.hidden = v20Prefs.analyticsMode === 'focus';
+      comp.hidden = v20Prefs.analyticsMode !== 'compact';
+      cock.hidden = v20Prefs.analyticsMode !== 'cockpit';
+    }
+    if ($('#kpiStrip')) $('#kpiStrip').style.display = v20Prefs.showKpiStrip !== false ? '' : 'none';
+    if ($('#chkShowKpiStrip')) $('#chkShowKpiStrip').checked = v20Prefs.showKpiStrip !== false;
+    if ($('#chkZebraRows')) $('#chkZebraRows').checked = Boolean(v20Prefs.zebraRows);
+
+    const deck = $('#infographicDeck');
+    if (deck) {
+      deck.classList.toggle('cols-2', Number(v20Prefs.chartGridCols) === 2);
+      const hid = new Set(v20Prefs.hiddenCharts || []);
+      (v20Prefs.chartOrder || DEFAULT_CHART_ORDER).forEach((cid) => {
+        const card = deck.querySelector(`[data-chart-card="${cid}"]`);
+        if (card) {
+          card.hidden = hid.has(cid);
+          deck.appendChild(card);
+        }
+      });
+    }
+
+    $$('#workModeSeg [data-wmode]').forEach((b) => b.classList.toggle('active', b.dataset.wmode === v20Prefs.workMode));
+    $$('#analyticsModeSeg [data-amode]').forEach((b) => b.classList.toggle('active', b.dataset.amode === v20Prefs.analyticsMode));
+    $$('#analyticsScopeSeg [data-ascope]').forEach((b) => b.classList.toggle('active', b.dataset.ascope === v20Prefs.analyticsScope));
+    $$('#chartGridColsSeg [data-cgrid]').forEach((b) => b.classList.toggle('active', Number(b.dataset.cgrid) === Number(v20Prefs.chartGridCols)));
+    $$('#surfaceThemeSeg [data-theme-pick]').forEach((b) => b.classList.toggle('active', b.dataset.themePick === v20Prefs.surfaceTheme));
+    $$('#accentColorSeg [data-accent]').forEach((b) => b.classList.toggle('active', b.dataset.accent === v20Prefs.accentColor));
+    $$('#cornerStyleSeg [data-corner]').forEach((b) => b.classList.toggle('active', b.dataset.corner === v20Prefs.cornerStyle));
+    $$('#rowComfortGroup [data-comfort]').forEach((b) => b.classList.toggle('active', b.dataset.comfort === v20Prefs.rowComfort));
+    $$('#fontSizeGroup [data-fsize]').forEach((b) => b.classList.toggle('active', b.dataset.fsize === v20Prefs.fontSize));
+
+    const RO = window.ROYAL_OUTREACH;
+    if (RO) {
+      if ($('#custWaModeSel')) $('#custWaModeSel').value = RO.getWaMode();
+      if ($('#custDailyGoalInp')) $('#custDailyGoalInp').value = String(RO.getDailyGoal());
+    }
+    renderChartOrderList();
+    renderPinnedWorkspaceTabs();
+  }
+
+  function applyWorkMode(mode) {
+    if (mode === 'sales') {
+      applyPresetByName('calling');
+      saveV20Prefs({ workMode: 'sales', analyticsMode: 'compact', rowComfort: 'compact' });
+      showToast('Mod: Satış & WA Masası (Kompakt Özet + 7 Sütun)');
+    } else if (mode === 'deep') {
+      applyPresetByName('all');
+      saveV20Prefs({ workMode: 'deep', analyticsMode: 'focus', rowComfort: 'standard' });
+      showToast('Mod: Derin İstihbarat (16 Sütun + Tam Ekran Tablo)');
+    } else {
+      applyPresetByName('core10');
+      saveV20Prefs({ workMode: 'analytics', analyticsMode: 'cockpit', rowComfort: 'standard' });
+      showToast('Mod: Yönetici Analitik Kokpiti (8 Grafik + 10 Sütun)');
+    }
+    renderAll();
+  }
+
+  function openCustomizer(tabName) {
+    closeAllV20Popovers();
+    const drawer = $('#customizerDrawer');
+    const bd = $('#customizerBackdrop');
+    if (!drawer) return;
+    if (tabName) switchCustomizerTab(tabName);
+    initSettings();
+    applyV20StudioPrefs();
+    window.ROYAL_GRID.updateFitPill && window.ROYAL_GRID.updateFitPill();
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    if (bd) bd.hidden = false;
+  }
+  function closeCustomizer() {
+    const drawer = $('#customizerDrawer');
+    const bd = $('#customizerBackdrop');
+    if (drawer) { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); }
+    if (bd) bd.hidden = true;
+  }
+  function switchCustomizerTab(tab) {
+    $$('#customizerTabs [data-ctab]').forEach((b) => b.classList.toggle('active', b.dataset.ctab === tab));
+    $$('#customizerDrawer [data-cpane]').forEach((p) => { p.hidden = p.dataset.cpane !== tab; });
+  }
+
+  function renderPinnedWorkspaceTabs() {
+    const host = $('#pinnedWorkspaceTabs');
+    const drawerHost = $('#customizerViewsList');
+    const views = v20Prefs.savedWorkspaceViews || [];
+    const applyView = (id) => {
+      const vw = (v20Prefs.savedWorkspaceViews || []).find((x) => x.id === id);
+      if (!vw) return;
+      if (vw.hash) Q.loadFromHash(vw.hash); else Q.reset();
+      if (Array.isArray(vw.visibleCols) && vw.visibleCols.length >= 4) {
+        visibleCols = new Set(vw.visibleCols);
+        localStorage.setItem(S.COLS_STORAGE_KEY, JSON.stringify(vw.visibleCols));
+      }
+      if (vw.analyticsMode || vw.rowComfort) saveV20Prefs({ analyticsMode: vw.analyticsMode || v20Prefs.analyticsMode, rowComfort: vw.rowComfort || v20Prefs.rowComfort });
+      renderAll();
+      showToast(`Görünüm açıldı: ${vw.name}`);
+    };
+    const delView = (id) => saveV20Prefs({ savedWorkspaceViews: (v20Prefs.savedWorkspaceViews || []).filter((x) => x.id !== id) });
+
+    if (host) {
+      host.innerHTML = views.map((v) =>
+        `<span class="pinned-ws-chip"><button type="button" class="qseg-btn ws-custom-tab" data-ws-id="${S.esc(v.id)}">★ ${S.esc(v.name)}</button><button type="button" class="ws-del-x" data-ws-del="${S.esc(v.id)}" title="Kaldır">×</button></span>`
+      ).join('');
+      host.querySelectorAll('[data-ws-id]').forEach((b) => b.addEventListener('click', () => applyView(b.dataset.wsId)));
+      host.querySelectorAll('[data-ws-del]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); delView(b.dataset.wsDel); }));
+    }
+    if (drawerHost) {
+      drawerHost.innerHTML = views.length
+        ? views.map((v) => `<div class="co-row"><button type="button" class="pop-menu-btn" style="padding:4px 6px;" data-dws-id="${S.esc(v.id)}">★ ${S.esc(v.name)}</button><button type="button" class="mini-btn" data-dws-del="${S.esc(v.id)}">Sil</button></div>`).join('')
+        : '<span class="cell-sub">Henüz pinlenen özel görünüm yok. Filtreleyip "+ Şu Anki Görünümü Pinle"ye tıklayın.</span>';
+      drawerHost.querySelectorAll('[data-dws-id]').forEach((b) => b.addEventListener('click', () => { applyView(b.dataset.dwsId); closeCustomizer(); }));
+      drawerHost.querySelectorAll('[data-dws-del]').forEach((b) => b.addEventListener('click', () => delView(b.dataset.dwsDel)));
+    }
+  }
+
+  function closeAllV20Popovers() {
+    $$('.v20-popover').forEach((p) => { p.hidden = true; });
+    $$('[data-pop-trigger]').forEach((b) => b.classList.remove('open'));
+    if ($('#searchSuggestPop')) $('#searchSuggestPop').hidden = true;
+  }
+  function toggleV20Popover(popId) {
+    const target = document.getElementById(popId);
+    if (!target) return;
+    const willOpen = target.hidden;
+    closeAllV20Popovers();
+    if (willOpen) {
+      target.hidden = false;
+      document.querySelector(`[data-pop-trigger="${popId}"]`)?.classList.add('open');
+    }
   }
 
   function renderAll() {
@@ -470,17 +740,23 @@
       const isGrouped = ast.groupBy && ast.groupBy !== 'none';
       if ($('#groupCollapseControls')) $('#groupCollapseControls').hidden = !isGrouped;
 
+      const chartPool = v20Prefs.analyticsScope === 'all' ? all : filtered;
+
       renderRecipeSelect();
       renderActiveChipsBar();
       renderQueryBuilder();
-      syncTopAtelierTelemetry(all, ast);
-      window.ROYAL_CHARTS.renderKPIs(all, filtered);
-      window.ROYAL_CHARTS.renderTimelineChart(all, ast.activeTimeBucket, (b) => { page = 1; Q.setTimeBucket(b); });
-      window.ROYAL_CHARTS.renderExplorerCard(all, ast.activeCluster, (c) => { page = 1; Q.setCluster(c); });
-      window.ROYAL_CHARTS.renderFormatPriorityChart(all);
-      window.ROYAL_CHARTS.renderProofDepthChart(all);
-      window.ROYAL_CHARTS.renderChannelChart(all, ast.activeChannel, (ch) => { page = 1; Q.setChannel(ch); });
-      window.ROYAL_CHARTS.renderUrgencyWindowChart(all);
+      syncTopAtelierTelemetry(all, ast, filtered);
+      window.ROYAL_CHARTS.renderKPIs(all, filtered, v20Prefs.analyticsScope);
+      window.ROYAL_CHARTS.renderCompactStrip(chartPool);
+      window.ROYAL_CHARTS.renderTimelineChart(chartPool, ast.activeTimeBucket, (b) => { page = 1; Q.setTimeBucket(b); });
+      window.ROYAL_CHARTS.renderMarketDonutChart(chartPool);
+      window.ROYAL_CHARTS.renderMiceMatrixChart(chartPool);
+      window.ROYAL_CHARTS.renderStageFunnelChart(chartPool);
+      window.ROYAL_CHARTS.renderExplorerCard(chartPool, ast.activeCluster, (c) => { page = 1; Q.setCluster(c); });
+      window.ROYAL_CHARTS.renderMonthlyHeatmapChart(chartPool);
+      window.ROYAL_CHARTS.renderScoreHistogramChart(chartPool);
+      window.ROYAL_CHARTS.renderChannelChart(chartPool, ast.activeChannel, (ch) => { page = 1; Q.setChannel(ch); });
+      applyV20StudioPrefs();
       initSettings();
       renderTableOnly();
     } else if (CURRENT_PAGE === 'calendar') {
@@ -1097,23 +1373,189 @@
 
   let searchTimer = null;
   $('#searchInput')?.addEventListener('input', (e) => {
+    if ($('#btnClearSearch')) $('#btnClearSearch').hidden = !e.target.value;
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => Q.setSearch(e.target.value), 120);
   });
+  $('#btnClearSearch')?.addEventListener('click', () => {
+    if ($('#searchInput')) $('#searchInput').value = '';
+    if ($('#btnClearSearch')) $('#btnClearSearch').hidden = true;
+    Q.setSearch('');
+  });
+
+  // v20.0 Exclusive Popover Triggers & Outside Click
+  $$('[data-pop-trigger]').forEach((btn) => btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleV20Popover(btn.dataset.popTrigger);
+  }));
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.v20-pop-anchor')) closeAllV20Popovers();
+  });
+
+  // Group By Pills inside Popover
+  $$('#groupByPills [data-grp]').forEach((btn) => btn.addEventListener('click', () => {
+    Q.setGroupBy(btn.dataset.grp);
+    closeAllV20Popovers();
+  }));
+
+  // Quick Toggle Chips inside Filter Popover
+  $$('[data-quick-rule]').forEach((btn) => btn.addEventListener('click', () => {
+    const [kind, val] = (btn.dataset.quickRule || '').split(':');
+    const field = kind === 'stage' ? 'eventStage' : 'readiness';
+    const targetVal = kind === 'stage' ? val : (kind === 'format' ? 'hotel_core' : (val === 'WA' ? 'has_wa' : 'has_personal_mail'));
+    if (btn.classList.contains('active')) {
+      const grp = Q.getAst().groups?.[0];
+      const rIdx = grp?.rules?.findIndex((r) => r.field === field && r.op === 'IN' && (r.values || []).includes(targetVal));
+      if (rIdx >= 0) {
+        const nextVals = grp.rules[rIdx].values.filter((x) => x !== targetVal);
+        Q.replaceRule(grp.id, rIdx, nextVals.length ? { field, op: 'IN', values: nextVals } : null);
+      }
+    } else {
+      Q.addOrMergeRule({ field, op: 'IN', values: [targetVal] });
+    }
+  }));
+
+  // 3 One-Click Work Modes
+  $$('#workModeSeg [data-wmode]').forEach((b) => b.addEventListener('click', () => applyWorkMode(b.dataset.wmode)));
+
+  // Smart Search Suggestions
+  $('#searchInput')?.addEventListener('focus', () => {
+    closeAllV20Popovers();
+    if ($('#searchSuggestPop')) $('#searchSuggestPop').hidden = false;
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#searchBoxWrap') && $('#searchSuggestPop')) $('#searchSuggestPop').hidden = true;
+  });
+  $$('[data-ss-act]').forEach((btn) => btn.addEventListener('click', () => {
+    const act = btn.dataset.ssAct;
+    if (act === 'arab_will') {
+      Q.reset();
+      Q.addOrMergeRule({ field: 'targetPriority', op: 'IN', values: ['Arab & GCC Priority'] });
+      Q.addOrMergeRule({ field: 'eventStage', op: 'IN', values: ['YAPACAK'] });
+    } else if (act === 'score90') {
+      Q.setMinScore(90);
+    } else if (act === 'hilton') {
+      if ($('#searchInput')) $('#searchInput').value = 'Hilton Bomonti';
+      Q.setSearch('Hilton Bomonti');
+    } else if (act === 'no_wa') {
+      Q.addOrMergeRule({ field: 'readiness', op: 'IN', values: ['missing_wa'] });
+    } else if (act === 'luxury') {
+      Q.addOrMergeRule({ field: 'miceCategory', op: 'IN', values: ['Luxury VIP Galas & Brand Launches'] });
+    }
+    if ($('#searchSuggestPop')) $('#searchSuggestPop').hidden = true;
+  }));
+
+  // Slide-Over 4-Tab Customizer Studio
+  $('#btnOpenCustomizer')?.addEventListener('click', () => openCustomizer());
+  $('#btnCloseCustomizer')?.addEventListener('click', closeCustomizer);
+  $('#customizerBackdrop')?.addEventListener('click', closeCustomizer);
+  $$('#customizerTabs [data-ctab]').forEach((b) => b.addEventListener('click', () => switchCustomizerTab(b.dataset.ctab)));
+
+  // Analytics Mode, Scope, Grid, KPI, Light Design & Row Controls
+  $$('#analyticsModeSeg [data-amode]').forEach((b) => b.addEventListener('click', () => {
+    saveV20Prefs({ analyticsMode: b.dataset.amode, workMode: 'custom' });
+    if (b.dataset.amode !== 'focus') renderAll();
+  }));
+  $$('#analyticsScopeSeg [data-ascope]').forEach((b) => b.addEventListener('click', () => {
+    saveV20Prefs({ analyticsScope: b.dataset.ascope });
+    renderAll();
+  }));
+  $$('#chartGridColsSeg [data-cgrid]').forEach((b) => b.addEventListener('click', () => {
+    saveV20Prefs({ chartGridCols: Number(b.dataset.cgrid) || 4 });
+  }));
+  $('#chkShowKpiStrip')?.addEventListener('change', (e) => saveV20Prefs({ showKpiStrip: e.target.checked }));
+  $('#chkZebraRows')?.addEventListener('change', (e) => saveV20Prefs({ zebraRows: e.target.checked }));
+  $$('#surfaceThemeSeg [data-theme-pick]').forEach((b) => b.addEventListener('click', () => {
+    saveV20Prefs({ surfaceTheme: b.dataset.themePick });
+    showToast(`Açık yüzey: ${b.querySelector('strong')?.textContent || b.dataset.themePick}`);
+  }));
+  $$('#accentColorSeg [data-accent]').forEach((b) => b.addEventListener('click', () => {
+    saveV20Prefs({ accentColor: b.dataset.accent });
+  }));
+  $$('#cornerStyleSeg [data-corner]').forEach((b) => b.addEventListener('click', () => {
+    saveV20Prefs({ cornerStyle: b.dataset.corner });
+  }));
+  $$('#rowComfortGroup [data-comfort]').forEach((b) => b.addEventListener('click', () => {
+    saveV20Prefs({ rowComfort: b.dataset.comfort });
+  }));
+  $$('#fontSizeGroup [data-fsize]').forEach((b) => b.addEventListener('click', () => {
+    saveV20Prefs({ fontSize: b.dataset.fsize });
+  }));
+
+  const pinCurrentWorkspaceView = () => {
+    const name = prompt('Üst şeride pinlenecek çalışma görünümü adı:', 'Özel Görünüm');
+    if (!name || !name.trim()) return;
+    const entry = {
+      id: 'ws_' + Date.now(),
+      name: name.trim().slice(0, 26),
+      hash: window.location.hash || '',
+      visibleCols: Array.from(visibleCols),
+      analyticsMode: v20Prefs.analyticsMode,
+      rowComfort: v20Prefs.rowComfort
+    };
+    saveV20Prefs({ savedWorkspaceViews: [entry, ...(v20Prefs.savedWorkspaceViews || [])].slice(0, 6) });
+    closeAllV20Popovers();
+    showToast(`"${entry.name}" üst şeride pinlendi`);
+  };
+  $('#btnSaveWorkspaceView')?.addEventListener('click', pinCurrentWorkspaceView);
+  $('#btnPinViewFromDrawer')?.addEventListener('click', pinCurrentWorkspaceView);
+
+  $('#custWaModeSel')?.addEventListener('change', (e) => {
+    window.ROYAL_OUTREACH?.setWaMode(e.target.value);
+    showToast(`WhatsApp: ${e.target.value === 'desktop' ? 'Masaüstü App' : 'Web'}`);
+  });
+  $('#custDailyGoalInp')?.addEventListener('change', (e) => {
+    window.ROYAL_OUTREACH?.setDailyGoal(Number(e.target.value) || 30);
+    syncTopAtelierTelemetry(getLeads(), Q.getAst(), getFilteredLeads());
+  });
+  $('#btnExportPrefsJson')?.addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({ v20Prefs, visibleCols: Array.from(visibleCols), pageSize }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = `royalmice-workspace-settings-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+    showToast('Çalışma alanı ayarları indirildi');
+  });
+  $('#fileImportPrefs')?.addEventListener('change', (e) => {
+    const f = e.target.files?.[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = (ev) => {
+      try {
+        const obj = JSON.parse(String(ev.target.result || '{}'));
+        if (obj.v20Prefs) saveV20Prefs(obj.v20Prefs);
+        if (Array.isArray(obj.visibleCols) && obj.visibleCols.length >= 4) {
+          visibleCols = new Set(obj.visibleCols);
+          localStorage.setItem(S.COLS_STORAGE_KEY, JSON.stringify(obj.visibleCols));
+        }
+        renderAll();
+        showToast('Çalışma alanı ayarları yüklendi');
+      } catch { showToast('Geçersiz ayar dosyası'); }
+    };
+    r.readAsText(f, 'utf-8');
+    e.target.value = '';
+  });
+  $('#btnFactoryResetV20')?.addEventListener('click', () => {
+    saveV20Prefs({ ...DEFAULT_V20_PREFS });
+    applyPresetByName('core10');
+    renderAll();
+    showToast('Tüm ayarlar Light fabrika varsayılanına döndü');
+  });
 
   $('#btnOpenQueryBuilder')?.addEventListener('click', () => {
+    closeAllV20Popovers();
     const pop = $('#queryBuilderPopover');
     if (!pop) return;
     pop.hidden = !pop.hidden;
     if (!pop.hidden) renderQueryBuilder();
   });
 
-  $('#btnResetFilters')?.addEventListener('click', () => {
+  const clearAllQueryFilters = () => {
     if ($('#searchInput')) $('#searchInput').value = '';
+    if ($('#btnClearSearch')) $('#btnClearSearch').hidden = true;
     ST?.resetFacets();
     Q.reset();
-    showToast('All query rules cleared');
-  });
+    showToast('Tüm filtreler temizlendi');
+  };
+  $('#btnResetFilters')?.addEventListener('click', clearAllQueryFilters);
+  $('#btnPopClearFilters')?.addEventListener('click', () => { clearAllQueryFilters(); closeAllV20Popovers(); });
 
   $$('.qseg-btn[data-qseg]').forEach((btn) => btn.addEventListener('click', () => {
     const k = btn.dataset.qseg;
@@ -1330,7 +1772,8 @@
     if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); const lbl = R.undo(); if (lbl) showToast(`Undid: ${lbl}`); return; }
     if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); const lbl = R.redo(); if (lbl) showToast(`Redid: ${lbl}`); return; }
     if (!typing && e.key === '/') { e.preventDefault(); $('#searchInput')?.focus(); }
-    if (!typing && CURRENT_PAGE === 'crm' && e.key.toLowerCase() === 'c' && !e.ctrlKey && !e.metaKey) { e.preventDefault(); toggleTsrDrawer(); }
+    if (!typing && CURRENT_PAGE === 'crm' && e.key.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey) { e.preventDefault(); toggleV20Popover('popFilter'); }
+    if (!typing && CURRENT_PAGE === 'crm' && e.key.toLowerCase() === 'c' && !e.ctrlKey && !e.metaKey) { e.preventDefault(); const d = $('#customizerDrawer'); if (d?.classList.contains('open')) closeCustomizer(); else openCustomizer('table'); }
     if (!typing && CURRENT_PAGE === 'crm' && ['1', '2', '3', '4', '5'].includes(e.key)) {
       const pMap = { '1': 'core10', '2': 'calling', '3': 'proof', '4': 'outreach', '5': 'all' };
       applyPresetByName(pMap[e.key]);
@@ -1349,6 +1792,8 @@
     }
     if (e.key === 'Escape') {
       closeCmdPalette(); closeSettings();
+      closeAllV20Popovers();
+      closeCustomizer();
       window.ROYAL_OUTREACH?.closeModal();
       if ($('#queryBuilderPopover')) $('#queryBuilderPopover').hidden = true;
       if ($('#columnStudio')) $('#columnStudio').hidden = true;
@@ -1446,6 +1891,7 @@
   if (window.ROYAL_MOBILE) window.ROYAL_MOBILE.bind({ getLeads, onMoveStatus: moveLeadStatus, onOpenAddModal: openModal, onConfigChange: () => renderAll() });
   Q.loadFromHash(window.location.hash);
   if ($('#searchInput') && Q.getAst().search) $('#searchInput').value = Q.getAst().search;
+  applyV20StudioPrefs();
   initSettings();
   initLeads();
 })();
