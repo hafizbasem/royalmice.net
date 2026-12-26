@@ -1,0 +1,988 @@
+[
+  {
+    "id": "real-002",
+    "hqAddress": "İstanbul, Türkiye (Community & National Dialogue Platform founded 2016; assemblies hosted in Başakşehir & Fatih, İstanbul — palturk.com)",
+    "sources": [
+      {
+        "label": "Moakha (PalTurk Initiative) — Official Platform",
+        "url": "https://moakha.org/"
+      },
+      {
+        "label": "PalTurk — Official Linktree",
+        "url": "https://linktr.ee/paltruk"
+      }
+    ]
+  },
+  {
+    "id": "real-107",
+    "hqAddress": "Digital-First International Secretariat — India (+91) & Malaysia / SGT (+60) Operations (globalsummitplatform.org)",
+    "sources": [
+      {
+        "label": "Global Summit Council — Official Contact Page",
+        "url": "https://globalsummitplatform.org/contact"
+      },
+      {
+        "label": "Global Summit Council — About",
+        "url": "https://globalsummitplatform.org/about"
+      }
+    ]
+  },
+  {
+    "id": "real-012",
+    "hqAddress": "Section-1, Plot No. 30, Dharma Vihar, Khandagiri, Bhubaneswar, Odisha 751030, India",
+    "sources": [
+      {
+        "label": "Research Fora — Official Contact Page",
+        "url": "https://researchfora.com/contact.php"
+      },
+      {
+        "label": "Sciencefora / Research Fora Network — Bhubaneswar Office",
+        "url": "https://www.sciencefora.org/"
+      }
+    ]
+  },
+  {
+    "id": "real-334",
+    "hqAddress": "Digital Cosmetic Formulation Academy — Algeria (+213) / MENA Online Operations (blanbleu.tech)",
+    "sources": [
+      {
+        "label": "BlanBleu Cosmetic — Official Platform",
+        "url": "https://www.blanbleu.tech/?lang=ar"
+      }
+    ]
+  },
+  {
+    "id": "real-392",
+    "personalEmail": "tp@verify-sy.com",
+    "hqAddress": "Torridalsveien 1, 4630 Kristiansand S, Norway (Registered as VERIFY, Org. nr. 832 462 292)",
+    "sources": [
+      {
+        "label": "Brønnøysundregistrene (Norway Official Registry) — VERIFY 832 462 292",
+        "url": "https://data.brreg.no/enhetsregisteret/api/enheter/832462292"
+      },
+      {
+        "label": "Verify Syria (Taakkad) — Contact Page",
+        "url": "https://www.verify-sy.com/ar/contact-us"
+      }
+    ]
+  },
+  {
+    "id": "real-105",
+    "altPhone": "+90 505 060 88 79",
+    "hqAddress": "Istanbul, Türkiye (Happiness Co. / AFAQ AI Youth Conference — extending Al Ghanem Exhibitions & Conferences)",
+    "sources": [
+      {
+        "label": "AFAQ AI 2027 — Official Event & Organizer Portal",
+        "url": "https://afaqai.org/"
+      }
+    ]
+  },
+  {
+    "id": "real-316",
+    "corpEmail": "secretariat@wvpa.info",
+    "hqAddress": "Global Secretariat via Elected Executive Committee (wvpa.info) — 2026 Congress Secretariat: Turan Güneş Bulvarı, Galip Erdem Cad. 576. Sk. No:28, 06550 Oran, Çankaya, Ankara, Türkiye",
+    "sources": [
+      {
+        "label": "WVPA — Official Global Website",
+        "url": "https://wvpa.info/"
+      },
+      {
+        "label": "WVPA 2026 Istanbul — Congress Contact & Secretariat",
+        "url": "https://wvpa2026istanbul.org/contact/"
+      }
+    ]
+  },
+  {
+    "id": "real-204",
+    "hqAddress": "UAB Dielektrik, Kareivių g. 6, LT-09134 Vilnius, Lithuania",
+    "linkedin": "https://www.linkedin.com/company/autovei",
+    "sources": [
+      {
+        "label": "UAB Dielektrik — Official Corporate Site",
+        "url": "https://dielektrik.com/"
+      },
+      {
+        "label": "AutoVEI — Official Contacts",
+        "url": "https://autovei.com/en/contacts"
+      }
+    ]
+  },
+  {
+    "id": "real-384",
+    "personalEmail": "yilmazkurt@un.org",
+    "sources": [
+      {
+        "label": "UN OCHA — Türkiye Operations",
+        "url": "https://www.unocha.org/turkiye"
+      }
+    ]
+  },
+  {
+    "id": "real-390",
+    "corpEmail": "press@sentinelone.com",
+    "personalEmail": "investors@sentinelone.com",
+    "hqAddress": "Al Thuraya 1, Dubai Internet City, Dubai, UAE (MEA Regional HQ) | Global HQ: Mountain View, CA, USA",
+    "sources": [
+      {
+        "label": "SentinelOne — Official Company Portal",
+        "url": "https://www.sentinelone.com/company/"
+      },
+      {
+        "label": "TahawulTech — SentinelOne Middle East Hub Dubai",
+        "url": "https://www.tahawultech.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-489",
+    "corpEmail": "cbp@aaoifi.com",
+    "altPhone": "+973 17 244 496",
+    "sources": [
+      {
+        "label": "AAOIFI — Official Website & Contact Us",
+        "url": "https://aaoifi.com/contact-us/?lang=en"
+      }
+    ]
+  },
+  {
+    "id": "real-140",
+    "corpEmail": "info@alaseeldates.com",
+    "personalEmail": "info@alaseeldates.com.sa",
+    "altPhone": "+966 920020227",
+    "sources": [
+      {
+        "label": "Alaseel Dates — Official Website",
+        "url": "https://alaseeldates.com/"
+      },
+      {
+        "label": "Saudi Dates World — Alaseel Dates",
+        "url": "https://saudidates.world/"
+      }
+    ]
+  },
+  {
+    "id": "real-567",
+    "corpEmail": "info@baytakgroup.com",
+    "altPhone": "+90 554 143 99 10",
+    "linkedin": "https://www.linkedin.com/company/baytakgroupworld",
+    "sources": [
+      {
+        "label": "Baytak Group — Official Website",
+        "url": "https://www.baytakgroup.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-260",
+    "corpEmail": "customercare@paytabs.com",
+    "personalEmail": "uaesales@paytabs.com",
+    "altPhone": "+966 920006532 / +971 4 5578920",
+    "sources": [
+      {
+        "label": "PayTabs — Official Website",
+        "url": "https://paytabs.com/en/"
+      }
+    ]
+  },
+  {
+    "id": "real-228",
+    "corpEmail": "info@drcinik.com",
+    "sources": [
+      {
+        "label": "Dr. Cinik Hospital — Official Website",
+        "url": "https://www.drcinik.com/"
+      },
+      {
+        "label": "Dr. Emrah Cinik — Official Portal",
+        "url": "https://emrahcinik.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-385",
+    "corpEmail": "institute@aljazeera.net",
+    "personalEmail": "training@aljazeera.net",
+    "whatsapp": "+97444897937",
+    "sources": [
+      {
+        "label": "Al Jazeera Media Institute — Contact & Address",
+        "url": "https://institute.aljazeera.net/en/contact/address"
+      }
+    ]
+  },
+  {
+    "id": "real-397",
+    "corpEmail": "info@uzakrota.com",
+    "hqAddress": "112 Capitol Trail Suite A419, Newark, DE 19711, US | Ireland: Ardfinnan House, 17 Trinity Street, Dublin 2, D02 W281",
+    "sources": [
+      {
+        "label": "Uzakrota — Official Website",
+        "url": "https://www.uzakrota.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-491",
+    "corpEmail": "info@qfc.qa",
+    "personalEmail": "financialservices@qfc.qa",
+    "altPhone": "+974 4496 7777",
+    "sources": [
+      {
+        "label": "Qatar Financial Centre — Contact Us",
+        "url": "https://www.qfc.qa/en/contact-us"
+      }
+    ]
+  },
+  {
+    "id": "real-496",
+    "corpEmail": "info@reportageuae.com",
+    "personalEmail": "info@reportage.com.tr",
+    "sources": [
+      {
+        "label": "Reportage Properties — Contact Us",
+        "url": "https://reportagegroup.com/contact-us/"
+      }
+    ]
+  },
+  {
+    "id": "real-155",
+    "corpEmail": "info@baltagroup.com",
+    "personalEmail": "rugs@baltagroup.com",
+    "sources": [
+      {
+        "label": "Balta Home — Official Website",
+        "url": "https://www.balta-home.com/"
+      },
+      {
+        "label": "Balta Carpets — Official Contact",
+        "url": "https://www.balta-carpets.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-644",
+    "corpEmail": "turkeycloud@huawei.com",
+    "altPhone": "+90 216 633 88 00",
+    "sources": [
+      {
+        "label": "Huawei Türkiye — Official Portal",
+        "url": "https://www.huawei.com/tr/"
+      },
+      {
+        "label": "Huawei Cloud Türkiye",
+        "url": "https://www.huaweicloud.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-572",
+    "corpEmail": "qatar@deik.org.tr",
+    "sources": [
+      {
+        "label": "DEİK — Türkiye-Qatar Business Council",
+        "url": "https://www.deik.org.tr/turkiye-ortadogu-ve-korfez-is-konseyleri-turkiye-katar-is-konseyi"
+      }
+    ]
+  },
+  {
+    "id": "real-692",
+    "corpEmail": "beyondbusiness@qatarairways.com.qa",
+    "personalEmail": "qrretailingsupport@qatarairways.com.qa",
+    "sources": [
+      {
+        "label": "Qatar Airways — Corporate & Trade Support",
+        "url": "https://www.qatarairways.com/en/homepage.html"
+      }
+    ]
+  },
+  {
+    "id": "real-746",
+    "altPhone": "+90 212 354 03 54",
+    "sources": [
+      {
+        "label": "Toyota Türkiye — Official Contact Center",
+        "url": "https://www.toyota.com.tr/"
+      }
+    ]
+  },
+  {
+    "id": "real-747",
+    "corpEmail": "iletisim@bydauto.com.tr",
+    "personalEmail": "kvkk@bydauto.com.tr",
+    "altPhone": "+90 212 437 88 88",
+    "sources": [
+      {
+        "label": "BYD Türkiye — Official Website",
+        "url": "https://www.bydauto.com.tr/"
+      }
+    ]
+  },
+  {
+    "id": "real-447",
+    "corpEmail": "info@royals-field.com",
+    "sources": [
+      {
+        "label": "Royals Field Real Estate — Official Website",
+        "url": "https://www.royals-field.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-288",
+    "corpEmail": "info@binghatti.com",
+    "personalEmail": "uksales@binghatti.com",
+    "sources": [
+      {
+        "label": "Binghatti Developers — Contact Us",
+        "url": "https://www.binghatti.com/en/contact-us"
+      }
+    ]
+  },
+  {
+    "id": "real-297",
+    "corpEmail": "info@lowcalories.ae",
+    "personalEmail": "marketing@lowcalories.ae",
+    "altPhone": "600 555001",
+    "sources": [
+      {
+        "label": "Low Calories UAE — Official Website",
+        "url": "https://www.lowcalories.ae/"
+      }
+    ]
+  },
+  {
+    "id": "real-701",
+    "whatsapp": "+905526663331",
+    "altPhone": "+971 4 572 1790 / +966 53 577 9773",
+    "sources": [
+      {
+        "label": "Al-Bayt Al-Damashqi — Official Website",
+        "url": "https://albaytaldamashqi.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-154",
+    "altPhone": "+32 56 71 76 57",
+    "sources": [
+      {
+        "label": "ICFE — Kovantex BV Exhibitor Profile",
+        "url": "https://www.icfexpo.com/en/brand/kovantex"
+      },
+      {
+        "label": "Kovantex BV — Official Website",
+        "url": "https://www.kovantex.be/"
+      }
+    ]
+  },
+  {
+    "id": "real-250",
+    "corpEmail": "info@fsc.org.sa",
+    "altPhone": "+966 11 218 2222",
+    "hqAddress": "King Fahad Branch Road, Al-Mutamarat District, P.O. Box 16683, Riyadh 11474, Saudi Arabia",
+    "sources": [
+      {
+        "label": "Federation of Saudi Chambers — Official Portal",
+        "url": "https://fsc.org.sa/"
+      },
+      {
+        "label": "Saudi National Portal — FSC Directory",
+        "url": "https://www.my.gov.sa/"
+      }
+    ]
+  },
+  {
+    "id": "real-568",
+    "corpEmail": "customerrelations@saudia.com",
+    "personalEmail": "ibooking@saudia.com",
+    "altPhone": "+90 850 455 1601",
+    "hqAddress": "Maya Akar Center, 21st Floor, Büyükdere Cad. No:102, Esentepe, Şişli, İstanbul, Türkiye (Regional Office)",
+    "instagram": "https://www.instagram.com/saudi_airlines/",
+    "sources": [
+      {
+        "label": "AirlinesOffice — Saudia Istanbul City Office",
+        "url": "https://www.airlinesoffice.com/"
+      },
+      {
+        "label": "AirAdvisor — Saudia Contact",
+        "url": "https://airadvisor.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-019",
+    "corpEmail": "accounts@adventgroup.net",
+    "personalEmail": "candidate@accessmba.com",
+    "sources": [
+      {
+        "label": "Advent Group — Official Website",
+        "url": "https://www.adventgroup.net/"
+      },
+      {
+        "label": "Access MBA — Official Portal",
+        "url": "https://www.accessmba.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-111",
+    "corpEmail": "events@appgrowthexperts.com",
+    "sources": [
+      {
+        "label": "App Growth Summit — Official Events",
+        "url": "https://appgrowthsummit.com/events/"
+      }
+    ]
+  },
+  {
+    "id": "real-298",
+    "altPhone": "+971 52 111 0528",
+    "sources": [
+      {
+        "label": "Time Out Abu Dhabi — Ice Station",
+        "url": "https://www.timeoutabudhabi.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-539",
+    "corpEmail": "info@temot.com",
+    "altPhone": "+49 211 8197170",
+    "sources": [
+      {
+        "label": "TEMOT International — Official Website",
+        "url": "https://www.temot.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-740",
+    "corpEmail": "kvkk@richemont.com",
+    "personalEmail": "concierge.europe@iwc.com",
+    "altPhone": "+90 212 411 87 24",
+    "sources": [
+      {
+        "label": "Richemont — Official Website & KVKK",
+        "url": "https://www.richemont.com/"
+      },
+      {
+        "label": "IWC Schaffhausen — Official Website",
+        "url": "https://www.iwc.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-744",
+    "corpEmail": "kvkk@daimlertruck.com",
+    "altPhone": "+90 212 867 30 00",
+    "sources": [
+      {
+        "label": "Mercedes-Benz Türk — Official KVKK & Contact",
+        "url": "https://www.mercedesbenzturk.com.tr/"
+      }
+    ]
+  },
+  {
+    "id": "real-748",
+    "corpEmail": "cheryotosanayi@hs03.kep.tr",
+    "altPhone": "+90 850 480 74 72 / +90 216 212 55 55",
+    "sources": [
+      {
+        "label": "OMODA & JAECOO Türkiye — Official Website",
+        "url": "https://www.omodajaecoo.com.tr/"
+      },
+      {
+        "label": "Chery Türkiye — Official Website",
+        "url": "https://chery.com.tr/"
+      }
+    ]
+  },
+  {
+    "id": "real-749",
+    "corpEmail": "kvk@ford.com.tr",
+    "personalEmail": "hkaraden@ford.com.tr",
+    "sources": [
+      {
+        "label": "Ford Trucks / Ford Otosan — KVKK Notice",
+        "url": "https://www.fordtrucks.com.tr/"
+      },
+      {
+        "label": "Ford Türkiye — Official Website",
+        "url": "https://www.ford.com.tr/"
+      }
+    ]
+  },
+  {
+    "id": "real-750",
+    "corpEmail": "kvkk@microsoft.com",
+    "personalEmail": "AskHR@microsoft.com",
+    "altPhone": "+90 212 370 55 55",
+    "sources": [
+      {
+        "label": "Microsoft Türkiye — Official Contact",
+        "url": "https://www.microsoft.com/tr-tr"
+      }
+    ]
+  },
+  {
+    "id": "real-752",
+    "corpEmail": "cc@tr.ibm.com",
+    "altPhone": "+90 212 317 10 00",
+    "sources": [
+      {
+        "label": "IBM Türkiye — Official Support & Contact",
+        "url": "https://www.ibm.com/tr-tr"
+      }
+    ]
+  },
+  {
+    "id": "real-314",
+    "corpEmail": "inquiries@asma.org",
+    "personalEmail": "membership@asma.org",
+    "sources": [
+      {
+        "label": "Aerospace Medical Association — Official Contact",
+        "url": "https://www.asma.org/"
+      }
+    ]
+  },
+  {
+    "id": "real-422",
+    "corpEmail": "info@zakgroup.com",
+    "personalEmail": "sabir@zakgroup.com",
+    "sources": [
+      {
+        "label": "Zak World of Façades — Istanbul Event",
+        "url": "https://zakworldoffacades.com/event/213-zwof-tr26"
+      },
+      {
+        "label": "Zak Group — Official Portal",
+        "url": "https://zakgroup.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-446",
+    "corpEmail": "CustomerCare@sobharealty.com",
+    "personalEmail": "agents@sobharealty.com",
+    "sources": [
+      {
+        "label": "Sobha Realty — Official Contact",
+        "url": "https://www.sobharealty.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-453",
+    "corpEmail": "pr@emirates.com",
+    "sources": [
+      {
+        "label": "Emirates — Official Media & PR Contact",
+        "url": "https://www.emirates.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-470",
+    "corpEmail": "info@fornetwork.org",
+    "altPhone": "+90 549 367 20 17",
+    "sources": [
+      {
+        "label": "FOR Network — Official Website",
+        "url": "https://www.fornetwork.org/"
+      }
+    ]
+  },
+  {
+    "id": "real-536",
+    "corpEmail": "byrequest@penhaligons.com",
+    "personalEmail": "Customercare.penhaligons@chalhoub.com",
+    "sources": [
+      {
+        "label": "Penhaligon's — Official Customer Care",
+        "url": "https://www.penhaligons.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-640",
+    "corpEmail": "turner@tcco.com",
+    "sources": [
+      {
+        "label": "Turner Construction — Official Contact",
+        "url": "https://www.turnerconstruction.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-573",
+    "corpEmail": "iletisim@dpworld.com",
+    "personalEmail": "turkey.communications@dpworld.com.tr",
+    "altPhone": "+90 262 316 11 00",
+    "hqAddress": "Mimar Sinan Mah. Mehmet Akif Ersoy Cad. No:168, Körfez, Kocaeli | Istanbul Office: Maslak Mah. AOS 55. Sk. 42 Maslak A Blok No:57, Sarıyer, İstanbul",
+    "sources": [
+      {
+        "label": "DP World Türkiye — Official Portal",
+        "url": "https://www.dpworld.com/en/about-us/leadership/turkiye"
+      }
+    ]
+  },
+  {
+    "id": "real-299",
+    "corpEmail": "administrationsoya@yoyotea.nl",
+    "sources": [
+      {
+        "label": "YoYo! Fresh Tea Bar — Official Website",
+        "url": "https://www.yoyofreshtea.com/franchise"
+      }
+    ]
+  },
+  {
+    "id": "real-281",
+    "corpEmail": "info@artoncapital.com",
+    "personalEmail": "achawbah@artoncapital.com",
+    "sources": [
+      {
+        "label": "Arton Capital — Official Website",
+        "url": "https://www.artoncapital.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-641",
+    "corpEmail": "personaldata@louisvuitton.com",
+    "altPhone": "+90 212 900 4759",
+    "instagram": "https://www.instagram.com/louisvuitton/",
+    "sources": [
+      {
+        "label": "Louis Vuitton — Official Portal",
+        "url": "https://eu.louisvuitton.com"
+      }
+    ]
+  },
+  {
+    "id": "real-642",
+    "corpEmail": "hr@arcon-kozmetik.com.tr",
+    "altPhone": "+90 212 290 28 50",
+    "sources": [
+      {
+        "label": "Arcon Kozmetik — Official Website & KVKK",
+        "url": "https://www.arconkozmetik.com.tr/"
+      }
+    ]
+  },
+  {
+    "id": "real-570",
+    "corpEmail": "info@iuyb.org",
+    "whatsapp": "+905525878227",
+    "altPhone": "+90 552 587 8227",
+    "hqAddress": "Mahmutbey Merkez Mah. Güneşli (Taşocağı Cad.) No: 238, 34218 Bağcılar, İstanbul, Türkiye",
+    "sources": [
+      {
+        "label": "Yemeni Communities — IUYB Contact Directory",
+        "url": "https://yemeni-communities.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-704",
+    "corpEmail": "info@syria.tv",
+    "altPhone": "+90 212 601 11 50",
+    "hqAddress": "Tevfik Bey Mah. 20 Temmuz Cad. No: 42/2, Ciner TV Stüdyoları, Küçükçekmece, İstanbul, Türkiye",
+    "sources": [
+      {
+        "label": "Fadaat Media — Syria TV Official Contact",
+        "url": "https://www.fadaatmedia.com/"
+      },
+      {
+        "label": "Syria TV — Official Website",
+        "url": "https://www.syria.tv/"
+      }
+    ]
+  },
+  {
+    "id": "real-707",
+    "corpEmail": "exams@kazanimtr.com",
+    "altPhone": "+90 555 407 36 26",
+    "sources": [
+      {
+        "label": "Kazanım International School — Official Website",
+        "url": "https://kazanim-k12.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-170",
+    "corpEmail": "info@kyom.com",
+    "sources": [
+      {
+        "label": "KYOM (Marwa Academy Ecosystem) — Official Store",
+        "url": "https://kyom.com/"
+      },
+      {
+        "label": "Kyom Academy — Contact Page",
+        "url": "https://marwaacademy.com/contact/"
+      }
+    ]
+  },
+  {
+    "id": "real-337",
+    "corpEmail": "info@sglam.co",
+    "personalEmail": "muberya.s@hotmail.com",
+    "sources": [
+      {
+        "label": "S'GLAM (Müberya Sağlam) — Official Website",
+        "url": "https://www.sglam.co/"
+      },
+      {
+        "label": "Esnaf Atlası — Müberya Sağlam Studio",
+        "url": "https://www.esnafatlasi.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-361",
+    "corpEmail": "info@yesilay.org.tr",
+    "personalEmail": "congress@yesilay.org.tr",
+    "sources": [
+      {
+        "label": "Türkiye Yeşilay Cemiyeti — Official Website",
+        "url": "https://www.yesilay.org.tr/"
+      }
+    ]
+  },
+  {
+    "id": "real-082",
+    "corpEmail": "site@siteglobal.com",
+    "sources": [
+      {
+        "label": "SITE Global — Official Contact",
+        "url": "https://siteglobal.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-272",
+    "corpEmail": "customerservice.turkey@cartier.com",
+    "personalEmail": "kvkk@richemont.com",
+    "sources": [
+      {
+        "label": "Cartier Türkiye — Official Contact",
+        "url": "https://www.cartier.com/en-tr"
+      },
+      {
+        "label": "Richemont — KVKK",
+        "url": "https://www.richemont.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-289",
+    "corpEmail": "media@berkeleygroup.co.uk",
+    "personalEmail": "Careers@berkeleygroup.co.uk",
+    "sources": [
+      {
+        "label": "Berkeley Group — Official Contact Us",
+        "url": "https://www.berkeleygroup.co.uk/about-us/contact-us"
+      }
+    ]
+  },
+  {
+    "id": "real-169",
+    "corpEmail": "info@ginacademy.com",
+    "personalEmail": "info@gonulinanir.com",
+    "sources": [
+      {
+        "label": "Gin Aesthetic Academy — Official Website",
+        "url": "https://ginaestheticacademy.com/"
+      },
+      {
+        "label": "Gönül İnanır — Official Website",
+        "url": "https://www.gonulinanir.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-533",
+    "corpEmail": "info@gyid.org.tr",
+    "whatsapp": "+902166416606",
+    "altPhone": "+90 216 641 66 06",
+    "sources": [
+      {
+        "label": "Turkish Ship Bunkers Association (GYİD / TBA) — Official Website",
+        "url": "https://www.gyid.org.tr/"
+      }
+    ]
+  },
+  {
+    "id": "real-534",
+    "corpEmail": "beymen@beymen.com",
+    "personalEmail": "onlinedestek@beymen.com",
+    "altPhone": "444 4 700",
+    "sources": [
+      {
+        "label": "Beymen — Official Website",
+        "url": "https://www.beymen.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-739",
+    "corpEmail": "saatmagaza@hs03.kep.tr",
+    "whatsapp": "+908504607243",
+    "altPhone": "+90 212 232 72 28",
+    "sources": [
+      {
+        "label": "Saat&Saat — Official Contact Page",
+        "url": "https://www.saatvesaat.com.tr/iletisim"
+      },
+      {
+        "label": "Saat&Saat — KVKK Aydınlatma Metni",
+        "url": "https://www.saatvesaat.com.tr/kvkk-aydinlatma-metni"
+      }
+    ]
+  },
+  {
+    "id": "real-433",
+    "corpEmail": "info@lotusmahall.com",
+    "altPhone": "444 1 466 / +90 541 680 26 24",
+    "sources": [
+      {
+        "label": "Lotus Mahall — Official Website",
+        "url": "https://www.lotusmahall.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-430",
+    "corpEmail": "sozen@sozen-group.com",
+    "personalEmail": "gokmen.sozen@sozen-group.com",
+    "altPhone": "+90 212 213 10 50",
+    "sources": [
+      {
+        "label": "Hospitality Reader — Sözen Group Contact",
+        "url": "https://www.hospitalityreader.com/"
+      },
+      {
+        "label": "Protokol.org.tr — Gökmen Sözen",
+        "url": "https://www.protokol.org.tr/"
+      }
+    ]
+  },
+  {
+    "id": "real-432",
+    "corpEmail": "musterihizmetleri.tr@hm.com",
+    "personalEmail": "info@hm.com",
+    "sources": [
+      {
+        "label": "H&M Türkiye — Official Website",
+        "url": "https://www2.hm.com/tr_tr/index.html"
+      }
+    ]
+  },
+  {
+    "id": "real-425",
+    "corpEmail": "destek@watsons.com.tr",
+    "altPhone": "0850 755 99 87",
+    "sources": [
+      {
+        "label": "Watsons Türkiye — Official Website",
+        "url": "https://www.watsons.com.tr/"
+      }
+    ]
+  },
+  {
+    "id": "real-429",
+    "corpEmail": "info@peptiline.com",
+    "altPhone": "+90 216 540 12 81",
+    "sources": [
+      {
+        "label": "Peptiline — Official Contact Page",
+        "url": "https://peptiline.com.tr/iletisim/"
+      }
+    ]
+  },
+  {
+    "id": "real-434",
+    "corpEmail": "crm@praticar.com",
+    "sources": [
+      {
+        "label": "Çelik Motor — Official Website",
+        "url": "https://www.celikmotor.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-541",
+    "corpEmail": "tofas.kvkk@tofas.com.tr",
+    "personalEmail": "borsa@tofas.com.tr",
+    "altPhone": "+90 212 275 33 90",
+    "linkedin": "https://www.linkedin.com/company/tofas",
+    "sources": [
+      {
+        "label": "Tofaş — Official Website & KVKK",
+        "url": "https://www.tofas.com.tr/"
+      }
+    ]
+  },
+  {
+    "id": "real-416",
+    "corpEmail": "info@duygukizilkaya.net",
+    "altPhone": "+90 537 676 35 53",
+    "hqAddress": "Yalı Mah. Kadir Sk. No:14, Daire:90, Helis More Residence, Kartal, İstanbul, Türkiye",
+    "sources": [
+      {
+        "label": "Duygu Kızılkaya Art Gallery — Official Contact Page",
+        "url": "https://www.duygukizilkaya.net/iletisim"
+      }
+    ]
+  },
+  {
+    "id": "real-141",
+    "corpEmail": "info@alwasael-alwatania.com",
+    "altPhone": "+966 11 419 0900",
+    "hqAddress": "13321 Prince Mamdouh Bin Abdulaziz St., Sulimaniyah, Unit 2003, Riyadh 12241-7311, Saudi Arabia",
+    "sources": [
+      {
+        "label": "Al-Wasael Al-Watania — Official Website",
+        "url": "https://alwasael-alwatania.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-418",
+    "hqAddress": "Meşrutiyet Mah. Akkırman Sk. No:33, 34363 Şişli, İstanbul, Türkiye (Common Culture HQ)",
+    "sources": [
+      {
+        "label": "Common Culture Company — Official Contact Page",
+        "url": "https://www.commonculturecompany.com/i%CC%87leti%C5%9Fim"
+      }
+    ]
+  },
+  {
+    "id": "real-380",
+    "corpEmail": "info@bakirci.com",
+    "personalEmail": "belgelendirme@bakirci.com",
+    "altPhone": "+90 216 479 13 00 / 444 71 02",
+    "sources": [
+      {
+        "label": "Bakırcı — Official Website",
+        "url": "https://www.bakirci.com/"
+      },
+      {
+        "label": "MYK — Bakırcı Belgelendirme",
+        "url": "https://www.myk.gov.tr/"
+      }
+    ]
+  },
+  {
+    "id": "real-365",
+    "altPhone": "+90 212 659 58 18 / 0 800 341 48 02",
+    "sources": [
+      {
+        "label": "ESCO Şirketler Grubu — Official Contact Page",
+        "url": "https://www.esco.com.tr/tr/iletisim"
+      }
+    ]
+  }
+]

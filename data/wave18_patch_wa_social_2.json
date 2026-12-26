@@ -1,0 +1,610 @@
+[
+  {
+    "id": "real-746",
+    "corpEmail": "toyotapazarlama.muhasebe@hs02.kep.tr",
+    "facebook": "https://www.facebook.com/toyotaturkiye",
+    "sources": [
+      {
+        "label": "Republic of Türkiye Ministry of Trade (ETBİS) — Toyota Türkiye KEP",
+        "url": "https://www.ticaret.gov.tr/"
+      },
+      {
+        "label": "Toyota Türkiye Official Website",
+        "url": "https://www.toyota.com.tr/"
+      }
+    ]
+  },
+  {
+    "id": "real-701",
+    "corpEmail": "info@albaytaldamashqi.com",
+    "facebook": "https://www.facebook.com/albaytaldamashqii",
+    "tiktok": "https://www.tiktok.com/@albaytaldamashqi",
+    "sources": [
+      {
+        "label": "Al-Bayt Al-Damashqi Official Website",
+        "url": "https://albaytaldamashqi.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-154",
+    "corpEmail": "kovantex@yahoo.com",
+    "sources": [
+      {
+        "label": "Dobbit Trade Directory — Kovantex BV",
+        "url": "https://www.dobbit.be/"
+      }
+    ]
+  },
+  {
+    "id": "real-294",
+    "corpEmail": "itadmin@thedatesfarm.com",
+    "sources": [
+      {
+        "label": "The Dates Farm — Official Privacy Policy",
+        "url": "https://thedatesfarm.com/policies/privacy-policy"
+      }
+    ]
+  },
+  {
+    "id": "real-278",
+    "corpEmail": "info_usa@legor.com",
+    "sources": [
+      {
+        "label": "Legor Group Official Website",
+        "url": "https://legor.com/en/contact/"
+      }
+    ]
+  },
+  {
+    "id": "real-280",
+    "corpEmail": "sarah.nicklin@henleyglobal.com",
+    "sources": [
+      {
+        "label": "Henley & Partners — Media Enquiries",
+        "url": "https://www.henleyglobal.com/contact/media-enquiry"
+      }
+    ]
+  },
+  {
+    "id": "real-418",
+    "altPhone": "+90 539 366 54 02",
+    "linkedin": "https://www.linkedin.com/company/common-culture-co",
+    "facebook": "https://www.facebook.com/people/Common-Culture-Co/100092032823739/",
+    "sources": [
+      {
+        "label": "Common Culture Company — Official Website",
+        "url": "https://commonculturecompany.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-365",
+    "corpEmail": "info@esco.com.tr",
+    "sources": [
+      {
+        "label": "Alo118 Corporate Directory — Esco",
+        "url": "https://www.alo118.com/"
+      },
+      {
+        "label": "ESCO Official Contact Page",
+        "url": "https://www.esco.com.tr/tr/iletisim/"
+      }
+    ]
+  },
+  {
+    "id": "real-139",
+    "altPhone": "+966 12 649 5555",
+    "sources": [
+      {
+        "label": "Alwefag Trading & Manufacturing — Trade Profile",
+        "url": "https://alwefag.com/contact-us"
+      }
+    ]
+  },
+  {
+    "id": "real-241",
+    "whatsapp": "+201022988492",
+    "waBusiness": true,
+    "altPhone": "+20 2 27958261",
+    "sources": [
+      {
+        "label": "FEDCOC — Cairo Chamber of Commerce Official Contacts & WhatsApp",
+        "url": "https://www.fedcoc.org.eg/"
+      }
+    ]
+  },
+  {
+    "id": "real-662",
+    "altPhone": "+90 212 339 50 00",
+    "sources": [
+      {
+        "label": "DEİK — Official Contact Page",
+        "url": "https://www.deik.org.tr/iletisim"
+      }
+    ]
+  },
+  {
+    "id": "real-663",
+    "altPhone": "+90 212 339 50 00",
+    "sources": [
+      {
+        "label": "DEİK — Official Contact Page",
+        "url": "https://www.deik.org.tr/iletisim"
+      }
+    ]
+  },
+  {
+    "id": "real-665",
+    "altPhone": "+90 212 339 50 00",
+    "sources": [
+      {
+        "label": "DEİK — Official Contact Page",
+        "url": "https://www.deik.org.tr/iletisim"
+      }
+    ]
+  },
+  {
+    "id": "real-666",
+    "altPhone": "+90 212 339 50 00",
+    "sources": [
+      {
+        "label": "DEİK — Official Contact Page",
+        "url": "https://www.deik.org.tr/iletisim"
+      }
+    ]
+  },
+  {
+    "id": "real-689",
+    "altPhone": "+966 11 2482698",
+    "sources": [
+      {
+        "label": "Red Sea Global — Official Corporate Profile",
+        "url": "https://www.redseaglobal.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-258",
+    "personalEmail": "media@arabmu.com",
+    "sources": [
+      {
+        "label": "Arab Medical Union — Official Contact",
+        "url": "https://amunion.org/"
+      }
+    ]
+  },
+  {
+    "id": "real-389",
+    "personalEmail": "info@signinghub.com",
+    "sources": [
+      {
+        "label": "Ascertia / SigningHub Official Contact",
+        "url": "https://www.ascertia.com/contact-us/"
+      }
+    ]
+  },
+  {
+    "id": "real-207",
+    "tiktok": "https://www.tiktok.com/@kawan_food",
+    "sources": [
+      {
+        "label": "Kawan Food Official TikTok",
+        "url": "https://www.tiktok.com/@kawan_food"
+      }
+    ]
+  },
+  {
+    "id": "real-208",
+    "altPhone": "+48 22 725 68 05",
+    "sources": [
+      {
+        "label": "Bio Planet S.A. Official Website",
+        "url": "https://www.bioplanet.pl/"
+      }
+    ]
+  },
+  {
+    "id": "real-093",
+    "personalEmail": "sales@powerroot.com.my",
+    "sources": [
+      {
+        "label": "Power Root Malaysia Official Website",
+        "url": "https://powerroot.com.my/"
+      }
+    ]
+  },
+  {
+    "id": "real-152",
+    "whatsapp": "+84977510025",
+    "waBusiness": true,
+    "sources": [
+      {
+        "label": "Vigoti DMC — Official 24/7 Hotline & WhatsApp",
+        "url": "https://www.vigoti.org/"
+      }
+    ]
+  },
+  {
+    "id": "real-635",
+    "personalEmail": "kurumsaliletisim@menarini.com.tr",
+    "altPhone": "+90 212 467 11 11",
+    "sources": [
+      {
+        "label": "Menarini Türkiye Official Contact Page",
+        "url": "https://www.menarini.com.tr/tr/iletisim"
+      }
+    ]
+  },
+  {
+    "id": "real-754",
+    "personalEmail": "info.turkey@bayer.com",
+    "altPhone": "+90 216 528 36 00",
+    "sources": [
+      {
+        "label": "Bayer Türkiye Official Contact & Global Directory",
+        "url": "https://www.bayer.com.tr/tr-tr/iletisim"
+      }
+    ]
+  },
+  {
+    "id": "real-559",
+    "personalEmail": "afpmarketing@alfardan.com.qa",
+    "sources": [
+      {
+        "label": "Alfardan Properties Official Contact Page",
+        "url": "https://www.alfardanproperties.com/contact-us/"
+      }
+    ]
+  },
+  {
+    "id": "real-694",
+    "facebook": "https://www.facebook.com/visitjordan",
+    "tiktok": "https://www.tiktok.com/@visitjordan",
+    "sources": [
+      {
+        "label": "Visit Jordan — Official Social Channels",
+        "url": "https://www.visitjordan.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-614",
+    "personalEmail": "musterimemnuniyeti@kuveytturk.com.tr",
+    "tiktok": "https://www.tiktok.com/@kuveytturk",
+    "sources": [
+      {
+        "label": "Kuveyt Türk Resmi İletişim & Sosyal Medya",
+        "url": "https://www.kuveytturk.com.tr/"
+      }
+    ]
+  },
+  {
+    "id": "real-209",
+    "personalEmail": "p.gricenko@mamako.com",
+    "sources": [
+      {
+        "label": "MAMAKO Corporate Registry",
+        "url": "https://www.mamako.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-578",
+    "personalEmail": "ifatca66@tatca.org",
+    "sources": [
+      {
+        "label": "IFATCA 2027 Istanbul Official Conference Page",
+        "url": "https://ifatca2027.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-634",
+    "personalEmail": "TRISDataPrivacy@astrazeneca.com",
+    "sources": [
+      {
+        "label": "AstraZeneca Türkiye Official Website",
+        "url": "https://www.astrazeneca.com.tr/"
+      }
+    ]
+  },
+  {
+    "id": "real-674",
+    "personalEmail": "info@busader.org.tr",
+    "altPhone": "+90 224 224 75 35",
+    "sources": [
+      {
+        "label": "BUSADER Federasyonu & İstanbul BUSADER Resmi Sitesi",
+        "url": "https://www.busader.org.tr/istanbul-busader/"
+      }
+    ]
+  },
+  {
+    "id": "real-393",
+    "personalEmail": "info@caeuweb.org",
+    "sources": [
+      {
+        "label": "Council of Arab Economic Unity Reference",
+        "url": "https://www.ca-eu.org/contact-us"
+      }
+    ]
+  },
+  {
+    "id": "real-211",
+    "personalEmail": "sales@wyden.io",
+    "sources": [
+      {
+        "label": "Wyden AG Official Website",
+        "url": "https://www.wyden.io/"
+      }
+    ]
+  },
+  {
+    "id": "real-215",
+    "personalEmail": "service@chainup.com",
+    "sources": [
+      {
+        "label": "ChainUp Official Website",
+        "url": "https://www.chainup.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-210",
+    "personalEmail": "Marketing@Provenir.com",
+    "sources": [
+      {
+        "label": "Provenir Official Corporate Contact",
+        "url": "https://www.provenir.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-664",
+    "altPhone": "+90 212 339 50 00",
+    "sources": [
+      {
+        "label": "DEİK — Official Contact Page",
+        "url": "https://www.deik.org.tr/iletisim"
+      }
+    ]
+  },
+  {
+    "id": "real-636",
+    "personalEmail": "medinfotr@gilead.com",
+    "sources": [
+      {
+        "label": "Gilead Sciences Türkiye Official Contact",
+        "url": "https://www.gilead.com.tr/"
+      }
+    ]
+  },
+  {
+    "id": "real-717",
+    "personalEmail": "iata-wsoc-admin@iata.org",
+    "sources": [
+      {
+        "label": "IATA WSOC Event Contact",
+        "url": "https://www.iata.org/en/events/all/wsoc/"
+      }
+    ]
+  },
+  {
+    "id": "real-726",
+    "personalEmail": "media@fastmarkets.com",
+    "sources": [
+      {
+        "label": "Fastmarkets Official Website",
+        "url": "https://www.fastmarkets.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-352",
+    "personalEmail": "kisiselverilerim@ariteknokent.com.tr",
+    "sources": [
+      {
+        "label": "İTÜ ARI Teknokent Resmi KVKK İletişimi",
+        "url": "https://ariteknokent.com.tr/en"
+      }
+    ]
+  },
+  {
+    "id": "real-305",
+    "altPhone": "+1 800-884-2236",
+    "sources": [
+      {
+        "label": "AAEM / MEMC Official Congress Website",
+        "url": "https://emcongress.org/"
+      }
+    ]
+  },
+  {
+    "id": "real-312",
+    "personalEmail": "info@uitp.org",
+    "altPhone": "+32 2 673 61 00",
+    "sources": [
+      {
+        "label": "UITP Official Website",
+        "url": "https://www.uitp.org/"
+      }
+    ]
+  },
+  {
+    "id": "real-085",
+    "personalEmail": "tusupport@qs.com",
+    "sources": [
+      {
+        "label": "QS Quacquarelli Symonds Official Support",
+        "url": "https://www.topuniversities.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-579",
+    "instagram": "https://www.instagram.com/ensp_brussels",
+    "sources": [
+      {
+        "label": "ENSP-ECTC Official Website",
+        "url": "https://ensp-ectc.org/"
+      }
+    ]
+  },
+  {
+    "id": "real-604",
+    "personalEmail": "kvkk_bilgi@qnb.com.tr",
+    "sources": [
+      {
+        "label": "QNB Türkiye Resmi Web Sitesi",
+        "url": "https://www.qnb.com.tr/bize-ulasin"
+      }
+    ]
+  },
+  {
+    "id": "real-562",
+    "personalEmail": "arabuluculuk@turkiyefinans.com.tr",
+    "sources": [
+      {
+        "label": "Türkiye Finans Katılım Bankası İletişim Kanalları",
+        "url": "https://www.turkiyefinans.com.tr/tr-tr/musteri-memnuniyet-merkezi/Sayfalar/iletisim-kanallarimiz.aspx"
+      }
+    ]
+  },
+  {
+    "id": "real-563",
+    "personalEmail": "arabuluculuk@alternatifbank.com.tr",
+    "sources": [
+      {
+        "label": "Alternatif Bank Resmi İletişim Bilgileri",
+        "url": "https://www.alternatifbank.com.tr/bize-ulasin/iletisim-bilgileri"
+      }
+    ]
+  },
+  {
+    "id": "real-672",
+    "facebook": "https://www.facebook.com/MoevaLondon",
+    "tiktok": "https://www.tiktok.com/@moevaswimwear",
+    "sources": [
+      {
+        "label": "Moeva London Official Website",
+        "url": "https://moeva.com/pages/contact-us"
+      }
+    ]
+  },
+  {
+    "id": "real-580",
+    "personalEmail": "registrationits@mailcongress.ertico.com",
+    "altPhone": "+32 2 400 0700",
+    "sources": [
+      {
+        "label": "ERTICO – ITS Europe Official Website",
+        "url": "https://ertico.com/"
+      },
+      {
+        "label": "ITS European Congress 2026 Istanbul",
+        "url": "https://2026.itseuropeancongress.com/its-istanbul"
+      }
+    ]
+  },
+  {
+    "id": "real-608",
+    "personalEmail": "patricia.arrieta@genesys.com",
+    "altPhone": "+90 216 250 3214",
+    "facebook": "https://www.facebook.com/genesys",
+    "sources": [
+      {
+        "label": "Genesys Official Website & Istanbul Office",
+        "url": "https://www.genesys.com/en-gb/events/xperience-on-tour-istanbul"
+      }
+    ]
+  },
+  {
+    "id": "real-612",
+    "personalEmail": "consent-tr@sanofi.com",
+    "altPhone": "+90 212 339 10 00",
+    "facebook": "https://www.facebook.com/sanofitr",
+    "sources": [
+      {
+        "label": "Sanofi Türkiye Resmi İletişim Sayfası",
+        "url": "https://www.sanofi.com.tr/tr/iletisim"
+      }
+    ]
+  },
+  {
+    "id": "real-615",
+    "facebook": "https://www.facebook.com/NovartisTR",
+    "sources": [
+      {
+        "label": "Novartis Türkiye Resmi Ofis Bilgileri",
+        "url": "https://www.novartis.com/tr-tr/hakkimizda/bize-ulasin/novartis-turkiye-ofis-bilgileri"
+      }
+    ]
+  },
+  {
+    "id": "real-616",
+    "altPhone": "444 82 88",
+    "facebook": "https://www.facebook.com/HDIFibaEmeklilik",
+    "tiktok": "https://www.tiktok.com/@hdifibaemeklilik",
+    "sources": [
+      {
+        "label": "HDI Fiba Emeklilik Resmi İletişim",
+        "url": "https://www.hdifibaemeklilik.com.tr/iletisim"
+      }
+    ]
+  },
+  {
+    "id": "real-737",
+    "personalEmail": "kvkk@loreal.com.tr",
+    "altPhone": "+90 850 221 32 00",
+    "facebook": "https://www.facebook.com/lorealgroupe",
+    "sources": [
+      {
+        "label": "L'Oréal Türkiye Resmi İletişim & KVKK",
+        "url": "https://www.loreal.com/tr-tr/turkey/"
+      }
+    ]
+  },
+  {
+    "id": "real-738",
+    "personalEmail": "musterihizmetleri@esteelauder.com.tr",
+    "altPhone": "+90 212 217 16 77",
+    "sources": [
+      {
+        "label": "Estée Lauder Companies Türkiye (ELCA Kozmetik) Resmi İletişim",
+        "url": "https://www.esteelauder.com.tr/"
+      }
+    ]
+  },
+  {
+    "id": "real-741",
+    "altPhone": "+90 212 225 06 40",
+    "sources": [
+      {
+        "label": "Tektaş Watches & Jewellery Official Website",
+        "url": "https://tektaswatchesandjewellery.com.tr/about-us"
+      }
+    ]
+  },
+  {
+    "id": "real-742",
+    "altPhone": "+90 212 230 00 22",
+    "facebook": "https://www.facebook.com/NeoBloomParfum",
+    "sources": [
+      {
+        "label": "Parfüm Tasarım Atölyesi (PTA) Resmi Web Sitesi",
+        "url": "https://www.parfumtasarim.com/"
+      }
+    ]
+  },
+  {
+    "id": "real-743",
+    "altPhone": "444 9 762",
+    "sources": [
+      {
+        "label": "RMA Holding Resmi Web Sitesi",
+        "url": "https://www.rmaholding.com.tr/"
+      }
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "17.0-normalized",
+  "generatedAtUtc": "2026-12-07T15:28:57Z",
+  "tables": {
+    "orgs": 1058,
+    "events": 1058,
+    "venues": 38,
+    "contacts": 1058
+  },
+  "stages": {
+    "YAPACAK": 455,
+    "YAPABİLİR": 168,
+    "YAPTI": 435
+  },
+  "priorities": {
+    "Arab & GCC Priority": 335,
+    "International Priority": 381,
+    "Türkiye Enterprise": 342
+  },
+  "formats": {
+    "5★ Hotel Boutique Expo & Showcase": 275,
+    "5★ Hotel & Ballroom Events": 739,
+    "Fairground Mega-Expo (TÜYAP / İFM)": 44
+  },
+  "totalPipelineUsd": 63685000
+}

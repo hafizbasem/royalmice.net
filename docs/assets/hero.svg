@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Royal MICE Intelligence &amp; CRM">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050811"/>
+      <stop offset="55%" stop-color="#0B1222"/>
+      <stop offset="100%" stop-color="#07131E"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="14%" cy="18%" r="52%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="88%" cy="82%" r="54%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(148,163,184,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#grid)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#g1)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#g2)"/>
+  <rect x="1.5" y="1.5" width="1197" height="317" rx="19" fill="none" stroke="rgba(255,255,255,0.11)" stroke-width="1.5"/>
+
+  <!-- Top Eyebrow & Version Pill -->
+  <rect x="52" y="38" width="370" height="28" rx="14" fill="rgba(255,255,255,0.05)" stroke="#0EA5E9" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="70" y="56" fill="#0EA5E9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.1">B2B EVENT INTELLIGENCE · LIQUID GLASS · ZERO DEPS</text>
+
+  <rect x="936" y="38" width="212" height="28" rx="14" fill="rgba(56,189,248,0.12)" stroke="#34D399" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1042" y="56" text-anchor="middle" fill="#34D399" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="0.8">v2.5.0 · B2B CRM</text>
+
+  <!-- Title & Subtitle -->
+  <text x="52" y="128" fill="#F8FAFC" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.9">Royal MICE Intelligence &amp; CRM</text>
+  <text x="52" y="166" fill="#94A3B8" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="18.5" font-weight="500">6-module Istanbul B2B conference &amp; gala CRM with Ctrl+K Command Palette, .ics generator &amp; schema CI.</text>
+
+  <!-- Accent Rule -->
+  <rect x="52" y="190" width="260" height="3.5" rx="2" fill="url(#line)"/>
+
+  <!-- Bottom 3 Telemetry Metric Cards -->
+  <g transform="translate(52, 214)">
+    <rect width="346" height="72" rx="13" fill="rgba(15,23,42,0.78)" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
+    <text x="20" y="32" fill="#F8FAFC" font-family="Inter, Segoe UI, sans-serif" font-size="21" font-weight="800">6 Modules</text>
+    <text x="20" y="54" fill="#94A3B8" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="500">CRM · Pipeline · Venues · Calendar · Map · System</text>
+  </g>
+  <g transform="translate(426, 214)">
+    <rect width="346" height="72" rx="13" fill="rgba(15,23,42,0.78)" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
+    <text x="20" y="32" fill="#34D399" font-family="Inter, Segoe UI, sans-serif" font-size="21" font-weight="800">Ctrl+K + .ics</text>
+    <text x="20" y="54" fill="#94A3B8" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="500">Instant account search &amp; calendar invite export</text>
+  </g>
+  <g transform="translate(800, 214)">
+    <rect width="348" height="72" rx="13" fill="rgba(15,23,42,0.78)" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
+    <text x="20" y="32" fill="#0EA5E9" font-family="Inter, Segoe UI, sans-serif" font-size="21" font-weight="800">Schema Gate</text>
+    <text x="20" y="54" fill="#94A3B8" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="500">Automated JSON validation CI · Zero backend</text>
+  </g>
+</svg>

@@ -1,0 +1,62 @@
+name: Validate Royal MICE CRM Data
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate leads.json schema & integrity
+        run: |
+          python -c "
+          import json
+          data = json.load(open('data/leads.json', encoding='utf-8'))
+          assert isinstance(data, list) and len(data) >= 340, 'Insufficient leads count'
+          ids = set()
+          for row in data:
+            assert row.get('id') and row['id'] not in ids, f'Duplicate/missing id: {row.get(\"id\")}'
+            ids.add(row['id'])
+            assert row.get('company'), 'Missing company'
+            assert row.get('eventStage') in ('YAPACAK', 'YAPABİLİR', 'YAPTI'), f'Invalid stage: {row.get(\"eventStage\")}'
+            assert isinstance(row.get('mapLat'), (int, float)) and isinstance(row.get('mapLng'), (int, float)), 'Missing coordinates'
+            assert all(isinstance(s, dict) and str(s.get('url', '')).startswith('http') for s in (row.get('sources') or [])), 'Malformed source object'
+            assert row.get('micePillar') in ('Meetings', 'Incentives', 'Conferences', 'Exhibitions'), f'Bad MICE pillar: {row.get(\"micePillar\")}'
+            assert row.get('miceCategory') and row.get('paxTier') and row.get('roomSetup'), f'Missing planner fields on {row[\"id\"]}'
+            assert row.get('budgetBand') in ('enterprise', 'turnkey', 'midscale', 'boutique'), f'Missing budgetBand on {row[\"id\"]}'
+            assert row.get('paxBand') in ('mega', 'large', 'mid', 'vip', 'boutique', 'booth'), f'Missing paxBand on {row[\"id\"]}'
+            assert row.get('subSegment') and row.get('geoRegion') and row.get('buyerPersona') and row.get('serviceDemand') and row.get('venueCorridor') and row.get('bookingWindow'), f'Missing v13 taxonomy fields on {row[\"id\"]}'
+            assert row.get('venueFormat') in ('5★ Hotel & Ballroom Events', '5★ Hotel Boutique Expo & Showcase', 'Fairground Mega-Expo (TÜYAP / İFM)'), f'Missing/invalid venueFormat on {row[\"id\"]}'
+            assert isinstance(row.get('isFairgroundMegaExpo'), bool), f'Missing isFairgroundMegaExpo bool on {row[\"id\"]}'
+            assert row.get('venueMatchType') in ('exact_5star_hotel', 'hotel_boutique_expo', 'congress_hall', 'fairground_mega_expo', 'unassigned_pool'), f'Invalid venueMatchType on {row[\"id\"]}'
+            assert isinstance(row.get('pastVenueIds'), list) and isinstance(row.get('targetVenueIds'), list), f'Missing separated venue ID lists on {row[\"id\"]}'
+            assert not (row.get('primaryVenueId') in ('VNU-TUY-BEY', 'VNU-IFM-YSL') and not row['isFairgroundMegaExpo']), f'Fairground leak on {row[\"id\"]}: {row.get(\"company\")}'
+            assert str(row.get('orgId', '')).startswith('ORG-') and str(row.get('eventId', '')).startswith('EVT-') and str(row.get('primaryVenueId', '')).startswith('VNU-') and isinstance(row.get('venueIds'), list) and len(row['venueIds']) >= 1, f'Missing v15 entity IDs on {row[\"id\"]}'
+            assert isinstance(row.get('eventMonths'), list) and len(row['eventMonths']) >= 1 and row.get('pcoGroup'), f'Missing calendar/PCO metadata on {row[\"id\"]}'
+            assert row.get('recurrenceTier') and isinstance(row.get('activeYears'), list), f'Missing 5Y recurrence metadata on {row[\"id\"]}'
+            assert isinstance(row.get('turkeyProven'), bool) and row.get('turkeyProofTier'), f'Missing Türkiye proof metadata'
+            if row.get('eventStage') in ('YAPACAK', 'YAPTI'): assert row.get('turkeyProven') is True, f'YAPTI/YAPACAK must be Türkiye-proven'
+            assert all(row.get(k) for k in ('pastActivityVenue', 'pastActivityLocation', 'pastActivityAddress', 'pastActivityDate', 'pastActivityTopic')), f'Missing structured pastActivity fields on {row[\"id\"]}'
+            assert row.get('targetPriority') in ('Arab & GCC Priority', 'International Priority', 'Türkiye Enterprise'), f'Missing targetPriority on {row[\"id\"]}'
+            assert not str(row.get('segment', '')).startswith(('P0', 'P1', 'P2')), f'Legacy shorthand segment on {row[\"id\"]}'
+            wa = str(row.get('whatsapp') or '')
+            assert 'http' not in wa and 'channel' not in wa, f'Bad WA: {wa}'
+          venues = json.load(open('data/venues.json', encoding='utf-8'))
+          vids = {v['venueId'] for v in venues}
+          assert len(venues) >= 25 and len(vids) == len(venues), 'Duplicate/insufficient canonical venues'
+          for row in data:
+            assert row['primaryVenueId'] in vids, f'Dangling foreign key primaryVenueId on {row[\"id\"]}: {row[\"primaryVenueId\"]}'
+          orgs_db = json.load(open('data/db/orgs.json', encoding='utf-8'))
+          events_db = json.load(open('data/db/events.json', encoding='utf-8'))
+          venues_db = json.load(open('data/db/venues.json', encoding='utf-8'))
+          contacts_db = json.load(open('data/db/contacts.json', encoding='utf-8'))
+          assert len(events_db) == len(data) and len(venues_db) == len(venues) and len(orgs_db) >= 340 and len(contacts_db) == len(orgs_db), 'Normalized DB table mismatch'
+          print(f'Verified {len(data)} leads + {len(venues)} venues + normalized DB tables cleanly.')
+          "
